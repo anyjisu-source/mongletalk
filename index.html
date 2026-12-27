@@ -393,7 +393,7 @@ function speak(v){
  let a=new SpeechSynthesisUtterance(v);a.lang=locale();a.rate=S.speed;a.onerror=e=>{if(!['interrupted','canceled'].includes(e.error))toast('기기의 '+language()+' 음성 설정을 확인해 주세요.')};speechSynthesis.speak(a)
 }
 function listen(){
- if(mic){mic.srenderHeader();return}
+ if(mic){mic.stop();return}
  stopAudio()
  let Rec=window.SpeechRecognition||window.webkitSpeechRecognition,el=$('#voiceMsg'),b=$('.micro'),input=$('#words')
  if(!Rec){el.textContent='기본 키보드의 마이크 또는 직접 입력을 이용해 주세요.';input.focus();return}
