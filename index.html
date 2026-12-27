@@ -258,6 +258,7 @@ function chart(){let c=course(),h=log(),days=Object.keys(S.log).filter(d=>S.log[
  return `<div class="line hd"><h1>학습 기록</h1><span class="streak">${flame}${streak()}일 연속</span></div><div class="stats">${goal()}<div class="panel stat"><h2>오늘의 활동</h2><div class="line"><p>영어 발화</p><b>${h.en}회</b></div><div class="line"><p>일본어 발화</p><b>${h.ja}회</b></div><div class="line"><p>완료한 회화</p><b>${h.rounds}개</b></div><div class="line"><p>복습한 표현</p><b>${h.reviews}개</b></div></div><div class="panel stat"><h2>${language()} 수준</h2><h3>${c.level===null?'진단 전':levels[c.level]}</h3><p>${c.level===null?'6문항으로 시작 단계를 정해요.':support[c.level]}</p>${btn(c.level===null?'레벨 테스트':'다시 테스트하기','retest','soft')}</div></div><h2 class="sp">최근 14일 기록</h2><div class="panel stat">${days.filter(d=>d>=day(-13)).map(d=>`<div class="line"><p>${d}</p><b>${duration(S.log[d].ms)} / ${S.log[d].goal}분</b></div>`).join('')||'<p>첫 학습을 시작하면 기록이 쌓여요.</p>'}</div>`
 }
 function openSheet(html){
+ if(capture)stopCapture()
  sheet.innerHTML='<div class="shwrap"><div class="shclose">'+btn(icon('close'),'dismiss','icon','닫기')+'</div>'+html+'</div>';if(!sheet.open)sheet.showModal();sheet.scrollTop=0
 }
 function closeSheet(){let secret=$('#cloudPass');if(secret)secret.value='';clearRec();if(aiState==='loading')stopAI();sheet.close();last=Date.now()}
@@ -385,7 +386,91 @@ function advance(){
 function summary(){let c=course(),r=c.summary,e=endings[r.topic].split('|')
  return `<div class="stage panel empty"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+PHBhdGggZmlsbD0iIzMxNmRmZiIgZD0iTTEzIDQ5Qy01IDQ0IDAgMjAgMTQgMjAgMjEtMiA1MSA0IDUyIDIyIDcwIDI2IDY0IDUzIDQ4IDUzSDI5TDE1IDYxeiIvPjxnIGZpbGw9IiNmZmYiPjxlbGxpcHNlIGN4PSIyMyIgY3k9IjMxIiByeD0iMy4xIiByeT0iNC4yIi8+PGVsbGlwc2UgY3g9IjQyIiBjeT0iMzEiIHJ4PSIzLjEiIHJ5PSI0LjIiLz48cGF0aCBkPSJNMjcgMzdRMzIgNDUgMzggMzciIHN0cm9rZT0iI2ZmZiIgZmlsbD0ibm9uZSIgc3Ryb2tlLXdpZHRoPSIzLjUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjwvZz48L3N2Zz4NCg==" width="73" alt=""><h2>${r.review?'복습':topics[r.topic]} 완료!</h2>${r.review?'':'<div class="bubble"><strong>'+e[S.lang==='en'?1:2]+'</strong>'+btn(icon('sound'),'ending','sound','듣기')+'<p>'+e[0]+'</p></div>'}<p>첫 시도 성공 ${r.hit} / ${r.queue.length} · 다시 연습할 표현 ${r.marked.length}개</p>${c.level!==r.before?'<p>다음 대화부터 '+levels[c.level]+' 단계로 조정했어요.</p>':''}<p>${left()?'오늘 남은 시간 '+duration(left()):'오늘의 목표를 달성했어요!'}</p>${left()?btn(due().length&&!r.review?'약한 표현 복습하기':'다음 회화 시작',r.review?'nextTopic':'daily','primary wide'):''}${btn('홈으로','home','soft wide space')}</div>`
 }
+let whisper=false,capture=null
+const useWhisper=()=>aiState==='cloud'&&whisper
+function asWave(pcm,rate){
+ const n=Math.floor(pcm.length*16000/rate),buf=new ArrayBuffer(44+2*n),d=new DataView(buf)
+ const put=(offset,x)=>d.setUint32(offset,x,true)
+ d.setUint32(0,0x52494646);put(4,36+n*2);d.setUint32(8,0x57415645);d.setUint32(12,0x666d7420)
+ put(16,16);put(20,65537);put(24,16000);put(28,32000);put(32,1048578);d.setUint32(36,0x64617461);put(40,n*2)
+ for(let i=0;i<n;i++){
+ let from=Math.floor(i*rate/16000),to=Math.max(from+1,Math.floor((i+1)*rate/16000)),sum=0
+ for(let j=from;j<to;j++)sum+=pcm[j]
+ d.setInt16(44+i*2,Math.round(32767*Math.max(-1,Math.min(1,sum/(to-from)))),true)
+ }
+ return buf
+}
+function stopCapture(){
+ let active=capture;capture=null;active?.cancel()
+}
+async function recordSpeech(live){
+ if(capture){if(!live)capture.finish?.();return}
+ stopAudio()
+ let ctx,stream,node,source,timer,done=false,started=false,total=0,end=0,voiced=0,first=0
+ const abort=new AbortController(),id=callId
+ const release=()=>{clearTimeout(timer);if(node){node.onaudioprocess=null;node.disconnect();node=null}source?.disconnect();stream?.getTracks().forEach(t=>t.stop());if(ctx&&ctx.state!=='closed')ctx.close().catch(()=>{})}
+ const token=capture={cancel(){done=true;abort.abort();release()}}
+ const valid=()=>capture===token&&page==='chat'&&!document.hidden&&(!live||id===callId&&canCall())
+ const status=t=>{if(live)callStatus(t);else if($('#voiceMsg'))$('#voiceMsg').textContent=t}
+ const fail=t=>{if(capture!==token)return;stopCapture();if(live)finishCall(t);else{status(t);toast(t)}}
+ try{
+ status('마이크 준비 중…')
+ const AC=window.AudioContext||window.webkitAudioContext
+ ctx=new AC();await ctx.resume()
+ if(!valid())return token.cancel()
+ stream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true,autoGainControl:true,channelCount:1}})
+ if(!valid())return token.cancel()
+ let rate=ctx.sampleRate,pcm=new Float32Array(rate*24)
+ source=ctx.createMediaStreamSource(stream);node=ctx.createScriptProcessor(2048,1,1)
+ const finish=token.finish=async()=>{
+ if(done||!valid())return
+ done=true;release()
+ if(!started||voiced<rate*.085){
+ capture=null
+ if(live&&++quiet<3)return queueMic(250)
+ if(live)return finishCall('목소리가 들리지 않아 잠시 멈췄어요.')
+ return status('목소리가 작아요. 조금 가까이 말해 주세요.')
+ }
+ status('Whisper가 듣고 있어요…')
+ timer=setTimeout(()=>abort.abort(),12000)
+ try{
+ const audio=asWave(pcm.subarray(Math.max(0,first-Math.floor(rate*.4)),Math.min(total,end+Math.floor(rate*.35))),rate)
+ const res=await fetch(cloudURL+'speech?lang='+(jp()?'ja':'en'),{method:'POST',redirect:'error',credentials:'omit',referrerPolicy:'no-referrer',signal:abort.signal,headers:{Authorization:'Bearer '+cloudKey,'Content-Type':'audio/wav'},body:audio})
+ if(!valid())return
+ if(!res.ok)return fail(({401:'비밀키를 지우고 다시 입력해 주세요.',422:'말이 잘 안 들렸어요. 다시 말해 주세요.',429:'음성 사용 한도에 도달했어요. 기본 인식으로 바꿔 주세요.'})[res.status]||'음성 인식 실패 ('+res.status+'). 기본 인식으로 바꿔 보세요.')
+ const data=await res.json()
+ if(!valid())return
+ let text=String(data.text||'').trim()
+ if(!text)return fail('다시 말해 주세요.')
+ capture=null;quiet=0;lastAlternatives=[]
+ if(live){
+ if(/^(stop listening|통화 종료|会話終了|音声終了)[.!。]?$/i.test(text))return finishCall('연속 대화를 멈췄어요.')
+ sendChat(text)
+ }else{
+ let input=$('#words');input.value=spoken=text;keepText(text);save();status('Whisper 인식 완료 · 확인 후 보내세요.')
+ }
+ }catch{fail('음성 인식이 지연됐어요. 다시 말하거나 기본 인식을 사용하세요.')}finally{clearTimeout(timer)}
+ }
+ node.onaudioprocess=e=>{
+ if(done||!valid())return
+ const block=e.inputBuffer.getChannelData(0),count=Math.min(block.length,pcm.length-total)
+ pcm.set(block.subarray(0,count),total)
+ let energy=0;for(let x of block)energy+=x*x
+ if(Math.sqrt(energy/block.length)>.009){
+ if(!started)first=total
+ started=true;end=total+count;voiced+=count
+ }
+ total+=count
+ if(total>=pcm.length||(!started&&total>rate*7)||(started&&total-end>=rate*(live?1.05:1.45)))finish()
+ }
+ source.connect(node);node.connect(ctx.destination)
+ timer=setTimeout(finish,24500)
+ status(live?'Whisper · 듣고 있어요':'듣고 있어요 · 마이크를 다시 누르면 인식을 마쳐요.')
+ }catch(e){fail(e.name==='NotAllowedError'?'마이크 사용을 허용해 주세요.':'마이크를 열지 못했어요. 기본 인식으로 바꿔 주세요.')}
+}
+
 function stopAudio(){
+ stopCapture()
  playSeq++;if(player){player.pause();player=null}if(voiceBuffer){URL.revokeObjectURL(voiceBuffer);voiceBuffer=null}
  if(mic){let m=mic;mic=null;try{m.abort()}catch{}}
  window.speechSynthesis?.cancel()
@@ -577,6 +662,7 @@ function mainVoice(v,rate,done,deviceOnly=false){
 }
 function keepText(v){if(page==='learn')course().round.draft=v;if(page==='zero')zDraft=v;if(page==='chat')chatDraft=v}
 function listen(){
+ if(useWhisper())return recordSpeech(false)
  if(mic){mic.stop();return}
  stopAudio()
  let Rec=window.SpeechRecognition||window.webkitSpeechRecognition,el=$('#voiceMsg'),b=$('.micro'),input=$('#words')
@@ -584,13 +670,14 @@ function listen(){
  let m=mic=new Rec();m.lang=locale();m.maxAlternatives=5;m.continuous=false;m.interimResults=true
  m.onresult=e=>{
  if(mic!==m)return
- let res=e.results[e.resultIndex];if(!res.isFinal){el.textContent='듣는 중 · '+res[0].transcript;return}
- let candidates=Array.from(res,x=>x.transcript.trim()).filter(Boolean)
+ let res=e.results[e.results.length-1];if(!res.isFinal){el.textContent='듣는 중 · '+res[0].transcript;return}
+ let prefix=Array.from(e.results).slice(0,-1).map(r=>r[0].transcript.trim()).join(jp()?'':' ')
+ let candidates=Array.from(res,x=>(prefix+(prefix&&!jp()?' ':'')+x.transcript).trim()).filter(Boolean)
  if(!candidates.length)return
  let target=page==='learn'?current().ex:page==='zero'?[zeroData[zi][0]]:[]
  let rank=x=>page==='learn'&&match(current(),x)?2:Math.max(0,...target.map(y=>sim(x,y)))
  alts=[...new Set(candidates)];let sorted=[...alts].sort((a,b)=>rank(b)-rank(a))
- let pick=rank(sorted[0])>=.68?sorted[0]:alts[0]
+ let pick=page==='chat'?chooseHeard(alts):rank(sorted[0])>=.68?sorted[0]:alts[0]
  input.value=spoken=pick;keepText(pick);save()
  el.textContent=alts.length>1?'다르게 들렸다면 아래에서 선택하세요.':'인식된 문장을 확인하세요.'
  if($('#picks'))$('#picks').innerHTML=alts.map((x,i)=>btn(esc(x),'alt:'+i,'soft')).join('')
@@ -626,7 +713,7 @@ function cue(){
 let cloudKey='',cloudReq=null,cloudError=''
 const cloudURL='https://mongletalk-ai.anyjisu.workers.dev/'
 function cloudPanel(){
- return '<section class="panel space"><h2>클라우드 AI 자유 대화</h2><p>선택한 상황에서 친구처럼 대화해요. 답변과 한국어 해석을 함께 받아요.</p><small>Cloudflare로 이름, 수준, 상황, 목소리 유형과 최근 대화 최대 14개를 보내요. 음성 인식은 브라우저에서 처리해요.</small>'+btn('클라우드 대화 시작','cloudStart','primary wide space')+(cloudKey?btn('비밀키 지우기','cloudForget','link wide'):'')+'</section>'
+ return '<section class="panel space"><h2>클라우드 AI 자유 대화</h2><p>선택한 상황에서 친구처럼 대화해요. 답변과 한국어 해석을 함께 받아요.</p><small>Cloudflare로 이름, 수준, 상황, 목소리 유형과 최근 대화 최대 14개를 보내요. 대화 화면에서 기본 인식 또는 Whisper를 선택할 수 있어요.</small>'+btn('클라우드 대화 시작','cloudStart','primary wide space')+(cloudKey?btn('비밀키 지우기','cloudForget','link wide'):'')+'</section>'
 }
 function askKey(){
  openSheet('<h2>몽글톡 비밀키</h2><p>Cloudflare에 설정한 APP_SECRET 값을 입력해 주세요. 새로고침하거나 페이지를 닫으면 다시 입력해야 해요.</p><label class="nickname">비밀키<input id="cloudPass" type="password" autocomplete="off" spellcheck="false" autocapitalize="off" maxlength="512"></label>'+btn('대화 시작','cloudEnter','primary wide space'))
@@ -697,7 +784,8 @@ function nameReply(v,asked){
  if(asked&&!/skip|never mind|pass|말 안|秘密/.test(t))return {text:duo('Sorry, I missed your name. Could you say just your name?','ごめん、名前だけもう一度いい？'),ko:'이름만 다시 알려 줄래?',topic:'askName'}
 }
 function chooseHeard(candidates){
- if(preferred&&wantsName()){
+ if(!wantsName())return candidates[0]
+ if(preferred){
  let best=candidates.find(x=>x.toLowerCase().includes(preferred.toLowerCase()))
  if(best)return best
  }
@@ -844,6 +932,7 @@ function finishCall(t){
  if(t)toast(t)
 }
 function hearTurn(){
+ if(useWhisper())return recordSpeech(true)
  let R=window.SpeechRecognition||window.webkitSpeechRecognition
  if(!R)return finishCall('Chrome에서 열거나 직접 입력해 주세요.')
  let m,id=callId
@@ -877,7 +966,7 @@ function hearTurn(){
  }catch{finishCall('마이크를 시작하지 못했어요. Chrome에서 확인해 주세요.')}
 }
 function beginCall(){
- if((!window.speechSynthesis&&!voiceMode)||!(window.SpeechRecognition||window.webkitSpeechRecognition))return toast('연속 대화는 음성 지원 Chrome에서 열어 주세요.')
+ if((!window.speechSynthesis&&!voiceMode)||(!useWhisper()&&!(window.SpeechRecognition||window.webkitSpeechRecognition)))return toast('연속 대화는 음성 지원 Chrome에서 열어 주세요.')
  stopAudio();calling=true;quiet=0;callId++;drawChat();hearTurn()
 }
 function sayTurn(text){
@@ -948,11 +1037,14 @@ function sociable(v){
  if(prev==='share'&&friend.favorite&&!friend.recalled){friend.recalled=true;return line(duo('By the way, you mentioned '+friend.favorite+'. Do your friends like that too?', 'そういえば、'+friend.favorite+'は友達も好き？'),'아까 말한 거, 친구들도 좋아해?','friends')}
  return null
 }
+function voiceToggle(){
+ return aiState==='cloud'&&!busy&&!calling?btn(whisper?'Whisper 사용 중 · 기본 인식으로 변경':'음성 인식 개선 · Whisper 켜기','whisper','soft wide space'):''
+}
 function chatControls(){
  if(cloudError)return '<div class="panel space" role="alert">'+esc(cloudError)+'<p>방금 한 말은 남아 있어요. 다시 말할 필요 없이 아래 버튼을 눌러 주세요.</p></div>'+btn(cloudKey?'다시 보내기':'비밀키 다시 입력','cloudRetry','primary wide space')+btn('상황 바꾸기','lobby','link wide')
  let live=calling?btn(icon('pause',16,true)+'연속 대화 끄기','hang','stopCall wide'):btn(icon('mic',20)+'연속 대화 시작','hands','primary wide')
  let wait=busy?'<div class="bubble space" id="streamText" aria-live="polite">'+esc(partial||'답변을 만들고 있어요…')+'</div>'+btn('기다리지 않고 기본 대화로','basic','link wide'):''
- return wait+(!busy||calling?live:'')+(calling?'<p id="listening" role="status">'+(busy?'답변 준비 중':'말할 차례를 기다리고 있어요')+'</p>':busy?'':'<small class="callInfo">말이 끝나면 자동 전송하고, 상대가 답한 뒤 다시 들어요. 브라우저 음성 서비스를 사용해요.</small>'+editor(chatDraft)+btn('보내기','chatSend','soft wide'))+'<div class="line space">'+btn(showNotes?'교정 숨기기':'교정 보기','notes','link')+btn('천천히 듣기','chatSlow','link')+btn('상황 바꾸기','lobby','link')+'</div>'
+ return voiceToggle()+wait+(!busy||calling?live:'')+(calling?'<p id="listening" role="status">'+(busy?'답변 준비 중':'말할 차례를 기다리고 있어요')+'</p>':busy?'':'<small class="callInfo">말이 끝나면 자동 전송하고, 상대가 답한 뒤 다시 들어요. '+(useWhisper()?'Whisper로 인식해요.':'브라우저 음성 서비스를 사용해요.')+'</small>'+editor(chatDraft)+btn('보내기','chatSend','soft wide'))+'<div class="line space">'+btn(showNotes?'교정 숨기기':'교정 보기','notes','link')+btn('천천히 듣기','chatSlow','link')+btn('상황 바꾸기','lobby','link')+'</div>'
 }
 function chat(){
  let last=historyChat.length-1
@@ -994,6 +1086,7 @@ function react(v){
  return q
 }
 function sendChat(voiceInput,retry=false){
+ if(capture)return toast('음성 인식을 마친 뒤 보내세요.')
  if(busy)return
  let v=voiceInput||$('#words').value.trim();if(!v)return toast('한 단어로도 대답할 수 있어요.')
  let asked=wantsName();priorState={turn,friend:{...friend}};stopAudio();chatDraft='';historyChat.push({text:v,me:true,fix:aiState==='cloud'?null:correct(v),alts:voiceInput&&!retry?lastAlternatives:[]});if(!retry)log()[S.lang]++
@@ -1069,7 +1162,7 @@ function runAI(){
  }catch{aiFail()}
 }
 const views={abc,zero,chat,lobby,home:main,talk,book,chart,test,learn,result,summary}
-function render(){if(mic)stopAudio();
+function render(){if(capture)stopCapture();if(mic)stopAudio();
  let tabs=navitems.some(([p])=>p===page)
  app.innerHTML=(tabs?renderHeader():'')+'<main class="'+(tabs?'':'session')+'">'+views[page]()+'</main>'
  save()
@@ -1122,6 +1215,11 @@ case 'loadVoice':getVoices();break
 case 'editMsg':editMessage(+v);break
 case 'pickEdit':$('#editInput').value=historyChat[editing].alts[+v];break
 case 'editSend':resend();break
+case 'whisper':
+ stopAudio()
+ if(whisper){whisper=false;drawChat();break}
+ openSheet('<h2>Whisper 음성 인식</h2><p>마이크로 말한 음성을 한 번에 최대 24초씩 Cloudflare Workers AI에 보내 영어 또는 일본어로 받아써요. 서버 사용량이 차감되며 네트워크에 따라 시간이 더 걸릴 수 있어요.</p><p>마이크 버튼은 인식 후 직접 확인하고, 연속 대화에서는 자동으로 보내요. 새로고침하면 기본 인식으로 돌아가요.</p>'+btn('음성 전송에 동의하고 켜기','whisperOn','primary wide')+btn('취소','dismiss','soft wide space'));break
+case 'whisperOn':whisper=true;closeSheet();drawChat();break
 case 'hands':beginCall();break
 case 'hang':finishCall();break
 case 'notes':showNotes=!showNotes;drawChat();break
