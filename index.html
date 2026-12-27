@@ -260,7 +260,7 @@ function chart(){let c=course(),h=log(),days=Object.keys(S.log).filter(d=>S.log[
 function openSheet(html){
  sheet.innerHTML='<div class="shwrap"><div class="shclose">'+btn(icon('close'),'dismiss','icon','닫기')+'</div>'+html+'</div>';if(!sheet.open)sheet.showModal();sheet.scrollTop=0
 }
-function closeSheet(){clearRec();if(aiState==='loading')stopAI();sheet.close();last=Date.now()}
+function closeSheet(){let secret=$('#cloudPass');if(secret)secret.value='';clearRec();if(aiState==='loading')stopAI();sheet.close();last=Date.now()}
 function choice(options,value,act){return '<div class="choice">'+options.map(([v,n])=>btn(n,act+':'+v,String(value)===String(v)?'selected':'')).join('')+'</div>'}
 function settings(init=true){
  let c=course()
@@ -623,7 +623,49 @@ function cue(){
  if(theme===-1){let a=smallTalk[turn%6];return {text:a[jp()?3:0],ko:a[1],hint:a[jp()?4:2]}}
  let u=unit(4*theme+turn%4);return {text:u.q,ko:u.k,hint:u.ex[0]}
 }
-function lobby(){return '<div class="stage"><div class="line">'+btn(icon('close'),'home','icon','홈')+'<h2>'+language()+' 프리토킹</h2>'+btn(icon('gear'),'voices','icon','목소리 상세 설정')+'</div><section class="panel space"><div class="line"><b>상대 목소리</b>'+btn(icon('sound',16)+'미리 듣기','previewVoice','link')+'</div>'+voiceBar()+voiceInfo()+'<div id="dlbox">'+voiceBox()+'</div><small>기기에 한 음성만 있으면 속도와 음높이로 구분해요. 아이는 높은 합성음이에요.</small><label class="nickname">불리고 싶은 이름 · 선택<input maxlength="32" id="nickname" placeholder="예) Jisu 또는 지수" value="'+esc(preferred)+'"></label><label class="nickname">이름 읽는 법 · 선택<input id="reading" maxlength="32" placeholder="예) 지수" value="'+esc(S.reading||'')+'"></label><div class="line"><small>이 브라우저에 저장돼요.</small>'+btn('이름 듣기','nameAudio','link')+'</div><h3>어디서 이야기할까요?</h3><div class="scenes">'+themes.map(k=>btn(sceneName(k),'scene:'+k,k===theme?'selected':'')).join('')+'</div><label class="line space">상대 대사 자동 재생<input type="checkbox" id="chatAudio" '+(autoChat?'checked':'')+'></label>'+btn('상황 대화 시작','chatStart','primary wide space')+'<small class="space">바로 시작할 수 있어요. 준비된 질문과 반응으로 연습하며 정답은 없어요.</small></section><section class="panel space"><h2>AI 자유 대화 · 실험 기능</h2><p>주제를 자유롭게 정하고 기기 안에서 답변을 만들어요. 처음에는 모델과 실행 파일 약 850MB를 받아요. Wi-Fi 사용을 권장해요. 기기 메모리에 따라 느리거나 작동하지 않을 수 있어요.</p><input id="custom" maxlength="100" placeholder="선택 사항 · 영어 또는 일본어 주제" value="'+esc(custom)+'">'+btn('모델 불러오고 대화 시작','aiAsk','soft wide space')+'<small class="space">Qwen2.5 0.5B · 답변에 오류가 있을 수 있어요. 음성 인식은 브라우저 서비스를 사용해요.</small></section></div>'}
+let cloudKey='',cloudReq=null,cloudError=''
+const cloudURL='https://mongletalk-ai.anyjisu.workers.dev/'
+function cloudPanel(){
+ return '<section class="panel space"><h2>클라우드 AI 자유 대화</h2><p>선택한 상황에서 친구처럼 대화해요. 답변과 한국어 해석을 함께 받아요.</p><small>Cloudflare로 이름, 수준, 상황, 목소리 유형과 최근 대화 최대 14개를 보내요. 음성 인식은 브라우저에서 처리해요.</small>'+btn('클라우드 대화 시작','cloudStart','primary wide space')+(cloudKey?btn('비밀키 지우기','cloudForget','link wide'):'')+'</section>'
+}
+function askKey(){
+ openSheet('<h2>몽글톡 비밀키</h2><p>Cloudflare에 설정한 APP_SECRET 값을 입력해 주세요. 새로고침하거나 페이지를 닫으면 다시 입력해야 해요.</p><label class="nickname">비밀키<input id="cloudPass" type="password" autocomplete="off" spellcheck="false" autocapitalize="off" maxlength="512"></label>'+btn('대화 시작','cloudEnter','primary wide space'))
+}
+function startCloud(){
+ stopAI();aiState='cloud';startChat()
+}
+async function cloudSend(){
+ const req=new AbortController()
+ cloudReq=req;busy=true;cloudError='';partial=readPart='';drawChat();save()
+ const deadline=setTimeout(()=>req.abort(),20000)
+ const last=historyChat.at(-1)
+ last.fix=null
+ let reason='연결하지 못했어요. 인터넷 연결을 확인해 주세요.'
+ try{
+ const res=await fetch(cloudURL,{method:'POST',redirect:'error',credentials:'omit',referrerPolicy:'no-referrer',signal:req.signal,
+ headers:{'Content-Type':'application/json',Authorization:'Bearer '+cloudKey},
+ body:JSON.stringify({lang:S.lang,name:friend.name||preferred||'',theme:sceneName(theme),persona:voiceNames[S.voice],level:['Pre-A1 absolute beginner','A1','A2'][course().level]||'Pre-A1 absolute beginner',history:historyChat.slice(-14).map(m=>({me:!!m.me,text:m.text.slice(0,400)}))})})
+ if(cloudReq!==req)return
+ if(!res.ok){
+ if(res.status===401){cloudKey='';reason='비밀키를 확인하고 다시 입력해 주세요.'}
+ else reason=res.status===429?'사용량 한도에 도달했어요. 잠시 후 시도해 주세요.':'서버에서 답변을 받지 못했어요 ('+res.status+').'
+ throw Error()
+ }
+ reason='답변이나 해석이 비어 있어요. 다시 시도해 주세요.'
+ const m=await res.json()
+ if(cloudReq!==req||page!=='chat')return
+ if(typeof m.text!=='string'||!m.text.trim()||typeof m.ko!=='string'||!m.ko.trim())throw Error()
+ if(m.fix||m.example)last.fix={text:m.example||last.text,why:m.fix||'이렇게도 말할 수 있어요.'}
+ cloudReq=null
+ answerChat({text:m.text.trim(),ko:m.ko.trim()})
+ }catch(e){
+ if(cloudReq!==req||page!=='chat')return
+ cloudReq=null;busy=false;hang()
+ cloudError=req.signal.aborted?'응답이 20초 넘게 걸려 중단했어요.':reason
+ drawChat()
+ }finally{clearTimeout(deadline)}
+}
+function lobby(){return '<div class="stage"><div class="line">'+btn(icon('close'),'home','icon','홈')+'<h2>'+language()+' 프리토킹</h2>'+btn(icon('gear'),'voices','icon','목소리 상세 설정')+'</div><section class="panel space"><div class="line"><b>상대 목소리</b>'+btn(icon('sound',16)+'미리 듣기','previewVoice','link')+'</div>'+voiceBar()+voiceInfo()+'<div id="dlbox">'+voiceBox()+'</div><small>기기에 한 음성만 있으면 속도와 음높이로 구분해요. 아이는 높은 합성음이에요.</small><label class="nickname">불리고 싶은 이름 · 선택<input maxlength="32" id="nickname" placeholder="예) Jisu 또는 지수" value="'+esc(preferred)+'"></label><label class="nickname">이름 읽는 법 · 선택<input id="reading" maxlength="32" placeholder="예) 지수" value="'+esc(S.reading||'')+'"></label><div class="line"><small>이 브라우저에 저장돼요.</small>'+btn('이름 듣기','nameAudio','link')+'</div><h3>어디서 이야기할까요?</h3><div class="scenes">'+themes.map(k=>btn(sceneName(k),'scene:'+k,k===theme?'selected':'')).join('')+'</div><label class="line space">상대 대사 자동 재생<input type="checkbox" id="chatAudio" '+(autoChat?'checked':'')+'></label>'+'</section>'+cloudPanel()+'<section class="panel space">'+btn('상황 대화 시작','chatStart','primary wide space')+'<small class="space">바로 시작할 수 있어요. 준비된 질문과 반응으로 연습하며 정답은 없어요.</small></section><section class="panel space"><h2>기기 내 AI · 실험 기능</h2><p>주제를 자유롭게 정하고 기기 안에서 답변을 만들어요. 처음에는 모델과 실행 파일 약 850MB를 받아요. Wi-Fi 사용을 권장해요. 기기 메모리에 따라 느리거나 작동하지 않을 수 있어요.</p><input id="custom" maxlength="100" placeholder="선택 사항 · 영어 또는 일본어 주제" value="'+esc(custom)+'">'+btn('모델 불러오고 대화 시작','aiAsk','soft wide space')+'<small class="space">Qwen2.5 0.5B · 답변에 오류가 있을 수 있어요. 음성 인식은 브라우저 서비스를 사용해요.</small></section></div>'}
 let halfTurn='',preferred=S.nickname||'',priorState=null,lastAlternatives=[],editing=-1
 function wantsName(){
  let q=historyChat.at(-1)
@@ -903,13 +945,14 @@ function sociable(v){
  return null
 }
 function chatControls(){
+ if(cloudError)return '<div class="panel space" role="alert">'+esc(cloudError)+'</div>'+btn(cloudKey?'다시 보내기':'비밀키 다시 입력','cloudRetry','primary wide space')+btn('상황 바꾸기','lobby','link wide')
  let live=calling?btn(icon('pause',16,true)+'연속 대화 끄기','hang','stopCall wide'):btn(icon('mic',20)+'연속 대화 시작','hands','primary wide')
  let wait=busy?'<div class="bubble space" id="streamText" aria-live="polite">'+esc(partial||'답변을 만들고 있어요…')+'</div>'+btn('기다리지 않고 기본 대화로','basic','link wide'):''
  return wait+(!busy||calling?live:'')+(calling?'<p id="listening" role="status">'+(busy?'답변 준비 중':'말할 차례를 기다리고 있어요')+'</p>':busy?'':'<small class="callInfo">말이 끝나면 자동 전송하고, 상대가 답한 뒤 다시 들어요. 브라우저 음성 서비스를 사용해요.</small>'+editor(chatDraft)+btn('보내기','chatSend','soft wide'))+'<div class="line space">'+btn(showNotes?'교정 숨기기':'교정 보기','notes','link')+btn('천천히 듣기','chatSlow','link')+btn('상황 바꾸기','lobby','link')+'</div>'
 }
 function chat(){
  let last=historyChat.length-1
- return '<div class="stage"><div class="line">'+btn(icon('close'),'lobby','icon','대화 종료')+'<b>'+(aiState==='ready'?'AI 자유 대화':sceneName(theme))+' · '+voiceNames[S.voice]+'</b>'+btn(icon('pause',14,true)+'<span id="clock">'+duration(left())+'</span>','pause','soft clock')+'</div><div class="line topmeta"><small>'+language()+' · '+Math.floor(historyChat.length/2)+'번 대답</small>'+btn(icon('sound',18)+'목소리','voices','link')+'</div><div class="thread">'+historyChat.map((m,i)=>{let index=i;return m.me?userLine(m,index):'<div class="bubble"><div class="line"><strong>'+esc(m.text)+'</strong>'+btn(icon('sound',19),'replay:'+index,'sound','듣기')+'</div>'+'<div id="ko'+index+'">'+koreanLine(m,index)+'</div>'+(index===last&&m.hint?'<details><summary>대답 힌트</summary>'+esc(m.hint)+' '+btn(icon('sound',18),'hintChat','sound','힌트 듣기')+'</details>':'')+'</div>'}).join('')+'</div>'+chatControls()+'</div>'
+ return '<div class="stage"><div class="line">'+btn(icon('close'),'lobby','icon','대화 종료')+'<b>'+(aiState==='cloud'?'클라우드 AI':aiState==='ready'?'AI 자유 대화':sceneName(theme))+' · '+voiceNames[S.voice]+'</b>'+btn(icon('pause',14,true)+'<span id="clock">'+duration(left())+'</span>','pause','soft clock')+'</div><div class="line topmeta"><small>'+language()+' · '+Math.floor(historyChat.length/2)+'번 대답</small>'+btn(icon('sound',18)+'목소리','voices','link')+'</div><div class="thread">'+historyChat.map((m,i)=>{let index=i;return m.me?userLine(m,index):'<div class="bubble"><div class="line"><strong>'+esc(m.text)+'</strong>'+btn(icon('sound',19),'replay:'+index,'sound','듣기')+'</div>'+'<div id="ko'+index+'">'+koreanLine(m,index)+'</div>'+(index===last&&m.hint?'<details><summary>대답 힌트</summary>'+esc(m.hint)+' '+btn(icon('sound',18),'hintChat','sound','힌트 듣기')+'</details>':'')+'</div>'}).join('')+'</div>'+chatControls()+'</div>'
 }
 function drawChat(){
  render();let el=$('.thread');if(el)el.scrollTop=el.scrollHeight
@@ -949,7 +992,8 @@ function react(v){
 function sendChat(voiceInput,retry=false){
  if(busy)return
  let v=voiceInput||$('#words').value.trim();if(!v)return toast('한 단어로도 대답할 수 있어요.')
- let asked=wantsName();priorState={turn,friend:{...friend}};stopAudio();chatDraft='';historyChat.push({text:v,me:true,fix:correct(v),alts:voiceInput&&!retry?lastAlternatives:[]});if(!retry)log()[S.lang]++
+ let asked=wantsName();priorState={turn,friend:{...friend}};stopAudio();chatDraft='';historyChat.push({text:v,me:true,fix:aiState==='cloud'?null:correct(v),alts:voiceInput&&!retry?lastAlternatives:[]});if(!retry)log()[S.lang]++
+ if(aiState==='cloud')return cloudSend()
  let name=nameReply(v,asked)
  if(name){historyChat.at(-1).fix=null;if(theme===-1&&name.topic==='named')turn=2;return answerChat(name)}
  if(theme===-1&&historyChat.length===2&&/^(hi|hey|hello|こんにちは|やあ)[!.。 ]*$/i.test(v))return answerChat({text:duo("Hey! I'm Mo. What should I call you?",'こんにちは！モーだよ。何と呼べばいい？'),ko:'안녕! 나는 모야. 뭐라고 부를까?',topic:'askName'})
@@ -991,7 +1035,7 @@ function modelRunner(){
  }catch{postMessage({error:true})}
  }
 }
-function stopAI(){for(let id of translationJobs.keys())finishKO(id,'');clearTimeout(aiTimer);aiWorker?.terminate();aiWorker=null;aiState='off';busy=false;serial++}
+function stopAI(){cloudReq?.abort();cloudReq=null;cloudError='';for(let id of translationJobs.keys())finishKO(id,'');clearTimeout(aiTimer);aiWorker?.terminate();aiWorker=null;aiState='off';busy=false;serial++}
 function aiFail(){let active=page==='chat'&&busy;stopAI();if(active){answerChat(partial.trim()?{text:partial.trim()}:react(historyChat.at(-1).text))}else{closeSheet();startChat()}toast('기본 상황 대화로 전환했어요.')}
 function runAI(){
  stopAI();let seq=serial;aiState='loading'
@@ -1100,6 +1144,15 @@ case 'coach':speak(coach,.6);break
 case 'alt':$('#words').value=spoken=alts[+v];keepText(spoken);save();break
 case 'aiAsk':openSheet('<h2>AI 모델을 불러올까요?</h2><p>처음 사용 시 약 850MB를 외부 서버에서 다운로드해요. 모델은 브라우저에 저장될 수 있어요. 대화는 기기에서 처리하며 음성 인식은 브라우저 서비스를 사용해요.</p>'+btn('불러오기','runAI','primary wide')+btn('취소','dismiss','soft wide space'));break
 case 'runAI':runAI();break
+case 'cloudStart':if(cloudKey)startCloud();else askKey();break
+case 'cloudForget':cloudKey='';render();toast('비밀키를 지웠어요.');break
+case 'cloudRetry':if(!busy){if(cloudKey)cloudSend();else askKey()}break
+case 'cloudEnter':{
+ let input=$('#cloudPass'),key=input.value.trim()
+ if(!/^[\x21-\x7e]+$/.test(key))return toast('공백 없이 영문, 숫자, 기호로 입력해 주세요.')
+ cloudKey=key;input.value='';closeSheet()
+ if(page==='chat'&&cloudError)cloudSend();else startCloud()
+ break}
 case 'basic':aiFail();break
 case 'cancelAI':stopAI();closeSheet();break
 
