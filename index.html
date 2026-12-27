@@ -34,7 +34,9 @@ dialog{border:0;padding:0;border-radius:26px;width:min(430px,94vw);max-height:90
 <div id="app"></div>
 <dialog id="sheet"></dialog>
 <div role="status" id="toast"></div>
-<script>const paths={
+<script>
+(()=>{'use strict';
+const paths={
 home:'M3 10 12 3l9 7v9q0 2-2 2h-4v-7H9v7H5q-2 0-2-2z',
 talk:'M5 18a8 8 0 0 1-2-6c0-5.5 4.4-9 9.5-9S22 6.5 22 12s-4.4 9-9.5 9q-2.5 0-4.5-1L3 21z M8 12h.1m4 0h.1m4 0h.1',
 book:'M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14',
@@ -89,8 +91,9 @@ const art=[
 `<rect x="30" y="26" width="101" height="80" rx="14" fill="white"/><path d="M31 48h100" stroke="#ff7871" stroke-width="17"/><path d="M58 24v12m45-12v12" stroke="#605a86" stroke-width="9" stroke-linecap="round"/><path d="M64 77l12 9 20-20" fill="none" stroke="#56b59f" stroke-width="8" stroke-linecap="round"/>`]
 function pic(i){return `<svg viewBox="0 0 160 126" aria-hidden="true"><path d="M22 17q1 9 9 10-8 1-9 10-1-9-9-10 8-1 9-10M139 81q1 7 7 8-6 1-7 8-1-7-7-8 6-1 7-8" fill="white" opacity=".85"/>${art[i]}</svg>`}
 const cards=`<svg viewBox="0 0 100 94" width="85" aria-hidden="true"><rect transform="rotate(-14 48 50)" x="15" y="12" rx="10" width="55" height="68" fill="#b2a4fa"/><g transform="rotate(12 56 48)"><rect x="28" y="15" rx="10" width="56" height="69" fill="#795cde"/><rect x="28" y="11" rx="10" width="56" height="69" fill="#9378fa"/><path d="M56 23l6 11 12 2-9 9 2 12-11-6-11 6 2-12-9-9 12-2" fill="#fff"/><path d="M44 66h24" stroke="white" stroke-width="5" stroke-linecap="round"/></g></svg>`
-</script>
-<script>const tests={
+
+;
+const tests={
 en:[
 ["How are you today?","I'm doing well, thanks.","It's Friday.","At the station.","오늘 기분이나 상태를 묻는 인사예요."],
 ["Would you like a receipt?","Yes, please.","About two miles.","I'm from Seoul.","영수증을 받을지 묻고 있어요."],
@@ -194,8 +197,9 @@ function match(u,v){
  if(/ない|ません|違う|いらん/.test(t))return false
  return u.keys.some(w=>new RegExp(w).test(t))
 }
-</script>
-<script>'use strict'
+
+;
+'use strict'
 const $=s=>document.querySelector(s),app=$('#app'),sheet=$('#sheet'),key='mongle.daily.v1',pad=n=>String(n).padStart(2,'0')
 function day(n=0){let d=new Date();d.setDate(d.getDate()+n);return [d.getFullYear(),pad(d.getMonth()+1),pad(d.getDate())].join('-')}
 const fresh=()=>({level:null,next:0,deck:{},round:null,test:null,wins:0,total:0,manual:false})
@@ -213,7 +217,7 @@ function left(){return Math.max(0,S.goal*60000-log().ms)}
 const duration=ms=>pad(Math.floor(ms/60000))+':'+pad(Math.floor(ms/1000)%60)
 const due=(all=false)=>Object.keys(course().deck).filter(id=>all||course().deck[id].due<=day()).sort((a,b)=>course().deck[a].due.localeCompare(course().deck[b].due))
 const navitems=[['home','홈'],['talk','회화 연습'],['book','복습 노트'],['chart','학습 기록']]
-function top(){
+function renderHeader(){
  return `<header><div class="top"><button class="brand" data-a="home"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+PHBhdGggZmlsbD0iIzMxNmRmZiIgZD0iTTEzIDQ5Qy01IDQ0IDAgMjAgMTQgMjAgMjEtMiA1MSA0IDUyIDIyIDcwIDI2IDY0IDUzIDQ4IDUzSDI5TDE1IDYxeiIvPjxnIGZpbGw9IiNmZmYiPjxlbGxpcHNlIGN4PSIyMyIgY3k9IjMxIiByeD0iMy4xIiByeT0iNC4yIi8+PGVsbGlwc2UgY3g9IjQyIiBjeT0iMzEiIHJ4PSIzLjEiIHJ5PSI0LjIiLz48cGF0aCBkPSJNMjcgMzdRMzIgNDUgMzggMzciIHN0cm9rZT0iI2ZmZiIgZmlsbD0ibm9uZSIgc3Ryb2tlLXdpZHRoPSIzLjUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjwvZz48L3N2Zz4NCg==" alt="">몽글톡</button><nav>${navitems.map(([p,n])=>btn(icon(p,22)+n,p,page===p?'active':'')).join('')}</nav><div class="tools">${btn(flag(S.lang)+language()+icon('down',16),'language','lang')}${btn(icon('bell',23),'alarm','icon '+(S.alarm?'on':''),'학습 알림')}${btn(icon('gear',23),'settings','icon','설정')}</div></div></header>`
 }
 const tag=(t)=>`<span class="tag">${t}</span>`
@@ -389,7 +393,7 @@ function speak(v){
  let a=new SpeechSynthesisUtterance(v);a.lang=locale();a.rate=S.speed;a.onerror=e=>{if(!['interrupted','canceled'].includes(e.error))toast('기기의 '+language()+' 음성 설정을 확인해 주세요.')};speechSynthesis.speak(a)
 }
 function listen(){
- if(mic){mic.stop();return}
+ if(mic){mic.srenderHeader();return}
  stopAudio()
  let Rec=window.SpeechRecognition||window.webkitSpeechRecognition,el=$('#voiceMsg'),b=$('.micro'),input=$('#words')
  if(!Rec){el.textContent='기본 키보드의 마이크 또는 직접 입력을 이용해 주세요.';input.focus();return}
@@ -402,7 +406,7 @@ function listen(){
 const views={home:main,talk,book,chart,test,learn,result,summary}
 function render(){
  let tabs=navitems.some(([p])=>p===page)
- app.innerHTML=(tabs?top():'')+'<main class="'+(tabs?'':'session')+'">'+views[page]()+'</main>'
+ app.innerHTML=(tabs?renderHeader():'')+'<main class="'+(tabs?'':'session')+'">'+views[page]()+'</main>'
  save()
 }
 function exit(){if(page==='learn'&&$('#words'))course().round.draft=$('#words').value;go('home')}
@@ -477,5 +481,7 @@ document.addEventListener('click',e=>{
  }
 })
 render();setInterval(tick,500)
+
+})();
 </script>
 </body></html>
