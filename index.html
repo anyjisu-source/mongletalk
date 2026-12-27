@@ -648,7 +648,11 @@ async function cloudSend(){
  if(cloudReq!==req)return
  if(!res.ok){
  if(res.status===401){cloudKey='';reason='비밀키를 확인하고 다시 입력해 주세요.'}
- else reason=res.status===429?'사용량 한도에 도달했어요. 잠시 후 시도해 주세요.':'서버에서 답변을 받지 못했어요 ('+res.status+').'
+ else {
+ const detail=await res.json().catch(()=>null)
+ const reasons={AI_FORMAT:'AI 답변이나 한국어 해석을 완성하지 못했어요. (502)',AI_TIMEOUT:'AI 응답 시간이 초과됐어요. (504)',AI_LIMIT:'요청이 많거나 사용량 한도에 도달했어요. 잠시 후 시도해 주세요. (429)',AI_UNAVAILABLE:'AI 서비스에 연결하지 못했어요. 잠시 후 시도해 주세요. (503)',INVALID_REQUEST:'보낸 메시지를 처리할 수 없어요. 문장을 줄여 보세요. (400)'}
+ reason=Object.hasOwn(reasons,detail?.error)?reasons[detail.error]:'서버에서 답변을 받지 못했어요 ('+res.status+').'
+ }
  throw Error()
  }
  reason='답변이나 해석이 비어 있어요. 다시 시도해 주세요.'
@@ -945,7 +949,7 @@ function sociable(v){
  return null
 }
 function chatControls(){
- if(cloudError)return '<div class="panel space" role="alert">'+esc(cloudError)+'</div>'+btn(cloudKey?'다시 보내기':'비밀키 다시 입력','cloudRetry','primary wide space')+btn('상황 바꾸기','lobby','link wide')
+ if(cloudError)return '<div class="panel space" role="alert">'+esc(cloudError)+'<p>방금 한 말은 남아 있어요. 다시 말할 필요 없이 아래 버튼을 눌러 주세요.</p></div>'+btn(cloudKey?'다시 보내기':'비밀키 다시 입력','cloudRetry','primary wide space')+btn('상황 바꾸기','lobby','link wide')
  let live=calling?btn(icon('pause',16,true)+'연속 대화 끄기','hang','stopCall wide'):btn(icon('mic',20)+'연속 대화 시작','hands','primary wide')
  let wait=busy?'<div class="bubble space" id="streamText" aria-live="polite">'+esc(partial||'답변을 만들고 있어요…')+'</div>'+btn('기다리지 않고 기본 대화로','basic','link wide'):''
  return wait+(!busy||calling?live:'')+(calling?'<p id="listening" role="status">'+(busy?'답변 준비 중':'말할 차례를 기다리고 있어요')+'</p>':busy?'':'<small class="callInfo">말이 끝나면 자동 전송하고, 상대가 답한 뒤 다시 들어요. 브라우저 음성 서비스를 사용해요.</small>'+editor(chatDraft)+btn('보내기','chatSend','soft wide'))+'<div class="line space">'+btn(showNotes?'교정 숨기기':'교정 보기','notes','link')+btn('천천히 듣기','chatSlow','link')+btn('상황 바꾸기','lobby','link')+'</div>'
