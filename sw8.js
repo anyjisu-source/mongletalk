@@ -1,4 +1,4 @@
-const CACHE='mongletalk-20-1'
+const CACHE='mongletalk-21-2'
 const CORE=['./atlas18.css','./pastel18.css','./island17.css','./atlas17.css','./pieces16.css','./decor16.css','./cafe16.css','./lake16.css','./woods16.css','./ages16.css','./sprites15.css','./toys15.css','./board14.css','./friends13.css','./rooms13.css','./fields13.css','./more13.css','./valley12.css','./bunny12.css','./','./course8.js','./studio8.css','./app8.js','./mongle8.svg','./mongle8.webmanifest']
 self.addEventListener('install',e=>e.waitUntil((async()=>{
  const c=await caches.open(CACHE)
