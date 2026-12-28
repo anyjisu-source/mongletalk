@@ -1,5 +1,5 @@
-const CACHE='mongletalk-14-1'
-const CORE=['./board14.css','./friends13.css','./rooms13.css','./fields13.css','./more13.css','./valley12.css','./bunny12.css','./','./course8.js','./studio8.css','./app8.js','./mongle8.svg','./mongle8.webmanifest']
+const CACHE='mongletalk-15-1'
+const CORE=['./sprites15.css','./toys15.css','./board14.css','./friends13.css','./rooms13.css','./fields13.css','./more13.css','./valley12.css','./bunny12.css','./','./course8.js','./studio8.css','./app8.js','./mongle8.svg','./mongle8.webmanifest']
 self.addEventListener('install',e=>e.waitUntil((async()=>{
  const c=await caches.open(CACHE)
  await c.addAll(CORE.map(x=>new Request(x,{cache:'reload'})))
