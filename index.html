@@ -254,12 +254,60 @@ function unit(id){
 }
 function other(id){return String(id).endsWith('b')?String(parseInt(id)):id+'b'}
 function clean(v){return v.normalize('NFKC').toLowerCase().replace(/[’']/g,'').replace(/([0-9]),(?=[0-9])/g,'$1').replace(/[^a-z0-9ぁ-んァ-ヶー一-龯々]+/g,S.lang==='en'?' ':'').trim()}
+// Keep the generic conversation matcher separate from course speaking.
+// Reading keys use the original sentence, independent of progress IDs.
+const courseReadings={"遊ぼう。":{"遊":"あそ"},"ベッドの下にあるよ。":{"下":"した"},"見つけた！":{"見":"み"},"先にやってもいい？":{"先":"さき"},"今度は君の番だよ。":{"今度":"こんど","君":"きみ","番":"ばん"},"一緒に作ろう。":{"一緒":"いっしょ","作":"つく"},"雨だから外に行けないよ。":{"雨":"あめ","外":"そと","行":"い"},"おうちで絵を描こうか。":{"絵":"え","描":"か"},"雨がやんだら出かけよう。":{"雨":"あめ","出":"で"},"鳥だったら飛んでいくのに。":{"鳥":"とり","飛":"と"},"雲がわたあめみたい。":{"雲":"くも"},"月まで競争しよう！":{"月":"つき","競争":"きょうそう"},"これは私の鉛筆だよ。":{"私":"わたし","鉛筆":"えんぴつ"},"消しゴムある？":{"消":"け"},"今日の給食は何？":{"今日":"きょう","給食":"きゅうしょく","何":"なに"},"カレーが好き。":{"好":"す"},"放課後は暇？":{"放課後":"ほうかご","暇":"ひま"},"公園で会おう。":{"公園":"こうえん","会":"あ"},"五時までに帰らなきゃ。":{"五時":"ごじ","帰":"かえ"},"まず水を入れてみて。":{"水":"みず","入":"い"},"色が変わったみたい。":{"色":"いろ","変":"か"},"交代でやるのが公平だと思う。":{"交代":"こうたい","公平":"こうへい","思":"おも"},"みんなが参加できたらいいな。":{"参加":"さんか"},"投票で決めたらどうかな。":{"投票":"とうひょう","決":"き"},"ここに座っていい？":{"座":"すわ"},"音楽が好き。":{"音楽":"おんがく","好":"す"},"バンドでギターを弾いてる。":{"弾":"ひ"},"君は？":{"君":"きみ"},"写真部に入りたいです。":{"写真部":"しゃしんぶ","入":"はい"},"いつ集まりますか。":{"集":"あつ"},"カメラは必要ですか。":{"必要":"ひつよう"},"数学のテストが心配だ。":{"数学":"すうがく","心配":"しんぱい"},"一緒に復習しない？":{"一緒":"いっしょ","復習":"ふくしゅう"},"ここがまだ難しいんだ。":{"難":"むずか"},"言ってくれたことを誤解してた。":{"言":"い","誤解":"ごかい"},"傷つけるつもりはなかった。":{"傷":"きず"},"もう一度話し合えるかな。":{"一度話":"いちどはな","合":"あ"},"スマホは便利だけど集中の妨げになる。":{"便利":"べんり","集中":"しゅうちゅう","妨":"さまた"},"全面禁止には賛成できない。":{"全面禁止":"ぜんめんきんし","賛成":"さんせい"},"休み時間だけ許可したらどうかな。":{"休":"やす","時間":"じかん","許可":"きょか"},"この教室で合っていますか。":{"教室":"きょうしつ","合":"あ"},"次の授業は何？":{"次":"つぎ","授業":"じゅぎょう","何":"なに"},"英語だよ。":{"英語":"えいご"},"二時に始まるよ。":{"二時":"にじ","始":"はじ"},"ポスターを作らなきゃ。":{"作":"つく"},"絵は私が描くよ。":{"絵":"え","私":"わたし","描":"か"},"金曜日までに終わらせよう。":{"金曜日":"きんようび","終":"お"},"デザインに興味があります。":{"興味":"きょうみ"},"どの科目を取ればいいですか。":{"科目":"かもく","取":"と"},"もう一度質問をお願いできますか。":{"一度質問":"いちどしつもん","願":"ねが"},"一つ例を挙げます。":{"一":"ひと","例":"れい","挙":"あ"},"これが主な発見です。":{"主":"おも","発見":"はっけん"},"趣旨には賛成ですが費用が心配です。":{"趣旨":"しゅし","賛成":"さんせい","費用":"ひよう","心配":"しんぱい"},"長期的な効果も考えるべきです。":{"長期的":"ちょうきてき","効果":"こうか","考":"かんが"},"まず小規模で試してはどうでしょうか。":{"小規模":"しょうきぼ","試":"ため"},"図書館はどこですか。":{"図書館":"としょかん"},"この席は空いていますか。":{"席":"せき","空":"あ"},"ここでの授業は初めてです。":{"授業":"じゅぎょう","初":"はじ"},"一緒に座りませんか。":{"一緒":"いっしょ","座":"すわ"},"この授業を履修したいです。":{"授業":"じゅぎょう","履修":"りしゅう"},"もう定員に達しましたか。":{"定員":"ていいん","達":"たっ"},"キャンセル待ちにしていただけますか。":{"待":"ま"},"作業を分担しよう。":{"作業":"さぎょう","分担":"ぶんたん"},"調査は私が担当するよ。":{"調査":"ちょうさ","私":"わたし","担当":"たんとう"},"明日までに下書きを共有してくれる？":{"明日":"あした","下書":"したが","共有":"きょうゆう"},"異なる視点に触れたいです。":{"異":"こと","視点":"してん","触":"ふ"},"慣れない環境に適応することを学びました。":{"慣":"な","環境":"かんきょう","適応":"てきおう","学":"まな"},"学んだことを地域で生かすつもりです。":{"学":"まな","地域":"ちいき","生":"い"},"標本が小さく結論を出すのは難しいです。":{"標本":"ひょうほん","小":"ちい","結論":"けつろん","出":"だ","難":"むずか"},"相関関係が因果関係を示すとは限りません。":{"相関関係":"そうかんかんけい","因果関係":"いんがかんけい","示":"しめ","限":"かぎ"},"追跡調査で仮説を検証できます。":{"追跡調査":"ついせきちょうさ","仮説":"かせつ","検証":"けんしょう"},"お元気ですか。":{"元気":"げんき"},"はい、元気です。":{"元気":"げんき"},"コーヒーを一杯ください。":{"一杯":"いっぱい"},"アイスでお願いします。":{"願":"ねが"},"持ち帰りでお願いします。":{"持":"も","帰":"かえ","願":"ねが"},"土曜日は空いていますか。":{"土曜日":"どようび","空":"あ"},"一緒にお昼を食べませんか。":{"一緒":"いっしょ","昼":"ひる","食":"た"},"駅の前で会いましょう。":{"駅":"えき","前":"まえ","会":"あ"},"ホテルへはどう行けばいいですか。":{"行":"い"},"歩いて行けますか。":{"歩":"ある","行":"い"},"どこで降りればいいですか。":{"降":"お"},"納品が二日ほど遅れそうです。":{"納品":"のうひん","二日":"ふつか","遅":"おく"},"一部を先に出荷していただけますか。":{"一部":"いちぶ","先":"さき","出荷":"しゅっか"},"本日中に変更後の日程を共有します。":{"本日中":"ほんじつじゅう","変更後":"へんこうご","日程":"にってい","共有":"きょうゆう"},"価格を据え置いていただければ数量を増やせます。":{"価格":"かかく","据":"す","置":"お","数量":"すうりょう","増":"ふ"},"品質を犠牲にしてまでコストは削減できません。":{"品質":"ひんしつ","犠牲":"ぎせい","削減":"さくげん"},"双方にとって有利な条件を探しましょう。":{"双方":"そうほう","有利":"ゆうり","条件":"じょうけん","探":"さが"},"少し疲れました。":{"少":"すこ","疲":"つか"},"大丈夫です。":{"大丈夫":"だいじょうぶ"},"赤です。":{"赤":"あか"},"青が好きです。":{"青":"あお","好":"す"},"三つあります。":{"三":"みっ"},"一つだけください。":{"一":"ひと"},"手伝ってくれますか。":{"手伝":"てつだ"},"もう一度見せてください。":{"一度見":"いちどみ"},"今日の天気はどうですか。":{"今日":"きょう","天気":"てんき"},"風が強いです。":{"風":"かぜ","強":"つよ"},"上着を持っていきます。":{"上着":"うわぎ","持":"も"},"どんな食べ物が好きですか。":{"食":"た","物":"もの","好":"す"},"麺類が好きです。":{"麺類":"めんるい","好":"す"},"辛い物は苦手です。":{"辛":"から","物":"もの","苦手":"にがて"},"小さな緑色のかばんです。":{"小":"ちい","緑色":"みどりいろ"},"最後に見たのはバスの中です。":{"最後":"さいご","見":"み","中":"なか"},"先週末は何をしましたか。":{"先週末":"せんしゅうまつ","何":"なに"},"家族とサイクリングに行きました。":{"家族":"かぞく","行":"い"},"思ったより楽しかったです。":{"思":"おも","楽":"たの"},"誘ってくれて本当にありがとう。":{"誘":"さそ","本当":"ほんとう"},"行きたいけど、もう予定があるんです。":{"行":"い","予定":"よてい"},"また今度でもいいですか。":{"今度":"こんど"},"電車が運休になったそうです。":{"電車":"でんしゃ","運休":"うんきゅう"},"バスで行ったほうがよさそうです。":{"行":"い"},"遅れるかもしれないので連絡しておきます。":{"遅":"おく","連絡":"れんらく"},"おっしゃることはわかりますが別の案があります。":{"別":"べつ","案":"あん"},"長所と短所を比べましょう。":{"長所":"ちょうしょ","短所":"たんしょ","比":"くら"},"優先順位を決めれば合意しやすくなるでしょう。":{"優先順位":"ゆうせんじゅんい","決":"き","合意":"ごうい"},"別の説明も考えられませんか。":{"別":"べつ","説明":"せつめい","考":"かんが"},"結果を断定するにはまだ早いです。":{"結果":"けっか","断定":"だんてい","早":"はや"},"状況が違っていたら別の選択をしていたでしょう。":{"状況":"じょうきょう","違":"ちが","別":"べつ","選択":"せんたく"}}
+function spokenKana(v,goal){
+ let t=clean(v).replace(/[ァ-ヶ]/g,c=>String.fromCharCode(c.charCodeAt(0)-96))
+ .replace(/熊/g,'くま').replace(/お腹/g,'おなか').replace(/おなか(?:が)?空いた/g,'おなかすいた').replace(/林檎/g,'りんご').replace(/下さい/g,'ください').replace(/鞄/g,'かばん').replace(/分かり/g,'わかり').replace(/嬉しい/g,'うれしい')
+ .replace(/[0-9]+(?=時|日|杯|部|度|つ|人|個)/g,n=>n.length===1?'〇一二三四五六七八九'[+n]:n)
+ let canonical=goal.replace(/[。！？!?]+$/,'')
+ let map=Object.entries(courseReadings[goal]||courseReadings[canonical+'。']||courseReadings[canonical+'？']||courseReadings[canonical+'！']||{}).sort(([a],[b])=>b.length-a.length)
+ for(let [kan,kana] of map)t=t.replaceAll(kan,kana)
+ return t
+}
+const numNames='zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen twenty'.split(' ')
+function spokenEnglish(v){
+ return v.normalize('NFKC').toLowerCase().replace(/[’‘]/g,"'").replace(/\b(let)'s\b/g,'let us')
+ .replace(/\b(i|we|you|they|she|he|it)'d\b(?= better\b)/g,'$1 had')
+ .replace(/\b(i|we|you|they|she|he|it)'d\b/g,'$1 would')
+ .replace(/\b(i|we|you|they|she|he|it)'ll\b/g,'$1 will')
+ .replace(/\b(you|we|they)'re\b/g,'$1 are').replace(/\b(i|you|we|they)'ve\b/g,'$1 have')
+ .replace(/\b(he|she|it|where|what|that|there|who|how)'s\b/g,'$1 is')
+ .replace(/\bi'm\b/g,'i am').replace(/\bwon't\b/g,'will not').replace(/\b(can't|cannot)\b/g,'can not')
+ .replace(/\b(do|does|did|is|are|was|were|would|could|should|has|have|had|must)n't\b/g,'$1 not')
+ .replace(/\bok\b/g,'okay').replace(/\b\d+\b/g,n=>numNames[+n]||n)
+ .replace(/[^a-z0-9'가-힣ぁ-龯]+/g,' ').trim()
+}
+function speechMark(value,goal){
+ let normalize=jp()?v=>spokenKana(v,goal):spokenEnglish
+ let x=normalize(value),y=normalize(goal)
+ if(x&&x===y)return {ok:true,near:false,rank:3}
+ // Allow a single article change or polite filler, never a change of content.
+ let near=false
+ if(!jp()&&y.split(' ').length>=3){
+ let articles=s=>s.split(' ').filter(w=>!['a','an','the'].includes(w)).join(' ')
+ let polite=s=>s.replace(/^please | please$/g,'')
+ near=(articles(x)===articles(y)&&Math.abs(x.split(' ').length-y.split(' ').length)<=1&&distance(x,y)<=4)||polite(x)===polite(y)
+ }else if(jp()&&y.length>=5){
+ near=x===y+'ね'||x===y+'よ'||x===y.replace(/[よね]$/,'')
+ }
+ return {ok:near,near,rank:near?2:x&&y?1-distance(x,y)/Math.max(x.length,y.length):0}
+}
+function movieInvite(t){
+ return /^(?:ねえ|よかったら)?(?:一緒に|いっしょに|今度|こんど|明日|あした|今日|きょう|週末|しゅうまつ|今夜|こんや|今から|二人で)*(?:映画|えいが)(?:館|かん)?(?:を|でも)?(?:[見み]に|に|へ)?(?:行|い)(?:かない(?:か|かな)?|きませんか)$/.test(t)
+}
 function match(u,v){
  let t=clean(v)
  if(u.ex.some(x=>clean(x)===t))return true
  if(S.lang==='en'){
   if(/\b(dont|not|never|cant|wont|wouldnt|isnt|no)\b/.test(t))return false
   return u.keys.some(w=>new RegExp('\\b(?:'+w+')s?\\b').test(t))
+ }
+ if(u.task==='영화 보자고 하기'){
+  if(movieInvite(t)||/^(?:一緒に|いっしょに)?(?:映画|えいが)(?:を|でも)[見み](?:ませんか|ないか)$/.test(t))return true
+  if(/ない|ません|ぬ$|違う|いらん|行かず|断る|嫌|いや|無理|見たく|行きたく/.test(t))return false
+  return /映画|えいが/.test(t)&&/(?:[行い](?:こう|きましょう|きますか)|[見み](?:よう|ましょう|る|ませんか))$/.test(t)
  }
  if(/ない|ません|違う|いらん/.test(t))return false
  return u.keys.some(w=>new RegExp(w).test(t))
@@ -743,8 +791,8 @@ function listen(){
  let prefix=Array.from(e.results).slice(0,-1).map(r=>r[0].transcript.trim()).join(jp()?'':' ')
  let candidates=Array.from(res,x=>(prefix+(prefix&&!jp()?' ':'')+x.transcript).trim()).filter(Boolean)
  if(!candidates.length)return
- let target=page==='learn'?current().ex:page==='zero'?[zeroData[zi][0]]:[]
- let rank=x=>page==='learn'&&match(current(),x)?2:Math.max(0,...target.map(y=>sim(x,y)))
+ let target=page==='learn'?current().ex:page==='zero'?[zeroData[zi][0]]:page==='practice'&&run?[lineOf(run.id)]:[]
+ let rank=x=>page==='practice'&&target.length?speechMark(x,target[0]).rank:page==='learn'&&match(current(),x)?2:Math.max(0,...target.map(y=>sim(x,y)))
  alts=[...new Set(candidates)];let sorted=[...alts].sort((a,b)=>rank(b)-rank(a))
  let pick=page==='chat'?chooseHeard(alts):rank(sorted[0])>=.68?sorted[0]:alts[0]
  input.value=spoken=pick;keepText(pick);save()
@@ -1051,31 +1099,39 @@ function sayTurn(text){
  })
 }
 const rulesEN=[
- [/\bi am agree\b/i,'I agree','agree는 동사라서 am 없이 써요.'],
- [/\bi am (like|want|need|love|know)\b/i,'I $1','이 동사 앞에는 am이 필요 없어요.'],
- [/\bi (happy|tired|hungry|sleepy|fine|thirsty|busy|sad|excited)\b/i,"I'm $1",'내 기분이나 상태는 I’m 뒤에 붙여요.'],
- [/\bi (?:am |feel )boring\b/i,"I'm bored",'내가 심심하다는 뜻이라면 bored를 써요. boring은 남을 지루하게 한다는 뜻이에요.'],
- [/\bi (?:am |feel )exciting\b/i,"I'm excited",'내가 신난 기분은 excited로 표현해요.'],
- [/\bi (?:no|not) (like|know|want|understand|have)\b/i,"I don't $1",'일반 동사를 부정할 때는 don’t를 앞에 넣어요.'],
- [/\b(can|could|should|must) to (\w+)/i,'$1 $2','조동사 뒤에는 to 없이 동사원형을 써요.'],
- [/\b(did|didn't|did not) (you |he |she |they |we |i )?(went|ate|saw|bought|had|came|played|watched|liked|worked)\b/i,(_,a,b,c)=>a+' '+(b||'')+({went:'go',ate:'eat',saw:'see',bought:'buy',had:'have',came:'come',played:'play',watched:'watch',liked:'like',worked:'work'})[c.toLowerCase()],'did가 과거를 나타내므로 뒤의 동사는 원형으로 써요.'],
- [/\b(he|she|it) (don't|dont)\b/i,"$1 doesn't",'he, she, it과 함께 쓸 때는 doesn’t예요.'],
- [/\b(he|she) (like|want|play|work|live|love)\b/i,'$1 $2s','현재형에서 he나 she 뒤의 일반 동사에는 보통 s를 붙여요.'],
- [/\bi (?:wants|likes|loves|works)\b/i,x=>x.slice(0,-1),'주어가 I일 때는 동사에 s를 붙이지 않아요.'],
- [/\bi (want|need) (go|eat|drink|buy|see|visit|play|watch|sleep|learn|travel)\b/i,'I $1 to $2','하고 싶은 행동은 want to 또는 need to 뒤에 넣어요.'],
- [/\b(listen|listening|listened) (music|songs|k-pop|jazz|rock)\b/i,'$1 to $2','무엇을 듣는다고 할 때는 listen to를 써요.'],
- [/\b(go|went|going|come|came) to home\b/i,'$1 home','집에 간다고 할 때는 home 앞에 to가 필요 없어요.'],
- [/\bi (go|eat|see|buy|have|play|watch|work) (?!to bed every)(?=[^.!?]*\byesterday\b)/i,(_,v)=>'I '+({go:'went',eat:'ate',see:'saw',buy:'bought',have:'had',play:'played',watch:'watched',work:'worked'})[v.toLowerCase()]+' ','어제 있었던 일을 이야기할 때는 과거형이 자연스러워요.'],
- [/\bi very like\b/i,'I really like','좋아한다고 강조할 때는 really like가 자연스러워요.'],
- [/\b(a) (apple|orange|egg|umbrella|hour|iced|americano)\b/i,'an $2','모음 소리로 시작하면 a 대신 an을 써요.'],
- [/\btwo (ticket|bag|coffee|day|night|hour|apple|friend|week)\b/i,'two $1s','두 개 이상이면 셀 수 있는 명사를 복수형으로 써요.'],
- [/\bi (is|are)\b/i,'I am','I와 짝을 이루는 be동사는 am이에요.'],
- [/\b(you|they|we) is\b/i,'$1 are','you, they, we에는 are를 써요.']
+ [/^(I|we|they) (go|come|went|came) to home([.!?]*)$/i,'$1 $2 home','집에 간다고 할 때는 home 앞에 to가 필요 없어요.'],
+ [/^I (go|eat|see|buy|have|play|watch|work) yesterday([.!]*)$/i,(_,v,p)=>'I '+({go:'went',eat:'ate',see:'saw',buy:'bought',have:'had',play:'played',watch:'watched',work:'worked'})[v.toLowerCase()]+' yesterday'+p,'어제 한 일은 과거형을 써요.'],
+ [/\ba (apple|orange|egg|umbrella|hour|americano)([.!?]*)$/i,'an $1$2','모음 소리로 시작하면 a 대신 an을 써요.'],
+ [/\btwo (ticket|bag|day|night|hour|apple|friend|week)([.!?]*)$/i,'two $1s$2','두 개 이상이면 셀 수 있는 명사를 복수형으로 써요.'],
+ [/^i am agree(?=\s+(?:with|that|on)\b|[.!?]*$)/i,'I agree','agree는 동사라서 am 없이 써요.'],
+ [/^i am (want|need|know)\b/i,'I $1','이 동사 앞에는 am이 필요 없어요.'],
+ [/^i (happy|tired|hungry|sleepy|fine|thirsty|busy|sad|excited)\b/i,"I'm $1",'내 기분이나 상태는 I’m 뒤에 붙여요.'],
+ [/^i (?:no|not) (like|know|want|understand|have)\b/i,"I don't $1",'일반 동사를 부정할 때는 don’t를 앞에 넣어요.'],
+ [/^(can|could|should|must) to (go|do|play|see|help|come|work|eat|study|read|write|speak|take|make)\b/i,'$1 $2','조동사 뒤에는 to 없이 동사원형을 써요.'],
+ [/^(did|didn't|did not) (you |he |she |they |we |i )?(went|ate|saw|bought|had|came|played|watched|liked|worked)\b/i,(_,a,b,c)=>a+' '+(b||'')+({went:'go',ate:'eat',saw:'see',bought:'buy',had:'have',came:'come',played:'play',watched:'watch',liked:'like',worked:'work'})[c.toLowerCase()],'did가 과거를 나타내므로 뒤의 동사는 원형으로 써요.'],
+ [/^(he|she|it) (don't|dont)\b/i,"$1 doesn't",'he, she, it과 함께 쓸 때는 doesn’t예요.'],
+ [/^(he|she) (like|want|play|work|live|love)\b/i,'$1 $2s','현재형에서 he나 she 뒤의 일반 동사에는 보통 s를 붙여요.'],
+ [/^i (?:wants|likes|loves|works)\b/i,x=>x.slice(0,-1),'주어가 I일 때는 동사에 s를 붙이지 않아요.'],
+ [/^i (want|need) (go|eat|buy|see|learn)\b/i,'I $1 to $2','하고 싶은 행동은 want to 또는 need to 뒤에 넣어요.'],
+ [/^(listen|listening|listened) (music|songs|k-pop|jazz|rock)\b/i,'$1 to $2','무엇을 듣는다고 할 때는 listen to를 써요.'],
+ [/^i very like\b/i,'I really like','좋아한다고 강조할 때는 really like가 자연스러워요.'],
+ [/^i (is|are)\b/i,'I am','I와 짝을 이루는 be동사는 am이에요.'],
+ [/^(you|they|we) is\b/i,'$1 are','you, they, we에는 are를 써요.']
 ]
-const rulesJA=[[/を好きです/,'が好きです','좋아하는 대상은 보통 が好きです로 말해요.'],[/を行きます/,'に行きます','목적지에는 に나 へ를 붙여요.'],[/昨日(.*)行きます/,'昨日$1行きました','어제 한 일은 ました로 말해요.'],[/食べたいでした/,'食べたかったです','하고 싶었다는 뜻은 たかったです예요.'],[/ですでした/,'でした','です의 과거형은 でした예요.'],[/を会います/,'に会います','만나는 사람 뒤에는 に를 붙여요.'],[/にご飯を食べ/,'でご飯を食べ','식사하는 장소는 で로 표시해요.']]
+const rulesJA=[
+ [/^((?:私は|僕は|わたしは)?[^、。！？をにが]{1,20})を好きです(?=[。！!]*$)/,'$1が好きです','좋아하는 대상은 보통 が好きです로 말해요.'],
+ [/^(学校|駅|東京|公園|図書館|コンビニ|会社)を行きます(?=[。！!]*$)/,'$1に行きます','목적지에는 に나 へ를 붙여요.'],
+ [/^昨日(学校|駅|東京|公園|図書館|コンビニ|会社)(に|へ)行きます(?=[。！!]*$)/,'昨日$1$2行きました','어제 한 일은 ました로 말해요.'],
+ [/食べたいでした(?=[。！!]*$)/,'食べたかったです','하고 싶었다는 뜻은 たかったです예요.'],
+ [/ですでした(?=[。！!]*$)/,'でした','です의 과거형은 でした예요.'],
+ [/(友達|先生|母|父|彼女|彼)を会います(?=[。！!]*$)/,'$1に会います','만나는 사람 뒤에는 に를 붙여요.'],
+ [/(学校|食堂|レストラン|コンビニ|公園|家)にご飯を食べ(?=ます|ました|る[。！!]*$)/,'$1でご飯を食べ','식사하는 장소는 で로 표시해요.']
+]
 function correct(v){
+ let line=v.trim()
+ if(!jp()&&/[“”"「」]|\b(?:and|or) (?:i|he|she|we|you|they)\b/i.test(line))return
  for(let [re,sub,why] of (jp()?rulesJA:rulesEN)){
- if(re.test(v)){let text=v.replace(re,sub);return {text:text[0].toUpperCase()+text.slice(1),why}}
+ if(re.test(line)){let text=line.replace(re,sub);return {text:text[0].toUpperCase()+text.slice(1),why}}
  }
 }
 function correction(m,index){
@@ -1299,7 +1355,7 @@ function practice(){
  let show=m===0&&(!r.review||!window.speechSynthesis)||r.shown||fb
  let html=`<div class="stage">${bar(r.review?'맞춤 복습':modes[m],r.review?'book':'road')}<div class="progress"><span style="width:${100*(r.idx+Number(!!fb))/r.queue.length}%"></span></div><div class="line topmeta"><small>${label}</small><small>${r.idx+1} / ${r.queue.length}</small></div><section class="panel phrase"><div class="line">${btn(icon('sound',18)+' 듣기','listenId:'+id,'soft')}${btn('천천히','slowId:'+id,'link')}${btn(icon('save',20,!!track().cards[id]?.star),'starId:'+id,'icon','즐겨찾기')}</div><h2>${m===0?show?esc(word):'소리를 듣고 뜻을 골라요':row[0]}</h2>${m!==0&&show?'<p>'+esc(word)+'</p>':''}${readHint(word)}</section>`
  if(fb){
- html+=`<div class="feedback ${fb.ok?'good':''}"><b>${fb.ok?'잘했어요!':fb.skip?'복습에 담았어요':'다시 연습해 봐요'}</b>${fb.sent?'<p>내 답 · '+esc(fb.sent)+'</p>':''}<p>${esc(word)}<br>${row[0]}</p>${btn('내 발음 녹음하고 비교하기','voiceCompare','link')}</div>${btn(r.idx+1===r.queue.length?'결과 보기':'다음 표현','stepNext','primary wide space')}`
+ html+=`<div class="feedback ${fb.ok?'good':''}"><b>${fb.near?'비슷해요! 통과했어요. 예문과 비교해 보세요.':fb.ok?'잘했어요!':fb.skip?'복습에 담았어요':'다시 연습해 봐요'}</b>${fb.sent?'<p>내 답 · '+esc(fb.sent)+'</p>':''}<p>${esc(word)}<br>${row[0]}</p>${btn('내 발음 녹음하고 비교하기','voiceCompare','link')}</div>${btn(r.idx+1===r.queue.length?'결과 보기':'다음 표현','stepNext','primary wide space')}`
  }else{
  if(m===0)html+=`<div class="answers">${r.opts.map(k=>btn(expr(k)[0],'meaning:'+k)).join('')}</div>`
  if(m===1)html+=`<p>순서대로 눌러 문장을 만들어요.</p><div class="pieces selectedWords">${picked.map((k,j)=>btn(esc(parts[k]),'unpick:'+j,'soft')).join('')||'<small>여기에 문장이 완성돼요</small>'}</div><div class="pieces">${r.pool.filter(k=>!picked.includes(k)).map(k=>btn(esc(parts[k]),'piece:'+k)).join('')}</div>${btn('확인','buildCheck','primary wide')}`
@@ -1309,9 +1365,9 @@ function practice(){
  }
  return html+'</div>'
 }
-function scored(ok,sent='',skip=false){
+function scored(ok,sent='',skip=false,near=false){
  let r=run;if(r.fb)return
- stopAudio();r.fb={ok,sent,skip};log()[S.lang]++
+ stopAudio();r.fb={ok,sent,skip,near};log()[S.lang]++
  if(r.review)log().reviews++
  if(!ok||r.shown){if(!r.errors.includes(r.id))r.errors.push(r.id);grade(r.id,false)}
  else if(r.review||r.m===2)grade(r.id,true)
@@ -1631,7 +1687,8 @@ function academyAction(a,v){
  case 'sayCheck':{
  let s=$('#words').value.trim()
  if(!s)return toast('말하거나 입력해 주세요.')
- scored(norm(s)===norm(lineOf(run.id)),s);break}
+ let mark=speechMark(s,lineOf(run.id))
+ scored(mark.ok,s,false,mark.near);break}
  case 'reveal':run.shown=true;render();speak(lineOf(run.id),.72);break
  case 'notYet':scored(false,'',true);break
  case 'starId':{let c=cardFor(k);c.star=!c.star;render();toast(c.star?'즐겨찾기에 담았어요.':'즐겨찾기에서 뺐어요.');break}
