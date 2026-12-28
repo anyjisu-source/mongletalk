@@ -1352,7 +1352,7 @@ function earn10(){
  if(v.xp===15)note+=' 비밀 친구 반디가 찾아왔어요!'
  if(note)toast(note)
 }
-function hero10(){
+function oldHero12(){
  let v=town10(),i=v.pal&&v.xp>=15?6:(S.skyPal|0)&7
  return `<svg viewBox="0 0 140 160" aria-hidden="true" class="actor10"><ellipse cx="70" cy="148" rx="43" ry="7" fill="#453530" opacity=".17"/>
  <g class="body10" stroke="#513950" stroke-width="3.7" stroke-linejoin="round" fill="#fff8ee">
@@ -1365,53 +1365,12 @@ function hero10(){
  <g class="face10">${charm9(i).replace('<svg ','<svg width="120" height="120" x="10" y="-3" ')}
  ${['','<path fill="#f55c82" d="M54 40Q12 5 25 56L55 44Q91 67 81 23Z"/><circle cx="54" cy="41" r="8" fill="#ffdc69"/>','<path d="M21 53Q40 4 92 34L112 53Z" fill="#6ea7ff"/><path d="M45 51Q125 43 122 58T45 51Z" fill="#4981d9"/>','<path fill="#ffd43b" d="M43 39 30 7 56 20 69 1 83 21 110 10 97 41Z"/><circle cx="70" cy="28" r="6" fill="#f46386"/>'][v.wear]||''}</g></g></svg>`
 }
-function landscape10(){
- let v=town10(),h=new Date().getHours(),s=season10(),night=h<6||h>=20,dusk=h>=17&&h<20
- let sky=night?'#384687':dusk?'#ffac8b':h<10?'#9dddeb':'#74cefa',land=['#e8f8ff','#b9e983','#aedd6e','#f6d285'][s],leaf=['#87c2bc','#ffaabb','#75c873','#f19550'][s],snow=s===0?'#fffdff':leaf
- let tree=(x,y,z)=>`<g transform="translate(${x} ${y}) scale(${z})"><ellipse rx="42" ry="10" fill="#514e6825"/><path d="M-10 0L-7-62H7L10 0Q0 7-10 0" fill="#a86b49" stroke="#754a44" stroke-width="3"/><path fill="${leaf}" stroke="#62575d" stroke-width="2" d="M-28-30Q-64-41-39-73Q-49-104-20-108Q0-145 22-109Q47-105 40-73Q68-32 26-29Q0-14-28-30"/><path fill="${snow}" d="M-40-70Q-47-104-21-108Q0-147 25-108Q53-102 39-69Q29-78 21-66T-6-68Q-15-80-24-68Z"/><path d="M-22-98l-7 9m20-21-3 4" stroke="white" opacity=".72" stroke-width="7" stroke-linecap="round"/></g>`
- let house=(x,y,c,cafe)=>`<g transform="translate(${x} ${y})"><ellipse cy="4" rx="91" ry="13" fill="#6a55552b"/><g stroke="#704748" stroke-width="3.5" stroke-linejoin="round"><rect x="-67" y="-92" width="134" height="96" rx="8" fill="#ffecbc"/><rect x="26" y="-135" width="22" height="49" rx="3" fill="#b77356"/><path fill="${c}" d="M-84-76Q-49-150 0-137Q42-148 84-76Q76-61 61-70Q50-57 36-69Q21-58 9-68Q-7-57-21-68Q-35-54-50-68Q-74-56-84-76Z"/><path fill="${s===0?'#fff':'#ffffff60'}" stroke="none" d="M-77-85Q-45-147 0-135Q40-145 76-85Q70-79 56-88Q39-77 26-90Q12-78 1-89Q-16-76-31-89Q-47-73-56-86Q-66-77-77-85Z"/>
- <path d="M-22 3V-28A22 22 0 0 1 22-28V3Z" fill="${c}"/><circle cx="12" cy="-16" r="3" fill="#ffca54"/>
- ${[-44,44].map(a=>`<g transform="translate(${a} -33)"><rect x="-13" y="-16" width="26" height="32" rx="9" fill="${night?'#ffde69':'#aff0ff'}"/><path d="M-12 0H12M0-15V15" stroke-width="2"/></g>`).join('')}
- <circle cy="-97" r="20" fill="#fff8e3"/>${cafe?'<path fill="#ce7955" d="M-11-103H9Q12-83 0-84T-11-103ZM10-102Q25-102 11-93"/>':'<path fill="#ffce57" d="M0-111 5-102 15-101 8-94 10-84 0-89-10-84-8-94-15-101-5-102Z"/>'}</g></g>`
- let furniture=v.items
- return `<svg class="land10" viewBox="0 0 600 410" preserveAspectRatio="none" aria-hidden="true"><defs>
- <linearGradient id="sky10" x2="0" y2="1"><stop stop-color="${sky}"/><stop offset=".48" stop-color="${night?'#b7a2e9':'#fff8dc'}"/></linearGradient>
- <linearGradient id="lake10" x2="0" y2="1"><stop stop-color="#55c3e6"/><stop offset="1" stop-color="#75dedc"/></linearGradient></defs>
- <rect width="600" height="410" fill="url(#sky10)"/><circle cx="392" cy="59" r="32" fill="#fff2a2" stroke="#fff9bf66" stroke-width="13"/>
- <g class="cloud10" fill="white" opacity="${night?.33:.9}">${[[-20,54],[183,26],[450,62]].map(([x,y])=>`<path transform="translate(${x} ${y})" d="M0 30Q-12 10 20 8Q36-30 67-4Q96-6 100 15Q130 11 125 30Z"/>`).join('')}</g>
- <g style="filter:${night?'brightness(.7) saturate(.84)':dusk?'sepia(.22)':'none'}">
- <path fill="#8bc5c3" d="M0 115Q60 56 135 101Q211 38 263 103Q348 59 430 118Q531 42 600 97V260H0Z"/>
- <path fill="${land}" d="M0 124Q150 95 270 136Q455 101 600 129V410H0Z"/>
- ${[16,67,196,249,332,408,550,600].map((x,i)=>tree(x,151+i%3*6,.54+i%3*.13)).join('')}
- <path fill="#efd19d" stroke="#ebbc83" stroke-width="3" d="M119 175Q290 280 469 175L503 207Q422 263 333 272L388 410H224L269 272Q140 251 93 204Z"/>
- <path d="M0 279Q69 254 168 296T328 326Q437 340 600 255V410H0Z" fill="url(#lake10)" stroke="#f6fffe" stroke-width="10"/>
- <g class="wave10" stroke="#cbfffe" fill="none" stroke-width="4" stroke-linecap="round">${Array.from({length:21},(_,i)=>`<path d="M${i*179%600} ${333+i*43%79}q10 5 22 0"/>`).join('')}</g>
- ${house(124,192,'#f27459',false)}${house(482,192,'#37b89e',true)}
- ${tree(3,235,1.29)}${tree(581,244,1.22)}
- <g fill="#ffca7c" stroke="#9a5e45" stroke-width="3">${Array.from({length:7},(_,i)=>`<rect x="${249-3*i}" y="${296+i*17}" width="${102+6*i}" height="17" rx="4"/>`).join('')}${[243,357,227,373].map((x,i)=>`<rect x="${x-7}" y="${i<2?270:355}" width="15" height="49" rx="5" fill="#b97450"/>`).join('')}</g>
- ${Array.from({length:24},(_,i)=>`<g transform="translate(${i%2?405+i*43%181:10+i*41%176} ${237+i*37%40})"><g class="bloom10"><path d="M0 0v-12" stroke="#56a660" stroke-width="3"/><circle cy="-12" r="6" fill="${['#ff8784','#ffd059','#fafaff'][i%3]}"/><circle cy="-12" r="2" fill="#ffbc3b"/></g></g>`).join('')}
- ${v.xp>=5?tree(208,213,.58):''}${v.xp>=10?tree(391,212,.63):''}
- ${furniture.includes(4)?'<g transform="translate(360 237)" stroke="#6d4859" stroke-width="4"><path d="M0 0V-82"/><rect x="-12" y="-85" width="24" height="30" rx="8" fill="#ffda54"/><path d="M-18-80 0-98 18-80Z" fill="#f57854"/><circle cy="-70" r="34" fill="#ffdf7040" stroke="none"/></g>':''}
- ${furniture.includes(5)?'<g transform="translate(151 262)" stroke="#894f39" stroke-width="6"><path d="M-32 0V-43M32 0V-43"/><path d="M-42-12H42M-42-30H42" stroke="#c47648" stroke-width="14"/></g>':''}
- ${furniture.includes(6)?'<g transform="translate(444 266)"><ellipse rx="42" ry="12" fill="#fb99bf"/><path fill="#fff" d="M-20 0Q-12-55 25-31Q0-40 0 0Z"/><circle cx="0" cy="-19" r="14" fill="#ffc13b"/></g>':''}
- ${v.xp>=25?'<path d="M187 115Q300-75 413 115" fill="none" stroke="#fe8f9a" stroke-width="10"/><path d="M194 120Q300-59 406 120" fill="none" stroke="#ffdb6a" stroke-width="10"/>':''}
- </g>${Array.from({length:19},(_,i)=>`<circle class="fall10" cx="${i*167%600}" cy="-10" r="${2+i%3}" fill="${['white','#ffbbdf','#ffed78','#ef935e'][s]}" style="animation-delay:-${i*.76}s"/>`).join('')}</svg>`
-}
-
 const names10=['풍선 톡톡','단어 낚시','구름 카페','별빛 편의점','도깨비 대결','보물 상자','친구 구출','숲속 이야기']
 const marks10=['🎈','🐟','☕','🏪','👾','🗝️','🧩','📖']
 const goods10=['기본 옷','딸기 리본','여행 모자','별빛 왕관','정원 가로등','나무 벤치','꽃 화단']
 const prices10=[0,6,12,24,10,16,20]
 function board10(){
  return '<div class="board10">'+names10.map((x,i)=>btn('<span>'+marks10[i]+'</span><b>'+x+'</b><small>'+['글자 소리','낱말 뜻','주문 받기','계산하기','표현 맞히기','짝 기억하기','순서 맞히기','결말 고르기'][i]+(town10().played[i]?' ✓':'')+'</small>','fun10:'+i)).join('')+'</div>'
-}
-function village10(){
- return `<div class="world10">${landscape10()}
- ${btn('글자 공방','glyphs','pin10 craft10')}${btn('구름 카페','fun10:2','pin10 cafe10')}
- ${btn('단어 낚시','fun10:1','pin10 fish10')}${btn('보물 찾기','fun10:5','pin10 chest10')}
- ${btn(hero10(),'pet10','walker10','친구와 놀기')}
- ${btn('꾸미기','shop10','decor10')}
- </div>`
 }
 function city10(){
  return `<svg class="city10" viewBox="0 0 360 240" aria-hidden="true"><circle cx="200" cy="111" r="86" fill="#fff2b0"/><path d="M0 230L96 100 192 223 234 160 360 203V240H0" fill="#88c9be"/><path d="M64 144l32-44 35 45-30-12-17 12Z" fill="#fff"/>
@@ -1450,7 +1409,7 @@ function tasks10(){
 }
 function shop10(){
  let v=town10()
- openSheet('<div class="line"><h2>마을 꾸미기</h2><b>'+v.gold+' 코인</b></div><div class="mirror10">'+hero10()+'</div><div class="store10">'+goods10.map((x,i)=>btn(x+'<small>'+(v.items.includes(i)||!i?i>3?'설치 완료':v.wear===i?'착용 중':'입기':prices10[i]+' 코인')+'</small>','buy10:'+i,(v.wear===i||i>3&&v.items.includes(i))?'primary':'soft')).join('')+'</div><p>장식은 구매 즉시 마을에 설치돼요.</p>'+btn(v.xp>=15?(v.pal?'스티커 친구로 변경':'비밀 친구 반디와 놀기'):'비밀 친구 · '+v.xp+' / 15','secret10','soft wide')+btn('마을 보기','townPage10','primary wide space'))
+ openSheet('<div class="line"><h2>마을 꾸미기</h2><b>'+v.gold+' 코인</b></div><div class="mirror10">'+hero10()+'</div><div class="store10">'+goods10.map((x,i)=>btn(x+'<small>'+(v.items.includes(i)||!i?i>3?'설치 완료':v.wear===i?'착용 중':'입기':prices10[i]+' 코인')+'</small>','buy10:'+i,(v.wear===i||i>3&&v.items.includes(i))?'primary':'soft')).join('')+'</div><p>장식은 구매 후 원하는 곳에 옮길 수 있어요.</p>'+btn('가구 배치하기','edit12','soft wide space')+''+btn(v.xp>=15?(v.pal?'스티커 친구로 변경':'비밀 친구 반디와 놀기'):'비밀 친구 · '+v.xp+' / 15','secret10','soft wide')+btn('마을 보기','townPage10','primary wide space'))
 }
 
 
@@ -2287,7 +2246,7 @@ function boot8(){
 }
 Object.assign(eRead,extended.reads)
 const views={townPage10,valleyGame,playroom9,phonics8,dictate,isle,abc,zero,chat,lobby,home:dash,road:stageList,talk:sceneView,book:shelf,chart:overview,test,learn,result,summary,glyphs:glyphBook,trace,safari,quest,practice,placement,finishPath,puzzleView}
-function render(){if(capture)stopCapture();if(mic)stopAudio();
+function render(){clearTimeout(move12);if(capture)stopCapture();if(mic)stopAudio();
  let tabs=navitems.some(([p])=>p===page)
  app.innerHTML=(tabs?headerNew():'')+'<main class="'+(tabs?'':'session')+'">'+views[page]()+'</main>'
  app.className='skin'+S.age; if(page==='trace')initTrace()
@@ -2328,7 +2287,7 @@ document.addEventListener('click',e=>{
  let [a,v]=b.dataset.a.split(':'),c=course(),r=c.round
  if(page==='chat'&&a!=='retryKO'&&a!=='hang'&&a!=='hands'&&a!=='basic'){
  if(calling||speaking){hang();if(!['lobby','exit'].includes(a))drawChat()}}
- if(act10(a,+v,b))return; if(action9(a,+v))return; if(upAction(a,v,b))return
+ if(touch12(a,+v,b))return;if(act10(a,+v,b))return; if(action9(a,+v))return; if(upAction(a,v,b))return
  if(academyAction(a,v))return
  if(navitems.some(([p])=>p===a)){if(a==='book')reviewAll=true;go(a);return}
  switch(a){
@@ -2524,18 +2483,99 @@ document.head?.insertAdjacentHTML("beforeend","<style>:root{--ink:#362f58;--mute
 document.head?.insertAdjacentHTML("beforeend","<style>\n.hub10,.stack10{display:flex;flex-direction:column;gap:16px;min-width:0}.title10,.foot10,.money10,.item10,.jumbo10,.trail10,.chunks10{display:flex;align-items:center}.title10{justify-content:space-between}.title10 h1{font-size:clamp(1.4rem,2.3vw,2.1rem)}.money10{background:#fff4d6;color:#7a481c;border-radius:28px;padding:5px 14px;box-shadow:0 3px #edd3a3;font-weight:850}.money10 i{color:#ec9b0a;font-style:normal}.split10,.study10,.routes10,.store10,.board10,.memory10,.jumbo10,.steps10{display:grid;gap:14px;grid-template-columns:repeat(2,minmax(0,1fr))}.split10{grid-template-columns:minmax(0,1.65fr) minmax(280px,1fr);gap:22px}.split10>*{min-width:0}.item10,.daily10,.board10 button,.store10 button,.steps10 button{padding:16px;border-radius:22px;box-shadow:0 3px #e6dff3;background:white;border:1px solid #ede8fa;text-align:left;min-width:0}.daily10{padding:8px 18px}.daily10 .progress{margin:6px 0}.daily10 .line{justify-content:space-between}.item10{gap:13px;justify-content:flex-start;flex:1}.item10>svg{margin-left:auto}.item10 i{font-style:normal;background:#f2edff;color:#6747be;border-radius:15px;min-width:42px;height:42px;display:grid;place-items:center}.item10 .toy9{width:38px}.hub10 small,.item10 small,.store10 small,.arcade10 small{display:block;font-weight:600;line-height:1.5;margin-top:3px;color:#736b86}.foot10{flex-wrap:wrap;justify-content:center;gap:9px;padding:8px 0}.foot10 button{padding:6px 16px;border-radius:32px;background:#ffffffcc;border:1px solid #dbd5ec;color:#564586;font-size:.94rem}\n.world10{position:relative;isolation:isolate;width:100%;aspect-ratio:600/410;border-radius:30px;overflow:hidden;box-shadow:0 4px #51697b32;border:3px solid white;background:#c0edff;container-type:inline-size}.land10{position:absolute;width:100%;height:100%;inset:0}.world10 button{position:absolute;z-index:1}.pin10,.decor10{background:#fffdf2;color:#51384f;border-radius:30px;padding:4px 13px;font-size:clamp(.75rem,3.1cqw,1.1rem);font-weight:900;box-shadow:0 3px #75534555,0 0 0 2px #66393142;min-height:clamp(31px,7cqw,48px);white-space:nowrap}.craft10{top:43%;left:20%;translate:-50%}.cafe10{top:43%;right:20%;translate:50%}.fish10{bottom:8%;left:8%;background:#ecffff}.chest10{bottom:8%;right:6%;background:#fff1a8}.decor10{right:3%;top:4%;background:#3d385de0;color:white}.walker10{width:26%;left:37%;bottom:24%;padding:0;min-height:0}.actor10{width:100%;overflow:visible;display:block}.walker10 .actor10{filter:drop-shadow(0 2px 0 white)}.mirror10,.reward10,.cage10{max-width:150px;margin:6px auto 12px}.mirror10{width:110px}.store10{gap:9px}.store10 button{padding:10px 4px;justify-content:center;flex-direction:column;gap:0;font-size:.94rem}.store10 button.primary{color:white;background:#7450dc}.store10 button.primary small,.arcade10 .primary small{color:white}.store10 button small{margin:0}.cloud10{animation:cloud10 18s ease-in-out infinite alternate}.wave10{animation:wave10 4s ease-in-out infinite alternate}.fall10{animation:snow10 12s linear infinite}.bloom10{animation:bend10 2.5s ease-in-out infinite alternate}.body10,.face10,.hand10,.leg10,.legR10{transform-box:fill-box;transform-origin:center bottom}.body10{animation:breath10 2s ease-in-out infinite alternate}.hand10{transform-origin:top;animation:hello10 4s ease-in-out infinite}.waveHand10 .hand10{animation:hello10 1s 3}.walk10{animation:run10 3s ease-in-out}.walk10 .leg10,.walk10 .legR10{animation:stride10 .32s ease-in-out 10 alternate}.walk10 .legR10{animation-delay:-.3s}.hop10,.reward10{animation:jump10 .68s 2}.sleep10 .face10{animation:nap10 4s}.sleep10:after{content:'Z z z';position:absolute;right:-38%;top:0;color:#403374;font-weight:900;animation:nap10 4s forwards}.sleep10:not(:active):after{opacity:0}\n@keyframes cloud10{to{translate:60px}}@keyframes wave10{to{translate:15px 4px}}@keyframes snow10{to{transform:translate(-38px,438px)}}@keyframes bend10{to{transform:skewX(14deg)}}@keyframes breath10{to{transform:translateY(-3px) scaleY(1.02)}}@keyframes hello10{0%,68%,100%{rotate:0deg}78%,94%{rotate:-125deg}87%{rotate:-85deg}}@keyframes jump10{50%{transform:translateY(-28%) rotate(5deg)}}@keyframes run10{30%{transform:translateX(-41%) translateY(8%)}70%{transform:translateX(38%) translateY(5%)}}@keyframes stride10{to{transform:translateY(-10px) rotate(20deg)}}@keyframes nap10{20%,80%{transform:rotate(15deg) translateY(6px);opacity:1}}\n.jumbo10{grid-template-columns:repeat(3,1fr);margin-top:15px;gap:10px}.jumbo10 button,.trail10 button{border-radius:20px;background:#ffedbb;color:#6b4727;box-shadow:0 4px #edca78;min-height:65px;font-weight:900}.jumbo10 button:nth-child(2){background:#ffdeed;color:#a43168;box-shadow:0 4px #f7b3d1}.jumbo10 button:last-child{background:#d3f8ec;color:#196453;box-shadow:0 4px #abddcb}.jumbo10 svg{width:35px}.trail10{margin:16px 0;justify-content:space-evenly;gap:6px;background:repeating-linear-gradient(90deg,#c1ac7b 0 6px,transparent 6px 12px) center/100% 4px no-repeat}.trail10 button{min-height:52px;padding:0 10px;border-radius:50%;aspect-ratio:1}.trail10 button:nth-child(2n){translate:0 8px;background:#fff}.board10{grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}.board10 button{flex-direction:column;gap:0;padding:15px 3px;color:#523d6e;background:#f1eaff;box-shadow:0 3px #ddcff5}.board10 button:nth-child(4n+2),.board10 button:nth-child(4n+3){background:#dff8f5;color:#156b72;box-shadow:0 3px #b2e3e0}.board10 button:nth-child(4n+3){background:#ffedcd;color:#84451d;box-shadow:0 3px #f5d49c}.board10 button:nth-child(4n){background:#ffe5ee;color:#833362;box-shadow:0 3px #f1c6d5}.board10 button span{font-size:2.25rem}.board10 small{font-size:.76rem}.shwrap .board10{grid-template-columns:repeat(2,1fr);margin:15px 0}.shwrap .board10 button{display:grid;grid-template-columns:auto 1fr;text-align:center;padding:8px}.shwrap .board10 span{grid-row:span 2;font-size:1.6rem}\nbody:has(.skin0),body:has(.skin1){background:linear-gradient(#e1f5ff,#fff9df)}body:has(.skin1){background:linear-gradient(#e8f7e6,#fff2d2)}body:has(.skin2){background:#eeeafe}body:has(.skin3){background:#f0f4fa}body:has(.skin4){background:#fff9ef}body:has(.skin5){background:#f3f7f7}\n.banner10,.ticket10,.adult10{position:relative;overflow:hidden;isolation:isolate;background:linear-gradient(125deg,#372884,#824be2);padding:30px;border-radius:26px;color:white}.banner10>svg,.city10{position:absolute;right:1%;bottom:-4%;width:39%;z-index:-1}.banner10>svg{rotate:12deg}.banner10 h2,.adult10 h2,.ticket10 h2{font-size:clamp(1.55rem,3vw,2.4rem);margin:12px 0 5px;color:inherit;max-width:68%}.banner10 p,.adult10 p,.ticket10 p,.banner10 small,.ticket10 small,.adult10 small{color:inherit;max-width:66%;font-size:.94rem}.banner10 .primary,.ticket10 .primary,.adult10 .primary{margin-top:20px;background:#ffed87;color:#39265c;box-shadow:0 4px #edbb3e}.steps10 .item10{flex-wrap:wrap}.age101 .steps10 .item10{padding:9px;gap:4px;font-size:.89rem}.steps10 .item10>svg{display:none}\n.study10{padding:24px;background:white;border-radius:20px;border-top:5px solid #315ab3}.age103 .item10,.age105 .item10,.study10 .daily10,.age105 .daily10{box-shadow:none;border-radius:15px;border:1px solid #dae1eb}.age103 i,.age105 i{background:#e2effa;color:#305398}.ticket10{background:linear-gradient(125deg,#ffbe78,#ff916c);color:#422d34;border-bottom:3px dashed #fff6e8}.ticket10 .primary,.adult10 .primary{background:white;color:#184e58;box-shadow:0 3px #283e5144}.city10{width:min(46%,420px);bottom:0;right:0}.adult10{background:linear-gradient(115deg,#104948,#24807d)}.adult10 .city10{width:42%}.hub10 .routes10 button{font-size:.96rem}.skin5 .active,.skin5 .link{color:#166257}.age104 .item10{background:#fffefa;box-shadow:0 3px #f1e4d0;border-color:#f4e9d9}.age104 .item10 i{background:#ffecd5;color:#9f4c2c}\n.arcade10{padding:20px;background:linear-gradient(#e0f4ff,white);border-radius:26px;text-align:center;box-shadow:0 5px #c8e3ef}.arcade10 h2{margin:14px 0}.arcade10 p{margin:12px auto;color:#565178}.say10{background:white;color:#373366;border-radius:21px;padding:12px 20px;font-size:1.3rem;max-width:100%;min-height:72px}.targets10{display:flex;gap:10px;justify-content:center;margin:22px 0;align-items:stretch;flex-wrap:wrap}.targets10 button,.chunks10 button,.memory10 button{flex:1;min-width:0;padding:12px 6px;background:#fff;border-radius:18px;box-shadow:0 4px #ded5f7;font-size:1.1rem;overflow-wrap:anywhere}.targets10 .yes10,.memory10 .paired10{outline:4px solid #20bd8d;animation:popCard .35s}.targets10 .no10{opacity:.45}.mode100 .targets10{margin:32px 0 60px}.mode100 .targets10 button{position:relative;flex:none;width:28%;aspect-ratio:.85;border-radius:50% 50% 48% 48%;font-size:1.65rem;background:radial-gradient(circle at 30% 25%,white 4%,transparent 6%),#ffb3c2;box-shadow:inset 0 -7px #54214a19;animation:float10 2s infinite alternate ease-in-out}.mode100 .targets10 button:nth-child(2){background-color:#ffd665;animation-delay:-1s}.mode100 .targets10 button:nth-child(3){background-color:#7ce8ce}.mode100 .targets10 button:after{position:absolute;content:'';height:38px;top:100%;width:2px;background:#aa91c3}.mode101{background:linear-gradient(#effbff 25%,#6fd6ed 48%,#a1e7e5)}.mode101 .targets10{flex-direction:column;align-items:center}.mode101 .targets10 button{position:relative;background:#fff0a3;border-radius:55% 45%;min-width:54%;max-width:76%;box-shadow:0 3px #e2ae54;animation:swim10 3s infinite alternate ease-in-out}.mode101 .targets10 button:before{content:'◀';position:absolute;left:4%}.mode101 .targets10 button:after{content:'●';font-size:.65em;position:absolute;right:9%}.mode101 .targets10 button:nth-child(2){animation-delay:-2s;background:#ffc2b1}.mode102,.mode103{background:#fff1de}.counter10{border-top:17px dashed #f18d7b;background:#fffbf3;border-bottom:9px solid #c6814f}.mode103 .counter10{border-top-color:#27b28f}.counter10 svg{width:81px}.counter10+.say10{font-size:1rem}.mode102 .targets10 button,.mode103 .targets10 button{font-size:2.4rem}.boss10{font-size:4.5rem;animation:float10 2s infinite alternate}.boss10 b{display:block;color:#e34871;font-size:1.45rem}.mode104{background:linear-gradient(#d6cdff,#fff)}.mode104 .targets10{flex-direction:column}.memory10{margin:20px 0;gap:10px}.memory10 button{min-height:80px;background:#ffebc2;font-size:1.4rem}.memory10 .up10,.memory10 .paired10{font-size:1rem;background:white}.memory10 .paired10{opacity:.6}.cage10{width:88px}.built10{border-bottom:2px dashed #c7b4ff;min-height:55px;margin:16px auto;font-size:1.2rem}.chunks10{flex-wrap:wrap;gap:9px;justify-content:center}.chunks10 button{flex:none;padding:12px}.used10{visibility:hidden}.scene10{font-size:4rem;display:flex;align-items:end;justify-content:center}.scene10 svg{width:110px}.feed10{padding-top:20px;color:#563885;font-weight:750}.actor10{max-width:100%}\n@keyframes float10{to{translate:0 -9px}}@keyframes swim10{from{translate:-20%}to{translate:20%}}\n@media(max-width:1099px){.split10,.study10{grid-template-columns:1fr}.split10{gap:16px}.split10>.stack10{gap:12px}.world10{max-width:680px;margin:auto}.hub10{gap:13px}.board10{gap:9px}.steps10 button{padding:11px;gap:6px}}\n@media(max-width:699px){.hub10 .item10{padding:12px;gap:8px}.hub10 .item10 i{min-width:36px;height:36px}.hub10 small{font-size:.79rem}.hub10 .title10{gap:6px}.title10 h1{font-size:1.34rem}.money10{font-size:.8rem;min-height:35px;padding:4px 9px}.world10{border-radius:20px;aspect-ratio:1.26}.pin10{padding:4px 9px}.jumbo10 button{flex-direction:column;gap:2px;font-size:.91rem;min-height:76px}.jumbo10 svg{width:28px}.board10{grid-template-columns:repeat(2,1fr)}.board10 button{padding:9px 3px}.steps10,.routes10{gap:9px}.routes10 .item10{padding:10px 8px;font-size:.88rem!important}.routes10 .item10>svg{display:none}.study10{padding:12px}.foot10{gap:5px}.foot10 button{font-size:.81rem;padding:6px 9px}.banner10,.adult10,.ticket10{padding:20px 16px;border-radius:21px}.hub10 .banner10 p,.adult10 p,.ticket10 p{font-size:.85rem}.banner10 h2,.ticket10 h2,.adult10 h2{font-size:1.38rem}.banner10>svg{bottom:8%}.city10,.adult10 .city10{width:50%}.arcade10{padding:15px}.arcade10 .say10{font-size:1.1rem}.trail10 button{padding:0 6px;min-height:44px;font-size:.84rem}.shwrap .board10 button{font-size:.83rem}.age103 .steps10 .item10{padding:8px}.steps10 i{display:none}}\n@media(prefers-reduced-motion:reduce){.fall10{display:none}}\n</style>");
 document.head?.insertAdjacentHTML("beforeend","<style>.actor10 .charm9{width:120px;height:120px}.skin0{--accent10:#ac4481;--wash10:#ffebf4}.skin1{--accent10:#226e54;--wash10:#e2f9d9}.skin2{--accent10:#6036ce;--wash10:#ede3ff}.skin3{--accent10:#2e559c;--wash10:#e3edff}.skin4{--accent10:#a14423;--wash10:#ffead1}.skin5{--accent10:#16655d;--wash10:#dcf4ee}#app .headNew nav button.active,#app .headNew .railBrand,#app .headNew .brand,#app .profile8 button,#app .link{color:var(--accent10)}#app .headNew nav button.active,#app .soft{background:var(--wash10);box-shadow:none;color:var(--accent10)}#app .levelDock .on,#app .chips .primary,#app .session .primary,#app .progress span{background:var(--accent10);box-shadow:none;color:white}.skin0 .stage .pair button,.skin1 .stage .pair button{min-height:60px;border-radius:22px;font-size:1.2rem}.skin3 .panel,.skin5 .panel,.skin3 .units3 article,.skin5 .units3 article{border-radius:14px;box-shadow:0 3px 12px #3853720b;background:white;border-color:#dce5ed}.skin3 h1 .charm9,.skin5 h1 .charm9{display:none}.skin4 .panel{border-radius:14px 24px 14px 24px}.skin0 .glyphs button{min-height:54px}.skin1 .steps3 button{border-radius:22px}.skin2 .levelDock{background:#e5dcff}.skin2 .units3 article{border-bottom:4px solid #9c80f2}.age101 .item10 i{background:#fff4d6;color:#70542b}.mode100 .targets10 button.yes10{animation:burst10 .48s forwards}.mode101 .targets10 button.yes10{animation:jump10 .6s}.skin0 .item10 i .toy9{height:38px}@keyframes burst10{50%{transform:scale(1.17)}100%{transform:scale(.93);background:#b4f6d7}}</style>");
 
+
+function hero10(){
+ const v=town10()
+ if((v.pal&&v.xp>=15)||S.skyPal)return oldHero12()
+ return '<span class="hero12" aria-hidden="true"><span class="bunny12"></span>'+['','<i class="bow12">🎀</i>','<i class="cap12">🧢</i>','<i class="crown12">👑</i>'][v.wear]+'</span>'
+}
+const spots12=[[34,53],[65,63],[37,75]]
+let edit12=null,move12=null
+function place12(i){
+ let p=town10().layout?.[i]
+ return Array.isArray(p)&&p.length===3&&p.every(Number.isFinite)?p:[...spots12[i-4],0]
+}
+function decor12(i,edit){
+ let [x,y,d]=edit?edit12.data[i]:place12(i)
+ let art=[
+ '<path d="M32 17V78M20 78H44" stroke="#583f39" stroke-width="6"/><rect x="20" y="17" width="24" height="26" rx="6" fill="#ffda56"/><path d="M14 17L32 3L50 17Z" fill="#df744c"/><circle cx="32" cy="30" r="22" stroke="none" fill="#ffdf623d"/>',
+ '<path d="M12 79V40M52 79V40" stroke-width="5"/><path d="M5 42H59V57H5ZM6 61H58L63 70H1Z" fill="#e69c57"/><path d="M16 42V57M48 42V57"/>',
+ '<path fill="#c97948" d="M5 60H59L53 78H11Z"/><path fill="#92c54a" d="M32 60Q-10 60 3 42Q14 38 19 48Q30 15 42 48Q61 25 62 53Z"/><circle cx="14" cy="45" r="9" fill="#ff837b"/><circle cx="33" cy="34" r="10" fill="#ffdd42"/><circle cx="49" cy="48" r="9" fill="#fea8cc"/>'
+ ][i-4]
+ return '<'+(edit?'button type="button" data-a="select12:'+i+'" aria-label="'+goods10[i]+'"':'span')+' class="furn12 '+(edit&&edit12.sel===i?'chosen12':'')+'" style="left:'+x+'%;top:'+y+'%;transform:translate(-50%,-100%) scaleX('+(d?-1:1)+')"><svg viewBox="0 0 64 83" stroke="#764536" stroke-width="2.5" stroke-linejoin="round">'+art+'</svg></'+(edit?'button':'span')+'>'
+}
+function scenery12(){
+ let v=town10(),hr=new Date().getHours(),s=season10(),night=hr>=20||hr<6
+ return `<div class="valleyArt12 ${night?'moon12':hr>=17?'sunset12':hr<10?'dawn12':''}" aria-hidden="true">
+ <svg viewBox="0 0 600 400" class="motion12">
+ <g transform="translate(303 58)"><g class="mill12">${[0,90,180,270].map(d=>'<path transform="rotate('+d+')" d="M-1 0L-4-21H4L2-7H0Z" fill="#f8d895" stroke="#ae7349" stroke-width="1"/>').join('')}<circle r="3" fill="#875842"/></g></g>
+ ${v.xp>=25?'<path d="M225 66Q319-24 405 66" fill="none" stroke="#ff989c" stroke-width="6"/><path d="M225 73Q319-17 405 73" fill="none" stroke="#ffd785" stroke-width="6"/>':''}
+ <g stroke="white" stroke-linecap="round" stroke-width="1.7" fill="none">${Array.from({length:12},(_,i)=>'<path class="glint12" style="animation-delay:-'+i*.47+'s" d="M'+(i<8?14+i*53%135:251+i*7)+' '+(i<8?280+i*31%69:369)+'q10 4 19 0"/>').join('')}</g>
+ <g class="koi12"><path d="M-8 0Q0-9 10 0Q1 9-8 0L-15 4V-4Z" fill="#ff8c3b"/><circle cx="6" r="1" fill="#704034"/></g>
+ ${[0,1].map(i=>v.xp>=5+i*5?'<g transform="translate('+(i?398:196)+' 192)"><rect width="5" height="25" fill="#9a6041"/><circle cy="-3" r="16" fill="#72a144"/><circle cx="-4" cy="-9" r="12" fill="#9fca4d"/><circle cx="-6" cy="-7" r="4" fill="#ff6b4f"/></g>':'').join('')}
+ ${Array.from({length:15},(_,i)=>'<circle class="fall10" style="animation-delay:-'+i*.88+'s" cx="'+(i*157%600)+'" cy="-4" r="'+(1+i%3)+'" fill="'+['#fff','#ffafcf','#fff6b0','#ec7f27'][s]+'"/>').join('')}
+ </svg></div>`
+}
+function village10(edit=false){
+ const v=town10()
+ return `<div class="paint12 ${edit?'editing12':''}">${scenery12()}
+ ${[4,5,6].filter(i=>v.items.includes(i)).map(i=>decor12(i,edit)).join('')}
+ ${edit?'':[['글자 공방','school'],['구름 카페','cafe'],['단어 낚시','lake'],['보물 찾기','treasure']].map(([name,cls],i)=>btn('<span>'+name+'</span>','travel12:'+i,'spot12 '+cls+'12')).join('')+btn(hero10(),'pet12','player12','친구와 놀기')+btn('꾸미기','shop10','shop12')}
+ </div>`
+}
 function islandMap10(){
- const v=town10(),order=[0,1,5,6,4],next=order.find(i=>!v.played[i]),pos=[[91,280],[242,225],[107,119],[327,76],[481,176]]
- let islands=pos.map(([x,y],i)=>`<g transform="translate(${x} ${y})"><ellipse cy="17" rx="83" ry="39" fill="#c9fbf7"/><ellipse cy="12" rx="77" ry="39" fill="#417d94"/><ellipse cy="6" rx="76" ry="39" fill="#e0ae69"/><ellipse rx="75" ry="39" fill="#ffe599"/><ellipse cy="-7" rx="62" ry="31" fill="${['#b8e66d','#82db8b','#ffc59d','#c7e9ff','#d6aff8'][i]}"/><g transform="translate(-51 -19)" stroke-linejoin="round" stroke-width="2.8"><path d="M0 11Q6-20-7-32" fill="none" stroke="#91614b" stroke-width="8"/><path fill="#36ac83" stroke="#236c69" d="M-6-30Q-35-36-29-13L-6-27Q24-3 21-25Q13-40-3-32Q16-44 8-52Q-6-56-6-34Q-26-64-31-43Z"/></g></g>`).join('')
- return `<div class="ocean10"><svg viewBox="0 0 600 380" aria-hidden="true"><rect width="600" height="380" fill="#77d5e8"/><path d="M0 170Q200 50 314 217T600 280V380H0Z" fill="#57c3de"/><g fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" class="wave10">${Array.from({length:26},(_,i)=>`<path opacity=".55" d="M${i*173%600} ${i*43%380}q10 9 21 0q11 9 21 0"/>`).join('')}</g>
- <path d="M91 280L242 225 107 119 327 76 481 176" fill="none" stroke="#fff8c4" stroke-width="7" stroke-linecap="round" stroke-dasharray="4 14"/>${islands}
- <g transform="translate(360 275)" stroke="#57445b" stroke-linejoin="round" stroke-width="4" class="wave10"><path d="M0 0H89L69 25H20Z" fill="#ec7358"/><path d="M43 0V-84L1-10H43M50-65L87-10H50Z" fill="#fff8e2"/><path d="M43-83H73L43-66Z" fill="#ffa546"/></g></svg>
- ${order.map((k,i)=>`<button class="port10 ${next===k?'now10':''}" type="button" data-a="fun10:${k}" style="left:${pos[i][0]/6}%;top:${pos[i][1]/3.8}%"><span>${marks10[k]}</span><b>${v.played[k]?'✓':i+1} ${['풍선섬','낚시섬','보물섬','구출섬','대결섬'][i]}</b></button>`).join('')}
- <div class="ship10">${charm9(S.skyPal||0)}</div>
- </div>${btn('<span>'+(next===undefined?'모든 섬 탐험 완료!':'다음 목적지 · '+names10[next])+'</span><b>'+order.filter(k=>v.played[k]).length+' / 5 '+icon('chev',14)+'</b>',next===undefined?'games10':'fun10:'+next,'next10')}`
+ const v=town10(),order=[0,1,5,6,4],next=order.find(i=>!v.played[i]),pos=[[16,84],[41,63],[18,35],[54,26],[83,52]]
+ return `<div class="sea12">${order.map((k,i)=>`<button class="dock12 ${next===k?'nextPort12':''}" type="button" data-a="fun10:${k}" style="left:${pos[i][0]}%;top:${pos[i][1]}%"><b>${v.played[k]?'✓':i+1} ${['풍선섬','낚시섬','보물섬','구출섬','대결섬'][i]}</b></button>`).join('')}
+ <span class="sail12">${hero10()}</span>${[7,38,85,64,92].map((x,i)=>'<i class="shine12" style="left:'+x+'%;top:'+([46,18,69,82,22][i])+'%;animation-delay:-'+i*.4+'s">✦</i>').join('')}</div>
+ ${btn('<span>'+(next===undefined?'모든 섬 탐험 완료!':'다음 목적지 · '+names10[next])+'</span><b>'+order.filter(k=>v.played[k]).length+' / 5 '+icon('chev',14)+'</b>',next===undefined?'games10':'fun10:'+next,'next10')}`
+}
+function walk12(el,x,y,arrive){
+ if(!el)return
+ let prev=parseFloat(el.style.left)||50,fast=Math.abs(x-prev)>19,delay=window.matchMedia?.('(prefers-reduced-motion: reduce)').matches?0:fast?610:790
+ clearTimeout(move12)
+ el.className='player12 moving12 '+(x>prev?'right12 ':'')+(fast?'fast12':'')
+ el.style.transitionDuration=delay+'ms';el.style.left=x+'%';el.style.top=y+'%'
+ move12=setTimeout(()=>{if(!el.isConnected||sheet.open){el.className='player12';return}el.className='player12';arrive?.()},delay)
+}
+function editRoom12(reset=false){
+ let ids=town10().items.filter(i=>i>=4&&i<=6)
+ if(!ids.length)return toast('먼저 가로등, 벤치, 화단 중 하나를 골라 주세요.')
+ if(reset||!edit12)edit12={sel:ids[0],data:Object.fromEntries(ids.map(i=>[i,[...place12(i)]]))}
+ openSheet('<h2>마을 배치</h2><p>장식을 고르고 원하는 자리를 누르거나 끌어 보세요.</p>'+village10(true)+'<div class="tools12">'+ids.map(i=>btn(goods10[i],'select12:'+i,i===edit12.sel?'primary':'soft')).join('')+'</div>'+btn('기본 위치','default12','soft wide')+btn('배치 저장','save12','primary wide space')+btn('변경 취소','dismiss','link wide'))
+ const box=sheet.querySelector('.editing12')
+ let drag=false
+ function pos(e){
+ if(!edit12)return
+ const rect=box.getBoundingClientRect(),x=Math.max(6,Math.min(94,Math.round(100*(e.clientX-rect.left)/rect.width))),y=Math.max(20,Math.min(98,Math.round(100*(e.clientY-rect.top)/rect.height)))
+ let i=edit12.sel;edit12.data[i]=[x,y,0];let el=box.querySelector('[data-a="select12:'+i+'"]');el.style.left=x+'%';el.style.top=y+'%'
+ }
+ box.onpointerdown=e=>{if(e.target.closest('button')&&!e.target.closest('.chosen12'))return;box.setPointerCapture(e.pointerId);drag=true;if(!e.target.closest('button'))pos(e)}
+ box.onpointermove=e=>{if(drag)pos(e)}
+ box.onpointerup=box.onpointercancel=()=>drag=false
+}
+function touch12(a,k,b){
+ switch(a){
+ case 'travel12':{
+ const p=b.closest('.paint12').querySelector('.player12')
+ walk12(p,...[[31,48],[69,48],[29,69],[72,67]][k],()=>{if(k===0)go('glyphs');else begin10([0,2,1,5][k])});break}
+ case 'pet12':{
+ clearTimeout(move12)
+ let j=((+b.dataset.step||0)+1)%4;b.dataset.step=j
+ b.className='player12 '+['hello12','leap12','nap12',''][j]
+ if(j===3)walk12(b,36,63,()=>walk12(b,65,63,()=>walk12(b,50,60)))
+ else move12=setTimeout(()=>b.className='player12',j===2?3000:1300)
+ break}
+ case 'edit12':editRoom12(true);break
+ case 'select12':edit12.sel=k;editRoom12();break
+ case 'default12':edit12.data[edit12.sel]=[...spots12[edit12.sel-4],0];editRoom12();break
+ case 'save12':town10().layout=edit12.data;edit12=null;go('townPage10');toast('마을 배치를 저장했어요.');break
+ default:return false
+ }
+ return true
 }
 
 document.head?.insertAdjacentHTML("beforeend","<style>.ocean10{position:relative;overflow:hidden;isolation:isolate;border-radius:25px;container-type:inline-size;border:3px solid #fff;box-shadow:0 4px #9fd4d5}.ocean10>svg{width:100%;display:block}.port10{position:absolute;translate:-50% -52%;display:flex;flex-direction:column;gap:0;color:#4d3c39;white-space:nowrap;line-height:1.3}.port10 span{font-size:clamp(1.45rem,7.6cqw,3.2rem);filter:drop-shadow(0 3px 1px #394a6130)}.port10 b{padding:4px 8px;border-radius:22px;background:#fffdf2;box-shadow:0 3px #725d5550;font-size:clamp(.71rem,3.1cqw,1rem)}.now10 span{animation:float10 1.8s infinite alternate}.now10 b{background:#ffec67;outline:2px solid #85602e}.ship10{position:absolute;left:64%;top:61%;width:8%;rotate:13deg}.ship10 .charm9{width:100%}.next10{background:#245a58;color:white;width:100%;border-radius:18px;justify-content:space-between;padding:15px 18px;margin-top:13px}.next10 b{color:#ffed90}.ocean10+button{font-size:clamp(.86rem,3.9vw,1.02rem)}.age101 .stack10>.line{gap:8px;flex-wrap:wrap}</style>");
+document.head?.insertAdjacentHTML("beforeend","<link rel=\"stylesheet\" href=\"./valley12.css\"><link rel=\"stylesheet\" href=\"./bunny12.css\"><style>\n.paint12,.sea12{isolation:isolate;position:relative;aspect-ratio:1.5;overflow:hidden;border-radius:24px;box-shadow:0 4px 0 #44313326,0 0 0 3px white;background:#8fd6e7;container-type:inline-size}\n.valleyArt12,.motion12{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}.valleyArt12{background:var(--valley12-0) center/cover}.sea12{background:#7acddb var(--valley12-1) center/cover}\n.moon12{filter:brightness(.73) hue-rotate(8deg)}.moon12:after,.sunset12:after,.dawn12:after{position:absolute;content:'';inset:0;background:linear-gradient(#2d398f88,#41427922,#49379855)}.sunset12:after{background:linear-gradient(#ff857a77,transparent,#fa913034)}.dawn12:after{background:linear-gradient(#ffe79563,transparent)}\n.mill12{animation:turn12 9s linear infinite}.glint12{animation:water12 2.6s infinite}.koi12{animation:pond12 8s linear infinite}.shine12{position:absolute;color:#fff8b5;font:900 1.2rem system-ui;animation:water12 2.2s infinite;pointer-events:none}\n@keyframes turn12{to{transform:rotate(360deg)}}@keyframes water12{0%,100%{opacity:.1;translate:-4px 0}50%{opacity:.95;translate:5px 1px}}@keyframes pond12{0%{transform:translate(35px,318px) rotate(-20deg)}40%{transform:translate(110px,290px) rotate(-10deg)}50%{transform:translate(122px,302px) rotate(160deg)}90%{transform:translate(44px,330px) rotate(176deg)}100%{transform:translate(35px,318px) rotate(340deg)}}\n.paint12 button,.dock12,.sail12{position:absolute;min-height:0}.spot12,.dock12{width:31%;height:41%;align-items:end;z-index:2;translate:-50% 0;white-space:nowrap}.spot12 span,.shop12,.dock12 b{border:1px solid #fff9e5;background:#fff9e8f5;padding:.35em .68em;color:#563725;box-shadow:0 3px 0 #65423470,0 1px 10px #50342d45;border-radius:23px;font-size:clamp(.72rem,3.35cqw,1.08rem);font-weight:900;line-height:1.4}\n.school12{left:23%;bottom:51%}.cafe12{left:80%;bottom:50%}.lake12{bottom:8%;left:15.8%}.treasure12{bottom:19%;left:87%;width:25%}.shop12{top:3%;left:50%;translate:-50% 0;background:#493858dd;color:white;z-index:3}.spot12:hover span,.dock12:hover b,.nextPort12 b{background:#ffdf60}.dock12{height:33%;width:26%;translate:-50% -80%}.nextPort12 b{animation:lift12 1.5s infinite alternate}.sail12{width:10%;left:76%;top:66%;pointer-events:none}.sail12 .hero12{animation:lift12 2.8s infinite alternate}.sail12 .actor10{width:90%}\n.player12{left:50%;top:60%;translate:-50% -100%;width:22%;z-index:4;transition-property:left,top;transition-timing-function:linear;touch-action:manipulation}.hero12{position:relative;display:block;width:100%;aspect-ratio:1;filter:drop-shadow(0 2px 1px #46201952);container-type:inline-size}.bunny12{position:absolute;inset:0;background-image:var(--bunny12-0);background-repeat:no-repeat;background-size:300% 200%;background-position:100% 100%}.player12:not(.moving12) .bunny12{animation:greet12 7s steps(1) infinite}.hero12 i{position:absolute;left:47%;top:7%;font-size:28cqw;line-height:1;font-style:normal}.hero12 .cap12,.hero12 .crown12{left:30%;top:-4%;font-size:43cqw}\n.player12 .actor10{width:84%}.player12.moving12{pointer-events:none}.moving12 .hero12{animation:step12 .22s ease-in-out infinite alternate}.moving12 .bunny12{background-image:var(--bunny12-1);animation:stride12 .62s steps(1) infinite}.fast12 .bunny12{animation:race12 .36s steps(1) infinite}.right12 .hero12{scale:-1 1}.player12.leap12,.reward10 .hero12{animation:bound12 .61s ease-out 2}.player12.leap12 .bunny12,.reward10 .bunny12{animation:none;background-position:0 100%}.player12.nap12 .bunny12{animation:none;background-position:50% 100%}.player12.hello12 .bunny12,.sail12 .bunny12{animation:none;background-position:0 0}.nap12:after{content:'Z z z';position:absolute;right:-20%;top:15%;color:#40284e;text-shadow:0 0 4px white}.scene10 .hero12{width:104px}.mirror10 .hero12{width:110px}\n.furn12{position:absolute;width:10%;display:block;pointer-events:none;filter:drop-shadow(0 2px 1px #51302150)}.furn12 svg{width:100%}.editing12{touch-action:none}.editing12 .furn12{pointer-events:auto}.chosen12{border-radius:10px;outline:2px dashed white;background:#6752ff55}.tools12{display:flex;gap:5px;flex-wrap:wrap;margin:15px 0}.tools12 button{flex:1;padding:6px}.stage>.paint12{margin:12px 0 20px}\n@keyframes greet12{0%,21%{background-position:100% 100%}9%{background-position:0 0}}@keyframes lift12{to{translate:0 -3px}}@keyframes bound12{50%{transform:translateY(-30%)}}\n@keyframes step12{to{transform:translateY(-4%)}}@keyframes stride12{0%{background-position:0 0}25%{background-position:50% 0}50%{background-position:100% 0}75%{background-position:0 100%}}@keyframes race12{0%{background-position:100% 100%}33%{background-position:0 100%}67%{background-position:50% 100%}}\n@media(max-width:699px){.paint12,.sea12{border-radius:17px}.shop12{font-size:.68rem}.dock12 b{font-size:clamp(.65rem,3.2cqw,.88rem);padding:.28em .58em}.player12{width:23%}}\n</style>");
 boot8();render();setInterval(tick,500)
 
 })();
