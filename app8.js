@@ -255,6 +255,7 @@ function calendar(google){
 }
 function shuffle(a){for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
 function go(p){
+ if(p==='glyphs'&&page!=='phonics8'&&page!=='glyphs'&&page!=='trace')first14()
  if(page==='chat'&&p!=='chat'){hang();stopAI()}
  if(sheet.open&&hasDialog){window.history?.replaceState({mt8:true,p,age:S.age,lang:S.lang,lv:filterLv,part:part8},'');hasDialog=false}
  else push8(p)
@@ -1266,33 +1267,98 @@ let glyphPage=0,gi=0,gOptions=[],gGuess=-1,traceInk=false
 function chars(){return jp()?[...hira,...kana8]:[...'ABCDEFGHIJKLMNOPQRSTUVWXYZ']}
 function gPair(i){let x=chars()[i],y=jp()?kat(x):x.toLowerCase();return glyphPage?[y,x]:[x,y]}
 function gName(){return (jp()?['히라가나','가타카나']:['대문자','소문자'])[glyphPage]}
-function glyphBook(){
- let list=chars(),d=track().glyph
- return '<div class="stage">'+bar(charm9(3)+' 글자 놀이터')+school13()+(jp()?'<p>기본 46자 · 탁음 20자 · 반탁음 5자 · 요음 33자 · 촉음 1자</p>':btn('파닉스 · 소리와 낱말 32개','ph8','primary wide space'))+'<div class="line hd"><h1>'+gName()+'</h1><b>'+list.filter((x,i)=>d[gPair(i)[0]]).length+' / '+list.length+'</b></div>'+choice((jp()?['히라가나','가타카나']:['대문자','소문자']).map((x,i)=>[i,x]),glyphPage,'gMode')+'<p>글자를 눌러 소리를 듣고 손가락으로 따라 써요.</p><div class="glyphs">'+list.map((x,i)=>(jp()&&[0,46,66,71,104].includes(i)?'<h3 class="kanaHead">'+({0:'기본',46:'탁음',66:'반탁음',71:'요음',104:'촉음'})[i]+'</h3>':'')+btn(gPair(i)[0]+(d[gPair(i)[0]]?'<sup>✓</sup>':''),'glyph:'+i,d[gPair(i)[0]]?'master':'')).join('')+'</div>'+btn('이어서 연습하기','glyph:'+Math.max(0,list.findIndex((x,i)=>!d[gPair(i)[0]])),'primary wide space')+'</div>'
-}
-function gStart(i){
- gi=i;gGuess=-1;traceInk=false
- gOptions=shuffle([i,...shuffle(chars().map((_,k)=>k).filter(k=>k!==i&&(!jp()||i>=46||k<46))).slice(0,S.age===0?1:2)])
- go('trace');speak(gSound(),.76)
-}
 function gSound(){if(!jp())return 'ay bee cee dee ee eff gee aitch eye jay kay ell em en oh pee cue are ess tee you vee double-you ex why zee'.split(' ')[gi];return gi===44?'お':chars()[gi]==='っ'?'きって':chars()[gi]}
 function gWord(){return (jp()?kanaWords:lettersEN)[gi].split(' ')}
+let chalk14=0,lines14=[],sheet14=0,animate14=false
+const palette14=['#fffdf2','#ffe075','#ffadcf','#87eaff']
+function set14(i){
+ gi=i;gGuess=-1;lines14=[];animate14=true
+ gOptions=shuffle([i,...shuffle(chars().map((_,j)=>j).filter(j=>j!==i&&(!jp()||i>=46||j<46))).slice(0,S.age===0?1:2)])
+}
+function first14(){
+ let i=chars().findIndex((_,j)=>!track().glyph[gPair(j)[0]])
+ set14(Math.max(0,i))
+}
+function glyphBook(){if(!gOptions.length||gi>=chars().length)first14();return trace()}
+function gStart(i){
+ if(i<0||i>=chars().length)return
+ if(sheet.open)closeSheet()
+ stopAudio();set14(i)
+ if(page==='glyphs'||page==='trace'){render();window.scrollTo(0,0)}else go('glyphs')
+ speak(gSound(),.76)
+}
+function choose14(group){
+ let list=chars(),sets=jp()?[[0,15,'あ〜そ'],[15,30,'た〜ほ'],[30,46,'ま〜ん'],[46,66,'탁음'],[66,71,'반탁음'],[71,86,'요음 1'],[86,104,'요음 2'],[104,105,'촉음']]:[[0,26,'알파벳']]
+ sheet14=group===undefined?sets.findIndex(([start,end])=>gi>=start&&gi<end):group
+ let [lo,hi]=sets[sheet14],d=track().glyph
+ openSheet('<div class="pick14"><h2>'+gName()+' 고르기</h2><p>글자를 누르면 칠판에 바로 나와요. 별은 짝을 맞힌 글자예요.</p>'+(jp()?'<div class="groups14">'+sets.map(([a,b,label],j)=>btn(glyphPage&&j<3?kat(label).replaceAll(String.fromCodePoint(0x301c+96),'〜'):label,'group14:'+j,sheet14===j?'primary':'soft')).join('')+'</div>':'')+'<div class="letters14 '+(jp()?'ja14':'')+'">'+list.slice(lo,hi).map((_,j)=>{let i=lo+j,x=gPair(i)[0];return btn(x+(d[x]?'<small>★</small>':''),'glyph:'+i,i===gi?'sel14':'',x)}).join('')+'</div>'+btn('아직 안 배운 글자부터','resume14','primary wide')+'</div>')
+}
 function trace(){
- let [x,y]=gPair(gi),[word,meaning]=gWord(),label=jp()?romaji[gi]:'알파벳'
- return '<div class="stage">'+bar(gName(),'glyphs')+'<div class="line hd"><b>'+ (gi+1)+' / '+chars().length+'</b>'+btn(icon('sound')+' 글자 듣기','gSay','soft')+'</div><div class="panel tracing">'+traceIntro(x,word)+'<div class="line"><b>'+x+' · '+label+'</b>'+btn('다시 쓰기','gClear','link')+'</div><div class="line">'+btn(icon('sound')+' '+(jp()&&glyphPage?kat(word):word),'gWord','soft')+'<b>'+meaning.replaceAll('_',' ')+'</b></div>'+readHint(word)+'</div><h3>같은 소리의 짝을 찾아요</h3><div class="pair">'+gOptions.map(k=>btn(gPair(k)[1],'gPick:'+k,k===gGuess?(gi===k?'master':'mist'):'')).join('')+'</div>'+(gGuess===gi?'<p>정답! '+x+'와 '+y+'는 한 쌍이에요.</p>'+btn(gi===chars().length-1?'글자 목록으로':'다음 글자',gi===chars().length-1?'glyphs':'glyph:'+(gi+1),'primary wide'):gGuess>=0?'<p>다시 들어 보고 골라 봐요.</p>':'')+'</div>'
+ let [x,y]=gPair(gi),[word,meaning]=gWord(),n=chars().length,won=gGuess===gi,done=chars().filter((_,i)=>track().glyph[gPair(i)[0]]).length
+ let info=traceIntro(x,word),p=info.indexOf('<div class="strokeBtns">'),q=info.indexOf('<details'),r=info.indexOf('<small>')
+ let board=info.slice(0,p),steps=info.slice(p,r),hint=info.slice(q)
+ let name=jp()&&glyphPage?kat(word):word
+ let h=jp()?(gi===104?'한 박자':romaji[gi]):'ABC'
+ let nav=(i,dir)=>btn(icon('chev',18),'glyph:'+((i+n)%n),dir+' arrow14',dir==='prev14'?'이전 글자':'다음 글자')
+ let count=jp()?4:5,start=Math.max(0,Math.min(n-count,gi-2))
+ return `<div class="class14">
+ <div class="top14">${btn(icon('close',22),'home','exit14','학습 나가기')}<h1>글자 공방</h1>${btn(icon('pause',15)+'<span id="clock">'+duration(left())+'</span>','pause','timer14','잠시 쉬기')}</div>
+ <div class="body14">
+ <div class="lesson14">
+ <div class="strip14"><div class="modes14">${(jp()?['히라가나','가타카나']:['대문자','소문자']).map((label,i)=>btn(label,'gMode:'+i,i===glyphPage?'on14':'')).join('')}</div>${btn(icon('grid',16)+' 글자 선택','all14','all14')}</div>
+ <div class="slate14">
+ ${board}
+ ${btn(icon('sound',21),'gSay','listen14','글자 듣기')}
+ <div class="coach14">${plush13(1)}</div>
+ <span class="counter14">${gi+1} / ${n}</span>
+ </div>
+ <div class="tray14">${palette14.map((c,j)=>btn('<i style="background:'+c+'"></i>','color14:'+j,j===chalk14?'color14 chosen14':'color14',['흰색','노랑','분홍','하늘색'][j]+' 분필')).join('')}<span></span>${btn('↶','undo14','undo14','한 획 되돌리기')}${btn('지우기','gClear','wipe14')}</div>
+ <div class="line14">${steps}</div>
+ <div class="rail14">${nav(gi-1,'prev14')}${chars().slice(start,start+count).map((_,j)=>{let idx=start+j,key=gPair(idx)[0];return btn(key+(track().glyph[key]?'<sup>★</sup>':''),'glyph:'+idx,idx===gi?'current14':'',key)}).join('')}${nav(gi+1,'forward14')}</div>
+ </div>
+ <aside class="side14">
+ <div class="note14">
+ <div class="word14">${btn(icon('sound',20)+'<strong>'+name+'</strong>','gWord','say14','낱말 듣기 '+name)}<b>${meaning.replaceAll('_',' ')}</b></div>
+ <div class="hints14">${hint.replace(' 글자 발음 힌트',' 발음 힌트')}${readHint(word).replace(' 발음 힌트',' 낱말 발음 힌트')}</div></div>
+ <div class="match14 ${won?'win14':''}"><div class="line"><h2>${won?'잘했어요! '+x+' · '+y:gGuess>=0?'다시 한번 골라 봐요':'같은 소리의 짝은?'}</h2><small>★ ${done} / ${n}</small></div>
+ <div class="pairs14">${won?btn('다음 글자 '+icon('chev',17),'glyph:'+((gi+1)%n),'go14'):gOptions.map(k=>btn(gPair(k)[1],'gPick:'+k,k===gGuess?'oops14':'')).join('')}</div></div>
+ <div class="extra14">${btn('글자 짝 놀이','play9:0','')}${jp()?btn('낱말 뜻 놀이','play9:1',''):btn('파닉스 연구소','ph8','')}</div>
+ </aside></div></div>`
 }
 function initTrace(){
  let el=$('#draw');if(!el?.getContext)return
- let ctx=el.getContext('2d'),drawing=false
- function clear(){
- ctx.clearRect(0,0,600,600);
- ctx.lineCap='round';ctx.lineJoin='round';ctx.lineWidth=23;ctx.strokeStyle='#158575'
+ let ctx=el.getContext('2d'),pointer=null,live,rect
+ function paint(l){
+ ctx.strokeStyle=l.color;ctx.lineWidth=19;ctx.lineCap='round';ctx.lineJoin='round'
+ ctx.beginPath();ctx.moveTo(...l.pts[0]);for(let p of l.pts)ctx.lineTo(p[0]+.01,p[1]);ctx.stroke()
  }
- clear();el.resetInk=clear
- function point(e){let r=el.getBoundingClientRect();return [(e.clientX-r.left)*600/r.width,(e.clientY-r.top)*600/r.height]}
- el.onpointerdown=e=>{el.setPointerCapture(e.pointerId);drawing=true;ctx.beginPath();ctx.moveTo(...point(e))}
- el.onpointermove=e=>{if(drawing){ctx.lineTo(...point(e));ctx.stroke()}}
- el.onpointerup=el.onpointercancel=()=>{drawing=false}
+ function repaint(){ctx.clearRect(0,0,600,600);lines14.forEach(paint)}
+ el.resetInk=()=>{lines14=[];repaint()}
+ el.undo=()=>{lines14.pop();repaint()}
+ repaint()
+ if(animate14&&!window.matchMedia?.('(prefers-reduced-motion: reduce)').matches)$('#guides8').innerHTML=traceSvg(gPair(gi)[0],-1,true)
+ animate14=false
+ function pt(e){return [(e.clientX-rect.left)*600/rect.width,(e.clientY-rect.top)*600/rect.height]}
+ el.onpointerdown=e=>{
+ if(pointer!==null||e.button!==0)return
+ e.preventDefault();rect=el.getBoundingClientRect();pointer=e.pointerId;el.setPointerCapture(pointer)
+ if($('#guides8').querySelector('animate'))$('#guides8').innerHTML=traceSvg(gPair(gi)[0])
+ live={color:palette14[chalk14],pts:[pt(e)]};lines14.push(live);paint(live)
+ }
+ el.onpointermove=e=>{if(pointer!==e.pointerId)return
+ let a=live.pts.at(-1),p=pt(e);live.pts.push(p);paint({color:live.color,pts:[a,p]})}
+ el.onlostpointercapture=el.onpointerup=el.onpointercancel=e=>{if(pointer===e.pointerId)pointer=null}
+}
+function schoolAction14(a,k,b){
+ switch(a){
+ case 'color14':chalk14=k;document.querySelectorAll('.color14').forEach(x=>x.classList.toggle('chosen14',x===b));break
+ case 'undo14':$('#draw').undo?.();break
+ case 'all14':choose14();break
+ case 'group14':choose14(k);break
+ case 'resume14':gStart(Math.max(0,chars().findIndex((_,j)=>!track().glyph[gPair(j)[0]])));break
+ default:return false
+ }
+ return true
 }
 
 paths.road='M5 5h10a4 4 0 0 1 0 8H9a3 3 0 0 0 0 6h9M6 5a2 2 0 1 1-4 0 2 2 0 1 1 4 0M18 21v-5l4 2-4 2'
@@ -1736,12 +1802,12 @@ function academyAction(a,v){
  case 'drill':launch(0,k,listCards(deckFilter).slice(0,8));break
  case 'sceneTab':sceneFilter=k;render();break
  case 'glyphs':go('glyphs');break
- case 'gMode':glyphPage=k;render();break
+ case 'gMode':if(glyphPage!==k){glyphPage=k;gStart(gi)}break
  case 'glyph':gStart(k);break
  case 'gClear':$('#draw').resetInk?.();$('#guides8').innerHTML=traceSvg(gPair(gi)[0]);break
  case 'gSay':speak(gSound(),.68);break
  case 'gWord':speak(gWord()[0],.72);break
- case 'gPick':if(gGuess===gi)break;gGuess=k;if(k===gi){earn10();t.glyph[gPair(gi)[0]]=true;log().completed=(log().completed||0)+1}{let prev=$('#draw');render();if(prev&&$('#draw')?.getContext)$('#draw').getContext('2d').drawImage(prev,0,0)};speak(gSound(),.7);break
+ case 'gPick':if(gGuess===gi)break;gGuess=k;if(k===gi){earn10();t.glyph[gPair(gi)[0]]=true;log().completed=(log().completed||0)+1}{render()};speak(gSound(),.7);break
  case 'safari':go('safari');break
  case 'playGame':case 'playLetters':case 'playPhrases':playGame(a==='playGame'?S.age===0:a==='playLetters');break
  case 'questSay':speak(safariRun.line,.68);break
@@ -2012,10 +2078,15 @@ function options8(id){
 }
 function cleanKo(k){return k.replace(/[^가-힣]/g,'')}
 function phonics8(){
- let ph=extended.phonics,idx=track().sound8||0,p=ph[idx],a=track().ph8||[]
- return `<div class="stage">${bar('파닉스 연구소','glyphs')}<div class="line"><h2>소리와 낱말</h2><b>${a.length} / ${ph.length}</b></div><div class="glyphs">${ph.map((x,i)=>btn(x[0],'phSet:'+i,idx===i?'primary':a.includes(i)?'master':'')).join('')}</div><section class="panel pack phon8"><h1>${p[0]} · /${p[1]}/</h1><p>${p[2]}</p>${btn(icon('sound')+' 낱말 듣기','phHear','primary')}<p>들은 낱말을 찾아요</p><div class="pair">${[...p.slice(3)].sort().map(x=>btn(x,'phPick:'+p.indexOf(x),'soft')).join('')}</div><p role="status" id="phNote"></p>${btn('다음 소리','phSet:'+((idx+1)%ph.length),'link')}</section></div>`
+ let ph=extended.phonics,i=track().sound8||0,p=ph[i],done=track().ph8||[]
+ return `<div class="class14">
+ <div class="top14">${btn(icon('close'),'glyphs','exit14','글자 공방으로')}<h1>파닉스 연구소</h1>${btn('소리 선택','phAll14','timer14')}</div>
+ <div class="body14"><div class="lesson14">
+ <div class="slate14">${btn('<strong>'+p[0]+'</strong><small>'+icon('sound',17)+' /'+p[1]+'/</small>','phHear','ph14','낱말 듣기')}<div class="coach14">${plush13(2)}</div><span class="counter14">${i+1} / ${ph.length}</span></div>
+ <div class="rail14">${btn('‹ 이전 소리','phSet:'+((i+ph.length-1)%ph.length))}${btn('다음 소리 ›','phSet:'+((i+1)%ph.length),'current14')}</div>
+ </div><aside class="side14"><div class="note14"><div class="word14">${btn(icon('sound')+' 낱말 듣기','phHear','say14')}<b>★ ${done.length} / ${ph.length}</b></div>${p[2]}</div>
+ <div class="match14"><h2>들은 낱말을 찾아요</h2><div class="pairs14">${p.slice(3).sort().map(x=>btn(x,'phPick:'+p.indexOf(x),'phWord14')).join('')}</div><p role="status" id="phNote"></p></div></aside></div></div>`
 }
-
 function path8(c){
  let d=extended.strokes[c]
  if(d)return d.split(';')
@@ -2180,7 +2251,8 @@ function actions8(a,v,b){
  case 'latin8':t.latin8=!t.latin8;render();break
  case 'kListen':meaning8(k);break
  case 'ph8':go('phonics8');break
- case 'phSet':t.sound8=k;render();speak(extended.phonics[k][3],.74);break
+ case 'phAll14':openSheet('<h2>소리 선택</h2><div class="letters14 ja14">'+extended.phonics.map((p,j)=>btn(p[0],'phSet:'+j,j===track().sound8?'sel14':'')).join('')+'</div>');break
+ case 'phSet':if(sheet.open)closeSheet();t.sound8=k;render();speak(extended.phonics[k][3],.74);break
  case 'phHear':speak(extended.phonics[t.sound8||0][3],.74);break
  case 'phPick':{
  let i=t.sound8||0,good=k===3;t.ph8??=[]
@@ -2230,7 +2302,7 @@ const views={townPage10,valleyGame,playroom9,phonics8,dictate,isle,abc,zero,chat
 function render(){clearTimeout(move12);if(capture)stopCapture();if(mic)stopAudio();
  let tabs=navitems.some(([p])=>p===page)
  app.innerHTML=(tabs?headerNew():'')+'<main class="'+(tabs?'':'session')+'">'+views[page]()+'</main>'
- app.className='skin'+S.age; if(page==='trace')initTrace()
+ app.className='skin'+S.age; if(page==='trace'||page==='glyphs')initTrace()
  save()
 }
 function exit(){if(page==='chat')stopAI();if(page==='learn'&&$('#words'))course().round.draft=$('#words').value;go('home')}
@@ -2242,13 +2314,13 @@ function pause(end=false){if(page==='chat'){hang();drawChat()}
 function tick(){
  if(mic||calling||speaking||capture||recorder?.state==='recording'||window.speechSynthesis?.speaking||player&&!player.paused)nowActive()
  let now=Date.now(),d=new Date()
- if(day()!==currentDay){currentDay=day();if(!['learn','test','zero','chat','practice','trace','quest','placement','puzzleView','isle','dictate','phonics8','playroom9','valleyGame'].includes(page)&&!sheet.open)render();save()}
+ if(day()!==currentDay){currentDay=day();if(!['learn','test','zero','chat','practice','trace','glyphs','quest','placement','puzzleView','isle','dictate','phonics8','playroom9','valleyGame'].includes(page)&&!sheet.open)render();save()}
  if(S.alarm&&S.time===pad(d.getHours())+':'+pad(d.getMinutes())&&S.alertDay!==day()&&!document.hidden){
  S.alertDay=day();save()
- if(!sheet.open&&!['test','learn','zero','chat','practice','trace','quest','placement','puzzleView','isle','dictate','phonics8','playroom9','valleyGame'].includes(page))openSheet('<h2>몽글톡 학습 시간이에요</h2><p>오늘의 '+S.goal+'분을 시작해 볼까요?</p>'+btn('학습 시작','daily','primary wide')+btn('나중에','dismiss','soft wide space'))
+ if(!sheet.open&&!['test','learn','zero','chat','practice','trace','glyphs','quest','placement','puzzleView','isle','dictate','phonics8','playroom9','valleyGame'].includes(page))openSheet('<h2>몽글톡 학습 시간이에요</h2><p>오늘의 '+S.goal+'분을 시작해 볼까요?</p>'+btn('학습 시작','daily','primary wide')+btn('나중에','dismiss','soft wide space'))
  else toast('몽글톡 학습 시간이에요!')
  }
- if(['test','learn','zero','chat','practice','trace','quest','placement','puzzleView','isle','dictate','phonics8','playroom9','valleyGame'].includes(page)&&!document.hidden&&!sheet.open&&!paused&&!(page==='chat'&&busy)){
+ if(['test','learn','zero','chat','practice','trace','glyphs','quest','placement','puzzleView','isle','dictate','phonics8','playroom9','valleyGame'].includes(page)&&!document.hidden&&!sheet.open&&!paused&&!(page==='chat'&&busy)){
  let delta=now-last,prev=left()
  if(delta>=0&&delta<2500&&now-awake<60000){
  log().ms+=delta;let clock=$('#clock');if(clock)clock.textContent=duration(left())
@@ -2268,7 +2340,7 @@ document.addEventListener('click',e=>{
  let [a,v]=b.dataset.a.split(':'),c=course(),r=c.round
  if(page==='chat'&&a!=='retryKO'&&a!=='hang'&&a!=='hands'&&a!=='basic'){
  if(calling||speaking){hang();if(!['lobby','exit'].includes(a))drawChat()}}
- if(touch12(a,+v,b))return;if(act10(a,+v,b))return; if(action9(a,+v))return; if(upAction(a,v,b))return
+ if(schoolAction14(a,+v,b))return;if(touch12(a,+v,b))return;if(act10(a,+v,b))return; if(action9(a,+v))return; if(upAction(a,v,b))return
  if(academyAction(a,v))return
  if(navitems.some(([p])=>p===a)){if(a==='book')reviewAll=true;go(a);return}
  switch(a){
@@ -2561,11 +2633,6 @@ function room13(i,contents='',cls=''){
  const atlas=['rooms13','fields13','more13'][Math.floor(i/4)]
  return '<div class="room13 '+cls+'" style="--atlas:var(--'+atlas+');--rx:'+(i%2*100)+'%;--ry:'+(i%4>1?100:0)+'%">'+contents+'</div>'
 }
-function school13(){
- let n=chars().findIndex((_,k)=>!track().glyph[gPair(k)[0]])
- if(n<0)n=0
- return room13(0,plush13(1)+btn('<b>'+gPair(n)[0]+'</b><span>따라 쓰기 ›</span>','glyph:'+n,'chalk13'),'school13')
-}
 function frame13(g){
  const k=g.k,idx=[4,5,1,2,6,7,8,9+g.branch][k]
  let guest=k===2||k===3,done=g.end
@@ -2577,6 +2644,7 @@ function frame13(g){
 }
 
 document.head?.insertAdjacentHTML("beforeend","<link rel=\"stylesheet\" href=\"./friends13.css\"><link rel=\"stylesheet\" href=\"./rooms13.css\"><link rel=\"stylesheet\" href=\"./fields13.css\"><link rel=\"stylesheet\" href=\"./more13.css\"><style>\n.plush13{display:inline-block;vertical-align:middle;aspect-ratio:1;width:68px;max-width:100%;background-image:var(--friends13);background-size:300% 300%;background-position:var(--fx) var(--fy);background-repeat:no-repeat;flex:none;pointer-events:none;filter:drop-shadow(0 2px 1px #5b373227)}\n.plush13.charm9{width:46px}.headNew .plush13{width:42px}.profile8 .plush13{width:31px}.headNew .brand .plush13{width:33px}.jumbo10 .plush13,.item10 .plush13{width:38px}.stick9 .plush13{width:min(90%,80px)}.stick9 .locked9 .plush13{opacity:.3}.prize9 .plush13{width:135px}.buddy8 .plush13{width:100%}.banner10>.plush13{position:absolute;right:2%;bottom:2%;width:32%;z-index:-1}.hero12>.plush13{width:100%}.moving12 .plush13{animation:step12 .16s infinite alternate}.nap12 .plush13{rotate:15deg}.petPick .plush13,.isChoices .plush13{max-width:80px}\n.room13{position:relative;overflow:hidden;isolation:isolate;container-type:inline-size;border-radius:20px;background:#f9e8ca;box-shadow:0 3px 0 #45363924;aspect-ratio:2.34;margin:8px auto 15px;width:100%}\n.room13:before{position:absolute;content:\"\";width:101%;height:auto;aspect-ratio:1.5;left:-.5%;top:50%;translate:0 -50%;background-image:var(--atlas);background-size:200% 200%;background-position:var(--rx) var(--ry);z-index:-1}\n.school13{aspect-ratio:2.15}.school13>.plush13{width:30%;position:absolute;bottom:3%;left:8%}.chalk13{position:absolute;left:42%;top:7%;width:44%;height:56%;color:#fff9dc;display:flex;flex-direction:column;gap:2px;font-weight:900;line-height:1.05}.chalk13 b{font-size:12cqw}.chalk13 span{font-size:clamp(.75rem,3.7cqw,1rem);color:#ffe19c}\n.room13 .hero12,.play13>.plush13{width:29%;position:absolute;bottom:4%;left:36%;filter:drop-shadow(0 4px 3px #4121274d)}.loc130 .hero12,.loc135 .hero12,.loc137 .hero12{left:58%}.play13.loc131 .hero12{left:19%;bottom:14%;width:22%}.loc131:after{content:'🐟';position:absolute;bottom:6%;right:23%;font-size:8cqw;animation:swim10 3s ease-in-out infinite alternate}\n.play13.guest13{aspect-ratio:2.05}.play13.guest13>.plush13{left:3%;width:31%;bottom:5%}.order13{position:absolute;left:35%;right:4%;top:50%;translate:0 -50%;padding:10px 8px;background:#fffdf3;color:#503451;border-radius:17px;box-shadow:0 4px #5a363b39;line-height:1.35;font-size:clamp(.94rem,4.7cqw,1.32rem);min-height:54px;max-height:92%;overflow:auto}.order13:before{content:'';position:absolute;left:0;top:45%;border:6px solid transparent;border-right-color:#fffdf3}\n.imp13{position:absolute;left:30%;width:40%;bottom:6%;font-size:19cqw;line-height:1.2;animation:float10 2s ease infinite alternate}.imp13 small,.locks13{display:block;color:#ec395e;letter-spacing:3px;font-size:5cqw;line-height:1.35;background:#fff4e9;border-radius:24px;width:fit-content;min-width:0;padding:0 8px;margin:auto}.imp13 small:empty,.locks13:empty{display:none}.locks13{position:absolute;bottom:4%;left:50%;translate:-50% 0}.star13{position:absolute;right:7%;top:4%;color:#ffea66;font-size:9cqw;filter:drop-shadow(0 2px 2px #d96a18);animation:lift12 .7s infinite alternate}.happy13>.plush13,.finished13 .hero12{animation:bound12 .6s ease-in-out}.finished13 .bunny12{background-position:0 100%}\n.mirror13{aspect-ratio:2.5}.mirror13 .hero12{bottom:2%;width:31%}.arcade10{padding:12px 16px 18px;background:#fffcf6}.arcade10 .room13+h2{margin:12px auto 8px}.arcade10 .targets10{margin-block:14px 9px}.arcade10.mode100 .targets10{margin-block:20px 44px}.arcade10 .say10{min-height:49px;padding:10px 16px;background:#f1eaff}.arcade10 .feed10{padding-top:10px}.arcade10 .feed10 p{margin:5px 0 10px}.arcade10 .built10{min-height:35px;margin:10px auto}.arcade10 .memory10{margin:12px 0}.arcade10 .memory10 button{min-height:60px}.arcade10 .targets10 button{font-weight:800}.arcade10.mode104 .targets10 button{font-size:1rem}.arcade10 .chunks10 button{max-width:100%;overflow-wrap:anywhere}\n.board10 .mini13{display:block;width:100%;position:relative;overflow:hidden;aspect-ratio:2.35;border-radius:15px 15px 0 0;margin-bottom:8px;background:#fff1cd}.mini13:before{content:\"\";position:absolute;left:-.6%;top:50%;translate:0 -50%;width:101.2%;aspect-ratio:1.5;background-image:var(--atlas);background-position:var(--rx) var(--ry);background-size:200% 200%}.board10 button:has(.mini13){padding:0 0 11px;overflow:hidden;border-radius:16px}.shwrap .board10 button:has(.mini13){display:flex;flex-direction:column}.shwrap .board10{gap:10px}.shwrap .board10 .mini13{aspect-ratio:2.9;margin-bottom:5px}\n@media(max-width:699px){.arcade10{padding:10px 10px 16px}.room13{border-radius:15px}.arcade10 .room13{margin-bottom:10px}.arcade10 .say10{font-size:1.04rem}.arcade10 .targets10 button{padding:10px 5px}.stage .hd .plush13{width:33px}}\n</style>");
+document.head?.insertAdjacentHTML("beforeend","<link rel=\"stylesheet\" href=\"./board14.css\"><style>\nbody:has(.class14){background:radial-gradient(#deb16c33 1px,transparent 1px) 0 0/19px 19px,linear-gradient(#fff7df,#ffeed3);color:#533a30}\nmain.session:has(.class14){max-width:1080px;width:94%;padding:12px 0 25px}\n.class14 h1,.class14 h2{color:#503126;margin:0}.class14 h1{font-size:1.24rem}.class14 h2{font-size:1.04rem}\n.class14 button,.class14 summary,.pick14 button{touch-action:manipulation;font-weight:800}\n.top14,.strip14,.tray14,.modes14,.rail14,.word14,.pairs14,.extra14,.groups14{display:flex;align-items:center;gap:6px}\n.top14,.strip14,.word14{justify-content:space-between}.top14{margin-bottom:12px}.top14 button,.all14{background:#fffcf3;color:#644029;border:1px solid #edd7b8;border-radius:18px;padding:0 12px;min-height:38px;box-shadow:0 2px #e9cfaa}.top14 .timer14{color:#326556}.top14 .exit14{padding:0 8px}.body14{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(300px,1fr);gap:26px;align-items:start}.lesson14,.side14{min-width:0}\n.strip14{margin:0 0 10px}.modes14{background:#efdbb8;gap:0;padding:3px;border-radius:18px}.modes14 button{border-radius:15px;min-height:34px;padding:0 16px;font-size:.9rem;color:#674333}.modes14 .on14{background:#166550;color:white;box-shadow:0 2px #114835}\n.slate14{position:relative;isolation:isolate;aspect-ratio:1.5;border-radius:22px;background:#164835 var(--board14) center/100% 100% no-repeat;box-shadow:0 4px 0 #b27845,0 9px 14px #8b4b2526;container-type:inline-size;overflow:hidden}\n.slate14 .traceWrap{position:absolute;width:auto;height:74%;top:12.5%;left:50%;translate:-50%;margin:0;border-radius:0;background:linear-gradient(90deg,transparent 49.8%,#fff9d224 50%,transparent 50.2%),linear-gradient(transparent 49.8%,#fff9d224 50%,transparent 50.2%)}\n.slate14 #draw{position:absolute;width:100%;height:100%;display:block;inset:0;touch-action:none;cursor:crosshair;user-select:none;-webkit-user-select:none}\n.slate14 .inkBoard>path{stroke:#ffffff48}.slate14 .inkBoard g path{stroke:#ffea87}.slate14 .inkBoard g circle[cx]{stroke:#ffffdc;stroke-width:.65}.slate14 .inkBoard g text{font-size:7.5px}.slate14 .inkBoard circle:not([cx]){fill:#ff9858;stroke:white;stroke-width:.8}\n.slate14 .coach14{position:absolute;width:22%;bottom:2%;left:0;pointer-events:none}.coach14 .plush13{width:100%}.slate14 .listen14{position:absolute;left:11%;top:17%;width:11%;aspect-ratio:1;min-height:0;background:#ffffff1f;border:1.5px solid #f4efd6b0;color:#fffbdd;border-radius:50%}.listen14 svg{width:55%;height:auto}.counter14{position:absolute;right:11%;top:18%;color:#ffedb6;font-size:clamp(.73rem,3.25cqw,1.06rem);font-weight:800}\n.tray14{margin:12px 0 5px;padding:3px 7px;gap:3px;background:#f6e1bc;border-radius:16px}.tray14>span{flex:1}.tray14 button{min-height:38px;border-radius:12px;color:#634034}.color14{width:40px}.color14 i{width:28px;height:13px;rotate:-23deg;border-radius:4px;box-shadow:inset 0 -4px #64462928,0 1px 2px #69462b70}.chosen14{background:#235C4B}.undo14,.wipe14{background:#fffdf5;padding:0 10px;font-size:.88rem}.tray14 .undo14{font-size:1.38rem}\n.line14 .strokeBtns{margin:4px 0 6px;gap:6px}.class14 .strokeBtns button.soft{color:#554337!important;background:#fffaf0!important;border:1px solid #e9d4b2;border-radius:50%;min-width:36px;min-height:36px;padding:3px;font-size:.9rem}.class14 .strokeBtns button:first-child{background:#1d6953!important;color:white!important;padding:5px 13px;border:0;border-radius:25px}\n.rail14{justify-content:space-between;margin:10px 0 0;gap:5px}.rail14 button,.pairs14 button,.letters14 button{position:relative;background:#fffdf4;color:#533727;border:1px solid #ead5b5;border-radius:14px;flex:1;box-shadow:0 3px #dec29a;font-size:1.2rem;min-height:45px}\n.rail14 .arrow14{flex:.7;font-size:1rem;background:transparent;box-shadow:none;border:none}.prev14 svg{rotate:180deg}.rail14 .current14,.letters14 .sel14{background:#ffdb77;border-color:#ecb54a;box-shadow:0 3px #cb8a36}.rail14 sup,.letters14 small{font-size:.64rem;position:absolute;top:0;right:3px;color:#ab5619}\n.note14,.match14{border-radius:20px;background:#fffdf7;box-shadow:0 3px #ead2ac;border:1px solid #efdab9;padding:14px 17px}.side14{display:grid;gap:15px;padding-top:49px}\n.word14{margin:0 0 6px}.word14>b{font-size:1.05rem}.say14{font-size:1.45rem;color:#17614c;min-height:36px;overflow-wrap:anywhere;text-align:left}\n.hints14{display:flex;flex-wrap:wrap;column-gap:15px;border-top:1px dashed #ddc7a9;padding-top:3px}.hints14 .reader{font-size:.86rem;margin:0}.hints14 .reader[open]{flex:1 0 100%}.hints14 .reader summary{color:#785035;min-height:36px}\n.pairs14{gap:9px;margin:9px 0 3px}.pairs14 button{font-size:1.5rem;min-height:50px;background:#fff2d3}.pairs14 button:nth-child(2){background:#e1f4ed;box-shadow:0 3px #aacdbf}.pairs14 button:nth-child(3){background:#ffe4df;box-shadow:0 3px #debcb1}.pairs14 .go14{background:#1b7058;color:white;font-size:1rem;box-shadow:0 3px #105343}.pairs14 .oops14{opacity:.55}.match14 small{color:#85501f;font-weight:800}.win14{background:#eff9e9}.extra14{justify-content:center;gap:22px;font-size:.9rem;color:#755136}\n.letters14{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;margin:14px 0 22px}.letters14.ja14{grid-template-columns:repeat(5,minmax(0,1fr))}.letters14 button{border-radius:12px;font-size:1.05rem;min-width:0}.groups14{flex-wrap:wrap}.groups14 button{font-size:.85rem;min-height:37px;padding:5px 10px}.class14 .ph14{position:absolute;inset:18% 17% 20%;color:#fff2bc;font-size:15cqw;display:flex;flex-direction:column;gap:0}.ph14 small{color:#fffef1;font-size:6cqw}\n@media(max-width:850px){main.session:has(.class14){max-width:590px}.body14{grid-template-columns:1fr;gap:13px}.side14{padding:0;gap:12px}.note14,.match14{padding:10px 13px}.rail14 button{min-height:41px}.word14{margin-bottom:4px}.say14{font-size:1.24rem}.tray14{margin-top:9px}.class14 .top14{margin-bottom:8px}}\n@media(max-width:520px){.slate14{aspect-ratio:1.28;border-radius:16px}.slate14 .traceWrap{height:73%;top:13%}.slate14 .coach14{width:20%}.slate14 .counter14{font-size:.66rem;right:10.8%}.slate14 .listen14{left:10.5%;width:10.5%}.modes14 button{padding:0 12px}.class14 .all14{font-size:.85rem}.tray14 .color14{width:37px}.line14 .strokeBtns{gap:4px}.line14 .strokeBtns button.soft{min-width:32px;min-height:34px}.class14 .strokeBtns button:first-child{padding:4px 9px}.hints14{column-gap:11px}.hints14 .reader summary{font-size:.8rem}.class14 h1{font-size:1.17rem}.top14 button{font-size:.86rem}.pairs14 button{min-height:44px}.rail14{margin-top:7px}.letters14{gap:5px}.letters14 button{min-height:41px}.letters14.ja14 button{font-size:.92rem}}\n@media(max-width:355px){.tray14 .color14{width:31px}.modes14 button{padding:0 8px}.all14{padding:0 8px}.hints14 .reader summary{font-size:.73rem}.hints14{gap:5px}.letters14{grid-template-columns:repeat(5,minmax(0,1fr))}}\n.class14 .phWord14{font-size:1rem;overflow-wrap:anywhere;min-width:0}.class14 .rail14 button{min-width:0}.class14 .ph14 strong{line-height:1.2}</style>");
 boot8();render();setInterval(tick,500)
 
 })();
