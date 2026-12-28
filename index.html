@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>몽글톡 · 영어와 일본어 회화</title>
-<meta name="theme-color" content="#f5f8fd">
+<meta name="theme-color" content="#f5f8f5">
 <link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+PHBhdGggZmlsbD0iIzMxNmRmZiIgZD0iTTEzIDQ5Qy01IDQ0IDAgMjAgMTQgMjAgMjEtMiA1MSA0IDUyIDIyIDcwIDI2IDY0IDUzIDQ4IDUzSDI5TDE1IDYxeiIvPjxnIGZpbGw9IiNmZmYiPjxlbGxpcHNlIGN4PSIyMyIgY3k9IjMxIiByeD0iMy4xIiByeT0iNC4yIi8+PGVsbGlwc2UgY3g9IjQyIiBjeT0iMzEiIHJ4PSIzLjEiIHJ5PSI0LjIiLz48cGF0aCBkPSJNMjcgMzdRMzIgNDUgMzggMzciIHN0cm9rZT0iI2ZmZiIgZmlsbD0ibm9uZSIgc3Ryb2tlLXdpZHRoPSIzLjUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjwvZz48L3N2Zz4NCg==">
 
 <style>*{box-sizing:border-box}
@@ -28,7 +28,23 @@ dialog{border:0;padding:0;border-radius:26px;width:min(430px,94vw);max-height:90
 @media(max-width:376px){.gbody{gap:4px}.goal{padding-inline:12px}.week span{width:17px;height:17px}.week{gap:3px}.ring{width:45px}.gbody small{font-size:.75rem}.copy .primary{font-size:.83rem;gap:3px;padding:9px}.tag{font-size:.75rem}.top,main{width:calc(100% - 24px)}.heroart{right:-5%}.hero{min-height:204px}.brand{font-size:1.21rem;gap:4px}.brand img{width:30px}.tools .icon{width:34px}.tiletext{padding:10px 8px}.tiletext strong{font-size:.86rem}}
 @media(max-width:340px){.goal{grid-template-columns:1fr}.week span{width:25px;height:25px}.gbody{gap:16px}.heroart{bottom:10%}.copy{padding-left:4%}.copy h2{font-size:1.21rem}.tag{padding:4px 7px}.brand img{width:26px}}
 
-.shortcuts,.zgrid,.scenes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.shortcuts{margin:0 0 18px}.shortcuts button{background:#e2f5ed;color:#136951;border-radius:18px;padding:14px;gap:14px;justify-content:flex-start;text-align:left;font-size:1.06rem}.shortcuts button:last-child{background:#eee9ff;color:#6542bb}.shortcuts b,.shortcuts svg{font-size:1.45rem;min-width:34px}.shortcuts small{font-size:.83rem;color:inherit;font-weight:500}.zgrid button{padding:14px;text-align:left;justify-content:space-between;border-radius:14px}.zgrid small{margin-top:5px}.zcard{text-align:center}.zcard h1{font-size:2.15rem;margin-top:12px}.zcard h2{margin-top:20px}.zcard .row{justify-content:center}.scenes{grid-template-columns:repeat(3,1fr);gap:6px}.scenes button{font-size:.9rem;border:1px solid var(--line);border-radius:12px}.scenes .selected{background:#eaf1ff;color:var(--blue);border-color:var(--blue)}.thread{max-height:43dvh;overflow:auto;padding-right:4px;overscroll-behavior:contain}.thread .bubble{margin:0 12px 12px 0;font-size:1.03rem}.thread .myreply{background:#3266df;color:white;max-width:86%}.thread summary{color:var(--blue);font-size:.9rem;cursor:pointer;margin-top:8px}.thread details{font-size:.97rem}#chatAudio{width:22px;height:22px;accent-color:var(--blue)}#voiceList,#custom{display:block;width:100%;min-width:0;padding:11px;border-radius:12px;font:inherit;border:1px solid var(--line);background:white;color:inherit}#picks{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}#picks button{padding:6px 10px;min-height:36px;font-size:.9rem;max-width:100%}@media(max-width:550px){.shortcuts{gap:8px;margin-bottom:13px}.shortcuts button{gap:5px;font-size:.95rem;padding:11px 8px}.shortcuts small{font-size:.75rem}.shortcuts b,.shortcuts svg{font-size:1.1rem;min-width:20px}.scenes button{font-size:.84rem}.zgrid{gap:8px}.zgrid button{padding:12px}}.correction{margin:-5px 0 18px auto;background:#eefaf5;padding:9px 14px 12px;width:94%;border-radius:14px;border-left:3px solid #50b997;color:#1b5b4c}.correction b{font-size:.84rem}.correction p{font-size:.89rem;margin:6px 0 0;color:#346958}.correction .sound{height:32px;min-height:32px;min-width:32px;background:white;color:#21735a}.thread{margin-bottom:13px;max-height:46dvh}.thread:has(+.stopCall){max-height:57dvh}.stopCall{color:#ae2c39;background:#ffe4e6;border-radius:15px;padding:12px}.callInfo,#listening{margin:13px 0 8px;font-size:.85rem;text-align:center}#listening{color:var(--blue);font-weight:750}#streamText{margin-bottom:8px;font-size:1rem}.thread .myreply{margin-bottom:12px}.stage:has(.thread) .topmeta{margin:6px 0 10px}.stage:has(.thread) .compose{margin-top:6px;padding:5px 10px}.stage:has(.thread) textarea{padding:3px}.stage:has(.thread) .micro{width:44px;height:44px}.editMsg{min-height:25px;color:white;border-bottom:1px solid #ffffff88;margin-left:12px;font-size:.8rem}#editInput,#nickname{width:100%;background:white;border:1px solid var(--line);padding:11px 13px;font-size:1rem;border-radius:12px;margin-top:7px}.nickname{display:block;margin:18px 0 0;font-weight:700;font-size:.92rem}.dlstate{background:#edf6ff;border-radius:12px;padding:12px;margin:6px 0 12px;color:#185396;font-weight:700;font-size:.9rem;overflow-wrap:anywhere}.dlstate progress{width:100%;display:block;margin-top:10px;accent-color:var(--blue)}.dlstate.failed{background:#fff1d8;color:#89380c}.transStatus{margin:8px 0 0;display:block;font-size:.84rem}.transStatus a{margin-left:10px}.bubble p[lang=ko]{white-space:pre-line;color:#4b627c}#reading{width:100%;border:1px solid var(--line);border-radius:12px;padding:11px 13px;font-size:1rem;margin-top:7px}</style>
+.shortcuts,.zgrid,.scenes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.shortcuts{margin:0 0 18px}.shortcuts button{background:#e2f5ed;color:#136951;border-radius:18px;padding:14px;gap:14px;justify-content:flex-start;text-align:left;font-size:1.06rem}.shortcuts button:last-child{background:#eee9ff;color:#6542bb}.shortcuts b,.shortcuts svg{font-size:1.45rem;min-width:34px}.shortcuts small{font-size:.83rem;color:inherit;font-weight:500}.zgrid button{padding:14px;text-align:left;justify-content:space-between;border-radius:14px}.zgrid small{margin-top:5px}.zcard{text-align:center}.zcard h1{font-size:2.15rem;margin-top:12px}.zcard h2{margin-top:20px}.zcard .row{justify-content:center}.scenes{grid-template-columns:repeat(3,1fr);gap:6px}.scenes button{font-size:.9rem;border:1px solid var(--line);border-radius:12px}.scenes .selected{background:#eaf1ff;color:var(--blue);border-color:var(--blue)}.thread{max-height:43dvh;overflow:auto;padding-right:4px;overscroll-behavior:contain}.thread .bubble{margin:0 12px 12px 0;font-size:1.03rem}.thread .myreply{background:#3266df;color:white;max-width:86%}.thread summary{color:var(--blue);font-size:.9rem;cursor:pointer;margin-top:8px}.thread details{font-size:.97rem}#chatAudio{width:22px;height:22px;accent-color:var(--blue)}#voiceList,#custom{display:block;width:100%;min-width:0;padding:11px;border-radius:12px;font:inherit;border:1px solid var(--line);background:white;color:inherit}#picks{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}#picks button{padding:6px 10px;min-height:36px;font-size:.9rem;max-width:100%}@media(max-width:550px){.shortcuts{gap:8px;margin-bottom:13px}.shortcuts button{gap:5px;font-size:.95rem;padding:11px 8px}.shortcuts small{font-size:.75rem}.shortcuts b,.shortcuts svg{font-size:1.1rem;min-width:20px}.scenes button{font-size:.84rem}.zgrid{gap:8px}.zgrid button{padding:12px}}.correction{margin:-5px 0 18px auto;background:#eefaf5;padding:9px 14px 12px;width:94%;border-radius:14px;border-left:3px solid #50b997;color:#1b5b4c}.correction b{font-size:.84rem}.correction p{font-size:.89rem;margin:6px 0 0;color:#346958}.correction .sound{height:32px;min-height:32px;min-width:32px;background:white;color:#21735a}.thread{margin-bottom:13px;max-height:46dvh}.thread:has(+.stopCall){max-height:57dvh}.stopCall{color:#ae2c39;background:#ffe4e6;border-radius:15px;padding:12px}.callInfo,#listening{margin:13px 0 8px;font-size:.85rem;text-align:center}#listening{color:var(--blue);font-weight:750}#streamText{margin-bottom:8px;font-size:1rem}.thread .myreply{margin-bottom:12px}.stage:has(.thread) .topmeta{margin:6px 0 10px}.stage:has(.thread) .compose{margin-top:6px;padding:5px 10px}.stage:has(.thread) textarea{padding:3px}.stage:has(.thread) .micro{width:44px;height:44px}.editMsg{min-height:25px;color:white;border-bottom:1px solid #ffffff88;margin-left:12px;font-size:.8rem}#editInput,#nickname{width:100%;background:white;border:1px solid var(--line);padding:11px 13px;font-size:1rem;border-radius:12px;margin-top:7px}.nickname{display:block;margin:18px 0 0;font-weight:700;font-size:.92rem}.dlstate{background:#edf6ff;border-radius:12px;padding:12px;margin:6px 0 12px;color:#185396;font-weight:700;font-size:.9rem;overflow-wrap:anywhere}.dlstate progress{width:100%;display:block;margin-top:10px;accent-color:var(--blue)}.dlstate.failed{background:#fff1d8;color:#89380c}.transStatus{margin:8px 0 0;display:block;font-size:.84rem}.transStatus a{margin-left:10px}.bubble p[lang=ko]{white-space:pre-line;color:#4b627c}#reading{width:100%;border:1px solid var(--line);border-radius:12px;padding:11px 13px;font-size:1rem;margin-top:7px}:root{--ink:#193c39;--blue:#127e69;--muted:#607975;--bg:#f5f8f5;--line:#e0eae5;--pad:22px;--shade:0 4px 16px #17372d05;--side:210px;--air:22px}
+body{letter-spacing:-.025em}body button{font-weight:750}button:focus-visible,input:focus-visible,textarea:focus-visible{outline-color:#4ab698}
+h1{font-size:1.83rem}h2{font-size:1.25rem}.hd{margin-bottom:16px}.panel,dialog,.bubble,.myreply,.question,.feedback,.tile{box-shadow:var(--shade);border-radius:22px}.panel,.bubble,.question,.tile{border:1px solid var(--line)}.primary,.myreply,.progress span,.week span.done,.micro,.choice button.selected,.scenes button.selected{background:#138570;color:white;box-shadow:none}.primary{border-radius:15px;min-height:49px;border:0}.soft,.sub,.sound,.clock,.lang,.zgrid button,.shortcuts button,.shortcuts button:last-child{color:#116e5f;background:#e5f4ee;border:0;box-shadow:none}.streak{background:#fff0dd;color:#9b541d}.link,.brand{color:#117661}.tools .icon{color:#365e57}.tools{gap:9px}.who,.lang{border-radius:15px;padding:0 13px;font-size:.93rem}.who{background:#fff;border:1px solid var(--line)}.headNew{background:transparent;border:0}.headNew .top,main{width:min(1120px,92%);margin:auto}.headNew .top{height:82px;justify-content:flex-end}.headNew .brand,.mobgear{display:none}.headNew nav{position:fixed;top:0;left:0;height:100dvh;width:var(--side);padding:26px 17px;display:flex;flex-direction:column;align-items:stretch;gap:7px;background:#fff;z-index:9;border-right:1px solid var(--line)}
+.headNew nav button{min-height:52px;height:auto;padding:0 17px;gap:14px;justify-content:flex-start;border-radius:16px;font-size:1rem}.headNew nav button.active{background:#ddf4e9;color:#087560}.headNew nav button.active:after{display:none}.headNew nav .railBrand{color:#0d7864;font-weight:950;font-size:1.6rem;gap:6px;margin-bottom:28px;padding-left:11px;letter-spacing:-.065em}.railEnd{margin-top:auto;border-top:1px solid var(--line);padding-top:15px}.railEnd button{width:100%}.headNew,.headNew+main{margin-left:var(--side);width:auto}.headNew+main{padding:0 max(4%,calc((100% - var(--side) - 1120px)/2)) 64px}
+.dashboard{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(270px,1fr);gap:var(--air)}.dashboard>*{min-width:0}
+.sky{background:linear-gradient(125deg,#d9f5ed 5%,#beecdf 60%,#abe6dd);position:relative;overflow:hidden;border-radius:27px;isolation:isolate;display:flex;align-items:center;min-height:278px}.sky:before{content:'';position:absolute;inset:72% 0 0;background:#add779;clip-path:ellipse(69% 100% at 77% 100%);z-index:-2}.meadow{position:absolute;width:66%;bottom:-1px;right:-2%;z-index:-1;max-height:110%;height:auto;mask-image:linear-gradient(90deg,transparent,#000 15%)}.skyText{padding:29px 0 29px 6%;width:54%}.skyText h2{font-size:clamp(1.8rem,2.6vw,2.65rem);line-height:1.23;margin:17px 0 25px;letter-spacing:-.065em;color:#133f39;max-width:94%}.forest{background:#105c51;color:white;border-radius:16px;min-height:50px;padding:0 20px;box-shadow:0 4px 0 #083e35;font-size:1rem}.eyebrow{font-size:.82rem;font-weight:800;display:inline-block;background:#ffffffbd;color:#20675a;border-radius:40px;padding:6px 12px}.pace{padding:18px 24px;display:flex;flex-direction:column;justify-content:space-between}.timebox{display:flex;align-items:center;gap:18px;margin:13px 0 22px}.timebox b{font-size:1.52rem}.timebox b small{display:inline;font-size:.98rem}.meter{width:83px;aspect-ratio:1;display:grid;place-items:center;position:relative;border-radius:100%;background:conic-gradient(#19997e var(--done),#e2f1eb 0);isolation:isolate;font-size:1.15rem;font-weight:900}.meter:after{content:'';position:absolute;inset:9px;border-radius:100%;background:white;z-index:-1}.pace .week{margin:0}.week .now,.week .now span{color:#0b816a}.week .now span{border-color:#138570}.week .now b{background:#138570}.launchpad{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,1fr);gap:15px}.quick,.stepRow{text-align:left;justify-content:flex-start;gap:14px;min-width:0}.quick{padding:20px;background:white;border:1px solid var(--line);border-radius:20px;box-shadow:var(--shade)}.quick b,.stepRow b,.stepRow strong{font-size:1.05rem}.quick small,.stepRow small{margin-top:4px;font-size:.85rem}.spot,.stepNo{display:inline-grid;flex:none;place-items:center;border-radius:16px;width:48px;height:48px;font-weight:900;font-size:1.3rem}.tone0{color:#117d65;background:#d5f5e7}.tone1{color:#7251af;background:#eee7fe}.tone2{color:#ae5b20;background:#ffedd2}.stepNo{font-size:1.03rem}.maplist,.sceneBox{padding:0 21px}.stepRow{display:flex;width:100%;min-height:87px}.stepRow+.stepRow{border-top:1px solid var(--line)}.stepRow>svg,.quick>svg{margin-left:auto;color:#7c948d}.miniPic{width:58px;flex:none;border-radius:13px;background:#edf5f2;overflow:hidden}.miniPic svg{width:100%}.mapblock,.asideblock{margin-top:5px}.dashboard .hd{margin-bottom:12px;min-height:42px}
+.pack,.phrase,.tracing,.quest,.zoo{padding:var(--pad);margin:14px 0}.pack em{margin-right:8px}.pack small{font-size:.85rem}.agegrid,.tiergrid,.glyphs,.animals{display:grid;gap:10px;grid-template-columns:repeat(2,1fr);margin:14px 0 22px}.agegrid button,.tiergrid button,.glyphs button,.pieces button,.pair button,.tierBtn{border-radius:15px;border:1px solid var(--line);background:white;padding:12px;flex-direction:column;gap:3px}.agegrid button{min-height:90px}.agegrid small{font-size:.82rem}.tiergrid{grid-template-columns:repeat(6,1fr)}.tierBtn{width:100%;flex-direction:row;justify-content:space-between;margin-top:8px}.tierBtn small{max-width:66%}.glyphs{grid-template-columns:repeat(5,1fr)}.glyphs button,.pair button{min-width:0}.glyphs button{position:relative;font-size:1.55rem;aspect-ratio:1;padding:0}.glyphs sup{position:absolute;font-size:.7rem;top:2px;right:5px}.pair{display:flex;gap:10px;margin:14px 0}.pair button{flex:1;padding:12px 5px;min-height:52px;background:#f6f9f8}.chips,.pieces{display:flex;flex-wrap:wrap;gap:9px;margin:20px 0}.chips button{padding:9px 17px;min-height:40px}.pieces button{min-width:40px;padding:8px 12px}.selectedWords{background:#e3f4ec;min-height:84px;padding:12px;border-radius:18px;align-items:center}.phrase h2{font-size:1.65rem;margin:20px auto;letter-spacing:-.02em}.phrase,.quest{text-align:center}.phrase p{font-size:1.15rem}.tracing canvas{display:block;width:min(240px,100%);aspect-ratio:1;margin:auto;border-radius:20px;touch-action:none;background:linear-gradient(90deg,transparent 49.7%,#dfebe6 50%,transparent 50.3%),linear-gradient(transparent 49.7%,#dfebe6 50%,transparent 50.3%),#f7faf8}.tracing+.line,.tracing .line{margin-top:10px}.tracing~.pair button,.quest .pair button{font-size:1.65rem}.animals{grid-template-columns:repeat(4,minmax(0,1fr));text-align:center}.animals svg{width:100%;max-width:74px}.animals .locked svg{filter:grayscale(1);opacity:.4}.quest>svg{width:140px}.quest .stars{margin:10px 0 20px;color:#eea21d}.zoo{margin-top:0}.zoo p{text-align:center}.levelbar{display:grid;grid-template-columns:55px 1fr 55px;align-items:center;gap:14px;margin:14px 0}.levelbar .progress{margin:0}.master.master,.answers button.master{background:#daf6e5;color:#096650;border-color:#55b995}.mist.mist,.answers button.mist{background:#ffede8;color:#a74530;border-color:#ed987d}
+body .answers button{min-height:55px}.panel.space{padding:20px}.session{padding-top:24px}.stage .thread{scrollbar-width:thin}.chatVoice{border-radius:20px}.bubble strong{letter-spacing:-.015em}.tools button,.line button{flex-shrink:0}.stage button{overflow-wrap:anywhere}.stage .line button{flex-shrink:1}.panel input{min-width:0}.headNew .lang{margin:0}
+@media(min-width:1280px){:root{--side:232px;--air:26px}.sky{min-height:305px}.headNew .top{height:92px}.headNew+main{padding-top:2px}.quick{padding:24px}.stepRow{min-height:96px}.pace{padding:24px 28px}}
+@media(min-width:700px) and (max-width:1099px),(min-width:700px) and (pointer:coarse) and (max-width:1400px){
+:root{--side:82px;--air:16px}.headNew nav{padding:18px 6px;gap:12px;bottom:auto;right:auto}.headNew nav button,.headNew nav .railBrand{justify-content:center;min-height:65px;gap:4px;padding:4px 0;flex-direction:column;font-size:.75rem;width:100%;flex:none}.headNew nav .railBrand{margin-bottom:12px}.railBrand span{display:none}.headNew+main{max-width:none;padding:0 2.7% 40px}.headNew .top{height:72px;max-width:none;width:94%}.dashboard{grid-template-columns:minmax(0,1.42fr) minmax(220px,1fr)}.sky{min-height:226px}.skyText{width:62%}.skyText h2{font-size:1.65rem}.meadow{right:-9%;width:75%}.quick{padding:14px;gap:10px}.pace{padding:14px}.timebox{gap:10px}.timebox b{font-size:1.24rem}.meter{width:63px}.week span{width:21px;height:21px}.launchpad{gap:10px}.quick small{font-size:.75rem}.sceneBox,.maplist{padding:0 12px}.stepRow{gap:8px}.stepRow b,.stepRow strong{font-size:.95rem}.stepRow{min-height:81px}.miniPic{width:42px}.session{max-width:670px}.sky .forest{min-height:44px;padding:0 13px}.skyText{padding-block:20px}.tools .mobgear{display:none}}
+@media(min-width:700px) and (max-width:840px){.launchpad .spot{width:36px;height:40px}.skyText h2{font-size:1.46rem}.skyText{width:64%}.skyText .eyebrow{font-size:.72rem}.sky .forest{font-size:.86rem}.headNew+main{width:auto}.tiergrid{gap:5px}.tiergrid button{padding:8px 4px}.timebox .meter{width:55px;font-size:.95rem}.meter:after{inset:6px}.timebox b small{font-size:.8rem}}
+@media(max-width:699px){
+:root{--side:0px;--air:15px;--pad:17px}.headNew .brand,.mobgear{display:inline-flex}.headNew .top{width:calc(100% - 32px);height:69px;justify-content:space-between}.headNew .brand{font-size:1.3rem;gap:3px}.brand svg{width:31px}.headNew .tools{gap:3px}.tools .icon{width:33px}.who,.headNew .lang{padding:0 8px;gap:4px;min-height:36px;font-size:.83rem}.headNew .lang .flag{width:18px}.headNew nav{flex-direction:row;top:auto;bottom:0;right:0;border-radius:21px 21px 0 0;height:auto;width:100%;padding:7px 8px calc(7px + env(safe-area-inset-bottom));gap:4px;box-shadow:0 -5px 24px #163d3010}.headNew nav button{justify-content:center;flex:1;min-height:55px;font-size:.76rem;padding:3px 0;gap:4px;flex-direction:column}.headNew nav .railBrand,.railEnd{display:none}.headNew+main{padding:14px 16px calc(100px + env(safe-area-inset-bottom));width:100%;max-width:none}.hd{margin-bottom:13px}h1{font-size:1.48rem}h2{font-size:1.15rem}.dashboard{grid-template-columns:1fr}.sky{min-height:214px;border-radius:23px}.meadow{width:72%;right:-7%;max-width:348px}.skyText{padding:22px 0 23px 5%;width:58%}.skyText h2{font-size:clamp(1.45rem,6.6vw,1.88rem);margin:14px 0 21px}.eyebrow{font-size:.72rem;padding:5px 8px}.forest{min-height:43px;font-size:.9rem;padding:0 13px;gap:4px;border-radius:14px}.pace{padding:13px 16px;display:grid;grid-template-columns:1fr 1.15fr;gap:2px 7px;align-items:center}.pace .line{grid-column:1/3}.pace .line h2{font-size:1rem}.pace .line button{min-height:29px;height:29px}.pace .week span{width:17px;height:17px}.timebox{gap:9px;margin:5px 0}.timebox b{font-size:1.1rem}.timebox b small{font-size:.77rem}.timebox small{font-size:.7rem}.meter{width:48px;font-size:.78rem}.meter:after{inset:6px}.launchpad{gap:8px}.launchpad .quick{flex-direction:column;text-align:center;gap:8px;padding:13px 2px;border-radius:18px}.launchpad .quick small{font-size:.69rem;margin-top:2px}.launchpad .quick b{font-size:.9rem}.spot{width:42px;height:42px;border-radius:14px}.stepRow{min-height:77px}.stepRow b,.stepRow strong{font-size:.96rem}.maplist,.sceneBox{padding:0 16px}.mapblock,.asideblock{margin:0}.dashboard .hd{margin-bottom:6px}.tiergrid{grid-template-columns:repeat(3,1fr)}.chips{gap:6px}.chips button{padding:6px 10px;font-size:.83rem}.session{padding-top:16px}.agegrid button{padding:8px}.pair{gap:6px}.phrase h2{font-size:1.4rem}.tracing canvas{width:190px}.pack .line{gap:8px}.pack h2{font-size:1rem}.pack .line small{flex-shrink:0}.pair button{font-size:.9rem}.stage .topmeta{margin-bottom:10px}}
+@media(max-width:370px){.tools .lang svg,.who svg,.tools .lang .flag{display:none}.headNew .top{width:93%}.headNew+main{padding-inline:12px}.pace{padding:11px}.timebox{gap:5px}.meter{width:40px}.timebox small{font-size:.65rem}.pace .week{gap:1px}.pace .week span{width:15px;height:15px}.launchpad .quick small{font-size:.625rem}.meadow{right:-10%}.skyText{width:63%}.headNew .brand{font-size:1.16rem}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+</style>
 </head>
 <body>
 <div id="app"></div>
@@ -216,7 +232,7 @@ function streak(){let i=S.log[day()]?.ms>=1000?0:1,k=0;while(S.log[day(-i)]?.ms>
 function left(){return Math.max(0,S.goal*60000-log().ms)}
 const duration=ms=>pad(Math.floor(ms/60000))+':'+pad(Math.floor(ms/1000)%60)
 const due=(all=false)=>Object.keys(course().deck).filter(id=>all||course().deck[id].due<=day()).sort((a,b)=>course().deck[a].due.localeCompare(course().deck[b].due))
-const navitems=[['home','홈'],['talk','회화 연습'],['book','복습 노트'],['chart','학습 기록']]
+const navitems=[['home','홈'],['road','학습 코스'],['talk','회화'],['book','복습'],['chart','기록']]
 function renderHeader(){
  return `<header><div class="top"><button class="brand" data-a="home"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+PHBhdGggZmlsbD0iIzMxNmRmZiIgZD0iTTEzIDQ5Qy01IDQ0IDAgMjAgMTQgMjAgMjEtMiA1MSA0IDUyIDIyIDcwIDI2IDY0IDUzIDQ4IDUzSDI5TDE1IDYxeiIvPjxnIGZpbGw9IiNmZmYiPjxlbGxpcHNlIGN4PSIyMyIgY3k9IjMxIiByeD0iMy4xIiByeT0iNC4yIi8+PGVsbGlwc2UgY3g9IjQyIiBjeT0iMzEiIHJ4PSIzLjEiIHJ5PSI0LjIiLz48cGF0aCBkPSJNMjcgMzdRMzIgNDUgMzggMzciIHN0cm9rZT0iI2ZmZiIgZmlsbD0ibm9uZSIgc3Ryb2tlLXdpZHRoPSIzLjUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjwvZz48L3N2Zz4NCg==" alt="">몽글톡</button><nav>${navitems.map(([p,n])=>btn(icon(p,22)+n,p,page===p?'active':'')).join('')}</nav><div class="tools">${btn(flag(S.lang)+language()+icon('down',16),'language','lang')}${btn(icon('bell',23),'alarm','icon '+(S.alarm?'on':''),'학습 알림')}${btn(icon('gear',23),'settings','icon','설정')}</div></div></header>`
 }
@@ -266,7 +282,7 @@ function choice(options,value,act){return '<div class="choice">'+options.map(([v
 function settings(init=true){
  let c=course()
  if(init)draft={goal:S.goal,level:c.manual?c.level:'auto',speed:S.speed,say:S.say}
- openSheet(`<h2>학습 설정</h2><h3>하루 목표</h3>${choice([10,15,20].map(n=>[n,n+'분']),draft.goal,'setgoal')}<small>영어와 일본어를 합친 하루 학습 시간이에요.</small><h3>${language()} 난이도</h3>${c.level===null?'<p>레벨 테스트 후 자동으로 설정돼요.</p>':choice([['auto','자동'],...levels.map((n,i)=>[i,n])],draft.level,'setlevel')+'<small>자동 모드에서는 대화 결과에 따라 단계가 바뀌어요.</small>'}${btn(c.level===null?'레벨 테스트 시작':'레벨 테스트 다시 보기','retest','link space')}<h3>목소리 속도</h3>${choice([[0.72,'느리게'],[0.9,'보통'],[1.1,'빠르게']],draft.speed,'setspeed')}<label class="line"><b>상대방 대사 자동 재생</b><input type="checkbox" id="say" ${draft.say?'checked':''}></label><p>${btn(icon('bell')+'학습 알림 설정','alarm','link')}</p><small>기록은 이 브라우저에 저장돼요. 마이크 사용 시 브라우저의 음성 인식 서비스로 음성이 전송될 수 있어요.</small>${btn('저장','primarySave','primary wide space')}`)
+ openSheet(`<h2>학습 설정</h2><div class="line space">${btn(ages[S.age]+" · 연령 변경","ages","soft")}${btn("코스 단계 선택","levelSheet","link")}</div><h3>하루 목표</h3>${choice([10,15,20].map(n=>[n,n+'분']),draft.goal,'setgoal')}<small>영어와 일본어를 합친 하루 학습 시간이에요.</small><h3>${language()} 4턴 회화 난이도</h3>${c.level===null?'<p>레벨 테스트 후 자동으로 설정돼요.</p>':choice([['auto','자동'],...levels.map((n,i)=>[i,n])],draft.level,'setlevel')+'<small>자동 모드에서는 대화 결과에 따라 단계가 바뀌어요.</small>'}${btn(c.level===null?'레벨 테스트 시작':'레벨 테스트 다시 보기','retest','link space')}<h3>목소리 속도</h3>${choice([[0.72,'느리게'],[0.9,'보통'],[1.1,'빠르게']],draft.speed,'setspeed')}<label class="line"><b>상대방 대사 자동 재생</b><input type="checkbox" id="say" ${draft.say?'checked':''}></label><p>${btn(icon('bell')+'학습 알림 설정','alarm','link')}</p><small>기록은 이 브라우저에 저장돼요. 마이크 사용 시 브라우저의 음성 인식 서비스로 음성이 전송될 수 있어요.</small>${btn('저장','primarySave','primary wide space')}`)
 }
 function alarm(){
  openSheet(`<h2>학습 알림</h2><h3>매일 학습할 시간</h3><input type="time" id="time" value="${S.time}"><label class="line"><b>화면을 열어 둔 동안 알림</b><input type="checkbox" id="alarm" ${S.alarm?'checked':''}></label>${btn('설정 저장','saveAlarm','primary wide')}<h3>앱이 닫혀 있어도 받으려면</h3><p>아래에서 반복 일정을 한 번 추가하세요. 휴대폰 캘린더의 알림을 켜고 시작 시간 알림을 확인해 주세요.</p>${btn(icon('cal')+'Google 캘린더에 추가','google','soft wide')}${btn('다른 캘린더용 일정 받기 (.ics)','ics','soft wide space')}<small>시간을 바꾸거나 알림을 끄려면 이미 추가한 일정도 캘린더에서 직접 수정해 주세요.</small>`)
@@ -660,7 +676,7 @@ function mainVoice(v,rate,done,deviceOnly=false){
  a.onerror=e=>{if(!['interrupted','canceled'].includes(e.error))toast('기기의 '+language()+' 음성 설정을 확인해 주세요.')}
  a.onend=()=>done?.(true);let fail=a.onerror;a.onerror=e=>{fail(e);done?.(false)};try{engine.speak(a)}catch{done?.(false)}
 }
-function keepText(v){if(page==='learn')course().round.draft=v;if(page==='zero')zDraft=v;if(page==='chat')chatDraft=v}
+function keepText(v){if(page==='practice')run.typed=v;if(page==='learn')course().round.draft=v;if(page==='zero')zDraft=v;if(page==='chat')chatDraft=v}
 function listen(){
  if(useWhisper())return recordSpeech(false)
  if(mic){mic.stop();return}
@@ -731,7 +747,7 @@ async function cloudSend(){
  try{
  const res=await fetch(cloudURL,{method:'POST',redirect:'error',credentials:'omit',referrerPolicy:'no-referrer',signal:req.signal,
  headers:{'Content-Type':'application/json',Authorization:'Bearer '+cloudKey},
- body:JSON.stringify({lang:S.lang,name:friend.name||preferred||'',theme:sceneName(theme),persona:voiceNames[S.voice],level:['Pre-A1 absolute beginner','A1','A2'][course().level]||'Pre-A1 absolute beginner',history:historyChat.slice(-14).map(m=>({me:!!m.me,text:m.text.slice(0,400)}))})})
+ body:JSON.stringify({lang:S.lang,name:friend.name||preferred||'',theme:sceneName(theme)+' / '+ages[S.age]+(S.age<2?' · child friendly; no personal questions':''),persona:voiceNames[S.voice],level:['Pre-A1','A1 starter','A1','A2','B1','B2'][track().lv]||['Pre-A1 absolute beginner','A1','A2'][course().level]||'Pre-A1 absolute beginner',history:historyChat.slice(-14).map(m=>({me:!!m.me,text:m.text.slice(0,400)}))})})
  if(cloudReq!==req)return
  if(!res.ok){
  if(res.status===401){cloudKey='';reason='비밀키를 확인하고 다시 입력해 주세요.'}
@@ -1161,10 +1177,307 @@ function runAI(){
  aiWorker.postMessage('load');aiTimer=setTimeout(aiFail,420000)
  }catch{aiFail()}
 }
-const views={abc,zero,chat,lobby,home:main,talk,book,chart,test,learn,result,summary}
+const sourceRows="놀이터 인사|안녕!~Hi!~やあ！|같이 놀자.~Let's play.~遊ぼう。|또 봐!~See you!~またね！\n간식 고르기|배고파요.~I'm hungry.~おなかすいた。|사과 주세요.~An apple, please.~りんごをください。|더 주세요.~More, please.~もっとください。\n장난감 찾기|내 곰 인형 어디 있어요?~Where's my teddy bear?~くまのぬいぐるみはどこ？|침대 밑에 있어요.~It's under the bed.~ベッドの下にあるよ。|찾았다!~I found it!~見つけた！\n친구와 나누기|내가 먼저 해도 돼?~Can I go first?~先にやってもいい？|이번엔 네 차례야.~It's your turn now.~今度は君の番だよ。|같이 만들자.~Let's build it together.~一緒に作ろう。\n비 오는 날|비가 와서 못 나가요.~We can't go out because it's raining.~雨だから外に行けないよ。|집에서 그림 그릴까?~Shall we draw at home?~おうちで絵を描こうか。|비가 그치면 나가자.~Let's go out when it stops.~雨がやんだら出かけよう。\n상상 이야기|내가 새라면 날아갈 텐데.~If I were a bird, I'd fly away.~鳥だったら飛んでいくのに。|구름이 솜사탕 같아.~The clouds look like cotton candy.~雲がわたあめみたい。|달까지 경주하자!~Let's race to the moon!~月まで競争しよう！\n새 친구 만나기|안녕!~Hello!~こんにちは！|나는 모야.~I'm Mo.~モーだよ。|만나서 반가워.~Nice to meet you.~よろしくね。\n필통 속 물건|이건 내 연필이야.~This is my pencil.~これは私の鉛筆だよ。|지우개 있어?~Do you have an eraser?~消しゴムある？|고마워!~Thank you!~ありがとう！\n학교 급식|오늘 점심은 뭐야?~What's for lunch today?~今日の給食は何？|나는 카레가 좋아.~I like curry.~カレーが好き。|조금 더 먹어도 돼요?~Can I have some more?~おかわりしてもいいですか。\n방과 후 약속|학교 끝나고 한가해?~Are you free after school?~放課後は暇？|공원에서 만나자.~Let's meet at the park.~公園で会おう。|다섯 시까지 돌아와야 해.~I have to be back by five.~五時までに帰らなきゃ。\n과학 실험|먼저 물을 부어 봐.~Pour in the water first.~まず水を入れてみて。|색깔이 바뀐 것 같아.~I think the color changed.~色が変わったみたい。|왜 그런지 궁금해.~I wonder why that happened.~どうしてそうなったのかな。\n우리 반 회의|내 생각엔 차례로 하는 게 공평해.~I think taking turns is fair.~交代でやるのが公平だと思う。|모두 참여할 수 있다면 좋겠어.~I wish everyone could join in.~みんなが参加できたらいいな。|투표로 정하면 어때?~Why don't we take a vote?~投票で決めたらどうかな。\n교실에서 인사|좋은 아침!~Good morning!~おはよう！|여기 앉아도 돼?~Can I sit here?~ここに座っていい？|물론이지.~Sure!~もちろん！\n내 취미 소개|나는 음악을 좋아해.~I like music.~音楽が好き。|밴드에서 기타를 쳐.~I play guitar in a band.~バンドでギターを弾いてる。|너는 어때?~How about you?~君は？\n동아리 가입|사진 동아리에 들고 싶어요.~I'd like to join the photography club.~写真部に入りたいです。|언제 모이나요?~When do you meet?~いつ集まりますか。|카메라가 필요한가요?~Do I need a camera?~カメラは必要ですか。\n시험 준비|수학 시험이 걱정돼.~I'm worried about the math test.~数学のテストが心配だ。|같이 복습할래?~Want to review together?~一緒に復習しない？|나는 이 부분이 아직 어려워.~I still find this part hard.~ここがまだ難しいんだ。\n친구와 오해 풀기|네 말을 잘못 이해했어.~I misunderstood what you said.~言ってくれたことを誤解してた。|기분 상하게 할 생각은 없었어.~I didn't mean to upset you.~傷つけるつもりはなかった。|다시 이야기할 수 있을까?~Could we talk it over again?~もう一度話し合えるかな。\n스마트폰 토론|휴대폰은 유용하지만 집중을 방해해.~Phones are useful, but they distract us.~スマホは便利だけど集中の妨げになる。|전면 금지에는 동의하지 않아.~I disagree with a complete ban.~全面禁止には賛成できない。|쉬는 시간에만 허용하면 어떨까?~What if we allowed them only during breaks?~休み時間だけ許可したらどうかな。\n수업 첫날|실례합니다.~Excuse me.~すみません。|여기가 맞나요?~Is this the right room?~この教室で合っていますか。|감사합니다.~Thank you.~ありがとうございます。\n시간표 확인|다음 수업은 뭐야?~What's our next class?~次の授業は何？|영어 수업이야.~It's English.~英語だよ。|두 시에 시작해.~It starts at two.~二時に始まるよ。\n축제 준비|포스터를 만들어야 해.~We need to make a poster.~ポスターを作らなきゃ。|내가 그림을 그릴게.~I'll draw the pictures.~絵は私が描くよ。|금요일까지 끝내자.~Let's finish by Friday.~金曜日までに終わらせよう。\n진로 상담|저는 디자인에 관심이 있어요.~I'm interested in design.~デザインに興味があります。|어떤 과목을 들어야 할까요?~Which subjects should I take?~どの科目を取ればいいですか。|조언해 주셔서 감사합니다.~Thank you for your advice.~アドバイスありがとうございます。\n발표 질의응답|질문을 다시 말씀해 주시겠어요?~Could you repeat the question?~もう一度質問をお願いできますか。|예를 하나 들어 보겠습니다.~Let me give you an example.~一つ例を挙げます。|이게 저희의 주요 발견입니다.~This is our main finding.~これが主な発見です。\n환경 정책 토론|취지에는 동의하지만 비용이 걱정돼요.~I support the idea, but I'm concerned about the cost.~趣旨には賛成ですが費用が心配です。|장기적인 효과도 고려해야 해요.~We should consider the long-term impact too.~長期的な効果も考えるべきです。|먼저 소규모로 시험해 보는 건 어떨까요?~Could we run a small pilot first?~まず小規模で試してはどうでしょうか。\n캠퍼스 길 찾기|저기요.~Excuse me.~すみません。|도서관이 어디예요?~Where's the library?~図書館はどこですか。|저쪽이요.~Over there.~あちらです。\n강의실에서|이 자리 비었나요?~Is this seat free?~この席は空いていますか。|처음 듣는 수업이에요.~It's my first class here.~ここでの授業は初めてです。|같이 앉을까요?~Shall we sit together?~一緒に座りませんか。\n수강 신청|이 강의를 듣고 싶어요.~I'd like to take this course.~この授業を履修したいです。|정원이 다 찼나요?~Is the class full?~もう定員に達しましたか。|대기 명단에 올려 주시겠어요?~Could you put me on the waiting list?~キャンセル待ちにしていただけますか。\n팀 과제 조율|일을 나눠서 하자.~Let's split up the work.~作業を分担しよう。|내가 자료 조사를 맡을게.~I'll handle the research.~調査は私が担当するよ。|내일까지 초안을 공유해 줄래?~Could you share a draft by tomorrow?~明日までに下書きを共有してくれる？\n교환학생 면접|다른 관점을 접하고 싶어요.~I want to explore different perspectives.~異なる視点に触れたいです。|낯선 환경에 적응하는 법을 배웠어요.~I learned to adapt to unfamiliar settings.~慣れない環境に適応することを学びました。|배운 것을 지역 사회에 적용할 계획이에요.~I plan to apply what I learn in my community.~学んだことを地域で生かすつもりです。\n연구 결과 해석|표본이 작아 결론을 내리기 어려워요.~The sample is too small to draw conclusions.~標本が小さく結論を出すのは難しいです。|상관관계가 인과관계를 뜻하지는 않아요.~Correlation does not imply causation.~相関関係が因果関係を示すとは限りません。|후속 연구로 가설을 검증할 수 있어요.~A follow-up study could test the hypothesis.~追跡調査で仮説を検証できます。\n아침 인사|좋은 아침이에요.~Good morning!~おはようございます。|잘 지내요?~How are you?~お元気ですか。|네, 잘 지내요.~I'm good, thanks.~はい、元気です。\n커피 한 잔|커피 한 잔 주세요.~A coffee, please.~コーヒーを一杯ください。|아이스로 주세요.~Iced, please.~アイスでお願いします。|가져갈게요.~To go, please.~持ち帰りでお願いします。\n약속 잡기|토요일에 시간 있어요?~Are you free on Saturday?~土曜日は空いていますか。|점심 같이 먹을까요?~Shall we have lunch together?~一緒にお昼を食べませんか。|역 앞에서 만나요.~Let's meet in front of the station.~駅の前で会いましょう。\n여행 중 길 찾기|호텔까지 어떻게 가나요?~How do I get to the hotel?~ホテルへはどう行けばいいですか。|걸어서 갈 수 있나요?~Can I walk there?~歩いて行けますか。|어디서 내려야 하나요?~Where should I get off?~どこで降りればいいですか。\n납기 변경 협의|납품이 이틀 늦어질 것 같습니다.~Delivery will likely be delayed by two days.~納品が二日ほど遅れそうです。|일부 수량을 먼저 보내 주실 수 있나요?~Could you ship part of the order first?~一部を先に出荷していただけますか。|수정한 일정을 오늘 공유하겠습니다.~I'll share the revised schedule today.~本日中に変更後の日程を共有します。\n조건 협상|가격을 유지한다면 물량을 늘릴 수 있습니다.~We could increase the volume if the price stays the same.~価格を据え置いていただければ数量を増やせます。|품질을 희생하면서 비용을 줄일 수는 없어요.~We can't cut costs at the expense of quality.~品質を犠牲にしてまでコストは削減できません。|양쪽 모두에게 유리한 조건을 찾아봅시다.~Let's find terms that work for both sides.~双方にとって有利な条件を探しましょう。\n기분 말하기|기뻐요.~I'm happy.~うれしいです。|조금 피곤해요.~I'm a little tired.~少し疲れました。|괜찮아요.~I'm okay.~大丈夫です。\n색깔 찾기|빨간색이에요.~It's red.~赤です。|파란색이 좋아요.~I like blue.~青が好きです。|이거 주세요.~This one, please.~これをください。\n숫자와 물건|몇 개예요?~How many are there?~いくつありますか。|세 개 있어요.~There are three.~三つあります。|하나만 주세요.~Just one, please.~一つだけください。\n도움 요청하기|도와줄 수 있어요?~Can you help me?~手伝ってくれますか。|이해가 안 돼요.~I don't understand.~わかりません。|다시 보여 주세요.~Please show me again.~もう一度見せてください。\n날씨와 옷차림|오늘 날씨 어때요?~What's the weather like today?~今日の天気はどうですか。|바람이 많이 불어요.~It's very windy.~風が強いです。|재킷을 가져갈게요.~I'll bring a jacket.~上着を持っていきます。\n좋아하는 음식|어떤 음식을 좋아해요?~What food do you like?~どんな食べ物が好きですか。|저는 국수를 좋아해요.~I like noodles.~麺類が好きです。|매운 건 잘 못 먹어요.~I can't really eat spicy food.~辛い物は苦手です。\n잃어버린 가방|가방을 잃어버렸어요.~I lost my bag.~かばんをなくしました。|작은 초록색 가방이에요.~It's a small green bag.~小さな緑色のかばんです。|마지막으로 버스에서 봤어요.~I last saw it on the bus.~最後に見たのはバスの中です。\n지난 주말 이야기|지난 주말에 뭐 했어요?~What did you do last weekend?~先週末は何をしましたか。|가족과 함께 자전거를 탔어요.~I went cycling with my family.~家族とサイクリングに行きました。|생각보다 재미있었어요.~It was more fun than I expected.~思ったより楽しかったです。\n부드럽게 거절하기|초대해 줘서 정말 고마워요.~Thanks so much for inviting me.~誘ってくれて本当にありがとう。|가고 싶지만 이미 약속이 있어요.~I'd love to, but I already have plans.~行きたいけど、もう予定があるんです。|다음으로 미뤄도 될까요?~Could we take a rain check?~また今度でもいいですか。\n계획이 바뀌었을 때|기차가 취소됐대요.~Apparently the train was canceled.~電車が運休になったそうです。|버스를 타는 편이 낫겠어요.~We'd better take the bus.~バスで行ったほうがよさそうです。|늦을 경우에 대비해 연락할게요.~I'll call in case we're late.~遅れるかもしれないので連絡しておきます。\n의견 조율하기|무슨 말인지 이해하지만 다른 생각도 있어요.~I see your point, but I have another idea.~おっしゃることはわかりますが別の案があります。|장단점을 따져 보죠.~Let's weigh the pros and cons.~長所と短所を比べましょう。|우선순위를 정하면 합의하기 쉬울 거예요.~Setting priorities should help us agree.~優先順位を決めれば合意しやすくなるでしょう。\n다른 가능성 짚기|다른 설명도 가능하지 않을까요?~Could there be another explanation?~別の説明も考えられませんか。|결과를 단정하기에는 아직 일러요.~It's too early to be certain of the outcome.~結果を断定するにはまだ早いです。|상황이 달랐다면 선택도 달라졌을 거예요.~Had things been different, I would have chosen differently.~状況が違っていたら別の選択をしていたでしょう。"
+
+const ages=['유아','초등','중등','고등','대학생','일반'],tiers=['왕초보','입문','기초','초급','중급','심화'],modes=['뜻 찾기','문장 조립','말하기']
+const aims=['짧은 인사와 한마디','기본 문장으로 요청하기','질문하고 답하기','경험과 계획 전하기','이유를 설명하고 조율하기','의견과 가정을 정교하게 표현하기']
+const ageHint=['보호자와 함께 소리와 그림으로','학교와 친구 이야기','취미와 또래 관계','진로와 발표 연습','캠퍼스와 면접 준비','일상과 업무 회화']
+const syllabus=sourceRows.split('\n').map((r,i)=>{let [name,...rows]=r.split('|');return {i,name,lv:i<36?i%6:Math.floor((i-36)/2),rows:rows.map(x=>x.split('~'))}})
+S.age??=5
+S.tracks??={}
+let deckFilter=0,filterLv=-1,sceneFilter=0,run=null,quiz=null
+function track(){return S.tracks[S.lang+S.age]??={lv:null,done:{},cards:{},glyph:{},resume:null}}
+function group(l){return [S.age*6+l,36+l*2,37+l*2]}
+function recommended(){
+ let t=track(),lv=t.lv??0
+ for(let l=lv;l<6;l++)for(let i of group(l))for(let m=0;m<3;m++)if(!t.done[i+'-'+m])return [i,m]
+ return [group(lv)[0],2]
+}
+const expr=(id)=>syllabus[Math.floor(id/3)].rows[id%3],lineOf=id=>expr(id)[jp()?2:1],totalDone=()=>Object.keys(track().done).length
+function listCards(f=0){let t=track();return Object.keys(t.cards).filter(id=>{let c=t.cards[id];return [c.due<=day(),c.miss>0&&c.rank<3,c.star,true][f]}).sort((a,b)=>t.cards[a].due.localeCompare(t.cards[b].due)).map(Number)}
+function cardFor(id){return track().cards[id]??={rank:0,due:day(),miss:0,star:false}}
+function grade(id,ok){
+ let c=cardFor(id)
+ if(!ok){c.rank=0;c.miss++;c.due=day();return}
+ if(c.due<=day()&&(c.last!==day()||c.rank===0)){c.rank=Math.min(5,c.rank+1);c.due=day([0,1,3,7,14,30][c.rank]);c.last=day()}
+}
+function bar(title,back='home'){return `<div class="line hd">${btn(icon('close'),back,'icon','닫기')}<b>${title}</b>${btn(icon('pause',14,true)+'<span id="clock">'+duration(left())+'</span>','pause','soft clock')}</div>`}
+function ageSheet(){openSheet('<h2>누가 공부하나요?</h2><p>연령에 맞춰 주제와 학습 방식을 바꿔요. 새 과정의 진도와 복습은 연령과 언어별로 보관해요.</p><div class="agegrid">'+ages.map((x,i)=>btn('<b>'+x+'</b><small>'+ageHint[i]+'</small>','age:'+i,i===S.age?'master':'')).join('')+'</div><p>오늘의 시간과 기존 회화 연습 기록은 함께 사용해요. 어린이는 보호자와 함께 이용해 주세요.</p>')}
+function levelSheet(){openSheet('<h2>단계 선택</h2><p>원하는 단계로 이동해도 이전 기록은 유지돼요.</p>'+tiers.map((n,i)=>btn('<b>'+(i+1)+' · '+n+'</b><small>'+aims[i]+'</small>','manualLv:'+i,'tierBtn '+(track().lv===i?'master':'' ) )).join('')+btn('12문항 수준 진단','diagnose','primary wide space'))}
+function stageList(){
+ let t=track(),lv=filterLv<0?(t.lv??0):filterLv
+ return `<div class="line hd"><h1>단계별 학습</h1>${btn(ages[S.age]+icon('down',15),'ages','soft')}</div>
+ <div class="line">${btn('글자 놀이터','glyphs','soft')}${btn('수준 진단','diagnose','link')}</div>
+ <div class="tiergrid">${tiers.map((n,i)=>btn(`<small>Lv.${i+1}</small>${n}`,'showLv:'+i,lv===i?'master':'')).join('')}</div>
+ <div class="line"><h2>${tiers[lv]} · ${group(lv).reduce((n,i)=>n+completed(i),0)} / 9</h2>${btn(t.lv===lv?'현재 단계':'이 단계로 설정','manualLv:'+lv,'link')}</div><p>${aims[lv]}</p>`+
+ group(lv).map((i,j)=>`<section class="panel pack"><div class="line"><h2><em>0${j+1}</em> ${syllabus[i].name}</h2><small>${completed(i)} / 3</small></div><p>${syllabus[i].rows.map(x=>x[0]).join(' · ')}</p><div class="pair">${modes.map((m,k)=>btn((t.done[i+'-'+k]?'✓ ':'')+m,'unitGo:'+i+'-'+k,t.done[i+'-'+k]?'master':'')).join('')}</div></section>`).join('')+
+ (S.lang==='en'?btn('왕초보 영어 · 24개 기초 표현','abc','soft wide space'):'')+btn('상황별 회화 더 보기','talk','link wide space')
+}
+function completed(i){return modes.filter((_,m)=>track().done[i+'-'+m]).length}
+function diagStart(){quiz={i:0,hits:[],qs:tiers.flatMap((_,l)=>group(l).slice(0,2).map((id,j)=>{let answer=id*3+(j?2:1);return {answer,opts:shuffle([0,1,2].map(k=>id*3+k))}}))};go('placement')}
+function placement(){
+ let q=quiz.qs[quiz.i]
+ if(!q)return `<div class="stage">${bar('진단 결과')}<section class="panel empty"><small>${ages[S.age]} · ${language()} 이해도</small><h1>${tiers[track().lv]}부터 시작해요</h1><p>12문항 중 ${quiz.hits.filter(Boolean).length}개 정답</p>${tiers.map((x,i)=>`<div class="line"><b>${x}</b><p>${quiz.hits.slice(i*2,i*2+2).filter(Boolean).length} / 2</p></div>`).join('')}<p>두 문제를 모두 맞히지 못한 첫 단계부터 추천해요. 말하기 실력은 별도로 연습해요.</p>${btn('추천 과정 보기','road','primary wide')}${btn('직접 단계 선택','levelSheet','link wide')}</section></div>`
+ return `<div class="stage">${bar('수준 진단')}<div class="progress"><span style="width:${quiz.i/12*100}%"></span></div><p>${quiz.i+1} / 12 · 알맞은 뜻을 골라요</p><div class="panel phrase"><h2>${esc(lineOf(q.answer))}</h2>${btn(icon('sound')+' 듣기','listenId:'+q.answer,'soft')}</div><div class="answers">${q.opts.map(id=>btn(expr(id)[0],'diagPick:'+id)).join('')}</div>${btn('잘 모르겠어요','diagPick:-1','link wide')}</div>`
+}
+function splitPhrase(id){
+ let s=lineOf(id)
+ if(jp()){let a=typeof Intl.Segmenter==='function'?[...new Intl.Segmenter('ja',{granularity:'word'}).segment(s)].map(x=>x.segment):[...s];return a.flatMap(x=>x.length>5?[...x]:[x])}
+ return s.includes(' ')?s.split(' '):[...s]
+}
+function launch(i,m,ids=null,idx=0,errors=[]){
+ let queue=ids||[3*i,3*i+1,3*i+2]
+ run={i,m,queue,idx,errors,review:!!ids};newStep()
+}
+function newStep(){
+ let r=run,id=r.queue[r.idx],t=track()
+ if(!r.review&&t.lv===null)t.lv=syllabus[r.i].lv
+ if(!r.review)t.resume={i:r.i,m:r.m,idx:r.idx,errors:r.errors}
+ let parts=splitPhrase(id),opts=shuffle([0,1,2].map(j=>Math.floor(id/3)*3+j))
+ if(S.age===0)opts=shuffle([id,opts.find(n=>n!==id)])
+ let pool=shuffle(parts.map((_,i)=>i));if(pool.every((k,i)=>k===i))pool.push(pool.shift())
+ Object.assign(r,{id,opts,parts,pool,picked:[],fb:null,shown:false,typed:''})
+ go('practice');if(S.say||S.age===0||r.m===0&&r.review&&window.speechSynthesis)speak(lineOf(id),S.age===0?.72:S.speed)
+}
+function practice(){
+ let r=run,{id,m,fb,parts,picked}=r,word=lineOf(id),row=expr(id),label=syllabus[Math.floor(id/3)].name
+ let show=m===0&&(!r.review||!window.speechSynthesis)||r.shown||fb
+ let html=`<div class="stage">${bar(r.review?'맞춤 복습':modes[m],r.review?'book':'road')}<div class="progress"><span style="width:${100*(r.idx+Number(!!fb))/r.queue.length}%"></span></div><div class="line topmeta"><small>${label}</small><small>${r.idx+1} / ${r.queue.length}</small></div><section class="panel phrase"><div class="line">${btn(icon('sound',18)+' 듣기','listenId:'+id,'soft')}${btn('천천히','slowId:'+id,'link')}${btn(icon('save',20,!!track().cards[id]?.star),'starId:'+id,'icon','즐겨찾기')}</div><h2>${m===0?show?esc(word):'소리를 듣고 뜻을 골라요':row[0]}</h2>${m!==0&&show?'<p>'+esc(word)+'</p>':''}</section>`
+ if(fb){
+ html+=`<div class="feedback ${fb.ok?'good':''}"><b>${fb.ok?'잘했어요!':fb.skip?'복습에 담았어요':'다시 연습해 봐요'}</b>${fb.sent?'<p>내 답 · '+esc(fb.sent)+'</p>':''}<p>${esc(word)}<br>${row[0]}</p>${btn('내 발음 녹음하고 비교하기','voiceCompare','link')}</div>${btn(r.idx+1===r.queue.length?'결과 보기':'다음 표현','stepNext','primary wide space')}`
+ }else{
+ if(m===0)html+=`<div class="answers">${r.opts.map(k=>btn(expr(k)[0],'meaning:'+k)).join('')}</div>`
+ if(m===1)html+=`<p>순서대로 눌러 문장을 만들어요.</p><div class="pieces selectedWords">${picked.map((k,j)=>btn(esc(parts[k]),'unpick:'+j,'soft')).join('')||'<small>여기에 문장이 완성돼요</small>'}</div><div class="pieces">${r.pool.filter(k=>!picked.includes(k)).map(k=>btn(esc(parts[k]),'piece:'+k)).join('')}</div>${btn('확인','buildCheck','primary wide')}`
+ if(m===2)html+='<p>예문을 듣고 따라 말하거나 직접 입력해요.</p>'+editor(r.typed)+btn('예문과 비교','sayCheck','primary wide space')
+ html+='<div class="line space">'+btn('예문 보기','reveal','link')+btn('어려워요','notYet','link')+'</div>'
+ if(m===2&&r.shown)html+=btn('소리 내어 연습했어요 · 복습에 담기','notYet','soft wide')
+ }
+ return html+'</div>'
+}
+function scored(ok,sent='',skip=false){
+ let r=run;if(r.fb)return
+ stopAudio();r.fb={ok,sent,skip};log()[S.lang]++
+ if(r.review)log().reviews++
+ if(!ok||r.shown){if(!r.errors.includes(r.id))r.errors.push(r.id);grade(r.id,false)}
+ else if(r.review||r.m===2)grade(r.id,true)
+ render()
+}
+function stepNext(){
+ let r=run,t=track();if(!r.fb)return
+ if(++r.idx<r.queue.length)return newStep()
+ if(!r.review){t.resume=null;if(!r.errors.length){t.done[r.i+'-'+r.m]=true;let l=syllabus[r.i].lv;if(group(l).every(i=>completed(i)===3)&&l===t.lv)t.lv=Math.min(5,l+1)}}
+ log().rounds++;go('finishPath')
+}
+function finishPath(){
+ let r=run
+ return `<div class="stage">${bar('학습 결과')}<section class="panel empty">${badge('check',1)}<h1>${r.errors.length?'한 번 더 연습해요':'모두 해냈어요!'}</h1><p>힌트 없이 맞힌 표현 ${r.queue.length-r.errors.length} / ${r.queue.length}개</p>${r.errors.map(id=>`<div class="line"><p>${expr(id)[0]}</p>${btn(icon('sound'),'listenId:'+id,'sound','듣기')}</div>`).join('')}${r.errors.length?btn('다시 도전','redoStep','primary wide'):btn(r.review?'복습 노트 보기':totalDone()===54?'학습 기록 보기':'다음 연습',r.review?'book':totalDone()===54?'chart':'nextPath','primary wide')}${btn('단계별 학습','road','link wide')}</section></div>`
+}
+
+const lettersEN='apple 사과|ball 공|cat 고양이|dog 강아지|egg 달걀|fish 물고기|goat 염소|hat 모자|ink 잉크|jam 잼|kite 연|lion 사자|moon 달|nose 코|orange 오렌지|pig 돼지|queen 여왕|rabbit 토끼|sun 해|tree 나무|umbrella 우산|van 승합차|water 물|box 상자|yellow 노란색|zebra 얼룩말'.split('|')
+const hira='あいうえおかきくけこさしすせそたちつてとなにぬねのはひふへほまみむめもやゆよらりるれろわをん'
+const kanaWords='あめ 사탕|いぬ 개|うみ 바다|え 그림|おにぎり 주먹밥|かさ 우산|き 나무|くつ 신발|けむり 연기|こえ 목소리|さかな 물고기|しお 소금|すいか 수박|せみ 매미|そら 하늘|たこ 문어|ちず 지도|つき 달|て 손|とり 새|なつ 여름|にじ 무지개|ぬの 천|ねこ 고양이|のり 김|はな 꽃|ひ 불|ふね 배|へや 방|ほし 별|まど 창문|みず 물|むし 벌레|め 눈|もも 복숭아|やま 산|ゆき 눈송이|よる 밤|らいおん 사자|りんご 사과|るす 부재|れもん 레몬|ろうそく 촛불|わに 악어|ほんをよむ 책을_읽다|ほん 책'.split('|')
+const romaji='a i u e o ka ki ku ke ko sa shi su se so ta chi tsu te to na ni nu ne no ha hi fu he ho ma mi mu me mo ya yu yo ra ri ru re ro wa wo n'.split(' ')
+const kat=s=>[...s].map(c=>String.fromCodePoint(c.codePointAt(0)+96)).join('')
+let glyphPage=0,gi=0,gOptions=[],gGuess=-1,traceInk=false
+function chars(){return jp()?[...hira]:[...'ABCDEFGHIJKLMNOPQRSTUVWXYZ']}
+function gPair(i){let x=chars()[i],y=jp()?kat(x):x.toLowerCase();return glyphPage?[y,x]:[x,y]}
+function gName(){return (jp()?['히라가나','가타카나']:['대문자','소문자'])[glyphPage]}
+function glyphBook(){
+ let list=chars(),d=track().glyph
+ return '<div class="stage">'+bar('글자 놀이터')+'<div class="line hd"><h1>'+gName()+'</h1><b>'+list.filter((x,i)=>d[gPair(i)[0]]).length+' / '+list.length+'</b></div>'+choice((jp()?['히라가나','가타카나']:['대문자','소문자']).map((x,i)=>[i,x]),glyphPage,'gMode')+'<p>글자를 눌러 소리를 듣고 손가락으로 따라 써요.</p><div class="glyphs">'+list.map((x,i)=>btn(gPair(i)[0]+(d[gPair(i)[0]]?'<sup>✓</sup>':''),'glyph:'+i,d[gPair(i)[0]]?'master':'')).join('')+'</div>'+btn('이어서 연습하기','glyph:'+Math.max(0,list.findIndex((x,i)=>!d[gPair(i)[0]])),'primary wide space')+'</div>'
+}
+function gStart(i){
+ gi=i;gGuess=-1;traceInk=false
+ gOptions=shuffle([i,...shuffle(chars().map((_,k)=>k).filter(k=>k!==i)).slice(0,S.age===0?1:2)])
+ go('trace');speak(gSound(),.76)
+}
+function gSound(){return jp()?(gi===44?'お':hira[gi]):chars()[gi]}
+function gWord(){return (jp()?kanaWords:lettersEN)[gi].split(' ')}
+function trace(){
+ let [x,y]=gPair(gi),[word,meaning]=gWord(),label=jp()?romaji[gi]:'알파벳'
+ return '<div class="stage">'+bar(gName(),'glyphs')+'<div class="line hd"><b>'+ (gi+1)+' / '+chars().length+'</b>'+btn(icon('sound')+' 글자 듣기','gSay','soft')+'</div><div class="panel tracing"><canvas width="600" height="600" id="draw" aria-label="글자 따라 쓰기"></canvas><div class="line"><b>'+x+' · '+label+'</b>'+btn('다시 쓰기','gClear','link')+'</div><div class="line">'+btn(icon('sound')+' '+(jp()&&glyphPage?kat(word):word),'gWord','soft')+'<b>'+meaning.replaceAll('_',' ')+'</b></div></div><h3>같은 소리의 짝을 찾아요</h3><div class="pair">'+gOptions.map(k=>btn(gPair(k)[1],'gPick:'+k,k===gGuess?(gi===k?'master':'mist'):'')).join('')+'</div>'+(gGuess===gi?'<p>정답! '+x+'와 '+y+'는 한 쌍이에요.</p>'+btn(gi===chars().length-1?'글자 목록으로':'다음 글자',gi===chars().length-1?'glyphs':'glyph:'+(gi+1),'primary wide'):gGuess>=0?'<p>다시 들어 보고 골라 봐요.</p>':'')+'</div>'
+}
+function initTrace(){
+ let el=$('#draw');if(!el?.getContext)return
+ let ctx=el.getContext('2d'),drawing=false
+ function clear(){
+ ctx.clearRect(0,0,600,600);ctx.fillStyle='#d4e5df';ctx.textAlign='center';ctx.textBaseline='middle';ctx.font='bold 400px system-ui,sans-serif';let ch=gPair(gi)[0],m=ctx.measureText(ch)
+ ctx.fillText(ch,300,300+(m.actualBoundingBoxAscent-m.actualBoundingBoxDescent)/2)
+ ctx.lineCap='round';ctx.lineJoin='round';ctx.lineWidth=23;ctx.strokeStyle='#158575'
+ }
+ clear();el.resetInk=clear
+ function point(e){let r=el.getBoundingClientRect();return [(e.clientX-r.left)*600/r.width,(e.clientY-r.top)*600/r.height]}
+ el.onpointerdown=e=>{el.setPointerCapture(e.pointerId);drawing=true;ctx.beginPath();ctx.moveTo(...point(e))}
+ el.onpointermove=e=>{if(drawing){ctx.lineTo(...point(e));ctx.stroke()}}
+ el.onpointerup=el.onpointercancel=()=>{drawing=false}
+}
+
+paths.road='M5 5h10a4 4 0 0 1 0 8H9a3 3 0 0 0 0 6h9M6 5a2 2 0 1 1-4 0 2 2 0 1 1 4 0M18 21v-5l4 2-4 2'
+paths.star='M12 2l3 6 7 1-5 5 1 7-6-3-6 3 1-7-5-5 7-1z'
+paths.chev='m9 5 7 7-7 7'
+paths.grid='M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z'
+paths.headset='M3 16v-4a9 9 0 0 1 18 0v4M3 13h4v8H5a2 2 0 0 1-2-2zM21 13h-4v8h2a2 2 0 0 0 2-2z'
+const badge=(x,i)=>`<span class="spot tone${i}">${icon(x,24)}</span>`
+const logo=`<svg aria-hidden="true" viewBox="0 0 46 46" width="38"><path fill="#12826d" d="M8 36C-3 29 1 12 11 12 16-2 35 1 36 13 50 15 47 38 32 38H21L10 44Z"/><path fill="none" stroke="white" stroke-width="3.7" stroke-linecap="round" d="M15 22v3m8-7v11m8-8v5"/></svg>`
+function scenic(){return `<svg class="meadow" viewBox="0 0 430 310" aria-hidden="true">
+<circle cx="327" cy="75" r="43" fill="#ffd46f"/><path d="M302 92q3-17 24-15c7-36 58-38 67-4q25-5 33 19" fill="#fffcdf"/>
+<g fill="#fff" opacity=".87"><path d="M20 75q4-19 25-15c0-29 38-36 49-8q20-4 25 23Z"/><path d="M145 33q3-12 16-10 10-22 27 0 12-3 16 10Z"/></g>
+<path fill="#90cdb3" d="M0 253Q59 142 191 183T430 121V310H0Z"/><path fill="#70b69b" d="M70 310Q270 143 430 178V310Z"/>
+<path fill="#add779" d="M0 310V260Q93 202 230 237T430 210V310Z"/>
+<path fill="#589f68" d="M362 258q-23-84 4-77 12 2 11 49 19-74 43-57 17 15-29 69 36-31 46-15v49Z"/>
+<path fill="#87c66b" d="M0 302Q109 247 257 272T430 247V310H0Z"/>
+<ellipse cx="226" cy="283" rx="122" ry="13" fill="#478e62" opacity=".36"/>
+<g stroke="#263f46" stroke-width="3.7" stroke-linecap="round" stroke-linejoin="round">
+<path fill="#fff8ea" d="M164 135C86 35 152-9 195 103L224 100C215-18 303-10 262 115 359 178 275 235 275 235L287 274Q278 295 218 281 150 300 143 276L156 222Q81 191 164 135Z"/>
+<path fill="#ffbb9e" stroke="none" d="M159 109Q120 30 153 62Q171 81 175 111ZM235 95Q244 19 258 48Q264 63 248 98Z"/>
+<path fill="#fba745" d="M136 180C128 60 300 53 306 179L292 178C280 77 151 80 149 180Z"/>
+<path fill="#fffdf4" d="M132 171C132 82 291 76 300 160Q314 229 215 230 122 229 132 171Z"/>
+<path fill="#fc9145" d="M147 145Q116 137 115 177T149 207Q162 172 147 145ZM288 143Q325 130 324 174T290 205Q278 175 288 143Z"/>
+<path fill="none" stroke="#ffe290" stroke-width="6" d="M132 154Q121 178 133 196M306 153Q317 174 306 193"/>
+<g fill="#203d40" stroke="none"><ellipse cx="184" cy="169" rx="5" ry="8"/><ellipse cx="248" cy="169" rx="5" ry="8"/><ellipse cx="168" cy="186" rx="12" ry="6" fill="#ffb19a"/><ellipse cx="262" cy="186" rx="12" ry="6" fill="#ffb19a"/></g>
+<path fill="#fd8860" d="M203 180q11 4 24-1-2 18-13 16-9-1-11-15Z"/>
+<path fill="#fff9ed" d="M167 234Q105 244 132 278T188 258M261 239Q324 236 302 275T250 261"/>
+<path fill="#fff4ca" d="M147 221l3-16q35-1 66 17 27-19 65-18v18Z"/>
+<path fill="#328a78" d="M141 213l75 13 71-16-8 61-61 13-70-12Z"/>
+<path d="M216 227v54" fill="none"/><path stroke="none" fill="#ffda77" d="m248 230 4 9 10 1-7 7 2 10-9-5-9 5 2-10-7-7 10-1z"/>
+<ellipse fill="ivory" cx="148" cy="243" rx="15" ry="18"/><ellipse fill="ivory" cx="281" cy="241" rx="15" ry="18"/>
+</g>
+<g fill="#196e64"><path d="M65 157v-43l38-9v33c0 16-24 18-22 5q1-8 15-8v-17l-24 6v32q-1 15-21 10-7-10 14-13Z"/><path d="M355 144v-34q17 4 17 18l-10-6v24q-5 15-18 8-6-9 11-10Z"/></g>
+${[[55,282],[83,259],[359,279],[405,261],[20,304]].map(([x,y],i)=>`<g transform="translate(${x} ${y}) scale(${i%2?.64:1})"><path d="M0 0v34" stroke="#388252" stroke-width="4"/><path fill="${i%2?'#ffe163':'ivory'}" d="M0-7C8-24 18-6 8-2 25 1 14 18 4 8 6 26-13 19-8 6-25 10-19-9-8-5-15-19 1-22 0-7"/><circle r="5" fill="#fa973b"/></g>`).join('')}</svg>`}
+function headerNew(){
+ return `<header class="headNew"><div class="top">${btn(logo+'몽글톡','home','brand')}<nav>${btn(logo+'<span>몽글톡</span>','home','railBrand','몽글톡 홈')}${navitems.map(([p,n])=>btn(icon(p,22)+'<span>'+n+'</span>',p,page===p?'active':'',n)).join('')}<div class="railEnd">${btn(icon('gear')+'<span>학습 설정</span>','settings','','학습 설정')}</div></nav>
+ <div class="tools">${btn(ages[S.age]+icon('down',14),'ages','who')}${btn(flag(S.lang)+language()+icon('down',14),'language','lang')}${btn(icon('bell',21),'alarm','icon '+(S.alarm?'on':''),'학습 알림')}${btn(icon('gear',21),'settings','icon mobgear','설정')}</div></div></header>`
+}
+function dash(){
+ let t=track(),[i,m]=recommended(),r=t.resume,ready=t.lv!==null,n=listCards().length+due().length,child=S.age<2
+ let count=Object.keys(t.glyph).length,first=S.age===0&&!count,pc=Math.min(100,Math.round(log().ms/(S.goal*600))),l=syllabus[r?.i??i]
+ let title=first?(jp()?'あ부터 같이<br>읽어 볼까?':'A부터 같이<br>읽어 볼까?'):r?l.name:!ready?'나에게 맞는<br>시작점 찾기':totalDone()===54?'모든 단계를<br>완료했어요!':l.name
+ let action=first?'glyphs':r?'nextPath':!ready?'diagnose':totalDone()===54?'book':'nextPath'
+ return `<div class="line hd"><h1>오늘의 학습</h1>${btn(flame+streak()+'일 연속','chart','streak')}</div>
+ <div class="dashboard"><section class="sky">${scenic()}<div class="skyText"><span class="eyebrow">${first?'글자 놀이터':r||ready?'Lv.'+(l.lv+1)+' · '+tiers[l.lv]+' · '+modes[r?.m??m]:'레벨 테스트 · 12문항'}</span><h2>${title}</h2>${btn((first?'글자 만나기':r?'이어서 학습':!ready?'진단 시작하기':totalDone()===54?'복습하기':'학습 시작하기')+icon('chev',17),action,'forest')}</div></section>
+ <section class="panel pace"><div class="line"><h2>하루 목표</h2>${btn(icon('edit',17),'settings','icon','목표 변경')}</div><div class="timebox"><div class="meter" style="--done:${pc}%">${pc}%</div><div><b>${Math.floor(log().ms/60000)}분 <small>/ ${S.goal}분</small></b><small>${left()?duration(left())+' 남았어요':'오늘 목표 달성!'}</small></div></div>${week()}</section>
+ <div class="launchpad">${child?btn(badge('star',2)+'<b>친구 탐험대<small>별 '+(t.stars||0)+'개 모음</small></b>','safari','quick'):''}${btn(badge('mic',0)+'<b>프리토킹<small>AI와 자유 대화</small></b>','lobby','quick')}${btn('<span class="spot tone1">'+(jp()?'あ':'Aa')+'</span><b>글자 놀이터<small>'+count+' / '+chars().length*2+' 짝 찾기</small></b>','glyphs','quick')}${child?'':btn(badge('book',2)+'<b>맞춤 복습<small>오늘 '+n+'개</small></b>','book','quick')}</div>
+ <div class="mapblock"><div class="line hd"><h2>나의 학습 코스</h2>${btn('전체 보기'+icon('chev',15),'road','link')}</div>
+ <div class="panel maplist">${group(t.lv??0).map((k,j)=>btn(`<span class="stepNo tone${j}">${completed(k)===3?icon('check'):pad(j+1)}</span><span><strong>${syllabus[k].name}</strong><small>${completed(k)===3?'학습 완료':modes.find((_,m)=>!t.done[k+'-'+m])+'부터'} · ${completed(k)} / 3</small></span>${icon('chev',18)}`,'coursePick:'+k,'stepRow')).join('')}</div></div>
+ <div class="asideblock"><div class="line hd"><h2>${child?'우리 친구들':'상황별 회화'}</h2>${btn('더 보기'+icon('chev',15),child?'safari':'talk','link')}</div>${child?collection():`<div class="panel sceneBox">${[0,1,2].map((j)=>{let k=(course().next+j)%12;return btn('<span class="miniPic">'+pic(k%6)+'</span><b>'+topics[k]+'</b>'+icon('chev',18),'topic:'+k,'stepRow')}).join('')}</div>`}</div></div>`.replace('data-a=" ','data-a="')
+}
+const friendsList=['토끼','곰','고양이','강아지','판다','여우','코알라','호랑이']
+function pet(i){
+ let fur=['#fffaf1','#bd7946','#f3ad45','#f7d599','#fff','#f2884e','#a3bbc9','#ffbc4d'][i],ear=i===4?'#253745':i===3?'#874a36':fur
+ return `<svg width="68" viewBox="0 0 100 100" aria-hidden="true"><ellipse cx="50" cy="90" rx="32" ry="5" fill="#324c431c"/>${[1,-1].map(d=>`<g transform="translate(50 0) scale(${d} 1)"><g fill="${ear}" stroke="#553c36" stroke-width="2.6">${i===0?'<ellipse cx="16" cy="29" rx="10" ry="26"/><ellipse fill="#ffbaa7" stroke="none" cx="16" cy="27" rx="5" ry="17"/>':[2,5].includes(i)?'<path d="M7 34 35 10 38 52Z"/>':i===3?'<ellipse cx="35" cy="54" rx="13" ry="25"/>':`<circle cx="29" cy="37" r="${i===6?18:13}"/>`}</g></g>`).join('')}<rect x="12" y="28" width="76" height="62" rx="31" fill="${fur}" stroke="#553c36" stroke-width="2.6"/>
+ ${i===7||i===2?'<path d="M42 30l3 12 4-13 5 14 5-13" fill="#af5b29"/>':''}
+ ${[34,66].map(x=>`<circle cx="${x}" cy="56" r="${i===4?11:4}" fill="#293336"/><circle cx="${x-1}" cy="54" r="1.5" fill="white"/><ellipse cx="${x}" cy="69" rx="6" ry="3.5" fill="#fa9979"/>`).join('')}
+ <ellipse cx="50" cy="67" rx="12" ry="10" fill="#fff8df"/><ellipse cx="50" cy="62" rx="${i===6?6:4}" ry="${i===6?8:3}" fill="#443638"/><path d="M43 69q4 4 7 0 4 4 7 0" stroke="#443638" fill="none" stroke-width="2"/></svg>`
+}
+let safariRun
+function collection(){
+ let s=track().stars||0
+ return `<div class="panel zoo"><div class="animals">${friendsList.map((x,i)=>`<div class="${i*4>s?'locked':''}">${pet(i)}<small>${i*4>s?'★ '+i*4:x}</small></div>`).join('')}</div><p>${s>=28?'모든 친구를 만났어요!':'별 '+(4-s%4)+'개를 더 모으면 '+friendsList[Math.floor(s/4)+1]+' 등장!'}</p>${btn('탐험 시작','playGame','primary wide')}</div>`
+}
+function safari(){return `<div class="stage">${bar('친구 탐험대')}<h1>별 ${track().stars||0}개를 모았어요</h1><p>네 문제를 맞히면 새 친구가 찾아와요. 틀려도 별은 줄지 않아요.</p>${collection()}${btn('글자 소리 찾기','playLetters','soft wide space')}${btn('표현 탐험','playPhrases','soft wide space')}</div>`}
+function playGame(isLetter){
+ let t=track(),pool=isLetter?chars().map((_,i)=>i):group(t.lv??0).flatMap(i=>[3*i,3*i+1,3*i+2])
+ let missed=isLetter?t.letterMiss||[]:listCards(1).filter(id=>pool.includes(id))
+ let queue=[...new Set([...shuffle([...missed]),...shuffle([...pool])])].slice(0,4)
+ safariRun={isLetter,pool,queue,n:0};gameQuestion()
+}
+function gameQuestion(){
+ let g=safariRun,k=g.queue[0];g.k=k;g.pick=null
+ if(k!==undefined){
+ g.options=shuffle([k,...shuffle(g.pool.filter(x=>x!==k)).slice(0,S.age===0?1:2)])
+ g.line=g.isLetter?(jp()&&k===44?'お':chars()[k]):lineOf(k)
+ }
+ go('quest');if(k!==undefined&&window.speechSynthesis)speak(g.line,.78)
+}
+function quest(){
+ let g=safariRun,s=track().stars||0
+ return `<div class="stage">${bar('친구 탐험대','safari')}<section class="panel quest">${pet(Math.min(7,Math.floor(s/4)))}<div class="stars">${[0,1,2,3].map(i=>icon('star',33,i<g.n)).join('')}</div>${g.n===4?`<h1>별 네 개를 모았어요!</h1><p>${s<=28?friendsList[Math.floor(s/4)]+' 친구를 만났어요.':'오늘도 탐험 성공!'}</p>${btn('친구 보러 가기','safari','primary wide')}`:`<h2>${g.isLetter?'어떤 글자가 들렸을까?':esc(g.line)}</h2>${btn(icon('sound')+' 다시 듣기','questSay','soft space')}${g.isLetter?'<p>짝꿍 글자 · '+gPair(g.k)[1]+'</p>':''}<div class="${g.isLetter?'pair':'answers'}">${g.options.map(k=>btn(g.isLetter?gPair(k)[0]:expr(k)[0],'questPick:'+k,g.pick===null?'':k===g.k?'master':g.pick===k?'mist':'')).join('')}</div>${g.pick===null?'':`<p>${g.pick===g.k?'정답! 별 하나를 얻었어요.':'초록색이 정답이에요. 잠시 후 다시 만나요!'}</p>${btn('계속하기','questNext','primary wide')}`}`}</section></div>`
+}
+function questPick(k){
+ let g=safariRun,t=track()
+ if(g.pick!==null)return
+ g.pick=k;let correct=g.k===k;g.queue.shift()
+ if(correct){t.stars=(t.stars||0)+1;g.n++}else g.queue.push(g.k)
+ if(g.isLetter){
+ t.letterMiss=(t.letterMiss||[]).filter(i=>i!==g.k)
+ if(!correct)t.letterMiss.push(g.k)
+ }else if(!correct)grade(g.k,false)
+ if(g.n===4)gameQuestion();else render()
+}
+function sceneView(){
+ let lv=track().lv??0
+ return `<div class="line hd"><h1>회화 연습</h1>${btn(ages[S.age]+icon('down',15),'ages','soft')}</div>
+ ${btn(badge('mic',0)+'<b>AI 프리토킹<small>목소리와 상황 선택</small></b>'+icon('chev',18),'lobby','quick wide')}${course().round?btn('이전 4턴 회화 이어하기','resume','soft wide space'):''}
+ <div class="chips">${['맞춤','일상','여행','업무','전체'].map((x,i)=>btn(x,'sceneTab:'+i,sceneFilter===i?'primary':'soft')).join('')}</div>
+ ${sceneFilter===0?`<h2>${ages[S.age]} · ${tiers[lv]}</h2>${group(lv).map(i=>btn(badge('talk',i%3)+'<b>'+syllabus[i].name+'<small>핵심 표현 3개 · 말하기</small></b>'+icon('chev',16),'unitGo:'+i+'-2','quick wide space')).join('')}<p>${btn('단계 바꾸기','levelSheet','link')}</p>`:''}
+ <div class="line"><h2>상황별 4턴 대화</h2>${btn('난이도 설정','settings','link')}</div>
+ <div class="tiles all space">${[[0,5,6],[0,3,5,6,9,11],[1,4,7,10],[2,8],topics.map((_,i)=>i)][sceneFilter].map(tile).join('')}</div>`
+}
+function shelf(){
+ let ids=listCards(deckFilter)
+ return `<div class="line hd"><h1>맞춤 복습</h1>${btn(ages[S.age]+icon('down',15),'ages','soft')}</div><div class="chips">${['오늘','어려웠던 표현','즐겨찾기','전체'].map((n,i)=>btn(n+' '+listCards(i).length,'deckFilter:'+i,i===deckFilter?'primary':'soft')).join('')}</div><section class="panel pack"><h2>${ids.length?'복습할 표현 '+ids.length+'개':'여기에 표현을 모아 보세요'}</h2><p>단계 학습에서 틀린 표현과 힌트를 본 표현을 모아요. 기억할수록 복습 간격이 1일, 3일, 7일, 14일, 30일로 늘어나요.</p>${ids.length?'<div class="pair">'+['듣기','조립','말하기'].map((x,i)=>btn(x,'drill:'+i,'soft')).join('')+'</div><small class="space">한 번에 최대 8개를 연습해요.</small>':btn('단계별 학습으로','road','soft wide')}</section><div class="list">${ids.map(id=>`<section class="panel pack"><div class="line"><small>${syllabus[Math.floor(id/3)].name} · ${track().cards[id].due<=day()?'복습할 때':track().cards[id].due}</small>${btn(icon('save',19,!!track().cards[id].star),'starId:'+id,'icon','즐겨찾기')}</div><strong>${esc(lineOf(id))}</strong><p>${expr(id)[0]}</p>${btn(icon('sound',17)+' 듣기','listenId:'+id,'link')}</section>`).join('')}</div>${due(true).length?book().replace('복습 노트','4턴 회화 복습'):''}`
+}
+function overview(){
+ return `<section class="panel pack"><div class="line"><h2>${ages[S.age]} · ${language()} 과정</h2>${btn('단계 선택','levelSheet','link')}</div><p>완료한 연습 ${totalDone()} / 54 · 글자 짝 ${Object.keys(track().glyph).length} / ${chars().length*2}</p>${tiers.map((n,l)=>{let num=group(l).reduce((v,i)=>v+completed(i),0);return `<div class="levelbar"><b>${n}</b><div class="progress"><span style="width:${num/9*100}%"></span></div><small>${num} / 9</small></div>`}).join('')}</section>`+chart().replace(language()+' 수준','4턴 회화 난이도').replace('영어 발화','영어 연습').replace('일본어 발화','일본어 연습')
+}
+function academyAction(a,v){
+ let t=track(),k=+v
+ switch(a){
+ case 'ages':ageSheet();break
+ case 'age':S.age=k;filterLv=-1;deckFilter=sceneFilter=0;glyphPage=0;go('home');break
+ case 'levelSheet':levelSheet();break
+ case 'manualLv':t.lv=k;filterLv=k;t.resume=null;go('road');break
+ case 'showLv':filterLv=k;render();break
+ case 'diagnose':diagStart();break
+ case 'diagPick':{
+ let q=quiz.qs[quiz.i];if(!q)break;quiz.hits.push(q.answer===k);quiz.i++
+ if(quiz.i===12){let first=quiz.hits.indexOf(false);t.lv=first<0?5:Math.floor(first/2);filterLv=t.lv;t.resume=null;course().level=Math.floor(t.lv/2);course().manual=false}
+ stopAudio();render();window.scrollTo(0,0);break}
+ case 'coursePick':launch(k,Math.max(0,modes.findIndex((_,m)=>!t.done[k+'-'+m])));break
+ case 'unitGo':launch(...v.split('-').map(Number));break
+ case 'nextPath':if(t.resume){let r=t.resume;launch(r.i,r.m,null,r.idx,r.errors)}else launch(...recommended());break
+ case 'listenId':case 'slowId':speak(lineOf(k),a==='slowId'?.62:S.speed);break
+ case 'voiceCompare':compareText=lineOf(run.id);compareView();break
+ case 'meaning':scored(k===run.id,expr(k)[0]);break
+ case 'piece':if(!run.picked.includes(k))run.picked.push(k);render();break
+ case 'unpick':run.picked.splice(k,1);render();break
+ case 'buildCheck':{
+ if(!run.picked.length)return toast('낱말을 순서대로 눌러 주세요.')
+ let sent=run.picked.map(i=>run.parts[i]).join('')
+ scored(clean(sent).replaceAll(' ','')===clean(lineOf(run.id)).replaceAll(' ','')&&run.picked.length===run.parts.length,run.picked.map(i=>run.parts[i]).join(jp()||!lineOf(run.id).includes(' ')?'':' '));break}
+ case 'sayCheck':{
+ let s=$('#words').value.trim()
+ if(!s)return toast('말하거나 입력해 주세요.')
+ scored(norm(s)===norm(lineOf(run.id)),s);break}
+ case 'reveal':run.shown=true;render();speak(lineOf(run.id),.72);break
+ case 'notYet':scored(false,'',true);break
+ case 'starId':{let c=cardFor(k);c.star=!c.star;render();toast(c.star?'즐겨찾기에 담았어요.':'즐겨찾기에서 뺐어요.');break}
+ case 'stepNext':stepNext();break
+ case 'redoStep':launch(run.i,run.m,run.review?run.queue:null);break
+ case 'deckFilter':deckFilter=k;render();break
+ case 'drill':launch(0,k,listCards(deckFilter).slice(0,8));break
+ case 'sceneTab':sceneFilter=k;render();break
+ case 'glyphs':go('glyphs');break
+ case 'gMode':glyphPage=k;render();break
+ case 'glyph':gStart(k);break
+ case 'gClear':$('#draw').resetInk?.();break
+ case 'gSay':speak(gSound(),.68);break
+ case 'gWord':speak(gWord()[0],.72);break
+ case 'gPick':if(gGuess===gi)break;gGuess=k;if(k===gi)t.glyph[gPair(gi)[0]]=true;{let prev=$('#draw');render();if(prev&&$('#draw')?.getContext)$('#draw').getContext('2d').drawImage(prev,0,0)};speak(gSound(),.7);break
+ case 'safari':go('safari');break
+ case 'playGame':case 'playLetters':case 'playPhrases':playGame(a==='playGame'?S.age===0:a==='playLetters');break
+ case 'questSay':speak(safariRun.line,.68);break
+ case 'questPick':questPick(k);break
+ case 'questNext':gameQuestion();break
+ default:return false
+ }
+ return true
+}
+const views={abc,zero,chat,lobby,home:dash,road:stageList,talk:sceneView,book:shelf,chart:overview,test,learn,result,summary,glyphs:glyphBook,trace,safari,quest,practice,placement,finishPath}
 function render(){if(capture)stopCapture();if(mic)stopAudio();
  let tabs=navitems.some(([p])=>p===page)
- app.innerHTML=(tabs?renderHeader():'')+'<main class="'+(tabs?'':'session')+'">'+views[page]()+'</main>'
+ app.innerHTML=(tabs?headerNew():'')+'<main class="'+(tabs?'':'session')+'">'+views[page]()+'</main>'
+ if(page==='trace')initTrace()
  save()
 }
 function exit(){if(page==='chat')stopAI();if(page==='learn'&&$('#words'))course().round.draft=$('#words').value;go('home')}
@@ -1175,13 +1488,13 @@ function pause(end=false){if(page==='chat'){hang();drawChat()}
 }
 function tick(){
  let now=Date.now(),d=new Date()
- if(day()!==currentDay){currentDay=day();if(!['learn','test','zero','chat'].includes(page)&&!sheet.open)render();save()}
+ if(day()!==currentDay){currentDay=day();if(!['learn','test','zero','chat','practice','trace','quest','placement'].includes(page)&&!sheet.open)render();save()}
  if(S.alarm&&S.time===pad(d.getHours())+':'+pad(d.getMinutes())&&S.alertDay!==day()&&!document.hidden){
  S.alertDay=day();save()
- if(!sheet.open&&!['test','learn','zero','chat'].includes(page))openSheet('<h2>몽글톡 학습 시간이에요</h2><p>오늘의 '+S.goal+'분을 시작해 볼까요?</p>'+btn('학습 시작','daily','primary wide')+btn('나중에','dismiss','soft wide space'))
+ if(!sheet.open&&!['test','learn','zero','chat','practice','trace','quest','placement'].includes(page))openSheet('<h2>몽글톡 학습 시간이에요</h2><p>오늘의 '+S.goal+'분을 시작해 볼까요?</p>'+btn('학습 시작','daily','primary wide')+btn('나중에','dismiss','soft wide space'))
  else toast('몽글톡 학습 시간이에요!')
  }
- if(['test','learn','zero','chat'].includes(page)&&!document.hidden&&!sheet.open&&!paused&&!(page==='chat'&&busy)){
+ if(['test','learn','zero','chat','practice','trace','quest','placement'].includes(page)&&!document.hidden&&!sheet.open&&!paused&&!(page==='chat'&&busy)){
  let delta=now-last,prev=left()
  if(delta>=0&&delta<2500){
  log().ms+=delta;let clock=$('#clock');if(clock)clock.textContent=duration(left())
@@ -1201,6 +1514,7 @@ document.addEventListener('click',e=>{
  let [a,v]=b.dataset.a.split(':'),c=course(),r=c.round
  if(page==='chat'&&a!=='retryKO'&&a!=='hang'&&a!=='hands'&&a!=='basic'){
  if(calling||speaking){hang();if(!['lobby','exit'].includes(a))drawChat()}}
+ if(academyAction(a,v))return
  if(navitems.some(([p])=>p===a)){if(a==='book')reviewAll=true;go(a);return}
  switch(a){
 case 'compare':stopAudio();compareText=page==='zero'?zeroData[zi][0]:current().ex[r.lv===0?0:1];compareView();break
@@ -1258,8 +1572,8 @@ case 'cloudEnter':{
 case 'basic':aiFail();break
 case 'cancelAI':stopAI();closeSheet();break
 
- case 'language':openSheet('<h2>학습 언어</h2>'+['en','ja'].map(l=>btn(flag(l)+(l==='en'?'영어':'일본어')+' · '+(levels[S[l].level]||'진단 전')+(l===S.lang?icon('check'):''),'lang:'+l,'soft wide space')).join('')+'<p>언어별로 진도와 복습 노트가 따로 저장돼요.</p>');break
- case 'lang':S.lang=v;reviewAll=true;go(page);break
+ case 'language':openSheet('<h2>학습 언어</h2>'+['en','ja'].map(l=>btn(flag(l)+(l==='en'?'영어':'일본어')+' · '+(tiers[S.tracks[l+S.age]?.lv]||'진단 전')+(l===S.lang?icon('check'):''),'lang:'+l,'soft wide space')).join('')+'<p>언어별로 진도와 복습 노트가 따로 저장돼요.</p>');break
+ case 'lang':glyphPage=0;filterLv=-1;sceneFilter=deckFilter=0;S.lang=v;reviewAll=true;go(page);break
  case 'dismiss':case 'continue':paused=false;closeSheet();break
  case 'settings':settings();break
  case 'setgoal':case 'setlevel':case 'setspeed':draft.say=$('#say').checked;draft[a.slice(3)]=v==='auto'?v:Number(v);settings(false);break
