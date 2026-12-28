@@ -1,0 +1,26 @@
+const CACHE='mongletalk-8-1'
+const CORE=['./','./course8.js','./studio8.css','./app8.js','./mongle8.svg','./mongle8.webmanifest']
+self.addEventListener('install',e=>e.waitUntil((async()=>{
+ const c=await caches.open(CACHE)
+ await c.addAll(CORE.map(x=>new Request(x,{cache:'reload'})))
+ await self.skipWaiting()
+})()))
+self.addEventListener('activate',e=>e.waitUntil((async()=>{
+ for(const k of await caches.keys())if(k.startsWith('mongletalk-')&&k!==CACHE)await caches.delete(k)
+ await self.clients.claim()
+})()))
+self.addEventListener('fetch',e=>{
+ const r=e.request,u=new URL(r.url)
+ if(r.method!=='GET'||u.origin!==location.origin)return
+ const home=r.mode==='navigate'&&['./','./index.html'].some(x=>new URL(x,self.registration.scope).pathname===u.pathname)
+ const key=home?'./':CORE.find(x=>new URL(x,self.registration.scope).pathname===u.pathname)
+ if(!key)return
+ e.respondWith((async()=>{
+ const c=await caches.open(CACHE)
+ try{
+ const res=await fetch(r,{cache:'no-cache'})
+ if(res.ok){await c.put(key,res.clone()).catch(()=>{});return res}
+ return await c.match(key)||res
+ }catch{return await c.match(key)||Response.error()}
+ })())
+})
