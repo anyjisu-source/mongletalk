@@ -2216,7 +2216,7 @@ function checkCopy(raw){
  let r=p.school20,key20=k=>/^(0|[1-9][0-9]{0,2})$/.test(k)&&+k<240
  good(dict(r)&&num(r.g,11)&&num(r.s,4)&&[3,5,7,10].includes(r.goal))
  if(r.seeds!=null)good(dict(r.seeds)&&Object.entries(r.seeds).every(([k,v])=>key20(k)&&num(v,4)))
- good((r.v21==null||r.v21===1)&&(!r.test21||validExam21(r.test21,false))&&(r.results21==null||Array.isArray(r.results21)&&r.results21.length<=50&&r.results21.every(x=>validExam21(x,true))))
+ good((r.v21==null||[1,2].includes(r.v21))&&(!r.test21||validExam21(r.test21,false))&&(r.results21==null||Array.isArray(r.results21)&&r.results21.length<=50&&r.results21.every(x=>validExam21(x,true))))
  good(Object.keys(r.miss).every(k=>+k<192))
  for(let o of [r.done,r.miss,r.best])good(dict(o)&&Object.entries(o).every(([k,n])=>key20(k)&&num(n)))
  good(dict(r.writing)&&Object.entries(r.writing).every(([k,v])=>key20(k)&&+k>=192&&typeof v==='string'&&v.length<=2000))
@@ -2890,10 +2890,10 @@ function variant20(id,t){
  return [units20[id][0],why,q,String(y),String(y+(t%2?1:2)),String(y-1)]
 }
 const subjects20=['국어','영어','수학','과학','논술'],tones20=['#b55a4c','#327381','#6851a6','#407b53','#99602e'],washes20=['#ffe9e2','#def3f5','#ede8fc','#e3f2dc','#fff0cf']
-function reg20(){if(S.school20)return migrate21(S.school20);return S.school20={v21:1,g:S.age===2?6:S.age===3?9:0,s:0,done:{},miss:{},writing:{},days:{},goal:5,best:{}}}
+function reg20(){if(S.school20)return migrate21(S.school20);return S.school20={v21:2,g:S.age===2?6:S.age===3?9:0,s:0,done:{},miss:{},writing:{},days:{},goal:5,best:{}}}
 function grade20(g){return (g<6?'초등':g<9?'중등':'고등')+' '+(g<6?g+1:g<9?g-5:g-8)+'학년'}
 function code20(g,s){return s*48+g*4}
-function ids20(g,s){return Array.from({length:4},(_,i)=>code20(g,s)+i)}
+function ids20(g,s){let b=code20(g,s);return ({60:[63,60,62,61],64:[66,67,65,64],68:[71,68,69,70],104:[105,104,106,107],116:[117,119,116,118],160:[160,161,163,162],164:[167,165,164,166]})[b]||[b,b+1,b+2,b+3]}
 function wrong20(g){return Object.keys(reg20().miss).map(Number).filter(i=>Math.floor(i%48/4)===g)}
 function theme20(s){return ' style="--tone:'+tones20[s]+';--wash:'+washes20[s]+'"'}
 const campusArt20='<svg aria-hidden="true" viewBox="0 0 260 164" class="campusArt20"><g fill="#fff" opacity=".85"><path d="M13 38q-1-10 13-11a17 17 0 0 1 32 0q13 0 13 11Z"/><path d="M178 24q0-9 12-9a12 12 0 0 1 22 0q12 0 13 9Z"/></g><circle cx="205" cy="49" r="19" fill="#ffda87"/><path d="M0 164Q8 100 83 120Q206 63 260 141V164" fill="#a5d6ad"/><path fill="#ffe7bb" d="M43 79h166v70H43z"/><path fill="#d87858" d="M32 88l18-32h151l19 32z"/><path stroke="#526558" stroke-width="3" d="M126 14v32"/><path d="M127 13l28 7-28 9" fill="#ea9065"/><path d="M89 149V71l37-31 37 31v78" fill="#fff6dc"/><path d="M83 74l43-36 43 36" stroke="#ad5946" fill="none" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/><circle cx="126" cy="80" r="16" fill="white" stroke="#548987" stroke-width="4"/><path stroke="#456869" stroke-width="3" d="M126 70v10l8 4"/><path fill="#337670" d="M109 150v-24a17 17 0 0 1 34 0v24"/><path stroke="#ffc071" stroke-width="3" d="M126 110v39"/><path fill="#ffe8bc" d="M109 149l-16 15h66l-16-15"/><g fill="#79abb5" stroke="#fffaf0" stroke-width="3">'+[54,172].map(x=>[98,123].map(y=>'<path d="M'+x+' '+y+'h26v16h-26z"/>').join('')).join('')+'</g>'+[29,223].map(x=>'<g transform="translate('+x+' 0)"><path stroke="#996e4d" stroke-width="6" d="M0 150v-40"/><ellipse cy="110" rx="18" ry="28" fill="#579c72"/><ellipse cx="-4" cy="105" rx="13" ry="21" fill="#77b687"/></g>').join('')+'</svg>'
@@ -2916,11 +2916,11 @@ function write20(id,u){
 function class20(){
  let w=work20;if(!w)return school20()
  let {mode,i,ids,pick,seq}=w,id=ids[i],r=reg20(),s=id==null?r.s:Math.floor(id/48),u=id==null?null:variant20(id,w.variants[i]),tail=i+1===ids.length,study=mode===0
- let body=''
- if(!u)body='<h1>'+(study?(w.wrong.length?'한 번 더 연습해요':'수업을 마쳤어요'):w.points+' / '+ids.length+' 정답')+'</h1><p>'+(w.wrong.length?'오답 노트에 저장했어요. 다시 맞히면 목록에서 빠져요.':'오늘 익힌 내용을 내 말로 설명해 보세요.')+'</p>'+(w.wrong.length?btn('이번 오답 다시 풀기','again20','pale20'):'')+(study&&ids[0]%4!==3?btn('다음 수업 →','open20:'+(ids[0]+1),'cta20'):'')+btn('학원으로','school20','back20')
+ let order=ids20(r.g,r.s),idx=order.indexOf(ids[0]);let body=''
+ if(!u)body='<h1>'+(study?(w.wrong.length?'한 번 더 연습해요':'수업을 마쳤어요'):w.points+' / '+ids.length+' 정답')+'</h1><p>'+(w.wrong.length?'오답 노트에 저장했어요. 다시 맞히면 목록에서 빠져요.':'오늘 익힌 내용을 내 말로 설명해 보세요.')+'</p>'+(w.wrong.length?btn('이번 오답 다시 풀기','again20','pale20'):'')+(study&&idx>=0&&idx<3?btn('다음 수업 →','open20:'+order[idx+1],'cta20'):'')+btn('학원으로','school20','back20')
  else{
  let active=Math.floor(id/48)
- body='<small>'+grade20(r.g)+'  ·  '+subjects20[active]+'　'+(study?(id%4+1)+' / 4강':(mode===1?'단원 평가':'오답 복습')+'　'+(i+1)+' / '+ids.length)+'</small><h1>'+u[0]+'</h1>'
+ body='<small>'+grade20(r.g)+'  ·  '+subjects20[active]+'　'+(study?(idx+1)+' / 4강':(mode===1?'단원 평가':'오답 복습')+'　'+(i+1)+' / '+ids.length)+'</small><h1>'+u[0]+'</h1>'
  if(active===4)body+=write20(id,u)+panel21(id)
  else body+=(study?'<div class="concept20"><b>개념 한 걸음</b><p>'+u[1]+'</p></div>':'')+'<h2>'+u[2]+'</h2>'+seq.map((j,k)=>'<button class="opt20 '+(pick===null?'':j===0?'right20':pick===j?'bad20':'')+'" data-a="pick20:'+j+'" '+(pick===null?'':'disabled')+'><b>'+(k+1)+'</b>'+u[j+3]+(pick!==null&&j===0?' ✓':'')+'</button>').join('')+(pick===null?'':'<div role="status" class="concept20"><b>'+(pick===0?'정확해요!':'정답 · '+u[3])+'</b><p>'+u[1]+'</p></div>'+btn(tail?'결과 보기':'다음 문제 →','next20','cta20'))
  }
@@ -2970,7 +2970,7 @@ function act20(a,v){
 
 const mockBank21=[["독서와 작문","설치 전후 비교만으로 다른 변화의 영향을 배제할 수 없으므로 비슷한 비교 집단이 필요하다.","가로등을 늘린 뒤 야간 보행자가 30% 늘었다. 같은 달 새 지하철역도 문을 열었다. 가로등의 효과를 판단하는 데 가장 유용한 추가 자료는?","같은 역세권에서 조명을 바꾸지 않은 거리의 전후 보행량","가로등 제조사의 연간 매출","보행자들이 주로 입는 옷의 색","조명 공사에 쓴 장비 수","가로등 설치 이후 하루의 기온"],["문학","바람이라는 자연물에 사람의 행동을 부여해 기다림의 정서를 드러낸다.","빈 의자 곁에서 바람이 네 이름을 한 번 더 불렀다. 이 문장의 표현상 특징은?","자연물에 인격을 부여했다","시간의 역전을 통해 결말을 밝혔다","명령형을 반복했다","소리를 색채로 바꾸었다","객관적 수치를 대조했다"],["화법과 언어","상대의 불편을 먼저 인정하고 검토할 수 있는 구체적인 대안을 제시한다.","학교 축제 소음 때문에 이웃이 항의했다. 협상에서 가장 적절한 답변은?","불편하셨겠어요. 종료 시각을 앞당기면 어떨까요?","작년에도 했으니 괜찮습니다.","행사는 우리가 알아서 합니다.","아무도 문제 삼지 않았습니다.","누가 항의했는지부터 밝히세요."],["독서와 작문","한정된 표본의 결과를 정확한 범위로 좁히고 관찰한 결과만 진술한다.","온라인 독서 모임 40명 중 30명이 전자책을 선호했다. 자료를 가장 정확하게 표현한 문장은?","응답한 모임 회원의 75%가 전자책을 선호했다","전 국민의 75%가 전자책을 선호한다","종이책은 사라질 것이다","전자책을 쓰면 독서량이 늘어난다","모든 모임에서 전자책이 더 인기 있다"],["대수","2의 지수를 같게 두면 2x−1=5이므로 x=3이다.","2의 (2x−1)제곱이 32일 때 x는?","3","1","2","4","5"],["미적분Ⅰ","도함수 3x²−3의 부호가 x=−1에서 양에서 음으로 바뀐다.","함수 f(x)=x³−3x가 극대가 되는 x의 값은?","−1","−2","0","1","2"],["확률과 통계","첫 번째에 빨간 공을 뽑을 확률은 3/5이고 그다음은 2/4이다. 두 값을 곱한다.","빨간 공 3개와 흰 공 2개가 든 주머니에서 임의로 2개를 되넣지 않고 차례로 뽑는다. 모두 빨간색일 확률은?","3/10","1/5","9/25","2/5","3/5"],["대수","일반항은 3n−1이다. 첫째항과 제10항의 합에 5를 곱한다.","첫째항이 2이고 공차가 3인 등차수열의 첫째항부터 제10항까지의 합은?","155","135","145","165","175"],["영어 · 요지","뒤 문장은 자신이 아는 것을 확인하려면 자료를 덮고 떠올려 보라는 제안이다.","Reading a page twice can make it feel familiar. Yet familiarity often fades when the book is closed. To find out what you actually know, try explaining the idea without looking at the page. 글의 요지는?","책을 덮고 설명하며 이해를 점검하라","익숙한 책을 계속 읽어라","어려운 내용은 건너뛰어라","먼저 책의 표지를 관찰하라","필기량을 최대한 늘려라"],["영어 · 빈칸","다른 사람의 생각에 끌리지 않기 위해 각자의 아이디어를 먼저 적는 상황이다.","To avoid being influenced by the first speaker, team members wrote down their ideas ___ before sharing them with the group.","independently","aloud","collectively","carelessly","publicly"],["영어 · 연결","도서관의 개관 시간 확대와 방문자 수 감소는 예상과 반대되는 흐름이다.","The library extended its opening hours. ___, the number of visitors fell because the nearby bridge was closed.","Nevertheless","As a result","For example","In other words","Similarly"],["영어 · 함의","지도를 실제 이용자에게 시험하지 않아 예상하지 못한 사용상의 문제가 남았다.","The map made perfect sense to its designers, who knew every street by heart. It was never tested on a visitor. What weakness is implied?","The needs of new users may have been overlooked.","The streets changed every day.","The designers were unfamiliar with the area.","The map lacked all street names.","Visitors had already approved the map."],["통합과학 · 시스템","운동량의 변화량이 같을 때 평균 힘의 크기는 충돌 시간에 반비례한다.","같은 질량의 두 공이 같은 속도로 벽에 수직으로 충돌해 정지했다. A의 충돌 시간이 B의 4배일 때 평균 힘의 크기 A/B는?","1/4","1/2","1","2","4"],["통합과학 · 에너지","전환 단계마다 남는 비율을 곱한다. 500 × 0.4 × 0.5 = 100이다.","공급 에너지 500 J 중 40%가 전기에너지로 바뀌고 그중 50%가 빛에너지로 바뀌었다. 빛에너지는?","100 J","50 J","150 J","200 J","250 J"],["통합과학 · 변화","전자를 잃은 물질은 산화되고 전자를 얻은 물질은 환원된다.","반응에서 입자 A가 전자를 잃고 입자 B가 그 전자를 얻었다. 옳은 설명은?","A는 산화되고 B는 환원된다","둘 다 산화된다","둘 다 환원된다","A는 환원되고 B는 산화된다","전자가 새로 생성된다"],["통합과학 · 환경","한 가지 자원의 양을 고정한 상태에서 나머지 조건을 조절해야 그 조건의 영향을 비교할 수 있다.","두 구역의 식물 종류와 빛의 양이 모두 다르다. 오직 빛의 양이 생장에 주는 영향을 비교하도록 설계를 개선하려면?","같은 종류의 식물에 빛의 양만 달리한다","물의 양과 빛을 함께 바꾼다","식물 종류만 더 늘린다","빛을 같게 하고 종류를 바꾼다","각 구역의 온도와 습도를 다르게 한다"]]
 function migrate21(r){
- if(!r||r.v21)return r
+ if(!r)return r;if(r.v21){if(r.v21===1){for(let [b,j] of [[60,63],[64,66],[68,71],[104,105],[116,117],[164,167]])if(r.best[b]!=null){r.best[j]=Math.max(r.best[j]||0,r.best[b]);delete r.best[b]}r.v21=2}return r}
  const move={63:-1,66:71,71:63,163:167,167:163,18:-1,161:-1}
  let map=i=>move[i]??+i
  let old={}
@@ -2979,9 +2979,9 @@ function migrate21(r){
  r[k]=Object.fromEntries(Object.entries(r[k]||{}).filter(([i,v])=>{if(map(i)<0){old[k][i]=v;return false}return true}).map(([i,v])=>[map(i),v]))
  }
  for(let [d,ids] of Object.entries(r.days))r.days[d]=ids.map(map).filter(x=>x>=0)
- old.best={}
+ old.best={};for(let i of [104,116])if(r.best[i]!=null){r.best[i+1]=r.best[i];delete r.best[i]}
  for(let i of [16,60,64,68,160,164]){if(r.best[i]!=null){old.best[i]=r.best[i];delete r.best[i]}}
- r.previous20=old;r.v21=1;return r
+ r.previous20=old;r.v21=2;return r
 }
 function scope21(g,s){
  if(s===4)return '글쓰기 보충 과정 · 학년별 추천 글감'
