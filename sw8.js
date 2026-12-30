@@ -1,5 +1,5 @@
-const CACHE='mongletalk-48-5'
-const CORE=['./atlas18.css','./pastel18.css','./island17.css','./atlas17.css','./pieces16.css','./decor16.css','./cafe16.css','./lake16.css','./woods16.css','./ages16.css','./sprites15.css','./toys15.css','./board14.css','./friends13.css','./rooms13.css','./fields13.css','./more13.css','./valley12.css','./bunny12.css','./','./course8.js','./studio8.css','./app8.js','./light41.js','./lessons34.js','./science35.js','./math37.js','./reading39.js','./writing40.js','./lab41.js','./workbook45.js','./assess43.js','./kor46-art.js','./kor46-g1.js','./kor46-g2.js','./kor46-g3.js','./kor46-g4.js','./korean46.js','./mongle8.svg','./mongle8.webmanifest']
+const CACHE='mongletalk-48-6'
+const CORE=['./atlas18.css','./pastel18.css','./island17.css','./atlas17.css','./pieces16.css','./decor16.css','./cafe16.css','./lake16.css','./woods16.css','./ages16.css','./sprites15.css','./toys15.css','./board14.css','./friends13.css','./rooms13.css','./fields13.css','./more13.css','./valley12.css','./bunny12.css','./','./course8.js','./studio8.css','./app8.js','./light41.js','./lessons34.js','./science35.js','./math37.js','./reading39.js','./writing40.js','./lab41.js','./workbook45.js','./assess43.js','./kor46-art.js','./kor46-g1.js','./kor46-g2.js','./kor46-g3.js','./kor46-g4.js','./kor46-g5.js','./korean46.js','./mongle8.svg','./mongle8.webmanifest']
 self.addEventListener('install',e=>e.waitUntil((async()=>{
  const c=await caches.open(CACHE)
  await c.addAll(CORE.map(x=>new Request(x,{cache:'reload'})))

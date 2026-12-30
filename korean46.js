@@ -278,7 +278,7 @@ function graph(g){
  if(kind==='flow')return '<ol class="flow46g">'+a.map(x=>'<li>'+glue(x)+'</li>').join('')+'</ol>'
  if(kind==='vs'){const [x,y,...rows]=a;return '<table class="vs46"><tr><th></th><th>'+x+'</th><th>'+y+'</th></tr>'+rows.map(q=>{const [h,l,m]=q.split(':');return '<tr><th>'+h+'</th><td>'+l+'</td><td>'+m+'</td></tr>'}).join('')+'</table>'}
  if(kind==='bar'){const [name,...b]=a,v=b.map(x=>x.split(':')),m=Math.max(...v.map(x=>parseFloat(x[1])));return '<figure class="chart46"><figcaption>'+name+'</figcaption>'+v.map(([l,n])=>'<div><span>'+l+'</span><i style="width:'+Math.round(parseFloat(n)/m*100)*.58+'%"></i><b>'+n+'</b></div>').join('')+'</figure>'}
- if(kind==='web'){const [c,...b]=a;return '<div class="web46"><b>'+c+'</b><ul>'+b.map(x=>'<li>'+glue(x)+'</li>').join('')+'</ul></div>'}
+ if(kind==='web'){const [c,...b]=a;return '<div class="web46"><b>'+c+'</b><ul>'+b.map(x=>{const i=x.indexOf(' · ');return '<li>'+(i>0?'<b>'+x.slice(0,i)+'</b>'+x.slice(i+3):x)+'</li>'}).join('')+'</ul></div>'}
  return ''
 }
 const askq=([q,a,b,c,why,board],passage)=>({z:3,board:board?quote(board):passage||'',words:q,options:[a,b,c].filter(Boolean),yes:'맞아요. '+why,no:[b,c].filter(Boolean).map(()=>'다시 생각해 봐요. '+why)})
@@ -296,7 +296,7 @@ function makeUnit(ix,u,row,d){
  const L2={name:'글 읽기 · '+d.t,goal:soft?'글을 읽고 중요한 내용을 찾아요.':'글을 읽고 중요한 내용과 근거를 찾는다.',plan:list('낱말의 뜻을 먼저 알아요','글을 문단별로 읽어요','내용을 한눈에 정리해요'),steps:[
  say(0,vocab(d.v),soft?'글을 읽기 전에 낱말부터 알아봐요. 낱말을 누르면 뜻을 읽어 줘요. 아는 낱말이 몇 개인지 세어 보고, 모르는 낱말은 두 번 읽어 봐요.':'글을 읽기 전에 낱말의 뜻을 확인합시다. 낱말을 누르면 뜻을 읽어 줍니다. 뜻을 가리고 스스로 설명할 수 있는지 확인해 보세요.'),
  say(0,scene(d.s)+'<b class="tit46">'+d.t+'</b>',soft?'오늘 읽을 글의 제목이에요. 제목과 그림을 보고 어떤 이야기일지 생각해 봐요. 다 읽은 다음에 내 생각이 맞았는지 확인해요.':'오늘 읽을 글입니다. 제목과 그림을 보고 어떤 내용일지 예상해 보세요. 읽으면서 예상과 같은 점, 다른 점을 확인합시다.'),
- ...d.p.map((x,i)=>({z:1,board:read(x,g<4?d.s.split(' ')[i%d.s.split(' ').length]:''),read:x,words:d.n[i]||''})),
+ ...d.p.map((x,i)=>({z:1,board:read(x,d.s.split(' ')[i%d.s.split(' ').length]),read:x,words:d.n[i]||''})),
  askq(q0,whole),askq(q1,whole),askq(q2,whole),
  say(5,graph(d.g)||list(...heads),soft?'글의 내용을 한눈에 정리했어요. 그림을 보면서 자기 말로 이야기해 봐요.':'글의 내용을 한눈에 정리했습니다. 글을 보지 않고 자기 말로 다시 설명해 보세요.')],
  how:['질문에서 중요한 낱말을 찾아요.','글에서 그 낱말이 나오는 곳을 다시 읽어요.','글에 나온 말과 보기를 견주어 봐요.'],
@@ -630,8 +630,8 @@ document.head.insertAdjacentHTML('beforeend',`<style>
 .s46 .opt46 button{line-height:1.45}.s46.quiz46 .opt46 button:has(i+*){}
 #app .c46 .unit46{border:1px solid #d9cfae;border-radius:18px;margin:12px 0;padding:14px;background:#fff3dc}:root[data-band=b] #app .c46 .unit46{background:#e6f4f1;border-color:#bfe0da;border-radius:14px}:root[data-band=c] #app .c46 .unit46{background:#f1f3f9;border-color:#d3daea;border-radius:8px}
 #app .c46 .unit46>summary{cursor:pointer}#app .c46 .unit46>summary b{display:block;font-size:18px}#app .c46 .unit46>summary small{font-size:14px;color:#5a6478}
-.s46 .vs46 td{text-wrap:balance}@media(max-width:599px){.s46 .vs46{border-spacing:4px;font-size:16px}.s46 .vs46 td{padding:8px 7px}.s46 .vs46 th{white-space:normal;max-width:4.4em}}
-.s46 .mini46{line-height:0}.s46 .mini46 i{font-style:normal}.s46 .blk46 .mini46 .img46{width:clamp(70px,13vmin,128px)}
+.s46 .vs46 td,.s46 .web46 li{text-wrap:balance;word-break:keep-all}.s46 .web46 li b{display:block;color:var(--pri);margin-bottom:2px}@media(max-width:599px){.s46 .vs46{border-spacing:4px;font-size:16px}.s46 .vs46 td{padding:8px 7px}.s46 .vs46 th{white-space:normal;max-width:4.4em}}
+.s46 .mini46{line-height:0}.s46 .mini46 i{font-style:normal}.s46 .blk46 .mini46 .img46{width:clamp(70px,13vmin,128px)}:root[data-band=c] .s46 .blk46 .mini46 .img46{width:clamp(48px,8vmin,76px)}:root[data-band=c] .s46 .blk46 .mini46{margin-bottom:6px}
 :root[data-band=a] .s46 .read46 p{font-size:clamp(24px,2.5vw,34px);line-height:1.8}:root[data-band=a] .s46 .full46 p{font-size:calc(var(--z,1)*clamp(20px,1.9vw,26px))}:root[data-band=a] .s46 .quo46{font-size:clamp(22px,2.2vw,30px)}:root[data-band=a] .s46 .card46>b{font-size:clamp(24px,2.5vw,34px)}:root[data-band=a] .s46 .card46 p{font-size:clamp(21px,2.1vw,29px)}
 :root[data-band=b] .s46 .read46 p{font-size:clamp(20px,2vw,27px)}:root:is([data-band=b],[data-band=c]) .s46 .full46 p{font-size:calc(var(--z,1)*clamp(18px,1.6vw,23px))}
 .s46 .one46 .quo46{margin-top:6px}
