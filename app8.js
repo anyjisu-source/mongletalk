@@ -4101,7 +4101,7 @@ function classroom24(g,s){
 function catalog22(g,s){
  let {list,p,t,now}=term27(g,s)
  return `${s===3?'<p class="teach34">'+(!window.SCIENCE35?'추가 자료 연결 실패 · 인터넷 연결 후 새로고침해 주세요.':g<2?'생활 속 과학 탐구 · 통합교과 연계':g<6?'지학사 단원 순서 참고 · 학기별 4단원':g<9?'중학 과학 주제별 탐구 · 학교별 순서 확인':g===9?'통합과학 1·2 주제별 탐구':'선택과목 탐구 · 학교별 이수 학년 확인')+'</p>':''}<div class="term27">${[0,1].map(i=>{let units=p.filter(c=>c.t===i);return btn((i+1)+'학기 <small>'+units.filter(c=>c.ready).length+' / '+units.length+'</small>','term27:'+i,i===t?'on27':'')}).join('')}</div>
- <div class="path27">${list.map(c=>{
+ ${s===2?link36(g,t):''}<div class="path27">${list.map(c=>{
  let on=c.k===now.k&&c.score==null
  let text=c.ready?'다시 읽기':c.done[0]?'이어 보기':'수업 보기'
  let name=esc(c.name)
@@ -4358,7 +4358,7 @@ function room26(c){
  <div class="pages26 path31"><section class="concept31"><small>01　${tags[S.age]}</small><h2>${esc(f.intro)}</h2>${f.extra?'<p class="teach34">'+esc(f.extra)+'</p>':f.transfer?'':missing34()}${board22(c,i)}${board31(c,i)}
  ${i?'<details><summary>이전 수업 돌아보기</summary><p>'+esc(c.L[0][1])+'</p></details>':''}</section>
  <section class="walk31"><div class="line"><small>02　${f.transfer?'원리 떠올리기':f.math?'예제 풀이':writing?'글쓰기 안내':'예시 해설'}</small>${btn(icon('sound',18),'example26:0','icon','예시 듣기')}</div><h3>${esc(f.title)}</h3><ol>${f.parts.map(p=>'<li>'+esc(p)+'</li>').join('')}</ol>${f.math?'<b>답　'+esc(String(f.answer))+'</b>':''}</section></div>
- ${lab32(c)}<section class="work31"><small>03　${writing?'직접 쓰기':'직접 연습'} · 점수에 반영되지 않아요</small>${practice34(c,i,f)}</section>
+ ${lab32(c)}<section class="work31"><small>03　${writing?'직접 쓰기':'직접 연습'} · 점수에 반영되지 않아요</small>${practice34(c,i,f)}</section>${c.s===2?link36(c.g,c.t,c):""}
  ${note29()}<footer>${i?btn('이전 수업','study22:'+c.k+'-0'):''}${btn(esc(next)+icon('chev',16),'learned22','prime24')}</footer></article></div>`
 }
 function play31(c){
@@ -4366,6 +4366,206 @@ function play31(c){
  const math=c.s===2
  return `<section class="play31"><strong>${math?'토끼를 눌러 당근을 한 개씩 나눠 주세요.':'글자를 눌러 입 모양을 따라 해요.'}</strong><div class="pairs31">${math?Array.from({length:4},(_,j)=>btn('🐇<span>○</span>','feed31:'+j,'',j+1+'번째 토끼')).join(''):['무','두','모','도'].map((x,j)=>btn(x,'mouth31:'+j)).join('')}</div><p id="tip31" role="status">${math?'남은 당근 3개':'거울을 보며 첫소리를 길게 내 보세요.'}</p>${math?btn('다시 나누기','reset31','soft'):''}</section>`
 }
+
+// Semester workshops. Index 0 is a worked example. 1..4 are practice sets.
+function lesson36(id,k){
+ const a=k+2,b=a+1,n=a+3
+ const spec=(j,name,why,problem,chart,...steps)=>({j,name,why,problem,chart,steps})
+ const dots=(l,r)=>graph33('두 묶음', [l,r].map((m,i)=>Array.from({length:m},(_,h)=>'<circle cx="'+(109-10*m+h*22)+'" cy="'+(33+i*48)+'" r="9" fill="'+(i?'#ec9970':'#419b87')+'"/>').join('')).join(''))
+ const diagram=(...items)=>flow33(items.map(String))
+ const tri=(x,y)=>graph33('직각삼각형','<path d="M72 14V90H245Z" fill="#cff0e7" stroke="#367567" stroke-width="2"/><path d="M72 78H84V90" stroke="#367567"/>'+text33(42,57,String(x))+text33(159,108,String(y))+text33(170,40,'?'))
+ switch(id){
+ case 0:return spec(2,'합치고 다시 나누기','두 무리를 합친 뒤 한쪽을 가려 보세요. 남은 수로 덧셈을 확인할 수 있어요.', '초록 구슬 '+a+'개와 주황 구슬 2개가 있어요.',dots(a,2),
+ ['초록 구슬에 하나를 더하면?',b,'초록 구슬을 센 다음 딱 한 칸만 더 가요.',a+' 다음 수가 '+b+'예요.'],
+ ['나머지 한 개까지 합치면?',a+2,'주황 구슬 두 개 중 하나는 이미 셌어요.',b+'에서 한 번 더 세면 '+(a+2)+'개예요.'],
+ ['모두 모은 뒤 초록 구슬만 꺼내면 몇 개가 남을까요?',2,'그림의 윗줄을 가려 보세요.',(a+2)+' − '+a+' = 2예요. 주황 구슬만 남아요.'])
+ case 1:return spec(5,'열 칸을 먼저 채우기','한 수에서 일부를 옮겨 10을 만들면 나머지는 낱개로 바로 읽을 수 있어요.', '사탕 8개에 '+b+'개를 더해요.',dots(8,b),
+ ['8에서 10까지 몇 개가 모자랄까요?',2,'아홉, 열 하고 세어 봐요.','10 − 8 = 2예요.'],
+ [b+'개에서 그만큼 옮기면 몇 개가 남나요?',b-2,'새로 받은 사탕에서 두 개만 빼요.',b+' = 2 + '+(b-2)+'로 나눠요.'],
+ ['사탕은 모두 몇 개인가요?',8+b,'열 개 묶음과 남은 낱개를 더해요.','10 + '+(b-2)+' = '+(8+b)+'예요.'])
+ case 2:return spec(2,'받아올림의 비밀','낱개 열 개를 묶으면 십의 자리로 옮길 수 있어요. 전체 개수는 그대로예요.', '28 + '+(20+b)+'를 계산해요.',diagram('28','+ '+(20+b),'십과 일'),
+ ['일의 자리끼리 더한 수는?',8+b,'8과 '+b+'를 더해요.','낱개가 '+(8+b)+'개예요.'],
+ ['새 묶음까지 합치면 십 묶음은 모두 몇 개인가요?',5,'처음의 두 묶음씩과 새 묶음을 세요.','2 + 2 + 1 = 5묶음이에요.'],
+ ['처음 식의 답은?',48+b,'십 묶음 다섯 개와 남은 낱개를 합쳐요.','50 + '+(b-2)+' = '+(48+b)+'예요.'])
+ case 3:return spec(3,'시계를 건너는 시간','시계는 60분마다 한 시간이 돼요. 정각에서 두 구간으로 나누어 봐요.', '2시 '+(60-5*a)+'분부터 3시 15분까지 놀아요.',diagram('2시 '+(60-5*a)+'분','3시','3시 15분'),
+ ['3시까지 몇 분일까요?',5*a,'60분에서 시작한 분을 빼요.','60 − '+(60-5*a)+' = '+5*a+'분이에요.'],
+ ['3시부터 더 논 시간은 몇 분일까요?',15,'분침이 12에서 3까지 이동해요.','큰 눈금 세 칸은 5분씩 15분이에요.'],
+ ['모두 몇 분 놀았나요?',5*a+15,'앞과 뒤의 시간을 더해요.',5*a+' + 15 = '+(5*a+15)+'분이에요.'])
+ case 4:return spec(2,'나눗셈을 곱셈으로 확인하기','똑같이 나눴다면 한 사람 몫에 사람 수를 곱해서 처음 개수를 되찾을 수 있어요.', '색종이 '+4*a+'장을 4명에게 똑같이 나눠요.',diagram(4*a+'장','4명','한 명의 몫'),
+ ['한 장씩 두 바퀴 나누면 몇 장을 썼나요?',8,'한 바퀴에 네 장이에요.','4 × 2 = 8장이에요.'],
+ ['그때 남은 색종이는 몇 장인가요?',4*a-8,'전체에서 쓴 양을 빼요.',4*a+' − 8 = '+(4*a-8)+'장이에요.'],
+ ['끝까지 나누면 한 사람은 모두 몇 장을 받나요?',a,'네 명의 몫을 합하면 처음 장수가 돼요.','4 × '+a+' = '+4*a+'이므로 한 명당 '+a+'장이에요.'])
+ case 5:return spec(1,'나머지가 있을 때','다섯 개씩 묶고 남은 수가 5 이상이면 한 묶음을 더 만들 수 있어요.', '공 '+(5*b+3)+'개를 상자에 5개씩 담아요.',diagram(5*b+3+'개','5개씩','상자 수'),
+ ['가득 찬 상자는 몇 개인가요?',b,'전체를 넘지 않는 가장 큰 5의 배수를 찾아요.','5 × '+b+' = '+5*b+'개가 들어가요.'],
+ ['남는 공은 몇 개인가요?',3,'처음 수에서 상자에 넣은 수를 빼요.',(5*b+3)+' − '+5*b+' = 3이에요.'],
+ ['남은 공까지 담으려면 상자는 모두 몇 개인가요?',b+1,'가득 차지 않아도 상자가 필요해요.',b+'개에 한 상자를 더해 '+(b+1)+'개예요.'])
+ case 6:return spec(1,'삼각형의 숨은 각','세 꼭짓점의 각을 잘라 한 점에 나란히 모으면 일직선을 이루어요. 그 합은 180도예요.', '삼각형의 두 각이 '+10*a+'도와 50도예요.',diagram(10*a+'°','50°','?°'),
+ ['알고 있는 두 각의 합은 몇 도인가요?',10*a+50,'주어진 두 수를 더해요.',10*a+' + 50 = '+(10*a+50)+'이에요.'],
+ ['나머지 한 각은 몇 도인가요?',130-10*a,'세 각의 합에서 방금 구한 합을 빼요.','180 − '+(10*a+50)+' = '+(130-10*a)+'예요.'],
+ ['마지막 각을 똑같이 둘로 나누면 한쪽은 몇 도인가요?',65-5*a,'처음 두 각은 그대로 두세요.',(130-10*a)+' ÷ 2 = '+(65-5*a)+'예요.'])
+ case 7:return spec(0,'같은 크기의 조각','한 판을 10등분하면 한 조각은 1/10이에요. 조각을 모아도 한 조각의 크기는 달라지지 않아요.', '피자 한 판을 똑같이 열 조각으로 잘라 '+a+'조각과 2조각을 먹었어요.',graph33('10등분한 띠',Array.from({length:10},(_,i)=>'<rect x="'+(11+i*30)+'" y="30" width="27" height="52" rx="4" fill="'+(i<a?'#56b39e':i<a+2?'#f4b765':'#dde6ed')+'"/>').join('')),
+ ['먹은 조각 수는?',a+2,'초록과 노란 조각을 세어요.',a+' + 2 = '+(a+2)+'조각이에요.'],
+ ['먹은 양을 분모가 10인 분수로 쓰면 분모는?',10,'처음 한 판을 몇 등분했나요?','한 조각이 1/10이므로 분모는 그대로 10이에요.'],
+ ['남은 양은 한 판의 얼마인가요? 분수로 써 보세요.',(8-a)/10,'열 조각에서 먹은 만큼 빼요.','남은 '+(8-a)+'조각은 '+(8-a)+'/10판이에요.'])
+ case 8:return spec(4,'분모가 다를 때','분모가 다르면 조각의 크기가 달라요. 같은 크기로 잘게 나눈 뒤 조각 수를 더해요.', '1/2 + 1/'+(2*n)+'을 계산해요.',diagram('1/2','분모 '+2*n,'한 조각 더'),
+ ['분모를 '+2*n+'으로 만들려면 2에 몇을 곱할까요?',n,'목표 분모를 2로 나눠요.','2 × '+n+' = '+2*n+'입니다.'],
+ ['1/2의 분모를 바꾸면 새 분자는?',n,'크기가 같으려면 분자에도 같은 수를 곱해요.','1/2 = '+n+'/'+2*n+'입니다.'],
+ ['두 분수의 합은?',(n+1)/(2*n),'분모는 두고 분자만 더해요.',n+'조각과 한 조각이므로 '+(n+1)+'/'+2*n+'입니다.'])
+ case 9:return spec(5,'평균에서 빠진 수 찾기','고르게 나눈 값이 평균이에요. 평균에 자료 수를 곱하면 나누기 전의 합을 알 수 있어요.', '세 날의 평균 독서량은 '+(10+a)+'쪽이고 처음 이틀은 10쪽과 12쪽이에요.',diagram('10쪽','12쪽','?쪽'),
+ ['사흘 동안 읽은 쪽수의 합은?',3*(10+a),'평균을 세 번 더해요.',(10+a)+' × 3 = '+3*(10+a)+'쪽이에요.'],
+ ['이틀 동안 읽은 합은?',22,'알고 있는 두 기록을 더해요.','10 + 12 = 22쪽이에요.'],
+ ['마지막 날 읽은 쪽수는?',8+3*a,'전체에서 이틀의 합을 빼요.',3*(10+a)+' − 22 = '+(8+3*a)+'쪽이에요.'])
+ case 10:return spec(3,'기준량과 백분율','기준량은 전체를 1로 볼 때의 양이에요. 비교하는 양을 기준량으로 나누고 100을 곱해요.', '씨앗 20개 중 '+2*b+'개에서 싹이 났어요.',diagram('전체 20개','싹 '+2*b+'개','몇 %'),
+ ['기준량은 몇 개인가요?',20,'처음 심은 양이 전체예요.','씨앗 20개가 100%예요.'],
+ ['싹이 난 비율을 분수나 소수로 쓰면?',b/10,'싹이 난 수를 전체로 나눠요.',2*b+'/20 = '+b/10+'입니다.'],
+ ['백분율은 몇 퍼센트인가요?',10*b,'비율에 100을 곱해요.',b/10+' × 100 = '+10*b+'입니다.'])
+ case 11:return spec(3,'비례배분의 한 몫','비의 각 수는 실제 개수가 아니라 같은 크기 묶음의 수예요. 전체를 묶음 수의 합으로 나눠요.', '스티커 '+5*n+'장을 두 사람이 2 대 3으로 나눠요.',diagram('2묶음','3묶음','합 '+5*n+'장'),
+ ['묶음은 모두 몇 개인가요?',5,'비의 앞항과 뒤항을 더하세요.','2 + 3 = 5묶음입니다.'],
+ ['한 묶음은 몇 장인가요?',n,'전체를 다섯 묶음으로 나눠요.',5*n+' ÷ 5 = '+n+'장입니다.'],
+ ['두 번째 사람은 몇 장을 받나요?',3*n,'뒤의 수가 몇 묶음인지 살펴요.',n+' × 3 = '+3*n+'장입니다. 앞사람의 '+2*n+'장과 합쳐 확인해요.'])
+ case 12:return spec(3,'등식의 균형 유지하기','양변에 같은 연산을 하면 등식의 균형이 유지됩니다. 괄호를 하나의 덩어리로 보면 분배법칙 없이도 풀 수 있어요.', '3(x + '+a+') = '+3*(a+n)+'에서 x를 구하세요.',diagram('x','+ '+a,'× 3'),
+ ['양변을 3으로 나누면 x + '+a+'의 값은?',a+n,'왼쪽 괄호를 그대로 두고 오른쪽도 3으로 나누세요.',3*(a+n)+' ÷ 3 = '+(a+n)+'입니다.'],
+ ['x의 값은?',n,'괄호 안에서 더한 수를 양변에서 빼세요.',(a+n)+' − '+a+' = '+n+'입니다.'],
+ ['구한 x를 원래 식에 넣은 왼쪽 값은?',3*(a+n),'덧셈을 먼저 계산한 뒤 세 배 하세요.','3 × ('+n+' + '+a+') = '+3*(a+n)+'으로 우변과 같습니다.'])
+ case 13:return spec(3,'상대도수로 비교하기','집단 크기가 다르면 인원수만으로 비중을 비교하기 어렵습니다. 각 집단 안에서 전체 도수로 나누어 같은 기준으로 비교합니다.', 'A반 20명 중 '+2*a+'명, B반 30명 중 '+3*b+'명이 걷기를 선택했습니다.',diagram('A '+2*a+'/20','B '+3*b+'/30','비중 차이'),
+ ['A반 걷기의 상대도수는?',a/10,'A반의 전체 인원으로 나누세요.',2*a+' ÷ 20 = '+a/10+'입니다.'],
+ ['B반 걷기의 상대도수는?',b/10,'분모는 B반 인원입니다.',3*b+' ÷ 30 = '+b/10+'입니다.'],
+ ['B반의 상대도수에서 A반의 상대도수를 빼면?',0.1,'퍼센트로 바꾸기 전의 두 값을 사용하세요.',b/10+' − '+a/10+' = 0.1입니다. 백분율로는 10퍼센트포인트 차이입니다.'])
+ case 14:return spec(3,'더하면 사라지는 항','두 등식의 왼쪽끼리, 오른쪽끼리 더해도 등식이 성립합니다. 계수의 부호가 반대인 문자를 고르면 한 문자가 사라집니다.', '2x + y = '+(2*n+a)+', x − y = 3을 동시에 만족하는 값을 찾으세요.',diagram('2x + y','x − y','3x'),
+ ['두 식을 더했을 때 3x의 값은?',3*n,'더한 식의 우변 두 수를 더하세요.',(2*n+a)+' + 3 = '+3*n+'입니다.'],
+ ['x는 얼마인가요?',n,'양변을 x의 계수로 나누세요.',3*n+' ÷ 3 = '+n+'입니다.'],
+ ['y는 얼마인가요?',a,'둘째 식에서 y를 우변으로 옮겨 x = 3 + y로 바꾸세요.',n+' − 3 = '+a+'이고 첫째 식에도 맞습니다.'])
+ case 15:return spec(2,'빗변과 제곱근','직각삼각형의 두 직각변 위에 그린 정사각형의 넓이 합은 빗변 위의 정사각형 넓이와 같습니다.', '두 직각변이 '+3*a+', '+4*a+'인 직각삼각형의 빗변을 구하세요.',tri(3*a,4*a),
+ ['짧은 직각변의 제곱은?',9*a*a,'두 배와 제곱은 다릅니다. 같은 수끼리 곱하세요.',3*a+' × '+3*a+' = '+9*a*a+'입니다.'],
+ ['빗변의 제곱은?',25*a*a,'나머지 직각변도 제곱한 뒤 더하세요.',9*a*a+' + '+16*a*a+' = '+25*a*a+'입니다.'],
+ ['빗변의 길이는?',5*a,'제곱해 앞의 수가 되는 양수를 찾으세요.',5*a+'의 제곱이 '+25*a*a+'이고 두 직각변보다 깁니다.'])
+ case 16:return spec(2,'제곱근과 두 해','제곱하면 부호 정보가 사라집니다. 양수와 음수 두 경우를 모두 확인해야 해를 빠뜨리지 않습니다.', '(x − '+n+')² = '+a*a+'의 두 해를 찾으세요.',diagram('−√'+a*a,'중심 '+n,'+√'+a*a),
+ ['x가 '+n+'에서 떨어진 거리는?',a,'거리이므로 양의 제곱근을 입력하세요.','√'+a*a+' = '+a+'입니다.'],
+ ['작은 해는?',n-a,'중심에서 왼쪽으로 거리만큼 이동합니다.',n+' − '+a+' = '+(n-a)+'입니다.'],
+ ['큰 해는?',n+a,'중심에서 같은 거리만큼 오른쪽으로 이동합니다.',n+' + '+a+' = '+(n+a)+'입니다. 두 해의 평균은 '+n+'입니다.'])
+ case 17:return spec(2,'분산으로 보는 흩어짐','평균에서 떨어진 정도를 부호 그대로 더하면 상쇄됩니다. 각 편차를 제곱한 뒤 그 값들의 평균을 구합니다.', '자료 '+(10-a)+', 10, '+(10+a)+'의 분산을 구하세요.',diagram(10-a,10,10+a),
+ ['세 수의 평균은?',10,'세 수를 합한 뒤 자료 개수로 나누세요.','합이 30이므로 평균은 10입니다.'],
+ ['편차 제곱의 합은?',2*a*a,'가운데 편차는 0이고 양끝 편차의 절댓값이 같습니다.','(−'+a+')² + 0² + '+a+'² = '+2*a*a+'입니다.'],
+ ['이 자료의 분산은?',2*a*a/3,'제곱합을 자료 수로 나누세요. 나누어떨어지지 않으면 분수로 입력하세요.',2*a*a+'/3입니다. 여기서 제곱근까지 취하면 표준편차가 됩니다.'])
+ case 18:return spec(2,'순서가 사라지는 선택','두 자리에 서로 다른 사람을 차례로 세우면 순열입니다. 직책 구분이 없을 때는 한 쌍을 바꿔 세운 경우가 중복됩니다.', n+'명 중 대표 2명을 선출합니다. 두 대표의 역할은 같습니다.',diagram(n+'명','두 자리','중복 제거'),
+ ['한 명을 고른 뒤 남은 후보 수는?',n-1,'같은 사람을 또 선출할 수 없습니다.',n+' − 1 = '+(n-1)+'입니다.'],
+ ['순서를 구별해 두 명을 세우는 경우의 수는?',n*(n-1),'첫 자리 선택 수와 둘째 자리 선택 수를 곱합니다.',n+' × '+(n-1)+' = '+n*(n-1)+'입니다.'],
+ ['역할 구분이 없는 대표 두 명을 뽑는 경우의 수는?',n*(n-1)/2,'AB와 BA가 같은 한 쌍입니다.',n*(n-1)+' ÷ 2 = '+n*(n-1)/2+'입니다.'])
+ case 19:return spec(2,'합성 순서와 역연산','합성함수는 안쪽 함수의 출력이 바깥 함수의 입력이 됩니다. 계산을 되돌릴 때는 마지막 연산부터 역순으로 취소합니다.', 'f(x) = 2x + 1, g(x) = x + '+a+'입니다. 입력값은 '+b+'입니다.',diagram('입력 '+b,'g','f'),
+ ['g('+b+')의 값은?',a+b,'입력에 '+a+'를 더하세요.',b+' + '+a+' = '+(a+b)+'입니다.'],
+ ['f(g('+b+'))의 값은?',2*(a+b)+1,'방금 구한 출력값을 두 배 한 뒤 1을 더합니다.','2 × '+(a+b)+' + 1 = '+(2*(a+b)+1)+'입니다.'],
+ ['순서를 바꾼 g(f('+b+'))의 값은?',2*b+1+a,'원래 입력부터 다시 시작해 f를 먼저 적용합니다.',(2*b+1)+' + '+a+' = '+(2*b+1+a)+'입니다. 두 결과의 차이는 '+a+'입니다.'])
+ case 20:return spec(2,'등차수열을 짝지어 더하기','수열을 정순과 역순으로 써서 더하면 각 열의 합이 같습니다. 이렇게 더한 값은 원래 합의 두 배입니다.', '첫째항이 '+a+', 공차가 3인 등차수열의 첫 8개 항의 합을 구하세요.',diagram(a,'공차 3','제8항'),
+ ['제8항까지 공차를 더하는 횟수는?',7,'첫째항은 이동하기 전입니다.','8 − 1 = 7번입니다.'],
+ ['제8항의 값은?',a+21,'첫째항에 공차의 일곱 배를 더합니다.',a+' + 7 × 3 = '+(a+21)+'입니다.'],
+ ['첫 8개 항의 합은?',4*(2*a+21),'첫 항과 끝 항을 짝지으면 총 네 쌍입니다.','4 × ('+a+' + '+(a+21)+') = '+4*(2*a+21)+'입니다.'])
+ case 21:return spec(1,'한 점에서 접선까지','한 점과 그 주변 점을 잇는 직선의 기울기에 극한을 취하면 접선의 기울기를 얻습니다. 두 점이 다를 때만 먼저 약분할 수 있습니다.', 'f(x) = x²에서 x = '+a+'인 점의 접선을 구하세요.',diagram('x = '+a,'x = '+a+' + h','h → 0'),
+ ['접점의 y좌표는?',a*a,'함수에 x좌표를 대입합니다.',a+'² = '+a*a+'입니다.'],
+ ['접선의 기울기는?',2*a,'평균변화율의 분자는 2 × '+a+' × h + h²입니다. h로 나눈 뒤 극한을 취합니다.',2*a+' + h의 극한은 '+2*a+'입니다.'],
+ ['접선 y = mx + b의 b는?',-a*a,'접점을 대입해서 y좌표에서 기울기와 x좌표의 곱을 빼세요.',a*a+' − '+2*a+' × '+a+' = −'+a*a+'입니다.'])
+ case 22:return spec(1,'조건이 바꾼 표본공간','이미 일어난 조건을 만족하는 경우만 남겨 새로운 분모를 정합니다. 각 공을 뽑을 가능성은 같다고 가정합니다.', '빨간 공 '+a+'개와 파란 공 3개에서 한 개씩 두 번 뽑습니다. 처음 공은 돌려놓지 않습니다.',diagram(a+' 빨강','3 파랑','첫 공 빨강'),
+ ['첫 공이 빨강이면 남은 공은 모두 몇 개인가요?',a+2,'처음 공의 총수에서 하나를 제외하세요.',(a+3)+' − 1 = '+(a+2)+'입니다.'],
+ ['남은 빨간 공은 몇 개인가요?',a-1,'처음에 나온 색에서 하나를 뺍니다.',a+' − 1 = '+(a-1)+'입니다.'],
+ ['첫 공이 빨강이라는 조건에서 둘째도 빨강일 확률은?',(a-1)/(a+2),'남은 빨간 공 수를 남은 공 전체 수로 나누세요.',(a-1)+'/'+(a+2)+'입니다. 첫 공이 빨강일 확률은 다시 곱하지 않습니다.'])
+ case 23:return spec(0,'등비급수의 꼬리','공비의 절댓값이 1보다 작으면 부분합이 한 값으로 수렴합니다. 앞 항을 몇 개 떼어 낸 나머지도 같은 공비를 갖습니다.', '첫째항 '+4*a+', 공비 1/2인 무한등비급수를 살펴보세요.',diagram(4*a,2*a,a+' …'),
+ ['둘째항은?',2*a,'첫째항에 공비를 곱하세요.',4*a+' × 1/2 = '+2*a+'입니다.'],
+ ['무한등비급수 전체의 합은?',8*a,'합을 S라 두고 S에서 S/2를 빼면 첫째항만 남습니다.','S/2 = '+4*a+'이므로 S = '+8*a+'입니다.'],
+ ['셋째항부터 끝없이 더한 합은?',2*a,'전체 합에서 첫 두 항을 뺍니다.',8*a+' − '+4*a+' − '+2*a+' = '+2*a+'입니다. 셋째항을 1 − 1/2로 나눠도 같습니다.'])
+ }
+}
+function diagnose36(id,k,i,value){
+ const a=k+2,b=a+1,n=a+3
+ if(i!==2||id===7&&a===3)return ''
+ const traps=[
+ [a+2,'모은 수를 그대로 적었어요. 꺼낸 초록 구슬은 빼야 해요.'],
+ [b-2,'남은 낱개만 셌어요. 먼저 채운 열 칸도 합쳐요.'],
+ [38+b,'십의 자리로 옮긴 새 묶음이 빠졌어요.'],
+ [55+5*a,'한 시간은 100분이 아니라 60분이에요.'],
+ [a-2,'처음 두 바퀴에서 받은 종이도 함께 세어요.'],
+ [b,'그건 가득 찬 상자만 센 수예요. 남은 공을 담을 곳도 필요해요.'],
+ [130-10*a,'남은 각 전체를 구했어요. 이제 똑같이 둘로 나눠요.'],
+ [(a+2)/10,'먹은 양을 구했어요. 색칠되지 않은 조각을 세어 봐요.'],
+ [(n+1)/(4*n),'같은 크기의 조각을 합칠 때는 아래 숫자를 더하지 않아요.'],
+ [10+a,'평균을 그대로 썼어요. 먼저 사흘 분량을 되찾아야 해요.'],
+ [b/10,'비율까지 구했어요. 백분율로 바꾸는 단계가 남았어요.'],
+ [2*n,'첫 번째 사람의 몫이에요. 두 번째는 세 묶음을 받아요.'],
+ [n,'미지수의 값을 구했어요. 이제 그 값을 넣어 식 전체를 계산하세요.'],
+ [10,'두 비율의 차이를 퍼센트포인트로 적었네요. 소수 단위로 바꿔 보세요.'],
+ [n,'x를 구했어요. 둘째 식에서 y도 찾아야 해요.'],
+ [25*a*a,'넓이까지 구했어요. 길이로 돌아가려면 양의 제곱근을 취하세요.'],
+ [n-a,'작은 해를 다시 썼어요. 중심의 반대쪽 해를 찾으세요.'],
+ [2*a*a,'편차 제곱을 합한 값이에요. 마지막으로 평균을 구하세요.'],
+ [n*(n-1),'같은 두 사람이 순서만 바뀐 경우를 두 번 셌어요.'],
+ [2*(a+b)+1,'앞과 같은 순서로 계산했어요. 이번에는 f부터 적용하세요.'],
+ [8*(2*a+21),'정순과 역순의 합을 둘 다 셌어요. 원래 합은 그 절반이에요.'],
+ [2*a,'기울기를 썼어요. 구할 값은 y절편입니다.'],
+ [(a-1)/(a+3),'분자는 줄였지만 처음 뽑은 공이 분모에는 남아 있어요.'],
+ [a,'셋째항만 구했어요. 그 뒤에 이어지는 항도 합에 포함됩니다.']
+ ]
+ const [wrong,message]=traps[id]
+ return Math.abs(wrong-value)<1e-8?message:''
+}
+function record36(id){
+ let r=reg20(),x=r.tutor36?.[id]
+ return x&&Number.isInteger(x.k)&&x.k>=0&&x.k<=4&&Number.isInteger(x.i)&&x.i>=0&&x.i<=3&&Number.isInteger(x.solved)&&x.solved>=0&&x.solved<=4?x:{k:0,i:0,help:false,solved:0}
+}
+function link36(g,t,c=null){
+ const id=g*2+t,m=lesson36(id,0)
+ if(c&&(c.s!==2||c.j!==m.j))return ''
+ let x=record36(id),state=x.solved===4?'혼자 풀기 완료':!x.k?'선생님 풀이':x.i===3?'다음 연습':'이어서 풀기'
+ return btn('<span><small>수학 집중 수업 · '+(t+1)+'학기</small><strong>'+esc(m.name)+'</strong><small>'+state+'　·　혼자 푼 문제 '+x.solved+' / 4</small></span>'+icon('chev',20),'tutor36:'+id,'link36')
+}
+let tutorId36=-1
+function tutor36(action,v){
+ if(action==='tutor36'){
+ if(!Number.isInteger(+v)||+v<0||+v>23||Math.floor(+v/2)!==reg20().g)return
+ tutorId36=+v
+ }else if(!sheet.open||!sheet.querySelector('.lesson36'))return
+ const id=tutorId36,x=record36(id),m=lesson36(id,x.k),step=m.steps[x.i]
+ const saveStep=()=>{(reg20().tutor36??={})[id]=x;save()}
+ const review=action==='review36'
+ if(action==='read36')return read25([...sheet.querySelectorAll('.lesson36 h2,.lesson36 p,.lesson36 label')].map(e=>e.textContent).join('. '))
+ stopAudio()
+ if(action==='begin36'&&!x.k){x.k=1;x.i=0;saveStep()}
+ if(action==='next36'&&x.i===3){x.k=x.k%4+1;x.i=0;x.help=false;saveStep()}
+ if(action==='retry36'&&x.i===3){x.i=0;x.help=false;saveStep()}
+ if(action==='exit36'){closeSheet();render();return}
+ if(['hint36','explain36','check36'].includes(action)&&step&&x.k){
+ const box=$('#result36'),input=$('#input36')
+ if(action==='check36'){
+ let value=parse31(input.value.replace(/[＋]/g,'+').replace(/／/g,'/').replace(/－/g,'-'))
+ if(!Number.isFinite(value)){box.textContent='숫자 또는 분수로 입력해 주세요. 예를 들어 1/2처럼 써요.';return}
+ if(Math.abs(value-step[1])<1e-8){
+ x.i++
+ if(x.i===3&&!x.help){
+ x.mask=((x.mask||0)|(1<<(x.k-1)))&15
+ x.solved=x.mask.toString(2).split('1').length-1
+ }
+ saveStep()
+ }else{
+ x.help=true;saveStep()
+ box.textContent=diagnose36(id,x.k,x.i,value)||(value===-step[1]&&step[1]!==0?'크기는 맞았어요. 부호를 다시 확인해 보세요. ':'한 번 더 생각해 봐요. ')+step[2]
+ input.select();return
+ }
+ }else{
+ x.help=true;saveStep()
+ box.textContent=action==='hint36'?step[2]:step[3]
+ return
+ }
+ }
+ let demo=!x.k||review,now=lesson36(id,demo?0:x.k),done=!demo&&x.i===3
+ let lines=now.steps.slice(0,demo?3:x.i).map(([q,ans,h,e],i)=>'<div class="line36"><small>'+(i+1)+'단계　'+esc(q)+'</small><p>'+esc(e)+'</p></div>').join('')
+ let buttons=(label,key)=>btn(label,key,'main36')
+ let tail=demo?buttons(x.k?'풀던 문제로 돌아가기':'다른 숫자로 직접 풀기',x.k?'resume36':'begin36'):done?
+ '<h3>'+(x.help?'도움을 받아 끝까지 풀었어요':x.solved===4?'네 문제 모두 혼자 풀었어요':'세 단계를 혼자 풀었어요')+'</h3><p>혼자 푼 문제 '+x.solved+' / 4 · 단원 평가와 별도 기록</p>'+(x.help?buttons('이번 문제 혼자 다시 풀기','retry36'):'')+buttons(x.k===4?'첫 문제부터 다시 연습':'다음 숫자로 풀기','next36')+btn('수업으로 돌아가기','exit36','soft wide'):
+ '<div class="task36"><label for="input36">'+(x.i+1)+'단계　'+esc(now.steps[x.i][0])+'</label><div><input id="input36" autocomplete="off" maxlength="32" placeholder="숫자 또는 분수">'+buttons('확인','check36')+'</div><p role="status" id="result36"></p>'+btn('힌트','hint36','soft')+btn('이 단계 풀이','explain36','soft')+btn('예제 다시 보기','review36','soft')+'</div>'
+ openSheet('<section class="lesson36"><small>'+grade20(Math.floor(id/2))+' · '+(id%2+1)+'학기　'+(demo?'선생님 예제':'연습 '+x.k+' / 4')+'</small><h2>'+esc(now.name)+'</h2>'+btn(icon('sound',17)+' 듣기','read36','soft')+(demo?'<p>'+esc(now.why)+'</p>':'')+'<div class="fig36">'+now.chart+'<p>'+esc(now.problem)+'</p></div>'+lines+tail+'</section>')
+ if(!demo&&x.i)sheet.querySelector('.task36,h3')?.scrollIntoView({block:'nearest'})
+}
+sheet.addEventListener('keydown',e=>{if(e.target.id==='input36'&&e.key==='Enter'&&!e.isComposing){e.preventDefault();tutor36('check36')}})
+sheet.addEventListener('close',()=>{if(tutorId36<0)return;tutorId36=-1;document.querySelectorAll('.link36').forEach(b=>{let id=+b.dataset.a.split(':')[1];b.outerHTML=link36(Math.floor(id/2),id%2)})})
+document.head?.insertAdjacentHTML('beforeend','<style>button.link36{display:flex;width:100%;justify-content:space-between;text-align:left;align-items:center;border-radius:20px;padding:16px 20px;background:linear-gradient(110deg,#e1f4ee,#f2f0ff);margin:14px 0;color:#205751;border:1px solid #cce5dd;white-space:normal;height:auto}.link36 strong,.link36 small{display:block}.link36 strong{margin:5px 0;font-size:18px}.lesson36{padding:6px 4px 22px;color:#203f45;line-height:1.65;word-break:keep-all;overflow-wrap:anywhere}.lesson36 h2{font-size:22px;margin:6px 0}.lesson36 p{margin:6px 0}.lesson36 .fig36{background:#edf6f8;border-radius:18px;text-align:center;padding:12px;margin:12px 0}.fig36 svg{display:block;width:100%;max-width:320px;margin:auto}.line36{border-left:3px solid #94ccbd;padding-left:14px;margin:14px 0}.lesson36 small{color:#30685e;font-size:14px}.lesson36 .main36{display:block;background:#236d62;color:white;border-radius:14px;width:100%;min-height:46px;padding:10px;margin:10px 0}.task36>div{display:flex;gap:8px;align-items:center}.task36 input{min-width:0;width:100%;background:white;border:1px solid #8daea6;border-radius:12px;padding:12px;font-size:17px;color:#213f40}.task36 .main36{width:74px;flex:none}.lesson36 .soft{padding:9px;margin:3px;font-size:14px}.task36 p{color:#8d431f;background:#fff2dc;border-radius:12px;padding:10px}.task36 p:empty{display:none}</style>')
+
 function parse31(x){
  let parts=String(x).trim().replace(/−/g,'-').split('/')
  if(parts.length>2||parts.some(t=>!/^[-+]?(?:\d+\.?\d*|\.\d+)$/.test(t.trim())))return NaN
@@ -4390,7 +4590,7 @@ function act31(a,v,b){
  if(a==='check31')el.textContent=+v?'다시 생각해 보세요. '+g[4]+' 대신 다른 보기를 살펴보세요.':'맞아요! '+g[5]
  if(a==='number31'){
  let x=parse31($('#number31').value),row=c.L[i][3]
- el.textContent=!Number.isFinite(x)?'숫자나 분수를 입력해 주세요.':Math.abs(x-row[2])<1e-9?'맞아요! '+row[1]:'다시 풀어 보세요. '+c.L[i][1]
+ el.textContent=!Number.isFinite(x)?'숫자나 분수를 입력해 주세요.':Math.abs(x-row[2])<1e-9?'맞아요! '+row[1]:(x===-row[2]&&x!==0?'부호가 바뀌었어요. 계산할 때 음수를 확인하세요. ': '풀이 순서를 다시 확인해 보세요. ')+c.L[i][1]+' '+(rows34[c.k]?.[i]||'')
  }
  if(a==='compare31'){
  let clean=x=>x.toLowerCase().replace(/[\s.,‘’“”?!。]/gu,'')
@@ -4545,6 +4745,7 @@ sheet.addEventListener('click',e=>{if(e.target===sheet){paused=false;closeSheet(
 document.addEventListener('click',e=>{
  let b=e.target.closest('button[data-a]');if(!b)return
  let [a,v]=b.dataset.a.split(':'),c=course(),r=c.round
+ if(a.endsWith('36'))return tutor36(a,v)
  if(a==='explain34'&&page==='room22'){const answer=b.closest('.more34')?.querySelector('.answer34');if(answer){stopAudio();return read25(answer.textContent)}return}
  if(a==='zoom33')return open33();if(a.endsWith('32'))return act32(a,v,b)
  if(page==='room22'&&(a==='lesson25'||a==='cue24'&&+v<2)&&$('.stage32'))return narrate32()
