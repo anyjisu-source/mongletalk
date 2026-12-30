@@ -274,7 +274,7 @@ const vocab=v=>'<dl class="voc46">'+v.map(([w,m])=>'<div role="button" tabindex=
 function graph(g){
  const [kind,...a]=String(g||'').split('|')
  if(kind==='flow')return '<ol class="flow46g">'+a.map(x=>'<li>'+glue(x)+'</li>').join('')+'</ol>'
- if(kind==='vs'){const [x,y,...rows]=a;return '<table class="vs46"><tr><th></th><th>'+x+'</th><th>'+y+'</th></tr>'+rows.map(q=>{const [h,l,m]=q.split(':');return '<tr><th>'+h+'</th><td>'+glue(l)+'</td><td>'+glue(m)+'</td></tr>'}).join('')+'</table>'}
+ if(kind==='vs'){const [x,y,...rows]=a;return '<table class="vs46"><tr><th></th><th>'+x+'</th><th>'+y+'</th></tr>'+rows.map(q=>{const [h,l,m]=q.split(':');return '<tr><th>'+h+'</th><td>'+l+'</td><td>'+m+'</td></tr>'}).join('')+'</table>'}
  if(kind==='bar'){const [name,...b]=a,v=b.map(x=>x.split(':')),m=Math.max(...v.map(x=>parseFloat(x[1])));return '<figure class="chart46"><figcaption>'+name+'</figcaption>'+v.map(([l,n])=>'<div><span>'+l+'</span><i style="width:'+Math.round(parseFloat(n)/m*100)*.58+'%"></i><b>'+n+'</b></div>').join('')+'</figure>'}
  if(kind==='web'){const [c,...b]=a;return '<div class="web46"><b>'+c+'</b><ul>'+b.map(x=>'<li>'+glue(x)+'</li>').join('')+'</ul></div>'}
  return ''
