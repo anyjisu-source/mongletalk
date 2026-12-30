@@ -261,13 +261,15 @@ function handle44(a,v){
  if(u.end)return end45()
  enter45(idx+1)
 }
+/* 인용한 말의 받침에 맞춰 조사를 붙인다 */
+const josa=(w,a,b)=>{const s={ㄱ:1,ㄴ:1,ㄷ:1,ㄹ:1,ㅁ:1,ㅂ:1,ㅅ:1,ㅇ:1,ㅈ:1,ㅊ:1,ㅋ:1,ㅌ:1,ㅍ:1,ㅎ:1},x=String(w).replace(/[^가-힣ㄱ-ㅎㅏ-ㅣ]+$/,'').at(-1)||'가';return s[x]||(/[가-힣]/.test(x)&&(x.charCodeAt(0)-44032)%28)?a:b}
 function body(c,u,n){
  if(u.id===-1){
  const [word,sy,j,a,b,tip]=play[n],part=n<10?'모음':n<24?'첫 자음':'받침'
- return [part+' 찾기 · '+word,sy+'　→　'+word,'‘'+word+'’의 첫 글자 ‘'+sy+'’에서 '+part+' '+j+'을 찾아요. '+tip,'‘'+a+'’와 ‘'+b+'’ 중 첫 글자에 같은 '+part+'이 있는 낱말을 말해 보세요.','‘'+a+'’의 첫 글자에도 '+j+'이 있어요. '+word+'와 '+a+'를 번갈아 읽어 봐요.']
+ return [part+' 찾기 · '+word,sy+'　→　'+word,'‘'+word+'’의 첫 글자 ‘'+sy+'’에서 '+part+' '+j+josa(j,'을','를')+' 찾아요. '+tip,'‘'+a+'’와 ‘'+b+'’ 중 첫 글자에 같은 '+part+'이 있는 낱말을 말해 보세요.','‘'+a+'’의 첫 글자에도 '+j+'이 있어요. '+word+'와 '+a+'를 번갈아 읽어 봐요.']
  }
  const [name,sample,lesson,q,yes,no,q2,a,b]=c.rows[u.id]
- return n===0?['선생님과 읽기',sample,lesson,'예문에서 중요한 낱말을 찾아요. '+q+'?','‘'+yes+'’예요. ‘'+no+'’와 어떻게 다른지 예문에서 짚어 보세요.']:['내 말로 설명하기',sample,'첫 시간에 살펴본 원리를 다시 써 볼게요. '+lesson,'두 표현을 비교해 보세요. '+q2+'? 　① '+b+'　② '+a,'‘'+a+'’가 어울려요. ‘'+b+'’를 대신 넣었을 때 뜻이 어떻게 달라지는지 설명해 보세요.']
+ return n===0?['선생님과 읽기',sample,lesson,'예문에서 중요한 낱말을 찾아요. '+q+'?','‘'+yes+'’'+josa(yes,'이에요','예요')+'. ‘'+no+'’'+josa(no,'과','와')+' 어떻게 다른지 예문에서 짚어 보세요.']:['내 말로 설명하기',sample,'첫 시간에 살펴본 원리를 다시 써 볼게요. '+lesson,'두 표현을 비교해 보세요. '+q2+'? 　① '+(u.id%2?a:b)+'　② '+(u.id%2?b:a),'‘'+a+'’'+josa(a,'이','가')+' 어울려요. ‘'+b+'’'+josa(b,'을','를')+' 대신 넣었을 때 뜻이 어떻게 달라지는지 설명해 보세요.']
 }
 function showPage(){
  const {c,u,n}=live,rec=c.db.learn[u.id],p=body(c,u,n)
@@ -281,7 +283,7 @@ function questions(c,key){
  const indices=type==='u'?[0,4,10,14,24,27]:type==='m'?[2,11,20,29]:[7,16,25]
  for(const n of indices){
  let [word,syl,j,a,b,tip]=play[n],part=n<10?'모음':n<24?'첫 자음':'받침'
- out.push([u.name,word,'첫 글자와 같은 '+part+'을 가진 낱말은?',a,b,'‘'+syl+'’와 ‘'+a[0]+'’에서 '+j+'을 찾아요. '+tip])
+ out.push([u.name,word,'첫 글자와 같은 '+part+'을 가진 낱말은?',a,b,'‘'+syl+'’'+josa(syl,'과','와')+' ‘'+a[0]+'’에서 '+j+josa(j,'을','를')+' 찾아요. '+tip])
  }
  }else{
  let row=c.rows[u.id]
