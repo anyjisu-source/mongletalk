@@ -3591,11 +3591,21 @@ function score28(c,x){
  return `<details class="solution28 ${bad?'bad28':''}" ${bad?'open':''}><summary><b>${bad?'복습':'정답'} ${i+1}</b> ${esc(q[0])}</summary><div>${bad?'<p>내 답　'+esc(q[n])+'</p>':''}<strong>정답　${esc(q[2])}</strong><p>${esc(q[1])}</p></div></details>`
  }).join('')}</article></div>`
 }
+function report37(list){
+ if(!window.math37)return ''
+ const rows=list.map(c=>({c,id:point37(c),x:record36(point37(c))}))
+ let total=rows.reduce((v,e)=>v+e.x.solved,0)
+ let needs=rows.filter(e=>e.x.stuck37&&e.x.solved<4)
+ return '<section class="paper28"><h2>수학 집중 수업</h2><p>혼자 푼 문제 '+total+' / '+list.length*4+'　·　네 문제 모두 해결한 단원 '+rows.filter(e=>e.x.solved===4).length+'개</p><progress style="width:100%" max="'+list.length*4+'" value="'+total+'"></progress><p>도움이 필요했던 단계 '+needs.length+'개 단원</p>'+needs.map(({id,x,c})=>{
+ let step=Math.max(0,Math.min(2,(+x.stuck37||1)-1)),m=lesson36(id,x.which37||1)
+ return btn('<span><strong>'+esc(c.name)+'</strong><small>'+esc(m.name)+' · '+(step+1)+'단계</small><small>'+esc(m.steps[step]?.[0]||'다시 확인해요')+'</small></span>'+icon('chev',17),'tutor36:'+id,'row28')
+ }).join('')+'<small>힌트를 보거나 오답을 낸 최근 단계를 표시해요. 해당 문제를 혼자 다시 풀면 목록에서 사라져요.</small></section>'
+}
 function parent21(){
  let r=reg20(),g=r.g,tests=(r.results21||[]).filter(t=>t.g===g),wrong=wrong20(g)
  let count=missed27(g).reduce((n,c)=>n+r.errors27[c.k].length,wrong.length)
  let days=Array.from({length:7},(_,i)=>day(i-6)),read=Object.entries(r.read22||{}).filter(([k])=>k.startsWith(g+'-'))
- let active=days.map(d=>read.some(([,v])=>v===d)||(r.days[d]||[]).some(id=>Math.floor(id%48/4)===g)||tests.some(x=>x.d===d))
+ let active=days.map(d=>r.dates37?.[g+'_'+d]||read.some(([,v])=>v===d)||(r.days[d]||[]).some(id=>Math.floor(id%48/4)===g)||tests.some(x=>x.d===d))
  let plans=subjects20.map((_,i)=>plan22(g,i)),all=plans.flat(),done=all.filter(c=>c.ready).length
  let heading=S.age<2?'우리 아이 학습 기록':S.age<4?'학습 리포트':'나의 학습 리포트'
  let week=days.map((d,i)=>`<div class="${active[i]?'did28':''}"><small>${'일월화수목금토'[new Date(d+'T12:00:00').getDay()]}</small><b>${+d.slice(-2)}</b><span>${active[i]?'✓':'·'}</span></div>`).join('')
@@ -3606,7 +3616,7 @@ function parent21(){
  let detail=i===4?'작성 중 '+ids.filter(id=>r.writing[id]&&!r.done[id]).length+'편':a.length?'시험 정답 '+a.filter(y=>y===0).length+' / '+a.length+' (재도전 포함)':'시험 기록 없음'
  return btn(`<span><strong>${subjects20[i]}</strong>　${n} / ${list.length}단원<progress value="${n}" max="${list.length}"></progress><small>기존 연습 ${ids.filter(id=>r.done[id]).length} / ${ids.length}　·　${detail}</small></span>${icon('chev',17)}`,'subject28:'+i,'row28 tone28'+i)
  }).join('')}</section>
- <section class="paper28">${history21(g)}</section></div>
+ ${report37(plans[2])}<section class="paper28">${history21(g)}</section></div>
  <div><section class="paper28"><h2>최근 7일</h2><div class="days28">${week}</div><small>수업 단계별 마지막 완료일과 연습·시험 기록 기준</small></section>
  <div class="paper28">${notebook27(g,wrong)}</div>${bookmarks28(g)}</div></div>
  <small>현재 학습자와 선택한 학년의 기록이에요. 별도 보호자 잠금은 없어요.</small></div>`
@@ -4101,14 +4111,14 @@ function classroom24(g,s){
 function catalog22(g,s){
  let {list,p,t,now}=term27(g,s)
  return `${s===3?'<p class="teach34">'+(!window.SCIENCE35?'추가 자료 연결 실패 · 인터넷 연결 후 새로고침해 주세요.':g<2?'생활 속 과학 탐구 · 통합교과 연계':g<6?'지학사 단원 순서 참고 · 학기별 4단원':g<9?'중학 과학 주제별 탐구 · 학교별 순서 확인':g===9?'통합과학 1·2 주제별 탐구':'선택과목 탐구 · 학교별 이수 학년 확인')+'</p>':''}<div class="term27">${[0,1].map(i=>{let units=p.filter(c=>c.t===i);return btn((i+1)+'학기 <small>'+units.filter(c=>c.ready).length+' / '+units.length+'</small>','term27:'+i,i===t?'on27':'')}).join('')}</div>
- ${s===2?link36(g,t):''}<div class="path27">${list.map(c=>{
+ ${s===2?dashboard37(list,g,t):''}<div class="path27">${list.map(c=>{
  let on=c.k===now.k&&c.score==null
  let text=c.ready?'다시 읽기':c.done[0]?'이어 보기':'수업 보기'
  let name=esc(c.name)
  return `<section class="unit27 ${on?'now27':''}"><i>${c.score!=null?'✓':String(c.j+1).padStart(2,'0')}</i><div>
  ${deep23[c.k]?menu23(c):`<div class="unitHead27"><small>${on?'추천　·　':''}${status27(c)}</small><h3>${name}</h3></div>
  <div class="lessons27">${c.L.map((l,i)=>i&&!c.done[0]?'<span>'+icon('book',15)+' '+esc(l[0])+'</span>':btn(icon('book',15)+esc(l[0])+(c.done[i]?' ✓':''),'study22:'+c.k+'-'+i,'',''+text+' '+esc(l[0]))).join('')}
- ${c.ready?btn(c.s===4?'글쓰기':'단원 평가','exam27:'+c.k,'test27'):''}</div>`}</div></section>`
+ ${c.ready?btn(c.s===4?'글쓰기':'단원 평가','exam27:'+c.k,'test27'):''}</div>`}${unit37(c)}</div></section>`
  }).join('')}</div>
  <details class="guide27"><summary>수업 범위와 참고 자료</summary><p>${scope21(g,s)} · ${g===0&&(s===0||s===2)?'첫 단원은 차시별 수업, 나머지는 요약 수업이에요.':'선별한 주제로 구성한 학기별 요약 수업이에요.'}</p>${source21(g,s)}</details>`
 }
@@ -4193,7 +4203,7 @@ function teaching24(c){
  `<div class="exercise24"><h2>${ask}</h2><div class="picks24">${x[14].map(k=>btn(choices[k],'try23:'+k,k===feedback23?(k===0?'ok24':'no24'):'')).join('')}</div><div aria-live="polite" id="reply23">${feedbackText23(x)}</div></div>`,
  `<section><h2>직접 해 볼까요?</h2><p>${apply}</p></section>`
  ][i]
- return `<div class="study24 ${S.large28?"large28":""}">${bar('오늘의 수업','school20')}<article><small>${subjects20[c.s]}　/　${c.name}　·　${label23(d,pos23)}</small><h1>${title}</h1>${i>=2?guide29(i,4):""}${tools28()}<div class="tabs24">${names.map((n,j)=>btn((j+1)+' '+n,'panel24:'+j,i===j?'active24':'')).join('')}</div>${i<2?stage32(c):""}${content}${i===3?deepTask34(c):""}${i===0?play31(c):""}${note29()}<footer>${i?btn('이전','panel24:'+(i-1)):pos23?btn('앞 수업','read23:'+c.s+'-'+(pos23-1)):''}${btn((i===3?'수업 마치기':names[i+1])+icon('chev',17),i===3?'done23':'panel24:'+(i+1),'prime24')}</footer></article></div>`
+ return `<div class="study24 ${S.large28?"large28":""}">${bar('오늘의 수업','school20')}<article><small>${subjects20[c.s]}　/　${c.name}　·　${label23(d,pos23)}</small><h1>${title}</h1>${i>=2?guide29(i,4):""}${tools28()}<div class="tabs24">${names.map((n,j)=>btn((j+1)+' '+n,'panel24:'+j,i===j?'active24':'')).join('')}</div>${i<2?stage32(c):""}${content}${i===3?deepTask34(c):""}${c.s===2&&i===3?link36(c.g,c.t,c):""}${i===0?play31(c):""}${note29()}<footer>${i?btn('이전','panel24:'+(i-1)):pos23?btn('앞 수업','read23:'+c.s+'-'+(pos23-1)):''}${btn((i===3?'수업 마치기':names[i+1])+icon('chev',17),i===3?'done23':'panel24:'+(i+1),'prime24')}</footer></article></div>`
 }
 
 function agePicker24(){
@@ -4368,7 +4378,27 @@ function play31(c){
 }
 
 // Semester workshops. Index 0 is a worked example. 1..4 are practice sets.
+function term36(id){return id<24?id:Math.floor((id-100)/10)}
+function point37(c){
+ const term=c.g*2+c.t
+ if(lesson36(term,0).j===c.j)return term
+ return 100+10*term+c.j
+}
+function unit37(c){
+ if(c.s!==2||!window.math37)return ''
+ let id=point37(c),x=record36(id)
+ return btn('집중 수업　'+(x.solved===4?'✓':x.k?'이어 풀기':'풀이 연습')+' · '+x.solved+'/4','tutor36:'+id,'unit37')
+}
+function dashboard37(list,g,t){
+ if(!window.math37)return link36(g,t)+'<p>추가 수업을 불러오지 못했어요. 새로고침해 주세요.</p>'
+ let priority=c=>{let x=record36(point37(c));return x.solved===4?3:x.k?0:c.ready?2:1}
+ let next=list.slice().sort((a,b)=>priority(a)-priority(b))[0]
+ const tally=list.reduce((n,c)=>n+record36(point37(c)).solved,0)
+ return '<section class="focus37"><div class="line"><b>이번 학기 수학 집중 수업</b><small>'+tally+' / '+4*list.length+'문제</small></div><progress value="'+tally+'" max="'+4*list.length+'"></progress>'+link36(g,t,next)+'<small>단원마다 예제 1개와 연습 4개가 있어요. 힌트 없이 세 단계를 마친 문제만 위에 기록돼요.</small></section>'
+}
+document.head?.insertAdjacentHTML('beforeend','<style>.focus37{margin:15px 0;padding:16px;border:1px solid #d8e8e3;border-radius:20px;background:#fff}.focus37 progress{width:100%;height:7px;accent-color:#38887b}.focus37 small{color:#42635d;line-height:1.6}.focus37 .line{flex-wrap:wrap}.focus37 button.link36{margin:8px 0}.unit27 button.unit37{color:#205955;background:#e2f4ec;border-radius:12px;padding:10px 13px;min-height:42px;font-size:14px;margin:8px 0 0;width:100%;white-space:normal}</style>')
 function lesson36(id,k){
+ if(id>=100)return window.math37?.(id,k,flow33,graph33,text33)
  const a=k+2,b=a+1,n=a+3
  const spec=(j,name,why,problem,chart,...steps)=>({j,name,why,problem,chart,steps})
  const dots=(l,r)=>graph33('두 묶음', [l,r].map((m,i)=>Array.from({length:m},(_,h)=>'<circle cx="'+(109-10*m+h*22)+'" cy="'+(33+i*48)+'" r="9" fill="'+(i?'#ec9970':'#419b87')+'"/>').join('')).join(''))
@@ -4475,7 +4505,7 @@ function lesson36(id,k){
 }
 function diagnose36(id,k,i,value){
  const a=k+2,b=a+1,n=a+3
- if(i!==2||id===7&&a===3)return ''
+ if(id>=100||i!==2||id===7&&a===3)return ''
  const traps=[
  [a+2,'모은 수를 그대로 적었어요. 꺼낸 초록 구슬은 빼야 해요.'],
  [b-2,'남은 낱개만 셌어요. 먼저 채운 열 칸도 합쳐요.'],
@@ -4510,7 +4540,7 @@ function record36(id){
  return x&&Number.isInteger(x.k)&&x.k>=0&&x.k<=4&&Number.isInteger(x.i)&&x.i>=0&&x.i<=3&&Number.isInteger(x.solved)&&x.solved>=0&&x.solved<=4?x:{k:0,i:0,help:false,solved:0}
 }
 function link36(g,t,c=null){
- const id=g*2+t,m=lesson36(id,0)
+ const id=c&&window.math37?point37(c):g*2+t,m=lesson36(id,0)
  if(c&&(c.s!==2||c.j!==m.j))return ''
  let x=record36(id),state=x.solved===4?'혼자 풀기 완료':!x.k?'선생님 풀이':x.i===3?'다음 연습':'이어서 풀기'
  return btn('<span><small>수학 집중 수업 · '+(t+1)+'학기</small><strong>'+esc(m.name)+'</strong><small>'+state+'　·　혼자 푼 문제 '+x.solved+' / 4</small></span>'+icon('chev',20),'tutor36:'+id,'link36')
@@ -4518,18 +4548,21 @@ function link36(g,t,c=null){
 let tutorId36=-1
 function tutor36(action,v){
  if(action==='tutor36'){
- if(!Number.isInteger(+v)||+v<0||+v>23||Math.floor(+v/2)!==reg20().g)return
+ if(!Number.isInteger(+v)||+v<0||(+v>23&&+v<100)||+v>339||Math.floor(term36(+v)/2)!==reg20().g||!lesson36(+v,0))return
  tutorId36=+v
  }else if(!sheet.open||!sheet.querySelector('.lesson36'))return
  const id=tutorId36,x=record36(id),m=lesson36(id,x.k),step=m.steps[x.i]
- const saveStep=()=>{(reg20().tutor36??={})[id]=x;save()}
+ const saveStep=()=>{(reg20().dates37??={})[reg20().g+'_'+day()]=1;(reg20().tutor36??={})[id]=x;save()}
+ if(action==='tutor36'&&page==='parent21'&&x.which37&&(x.k!==x.which37||x.i===3)){
+ x.k=x.which37;x.i=0;x.help=false;saveStep()
+ }
  const review=action==='review36'
  if(action==='read36')return read25([...sheet.querySelectorAll('.lesson36 h2,.lesson36 p,.lesson36 label')].map(e=>e.textContent).join('. '))
  stopAudio()
  if(action==='begin36'&&!x.k){x.k=1;x.i=0;saveStep()}
- if(action==='next36'&&x.i===3){x.k=x.k%4+1;x.i=0;x.help=false;saveStep()}
+ if(action==='next36'&&x.i===3){x.k=[1,2,3,4].map(d=>(x.k+d-1)%4+1).find(u=>!((x.mask||0)&(1<<(u-1))))||x.k%4+1;x.i=0;x.help=false;saveStep()}
  if(action==='retry36'&&x.i===3){x.i=0;x.help=false;saveStep()}
- if(action==='exit36'){closeSheet();render();return}
+ if(action==='exit36'){closeSheet();return}
  if(['hint36','explain36','check36'].includes(action)&&step&&x.k){
  const box=$('#result36'),input=$('#input36')
  if(action==='check36'){
@@ -4538,17 +4571,18 @@ function tutor36(action,v){
  if(Math.abs(value-step[1])<1e-8){
  x.i++
  if(x.i===3&&!x.help){
+ if(x.which37===x.k){delete x.stuck37;delete x.which37}
  x.mask=((x.mask||0)|(1<<(x.k-1)))&15
  x.solved=x.mask.toString(2).split('1').length-1
  }
  saveStep()
  }else{
- x.help=true;saveStep()
+ x.help=true;x.stuck37=x.i+1;x.which37=x.k;saveStep()
  box.textContent=diagnose36(id,x.k,x.i,value)||(value===-step[1]&&step[1]!==0?'크기는 맞았어요. 부호를 다시 확인해 보세요. ':'한 번 더 생각해 봐요. ')+step[2]
  input.select();return
  }
  }else{
- x.help=true;saveStep()
+ x.help=true;x.stuck37=x.i+1;x.which37=x.k;saveStep()
  box.textContent=action==='hint36'?step[2]:step[3]
  return
  }
@@ -4557,13 +4591,13 @@ function tutor36(action,v){
  let lines=now.steps.slice(0,demo?3:x.i).map(([q,ans,h,e],i)=>'<div class="line36"><small>'+(i+1)+'단계　'+esc(q)+'</small><p>'+esc(e)+'</p></div>').join('')
  let buttons=(label,key)=>btn(label,key,'main36')
  let tail=demo?buttons(x.k?'풀던 문제로 돌아가기':'다른 숫자로 직접 풀기',x.k?'resume36':'begin36'):done?
- '<h3>'+(x.help?'도움을 받아 끝까지 풀었어요':x.solved===4?'네 문제 모두 혼자 풀었어요':'세 단계를 혼자 풀었어요')+'</h3><p>혼자 푼 문제 '+x.solved+' / 4 · 단원 평가와 별도 기록</p>'+(x.help?buttons('이번 문제 혼자 다시 풀기','retry36'):'')+buttons(x.k===4?'첫 문제부터 다시 연습':'다음 숫자로 풀기','next36')+btn('수업으로 돌아가기','exit36','soft wide'):
+ '<h3>'+(x.help?'도움을 받아 끝까지 풀었어요':x.solved===4?'네 문제 모두 혼자 풀었어요':'세 단계를 혼자 풀었어요')+'</h3><p>혼자 푼 문제 '+x.solved+' / 4 · 단원 평가와 별도 기록</p>'+(x.help?buttons('이번 문제 혼자 다시 풀기','retry36'):'')+buttons(x.solved===4?'다시 연습하기':'남은 문제 풀기','next36')+btn('수업으로 돌아가기','exit36','soft wide'):
  '<div class="task36"><label for="input36">'+(x.i+1)+'단계　'+esc(now.steps[x.i][0])+'</label><div><input id="input36" autocomplete="off" maxlength="32" placeholder="숫자 또는 분수">'+buttons('확인','check36')+'</div><p role="status" id="result36"></p>'+btn('힌트','hint36','soft')+btn('이 단계 풀이','explain36','soft')+btn('예제 다시 보기','review36','soft')+'</div>'
- openSheet('<section class="lesson36"><small>'+grade20(Math.floor(id/2))+' · '+(id%2+1)+'학기　'+(demo?'선생님 예제':'연습 '+x.k+' / 4')+'</small><h2>'+esc(now.name)+'</h2>'+btn(icon('sound',17)+' 듣기','read36','soft')+(demo?'<p>'+esc(now.why)+'</p>':'')+'<div class="fig36">'+now.chart+'<p>'+esc(now.problem)+'</p></div>'+lines+tail+'</section>')
+ openSheet('<section class="lesson36"><small>'+grade20(Math.floor(term36(id)/2))+' · '+(term36(id)%2+1)+'학기　'+(demo?'선생님 예제':'연습 '+x.k+' / 4')+'</small><h2>'+esc(now.name)+'</h2>'+btn(icon('sound',17)+' 듣기','read36','soft')+(demo?'<p>'+esc(now.why)+'</p>':'')+'<div class="fig36">'+now.chart+'<p>'+esc(now.problem)+'</p></div>'+lines+tail+'</section>')
  if(!demo&&x.i)sheet.querySelector('.task36,h3')?.scrollIntoView({block:'nearest'})
 }
 sheet.addEventListener('keydown',e=>{if(e.target.id==='input36'&&e.key==='Enter'&&!e.isComposing){e.preventDefault();tutor36('check36')}})
-sheet.addEventListener('close',()=>{if(tutorId36<0)return;tutorId36=-1;document.querySelectorAll('.link36').forEach(b=>{let id=+b.dataset.a.split(':')[1];b.outerHTML=link36(Math.floor(id/2),id%2)})})
+sheet.addEventListener('close',()=>{if(tutorId36<0)return;tutorId36=-1;if(page==='parent21'){render();return}if(page==='school20'){let {g,s}=reg20();if(s===2){let {list,t}=term27(g,s);let panel=document.querySelector('.focus37');if(panel)panel.outerHTML=dashboard37(list,g,t);for(let c of list){let b=document.querySelector('.unit37[data-a="tutor36:'+point37(c)+'"]');if(b)b.outerHTML=unit37(c)}}}else if(page==='room22'){let b=document.querySelector('.link36'),c=lesson22();if(b&&c)b.outerHTML=link36(c.g,c.t,c)}})
 document.head?.insertAdjacentHTML('beforeend','<style>button.link36{display:flex;width:100%;justify-content:space-between;text-align:left;align-items:center;border-radius:20px;padding:16px 20px;background:linear-gradient(110deg,#e1f4ee,#f2f0ff);margin:14px 0;color:#205751;border:1px solid #cce5dd;white-space:normal;height:auto}.link36 strong,.link36 small{display:block}.link36 strong{margin:5px 0;font-size:18px}.lesson36{padding:6px 4px 22px;color:#203f45;line-height:1.65;word-break:keep-all;overflow-wrap:anywhere}.lesson36 h2{font-size:22px;margin:6px 0}.lesson36 p{margin:6px 0}.lesson36 .fig36{background:#edf6f8;border-radius:18px;text-align:center;padding:12px;margin:12px 0}.fig36 svg{display:block;width:100%;max-width:320px;margin:auto}.line36{border-left:3px solid #94ccbd;padding-left:14px;margin:14px 0}.lesson36 small{color:#30685e;font-size:14px}.lesson36 .main36{display:block;background:#236d62;color:white;border-radius:14px;width:100%;min-height:46px;padding:10px;margin:10px 0}.task36>div{display:flex;gap:8px;align-items:center}.task36 input{min-width:0;width:100%;background:white;border:1px solid #8daea6;border-radius:12px;padding:12px;font-size:17px;color:#213f40}.task36 .main36{width:74px;flex:none}.lesson36 .soft{padding:9px;margin:3px;font-size:14px}.task36 p{color:#8d431f;background:#fff2dc;border-radius:12px;padding:10px}.task36 p:empty{display:none}</style>')
 
 function parse31(x){
