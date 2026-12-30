@@ -512,7 +512,7 @@ sheet.addEventListener('click',tap)
 sheet.addEventListener('input',e=>{if(e.target.id==='essay46'&&live?.k){db().text[live.k]=e.target.value;save()}})
 sheet.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.matches?.('[data-say],[data-count]')&&tap(e))e.preventDefault()})
 /* 학년대별 분위기: a 1~2, b 3~4, c 5~6학년 */
-const theme=g=>{document.documentElement.dataset.band=g<2?'a':g<4?'b':g<6?'c':''}
+const theme=(g,s=0)=>{const d=document.documentElement.dataset;d.band=g<2?'a':g<4?'b':g<6?'c':'';d.subj=s}
 /* 과목 카드에 보일 [마친 단원, 전체 단원] · 한 단원의 차시를 모두 들으면 마친 것으로 센다 */
 const tally=g=>{const d=db();let n=0,all=0;for(const ix of [g*2,g*2+1])(shelf[ix]??=build(ix)).forEach((u,i)=>{all++;if(u.lessons.every((_,j)=>d.done[(ix?ix+'.':'')+i+'-'+j]))n++});return [n,all]}
 return {tally,theme,extra,things,files,on,hero,panel,act:act46,check:{units:first,build,makeUnit,cutUp,glue,gen,open,closed,draws,split,comp}}
@@ -631,7 +631,7 @@ document.head.insertAdjacentHTML('beforeend',`<style>
 .s46 .chk46 span{font-size:calc(var(--fs)*16px);font-weight:500;text-align:left}.s46 .chk46 span:before{content:'☐ '}.s46 .chk46 .on46:before{content:'☑ '}
 .s46 .opt46 button{line-height:1.45}.s46.quiz46 .opt46 button:has(i+*){}
 #app .c46 .unit46{border:1px solid #d9cfae;border-radius:18px;margin:12px 0;padding:14px;background:#fff3dc}:root[data-band=b] #app .c46 .unit46{background:#e6f4f1;border-color:#bfe0da;border-radius:14px}:root[data-band=c] #app .c46 .unit46{background:#f1f3f9;border-color:#d3daea;border-radius:8px}
-#app .c46 .unit46>summary{cursor:pointer}#app .c46 .unit46>summary b{display:block;font-size:18px}#app .c46 .unit46>summary small{font-size:14px;color:#5a6478}
+#app .c46 .unit46>summary{cursor:pointer;list-style:none;position:relative;padding-right:30px}#app .c46 .unit46>summary::-webkit-details-marker{display:none}#app .c46 .unit46>summary:after{content:'';position:absolute;right:6px;top:50%;width:9px;height:9px;margin-top:-7px;border:solid #5a6478;border-width:0 2px 2px 0;transform:rotate(45deg)}#app .c46 .unit46[open]>summary:after{margin-top:-2px;transform:rotate(-135deg)}#app .c46 .unit46>summary b{display:block;font-size:18px}#app .c46 .unit46>summary small{font-size:14px;color:#5a6478}
 .s46 .vs46 td,.s46 .web46 li{text-wrap:balance;word-break:keep-all}.s46 .web46 li b{display:block;color:var(--pri);margin-bottom:2px}@media(max-width:599px){.s46 .vs46{border-spacing:4px;font-size:16px}.s46 .vs46 td{padding:8px 7px}.s46 .vs46 th{white-space:normal;max-width:4.4em}}
 .s46 .mini46{line-height:0}.s46 .mini46 i{font-style:normal}.s46 .blk46 .mini46 .img46{width:clamp(70px,13vmin,128px)}:root[data-band=c] .s46 .blk46 .mini46 .img46{width:clamp(48px,8vmin,76px)}:root[data-band=c] .s46 .blk46 .mini46{margin-bottom:6px}
 :root[data-band=a] .s46 .read46 p{font-size:clamp(24px,2.5vw,34px);line-height:1.8}:root[data-band=a] .s46 .full46 p{font-size:calc(var(--z,1)*clamp(20px,1.9vw,26px))}:root[data-band=a] .s46 .quo46{font-size:clamp(22px,2.2vw,30px)}:root[data-band=a] .s46 .card46>b{font-size:clamp(24px,2.5vw,34px)}:root[data-band=a] .s46 .card46 p{font-size:clamp(21px,2.1vw,29px)}
@@ -653,10 +653,14 @@ document.head.insertAdjacentHTML('beforeend',`<style>
 :root[data-band=b] .campus24{background:linear-gradient(100deg,#0d7377 45%,#17959a)!important}
 :root[data-band=c] .campus24{background:linear-gradient(100deg,#2b3a75 45%,#46589c)!important}
 :root[data-band=a] .campus24 :is(h1,p,small){color:#4a2411!important;text-shadow:none!important}
+:root:is([data-band=b],[data-band=c]) .campus24 :is(h1,p,small){color:#fff!important;text-shadow:none!important}
+:root:is([data-band=b],[data-band=c]) #app .school20 .campus24 :is(.prime24,.go46,.primary){background:#fff!important;color:#17324a!important}
+#app .academy27 .campus24 :is(.prime24,.hear27,.mute27){margin:10px 6px 0 0!important}
 :root[data-band]:not([data-band='']) .campus24{position:relative;overflow:hidden}
 :root[data-band=a] .campus24:after{content:'가 나 다'!important;inset:auto 4% auto auto;top:50%;width:auto;height:auto;background:none;position:absolute;transform:translateY(-50%) rotate(-5deg);font-size:clamp(54px,9vw,116px);font-weight:800;color:#fff;letter-spacing:-.02em;pointer-events:none}
 :root[data-band=b] .campus24:after{content:''!important;position:absolute;inset:0 0 0 58%;background:repeating-linear-gradient(#ffffff2e 0 1.5px,transparent 1.5px 28px),linear-gradient(90deg,#ff9d7d 0 2px,transparent 2px);pointer-events:none}
 :root[data-band=c] .campus24:after{content:'“ ”'!important;inset:2% 6% auto auto;width:auto;height:auto;background:none;position:absolute;font:800 clamp(110px,17vw,220px)/1 Georgia,serif;color:#ffffff26;pointer-events:none}
+:root[data-band=a][data-subj='1'] .campus24:after{content:'A B C'!important}:root[data-band=a][data-subj='2'] .campus24:after{content:'1 2 3'!important}:root[data-band=a]:is([data-subj='3'],[data-subj='4']) .campus24:after{content:none!important}
 @media(max-width:620px){:root[data-band=a] .campus24:after{font-size:44px;top:auto;bottom:-10px;transform:rotate(-5deg);opacity:.8}}
 :root[data-band=a] :is(.c46,.paper42) section{border-radius:24px!important;background:#fff3dc!important;border-color:#f3d6a8!important}:root[data-band=b] :is(.c46,.paper42) section{background:#e6f4f1!important;border-color:#bfe0da!important}:root[data-band=c] :is(.c46,.paper42) section{border-radius:8px!important;background:#f1f3f9!important;border-color:#d3daea!important}
 :root[data-band=c] :is(.c46,.paper42) :is(article,button){border-radius:6px!important}#app .c46 button.go46{background:var(--pri)!important}#app .c46 article.now46{outline-color:var(--pri)!important}

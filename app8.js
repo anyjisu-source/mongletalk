@@ -4136,7 +4136,7 @@ function status27(c){
  return c.done[0]?'두 번째 수업':'시작 전'
 }
 function classroom24(g,s){
- kor46?.theme(g)
+ kor46?.theme(g,s)
  let {list,t,now:c}=term27(g,s),d=deep23[c.k],n=d?progress23(c.k):Number(c.done[0]),a=S.age
  if(!s&&g<6&&wb42)return `<section class="hero24 campus24">${art24(a)}<div>${kor46?.on(g,s,t)?kor46.hero():wb42.hero(g,t)}</div></section>`
  let title=d&&!c.ready?d.rows[n][0]:c.name
@@ -4145,7 +4145,7 @@ function classroom24(g,s){
  return `<section class="hero24 campus24">${art24(a)}<div><small>${label}　·　${subjects20[s]} ${t+1}학기</small><h1>${esc(title)}</h1><p>${d&&!c.ready?c.name+' · '+label23(d,n):c.ready?status27(c):c.L[n][0]}</p>${btn(action+icon('chev',18),c.score!=null?(d?'read23:'+s+'-0':'study22:'+c.k+'-0'):target27(c),'prime24')}${btn(icon('sound',18)+' 미리 듣기','hear27','hear27')}${btn('■','stop25','mute27','낭독 멈춤')}</div></section>`
 }
 function catalog22(g,s){
- kor46?.theme(g)
+ kor46?.theme(g,s)
  let {list,p,t,now}=term27(g,s)
  return `${s===3?'<p class="teach34">'+(!window.SCIENCE35?'추가 자료 연결 실패 · 인터넷 연결 후 새로고침해 주세요.':g<2?'생활 속 과학 탐구 · 통합교과 연계':g<6?'지학사 단원 순서 참고 · 학기별 4단원':g<9?'중학 과학 주제별 탐구 · 학교별 순서 확인':g===9?'통합과학 1·2 주제별 탐구':'선택과목 탐구 · 학교별 이수 학년 확인')+'</p>':''}<div class="term27">${!s&&g<6&&wb42?wb42.tabs(g,t):[0,1].map(i=>{let units=p.filter(c=>c.t===i);return btn((i+1)+'학기 <small>'+units.filter(c=>c.ready).length+' / '+units.length+'</small>','term27:'+i,i===t?'on27':'')}).join('')}</div>
  ${kor46?.on(g,s,t)?kor46.panel():''}${examPanel?.panel(g,s,t,list)||''}${!s&&g<6&&wb42?wb42.panel(g,t):s===2?dashboard37(list,g,t):''}<div class="path27">${list.map(c=>{
