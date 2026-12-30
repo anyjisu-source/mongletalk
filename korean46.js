@@ -633,7 +633,7 @@ document.head.insertAdjacentHTML('beforeend',`<style>
 .s46 .vs46 td{text-wrap:balance}@media(max-width:599px){.s46 .vs46{border-spacing:4px;font-size:16px}.s46 .vs46 td{padding:8px 7px}.s46 .vs46 th{white-space:normal;max-width:4.4em}}
 .s46 .mini46{line-height:0}.s46 .mini46 i{font-style:normal}.s46 .blk46 .mini46 .img46{width:clamp(70px,13vmin,128px)}
 :root[data-band=a] .s46 .read46 p{font-size:clamp(24px,2.5vw,34px);line-height:1.8}:root[data-band=a] .s46 .full46 p{font-size:calc(var(--z,1)*clamp(20px,1.9vw,26px))}:root[data-band=a] .s46 .quo46{font-size:clamp(22px,2.2vw,30px)}:root[data-band=a] .s46 .card46>b{font-size:clamp(24px,2.5vw,34px)}:root[data-band=a] .s46 .card46 p{font-size:clamp(21px,2.1vw,29px)}
-:root[data-band=b] .s46 .read46 p{font-size:clamp(20px,2vw,27px)}
+:root[data-band=b] .s46 .read46 p{font-size:clamp(20px,2vw,27px)}:root:is([data-band=b],[data-band=c]) .s46 .full46 p{font-size:calc(var(--z,1)*clamp(18px,1.6vw,23px))}
 .s46 .one46 .quo46{margin-top:6px}
 @media(min-width:860px) and (min-aspect-ratio:11/10){.s46 .one46 .blk46{grid-template:'t t' auto 'b k' minmax(0,1fr)/1.35fr 1fr}.s46 .one46 .blk46:has(.fill46>*){grid-template:'t t' auto 'b k' minmax(0,1fr) 'b f' auto/1.2fr 1fr}.s46 .one46 .talk46{align-self:center}.s46 .one46 .blk46:not(:has(.fill46>*)) .fill46{display:none}}
 @media(max-width:599px){.s46 .fill46:has(>.how46){display:none}}
