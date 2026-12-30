@@ -1262,7 +1262,7 @@ function subjects30(g,s){
  '<path d="M14 5H26M16 5V16L6 31Q4 35 10 35H30Q36 35 34 31L24 16V5M12 23Q16 21 20 23T28 23"/><circle cx="18" cy="28" r="1"/><circle cx="30" cy="10" r="2"/>',
  '<path d="M7 33L10 24L29 5Q31 3 35 7Q38 10 35 13L16 32Z"/><path d="M25 9L32 16M10 24L17 31M22 34H36"/>']
  return '<div class="line label30"><b>과목 선택</b><small>두 학기 합산 · 수업을 마친 단원 수</small></div><div class="subjects20 shelf30">'+subjects20.map((x,i)=>{
- const rows=plan22(g,i),n=rows.filter(c=>c.ready).length
+ const ko=!i&&g<6&&kor46?.tally(g),rows=ko?.[1]?{length:ko[1]}:plan22(g,i),n=ko?.[1]?ko[0]:rows.filter(c=>c.ready).length
  return '<div'+theme20(i)+'>'+btn('<svg viewBox="0 0 40 40" aria-hidden="true" fill="white" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">'+art[i]+'</svg><span>'+x+'<small>'+n+' / '+rows.length+'</small></span><span class="meter30"><i style="width:'+100*n/rows.length+'%"></i></span>','subject20:'+i,i===s?'current20':'',x+' 수업을 마친 단원 '+n+' / '+rows.length+(i===s?' 선택됨':''))+'</div>'
  }).join('')+'</div>'
 }

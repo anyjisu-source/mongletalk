@@ -513,7 +513,9 @@ sheet.addEventListener('input',e=>{if(e.target.id==='essay46'&&live?.k){db().tex
 sheet.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.matches?.('[data-say],[data-count]')&&tap(e))e.preventDefault()})
 /* 학년대별 분위기: a 1~2, b 3~4, c 5~6학년 */
 const theme=g=>{document.documentElement.dataset.band=g<2?'a':g<4?'b':g<6?'c':''}
-return {theme,extra,things,files,on,hero,panel,act:act46,check:{units:first,build,makeUnit,cutUp,glue,gen,open,closed,draws,split,comp}}
+/* 과목 카드에 보일 [마친 단원, 전체 단원] · 한 단원의 차시를 모두 들으면 마친 것으로 센다 */
+const tally=g=>{const d=db();let n=0,all=0;for(const ix of [g*2,g*2+1])(shelf[ix]??=build(ix)).forEach((u,i)=>{all++;if(u.lessons.every((_,j)=>d.done[(ix?ix+'.':'')+i+'-'+j]))n++});return [n,all]}
+return {tally,theme,extra,things,files,on,hero,panel,act:act46,check:{units:first,build,makeUnit,cutUp,glue,gen,open,closed,draws,split,comp}}
 }
 document.head.insertAdjacentHTML('beforeend',`<style>
 #app .c46,.s46{line-height:1.7;color:#22393f;word-break:keep-all;overflow-wrap:anywhere;text-align:left}
