@@ -268,7 +268,9 @@ for(const [u,U] of first.entries())for(const [l,L] of U.lessons.entries()){
 /* ---------- 글 중심 단원 (자료는 kor46-*.js, 기본 예문은 학기 학습지와 함께 쓴다) ---------- */
 const quote=x=>x?'<blockquote class="quo46">'+glue(x)+'</blockquote>':''
 const scene=s=>'<div class="scene46">'+String(s||'').split(' ').filter(Boolean).map(x=>'<i>'+x+'</i>').join('')+'</div>'
-const read=(x,pic)=>(pic?'<div class="mini46"><i>'+pic+'</i></div>':'')+'<div class="read46"><p>'+lines(x)+'</p></div>'
+/* 대본·회의 글: ' / ' 자리에서 줄을 바꾸고 말하는 사람을 굵게 */
+const turns=h=>h.replace(/(<span[^>]*>)\/[\s\u00a0]/g,'<br>$1').replace(/[\s\u00a0]\/[\s\u00a0]/g,'<br>').replace(/(^|>)([가-힣]{2,3}):/g,'$1<b>$2</b>')
+const read=(x,pic)=>(pic?'<div class="mini46"><i>'+pic+'</i></div>':'')+'<div class="read46"><p>'+(x.includes(' / ')?turns(lines(x)):lines(x))+'</p></div>'
 const card=(h,x)=>'<div class="card46"><b>'+glue(h)+'</b><p>'+glue(x)+'</p></div>'
 const vocab=v=>'<dl class="voc46">'+v.map(([w,m])=>'<div role="button" tabindex="0" data-say="'+w+'. '+m+'"><dt>'+w+'</dt><dd>'+glue(m)+'</dd></div>').join('')+'</dl>'
 function graph(g){
@@ -282,7 +284,7 @@ function graph(g){
 const askq=([q,a,b,c,why,board],passage)=>({z:3,board:board?quote(board):passage||'',words:q,options:[a,b,c].filter(Boolean),yes:'맞아요. '+why,no:[b,c].filter(Boolean).map(()=>'다시 생각해 봐요. '+why)})
 const toq=([q,a,b,c,why,board],passage)=>[q,board?quote(board):passage||'',[a,b,c].filter(Boolean),why]
 function makeUnit(ix,u,row,d){
- const g=ix>>1,[name,sample,lesson]=row,whole='<div class="read46 full46">'+d.p.map(x=>'<p>'+glue(x)+'</p>').join('')+'</div>',heads=d.k.map(x=>x[0])
+ const g=ix>>1,[name,sample,lesson]=row,whole='<div class="read46 full46">'+d.p.map(x=>'<p>'+(x.includes(' / ')?turns(glue(x)):glue(x))+'</p>').join('')+'</div>',heads=d.k.map(x=>x[0])
  const old=[3,6,9].map(i=>[row[i]+(/[?.!]$/.test(row[i])?'':'?'),row[i+1],row[i+2],'',lesson,i<9?sample:'']),[q0,q1,q2,q3,q4]=d.q,[task,weak,better,why,checks]=d.w
  const soft=g<4,open=soft?'먼저 이 글을 읽어 봐요. 뜻은 알겠는데 조금 아쉬워요. 무엇을 더하면 좋을지 생각해 봐요.':'먼저 이 글을 읽어 봅시다. 뜻은 통하지만 아쉬운 점이 있습니다. 어디를 어떻게 고칠지 스스로 찾아보세요.'
  const L1={name:heads[0],goal:d.goal,plan:list(...heads),steps:[
@@ -387,7 +389,7 @@ function intro(){
  read25('안녕하세요. 오늘은 '+L.name+' 시간이에요. '+L.goal+' 공책과 연필을 준비하고 시작해요.')
 }
 const words=()=>{const s=step();return live.ok?s.yes:live.pick!=null?s.no[live.pick-1]:s.words}
-function narrate(){const s=step(),P=page();talk(P.plain?P.ix.flatMap(x=>{const q=live.L.steps[x];return [...(q.read?cutUp(q.read):[]),...cutUp(q.words)]}):cutUp(words()),s.options&&live.pick==null?live.order.map(x=>s.options[x]).join('. ')+'.':'',P.plain&&live.auto?()=>enter(live.i+1):null)}
+function narrate(){const s=step(),P=page();talk(P.plain?P.ix.flatMap(x=>{const q=live.L.steps[x];return [...(q.read?cutUp(q.read).map(x=>x.replace(/\/ /g,'')):[]),...cutUp(q.words)]}):cutUp(words()),s.options&&live.pick==null?live.order.map(x=>s.options[x]).join('. ')+'.':'',P.plain&&live.auto?()=>enter(live.i+1):null)}
 function draw(){
  const s=step(),n=live.L.pages.length,go=!s.options||live.ok
  let task=''
@@ -418,7 +420,7 @@ function fitPas(){
  }
  let z=1;const over=()=>f.scrollHeight>f.clientHeight+2||(innerWidth>859&&f.closest('.left46').getBoundingClientRect().bottom>sheet.querySelector('footer').getBoundingClientRect().top+2)
  while(over()&&z>.8)f.style.setProperty('--z',z=+(z-.04).toFixed(2))
- if(f.scrollHeight>f.clientHeight+2){f.classList.add('more46');f.onscroll=()=>f.classList.toggle('more46',f.scrollTop+f.clientHeight<f.scrollHeight-8)}
+ if(f.scrollHeight>f.clientHeight+2){const m=document.createElement('p');m.className='down46';m.textContent='지문이 더 있어요. 아래로 내려 읽으세요 ↓';f.after(m);f.tabIndex=0;f.classList.add('more46');f.onscroll=()=>{const more=f.scrollTop+f.clientHeight<f.scrollHeight-8;f.classList.toggle('more46',more);m.style.visibility=more?'':'hidden'}}
 }
 function pad(){
  const el=sheet.querySelector('.pad46 canvas'),r=el.getBoundingClientRect(),q=window.devicePixelRatio||1,c=el.getContext('2d')
@@ -636,7 +638,8 @@ document.head.insertAdjacentHTML('beforeend',`<style>
 @media(min-width:860px) and (min-aspect-ratio:11/10){.s46 .one46 .blk46{grid-template:'t t' auto 'b k' minmax(0,1fr)/1.35fr 1fr}.s46 .one46 .blk46:has(.fill46>*){grid-template:'t t' auto 'b k' minmax(0,1fr) 'b f' auto/1.2fr 1fr}.s46 .one46 .talk46{align-self:center}.s46 .one46 .blk46:not(:has(.fill46>*)) .fill46{display:none}}
 @media(max-width:599px){.s46 .fill46:has(>.how46){display:none}}
 @media(min-width:600px) and (max-width:859px){.s46 .how46{display:block!important}.s46 .blk46 .board46{min-height:200px}.s46 .talk46 p{font-size:calc(var(--fs)*21px)}#sheet .s46 .opt46 button{font-size:25px;min-height:70px}#sheet .s46 footer .soft{flex:0 1 auto;padding:8px 18px!important;font-size:16px!important}#sheet .s46 footer .primary{flex:1;margin-left:auto}}
-@media(min-width:860px){.s46 .full46{max-height:64dvh}.s46 .page46:has(.full46) .how46{display:none}}
+@media(min-width:860px){.s46 .full46{max-height:62dvh}}.s46 .page46:has(.full46) .how46{display:none!important}.s46 .full46 p:has(b){text-indent:0}.s46 .down46{margin:4px 0 0;font-size:15px;font-weight:700;color:var(--pri);text-align:center}
+.s46 .read46 p>b,.s46 .read46 span>b{color:var(--pri);margin-right:.45em}
 .s46 .more46{-webkit-mask-image:linear-gradient(#000 82%,#0003);mask-image:linear-gradient(#000 82%,#0003)}
 .s46 .pas46{margin:0;background:#fff;border:1px solid #d5dbe6;border-radius:calc(var(--rad)*.6);padding:4px 14px}.s46 .pas46 summary{cursor:pointer;padding:10px 0;font-size:18px;font-weight:700;color:var(--pri)}.s46 [hidden]{display:none!important}
 @media(max-height:560px) and (orientation:landscape){.s46 .board46,.s46 .left46 .board46{min-height:90px!important}.s46 footer{position:static}}
