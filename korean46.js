@@ -38,7 +38,7 @@ const glue=x=>{
  x=String(x);if(x.includes('<'))return x
  x=x.replace(/(?<!, )(?<!\S)(?:\S{1,3}, ){1,3}\S{1,4}[.!?]/g,m=>m.replace(/ /g,NB))
  x=x.replace(/(?<!\S)([가-힣]) (?=\S)/g,'$1'+NB)
- const w=x.split(' ');let tail=w.pop();while(w.length&&tail.length<8&&w.at(-1).length<12)tail=w.pop()+NB+tail
+ const w=x.split(' ');let tail=w.pop();while(w.length&&tail.length<8&&tail.length+w.at(-1).length<12)tail=w.pop()+NB+tail
  return [...w,tail].join(' ')
 }
 const list=(...a)=>'<ol class="list46">'+a.map(x=>'<li>'+glue(x)+'</li>').join('')+'</ol>'
