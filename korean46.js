@@ -383,7 +383,7 @@ const no2=n=>String(n).padStart(2,'0')
 const redraw=(h,done)=>{let shift=null;return done?String(h).replace(/ go46s| style="animation-delay:[\d.]+s"/g,''):String(h).replace(/animation-delay:([\d.]+)s/g,(_,x)=>{shift??=+x-.25;return 'animation-delay:'+Math.max(0,+x-shift).toFixed(2)+'s'})}
 function intro(){
  const L=live.L
- openSheet('<section class="s46 intro46">'+top(school()+' '+term(),(live.u+1)+'단원 '+units[live.u].name)+'<div class="cover46"><div><p class="big1">'+no2(live.l+1)+'</p><h2>'+L.name+'</h2><p class="aim46">'+L.goal+'</p></div><div><h3>이번 시간에 배울 내용</h3>'+(L.plan||L.steps.at(-1).board)+'<h3>수업 순서</h3><p class="flow46">'+stages.map(x=>'<span>'+x+'</span>').join('')+'<span>연습 문제 '+num(L)+'</span></p><p>준비물　공책, 연필'+(/거울/.test(JSON.stringify(L.steps))?', 작은 거울':'')+'</p></div></div><footer>'+btn('수업 시작','begin46','primary')+'</footer></section>')
+ openSheet('<section class="s46 intro46">'+top(school()+' '+term(),(live.u+1)+'단원 '+units[live.u].name)+'<div class="cover46"><div><p class="big1">'+no2(live.l+1)+'</p><h2>'+L.name+'</h2><p class="aim46">'+L.goal+'</p></div><div><h3>이번 시간에 배울 내용</h3>'+(L.plan||L.steps.at(-1).board)+'<h3>수업 순서</h3><p class="flow46">'+stages.map(x=>'<span>'+x+'</span>').join('')+'<span>연습 문제 '+num(L)+'</span></p><p>준비물　공책, 연필'+(!L.how&&/거울/.test(JSON.stringify(L.steps))?', 작은 거울':'')+'</p></div></div><footer>'+btn('수업 시작','begin46','primary')+'</footer></section>')
  read25('안녕하세요. 오늘은 '+L.name+' 시간이에요. '+L.goal+' 공책과 연필을 준비하고 시작해요.')
 }
 const words=()=>{const s=step();return live.ok?s.yes:live.pick!=null?s.no[live.pick-1]:s.words}
@@ -404,7 +404,21 @@ function draw(){
  openSheet('<section class="s46">'+head+'<div class="two46"><div class="left46"><div class="page46"><p class="tab46s"><b>'+(live.i+1)+'</b>'+stages[s.z]+'</p>'+(s.write||s.essay?task:'<div class="board46">'+art(redraw(s.board,live.pick!=null))+'</div>')+'<div class="fill46">'+aid+'</div></div></div><div class="side46"><div class="talk46 '+(live.ok?'good46':live.pick!=null?'hint46':'')+'" role="status"><p>'+lines(text,true)+'</p></div>'+(s.write||s.essay?'':task)+(s.z>1&&s.z<5&&!live.L.how?notes(live.L):'')+'</div></div>'+foot+'</section>')
  }
  if(s.write)pad()
+ fitPas()
  narrate()
+}
+/* 긴 지문: 큰 화면은 글자를 조금 줄여 한눈에, 휴대폰은 보기 아래에 접어 둔다 */
+function fitPas(){
+ const f=sheet.querySelector('.full46');if(!f)return
+ if(innerWidth<600){
+  const o=sheet.querySelector('.opt46'),d=document.createElement('details'),lesson=!sheet.querySelector('.quiz46')
+  d.className='pas46';d.open=live.pas??false;d.innerHTML='<summary>지문 다시 보기</summary>';(sheet.querySelector('.side46 .talk46.good46,.side46 .talk46.hint46')&&!lesson?o.parentNode.lastElementChild:o).after(d)
+  if(lesson)sheet.querySelector('.left46').hidden=true;else f.parentNode.hidden=true
+  d.append(f);d.ontoggle=()=>live&&(live.pas=d.open);return
+ }
+ let z=1;const over=()=>f.scrollHeight>f.clientHeight+2||(innerWidth>859&&f.closest('.left46').getBoundingClientRect().bottom>sheet.querySelector('footer').getBoundingClientRect().top+2)
+ while(over()&&z>.8)f.style.setProperty('--z',z=+(z-.04).toFixed(2))
+ if(f.scrollHeight>f.clientHeight+2){f.classList.add('more46');f.onscroll=()=>f.classList.toggle('more46',f.scrollTop+f.clientHeight<f.scrollHeight-8)}
 }
 function pad(){
  const el=sheet.querySelector('.pad46 canvas'),r=el.getBoundingClientRect(),q=window.devicePixelRatio||1,c=el.getContext('2d')
@@ -433,6 +447,7 @@ function question(){
  live.order??=shuffle(q[2].map((_,x)=>x))
  const p=live.pick,ok=p===0
  openSheet('<section class="s46 quiz46">'+top(live.title,live.i<live.first?(live.i+1)+' / '+live.first:'틀린 문제 다시')+'<div class="two46"><div class="left46"><div class="page46"><h3><b>'+no2(live.i+1)+'</b><span>'+glue(q[0])+'</span></h3><div class="board46">'+art(redraw(q[1],p!=null))+'</div>'+(q[4]?btn('소리 듣기','sound46','soft wide46'):'')+'</div></div><div class="side46"><div class="opt46">'+live.order.map((x,n)=>'<button type="button" data-a="pick46:'+x+'" '+(p!=null?'disabled':'')+' class="'+(p!=null&&!x?'yes46':p===x?'no46':'')+'"><i>'+'①②③'[n]+'</i>'+glue(q[2][x])+'</button>').join('')+'</div>'+(p!=null?'<div class="talk46 '+(ok?'good46':'hint46')+'" role="status"><p><b>'+(ok?'정답':'오답 풀이')+'</b>'+lines(q[3])+'</p></div>':'')+'</div></div><footer><div class="bar46"><i style="width:'+100*(live.i+(p!=null))/live.items.length+'%"></i></div>'+(p!=null?btn(live.i===live.items.length-1?'결과 보기':'다음 문제','next46','primary'):btn('문제 듣기','say46','soft'))+'</footer></section>')
+ fitPas()
  if(p!=null)read25((ok?'맞았어요. ':'다시 살펴봐요. ')+q[3]);else if(q[4])read25(q[4])
 }
 function answer(x){
@@ -602,7 +617,7 @@ document.head.insertAdjacentHTML('beforeend',`<style>
 .s46 .quo46{margin:0;padding:clamp(12px,1.6vw,22px);font-size:calc(var(--fs)*clamp(19px,1.8vw,25px));line-height:1.8;text-align:left;background:var(--bg);border-left:5px solid var(--pri);border-radius:calc(var(--rad)*.5);width:100%;box-sizing:border-box;font-weight:500}
 .s46 .card46{width:100%;box-sizing:border-box;text-align:left}.s46 .card46>b{display:block;font-size:clamp(22px,2.2vw,30px);line-height:1.4;color:var(--pri);margin-bottom:10px}.s46 .card46 p{margin:0;padding:clamp(12px,1.5vw,20px);background:var(--bg);border-radius:calc(var(--rad)*.6);font-size:calc(var(--fs)*clamp(18px,1.7vw,23px));line-height:1.75}
 .s46 .read46{width:100%;text-align:left}.s46 .read46 p{margin:0;font-size:calc(var(--fs)*clamp(19px,1.8vw,25px));line-height:1.95;color:#1b2333}.s46 .read46 span{border-radius:5px;transition:background .3s;padding:2px 3px;margin-left:-3px;box-decoration-break:clone;-webkit-box-decoration-break:clone}.s46 .read46 .now46{background:var(--soft)}
-.s46 .full46{max-height:52dvh;overflow:auto;padding-right:6px}.s46 .full46 p{font-size:calc(var(--fs)*clamp(17px,1.5vw,21px));line-height:1.8;margin-bottom:12px;text-indent:.8em}
+.s46 .full46{max-height:52dvh;overflow:auto;padding-right:6px}.s46 .full46 p{font-size:calc(var(--fs)*var(--z,1)*clamp(17px,1.5vw,21px));line-height:1.75;margin-bottom:12px;text-indent:.8em}
 .s46 .voc46{margin:0;width:100%;display:grid;gap:8px;text-align:left}.s46 .voc46 div{display:flex;gap:14px;align-items:baseline;padding:9px 14px;background:var(--bg);border-radius:calc(var(--rad)*.5);cursor:pointer;border:2px solid transparent}.s46 .voc46 .hear46{border-color:var(--pri)}.s46 .voc46 dt{flex:none;min-width:4.2em;font-size:clamp(19px,1.8vw,25px);font-weight:700;color:var(--pri)}.s46 .voc46 dd{margin:0;font-size:clamp(17px,1.5vw,20px);line-height:1.5}
 .s46 .flow46g{list-style:none;margin:0;padding:0;width:100%;display:flex;flex-direction:column;gap:26px;counter-reset:f}.s46 .flow46g li{counter-increment:f;position:relative;background:var(--bg);border-radius:calc(var(--rad)*.6);padding:12px 18px 12px 58px;text-align:left;font-size:clamp(18px,1.7vw,23px);line-height:1.5}.s46 .flow46g li:before{content:counter(f);position:absolute;left:16px;top:10px;width:30px;height:30px;line-height:30px;text-align:center;border-radius:50%;background:var(--pri);color:#fff;font-size:17px;font-weight:700}.s46 .flow46g li:not(:last-child):after{content:'▼';position:absolute;left:23px;bottom:-24px;color:var(--pri);font-size:14px}
 .s46 .vs46{border-collapse:separate;border-spacing:6px;width:100%;font-size:clamp(17px,1.6vw,22px);line-height:1.5}.s46 .vs46 th{color:var(--pri);font-size:.92em;white-space:nowrap}.s46 .vs46 tr:first-child th{background:var(--pri);color:#fff;border-radius:calc(var(--rad)*.4);padding:8px}.s46 .vs46 tr:first-child th:first-child{background:none}.s46 .vs46 td{background:var(--bg);border-radius:calc(var(--rad)*.4);padding:10px 12px;width:42%}
@@ -615,13 +630,15 @@ document.head.insertAdjacentHTML('beforeend',`<style>
 #app .c46 .unit46>summary{cursor:pointer}#app .c46 .unit46>summary b{display:block;font-size:18px}#app .c46 .unit46>summary small{font-size:14px;color:#5a6478}
 .s46 .vs46 td{text-wrap:balance}@media(max-width:599px){.s46 .vs46{border-spacing:4px;font-size:16px}.s46 .vs46 td{padding:8px 7px}.s46 .vs46 th{white-space:normal;max-width:4.4em}}
 .s46 .mini46{line-height:0}.s46 .mini46 i{font-style:normal}.s46 .blk46 .mini46 .img46{width:clamp(70px,13vmin,128px)}
-:root[data-band=a] .s46 .read46 p{font-size:clamp(24px,2.5vw,34px);line-height:1.8}:root[data-band=a] .s46 .full46 p{font-size:clamp(20px,1.9vw,26px)}:root[data-band=a] .s46 .quo46{font-size:clamp(22px,2.2vw,30px)}:root[data-band=a] .s46 .card46>b{font-size:clamp(24px,2.5vw,34px)}:root[data-band=a] .s46 .card46 p{font-size:clamp(21px,2.1vw,29px)}
+:root[data-band=a] .s46 .read46 p{font-size:clamp(24px,2.5vw,34px);line-height:1.8}:root[data-band=a] .s46 .full46 p{font-size:calc(var(--z,1)*clamp(20px,1.9vw,26px))}:root[data-band=a] .s46 .quo46{font-size:clamp(22px,2.2vw,30px)}:root[data-band=a] .s46 .card46>b{font-size:clamp(24px,2.5vw,34px)}:root[data-band=a] .s46 .card46 p{font-size:clamp(21px,2.1vw,29px)}
 :root[data-band=b] .s46 .read46 p{font-size:clamp(20px,2vw,27px)}
 .s46 .one46 .quo46{margin-top:6px}
 @media(min-width:860px) and (min-aspect-ratio:11/10){.s46 .one46 .blk46{grid-template:'t t' auto 'b k' minmax(0,1fr)/1.35fr 1fr}.s46 .one46 .blk46:has(.fill46>*){grid-template:'t t' auto 'b k' minmax(0,1fr) 'b f' auto/1.2fr 1fr}.s46 .one46 .talk46{align-self:center}.s46 .one46 .blk46:not(:has(.fill46>*)) .fill46{display:none}}
 @media(max-width:599px){.s46 .fill46:has(>.how46){display:none}}
 @media(min-width:600px) and (max-width:859px){.s46 .how46{display:block!important}.s46 .blk46 .board46{min-height:200px}.s46 .talk46 p{font-size:calc(var(--fs)*21px)}#sheet .s46 .opt46 button{font-size:25px;min-height:70px}#sheet .s46 footer .soft{flex:0 1 auto;padding:8px 18px!important;font-size:16px!important}#sheet .s46 footer .primary{flex:1;margin-left:auto}}
-@media(min-width:860px){.s46 .full46{max-height:58dvh}}
+@media(min-width:860px){.s46 .full46{max-height:64dvh}.s46 .page46:has(.full46) .how46{display:none}}
+.s46 .more46{-webkit-mask-image:linear-gradient(#000 82%,#0003);mask-image:linear-gradient(#000 82%,#0003)}
+.s46 .pas46{margin:0;background:#fff;border:1px solid #d5dbe6;border-radius:calc(var(--rad)*.6);padding:4px 14px}.s46 .pas46 summary{cursor:pointer;padding:10px 0;font-size:18px;font-weight:700;color:var(--pri)}.s46 [hidden]{display:none!important}
 @media(max-height:560px) and (orientation:landscape){.s46 .board46,.s46 .left46 .board46{min-height:90px!important}.s46 footer{position:static}}
 @media(max-width:859px){.s46 .full46{max-height:none}.s46 .voc46 dt{min-width:3.4em}}
 /* 학년대별 과목 화면 */
