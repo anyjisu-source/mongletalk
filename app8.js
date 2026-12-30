@@ -3129,6 +3129,22 @@ document.addEventListener('input',e=>{
  $('#netForce32').textContent=Math.max(r,l)+' − '+Math.min(r,l)+' = '+Math.abs(r-l)+' N · '+(r===l?'두 힘이 균형을 이뤄요':r>l?'오른쪽':'왼쪽')
 })
 let auto32=false
+const rows34=window.MSCHOOL34||{}
+function solution34(q,a,short=false){
+ return `<div class="more34">${q?'<h3>'+esc(q)+'</h3>':''}${short?'<p>먼저 소리 내어 답해 봐요.</p>':''}<details><summary>풀이와 비교하기</summary><p class="answer34">${esc(a)}</p>${btn(icon('sound',18)+' 해설 듣기','explain34','audio24')}</details></div>`
+}
+function deepTask34(c){
+ let pair=rows34[c.k]?.[pos23]
+ return pair?solution34(...pair,true):missing34()
+}
+function missing34(){return '<p role="status">추가 수업 자료를 불러오지 못했어요. 인터넷 연결을 확인하고 새로고침해 주세요.</p>'}
+function practice34(c,i,f){
+ if(!f.transfer)return try31(c,i)
+ const task=c.s===4?try31(c,i):`<label>내 생각<textarea maxlength="1200" rows="3" placeholder="말로 답해도 좋아요. 연습 칸은 화면을 벗어나면 지워져요."></textarea></label>`
+ return '<h3>'+esc(f.intro)+'</h3>'+task+solution34('',rows34[c.k][2])+(c.s===4?'':'<details><summary>첫 수업 빈칸 복습</summary>'+try31(c,i)+'</details>')
+}
+document.head?.insertAdjacentHTML('beforeend','<style>.study24 .more34,.study24 .teach34{padding:16px 18px;margin:14px 0;border-radius:16px;background:#edf6f2;color:#23483f;line-height:1.85;overflow-wrap:anywhere;word-break:keep-all;text-align:left}.study24 .more34 summary{cursor:pointer;color:#146351;padding:10px 0;font-weight:600}.study24 .more34 .answer34{color:#204738;font-size:1.04em;line-height:1.85}.study24 .teach34{border-left:4px solid #91c6b2}.study24 .more34 h3{margin:0;line-height:1.55}.study24 .work31 textarea{width:100%;box-sizing:border-box}</style>')
+
 function frames32(c){
  const d=deep23[c.k],i=+current22.slice(-1)
  let frames=[]
@@ -3142,6 +3158,7 @@ function frames32(c){
  }else{
  let f=flow31(c,i)
  add(['읽는 방법','표현 익히기','핵심 원리','관찰과 원리','글감 읽기'][c.s],f.intro)
+ if(f.extra)add('선생님 설명',f.extra)
  if(!i&&guides31[c.k])add('선생님 설명',guides31[c.k][1])
  if(f.math)add('문제 읽기',f.title)
  for(let p of f.parts)add(f.math?'풀이 과정':c.s===4?'글쓰기 안내':'예문 살펴보기',p)
@@ -4094,7 +4111,7 @@ function teaching24(c){
  `<div class="exercise24"><h2>${ask}</h2><div class="picks24">${x[14].map(k=>btn(choices[k],'try23:'+k,k===feedback23?(k===0?'ok24':'no24'):'')).join('')}</div><div aria-live="polite" id="reply23">${feedbackText23(x)}</div></div>`,
  `<section><h2>직접 해 볼까요?</h2><p>${apply}</p></section>`
  ][i]
- return `<div class="study24 ${S.large28?"large28":""}">${bar('오늘의 수업','school20')}<article><small>${subjects20[c.s]}　/　${c.name}　·　${label23(d,pos23)}</small><h1>${title}</h1>${i>=2?guide29(i,4):""}${tools28()}<div class="tabs24">${names.map((n,j)=>btn((j+1)+' '+n,'panel24:'+j,i===j?'active24':'')).join('')}</div>${i<2?stage32(c):""}${content}${i===0?play31(c):""}${note29()}<footer>${i?btn('이전','panel24:'+(i-1)):pos23?btn('앞 수업','read23:'+c.s+'-'+(pos23-1)):''}${btn((i===3?'수업 마치기':names[i+1])+icon('chev',17),i===3?'done23':'panel24:'+(i+1),'prime24')}</footer></article></div>`
+ return `<div class="study24 ${S.large28?"large28":""}">${bar('오늘의 수업','school20')}<article><small>${subjects20[c.s]}　/　${c.name}　·　${label23(d,pos23)}</small><h1>${title}</h1>${i>=2?guide29(i,4):""}${tools28()}<div class="tabs24">${names.map((n,j)=>btn((j+1)+' '+n,'panel24:'+j,i===j?'active24':'')).join('')}</div>${i<2?stage32(c):""}${content}${i===3?deepTask34(c):""}${i===0?play31(c):""}${note29()}<footer>${i?btn('이전','panel24:'+(i-1)):pos23?btn('앞 수업','read23:'+c.s+'-'+(pos23-1)):''}${btn((i===3?'수업 마치기':names[i+1])+icon('chev',17),i===3?'done23':'panel24:'+(i+1),'prime24')}</footer></article></div>`
 }
 
 function agePicker24(){
@@ -4226,7 +4243,7 @@ function try31(c,i){
  return `<h3>${esc(g[2])}</h3><div class="answers31">${[start,1-start].map(j=>btn(esc(g[3+j]),'check31:'+j)).join('')}</div><div id="feedback31" role="status"></div>`
  }
  if(c.s===2)return `<h3>${esc(l[3][0])}</h3><label>내가 구한 값<input id="number31" type="text" maxlength="32" placeholder="숫자나 분수로 입력"></label>${btn('확인하기','number31','prime24')}<div id="feedback31" role="status"></div><details><summary>풀이와 답 보기</summary><p>${esc(l[3][1])}</p><b>답　${esc(String(l[3][2]))}</b></details>`
- if(c.s===4)return `<p>${esc(i?l[2][1]:c.L[1][1])}</p><label>나의 초고<textarea id="draft31" maxlength="2000" rows="4" placeholder="첫 문장부터 써 보세요.">${esc(reg20().writing[c.id]||'')}</textarea></label><small>이 기기에 저장돼요. 글쓰기에서 이어서 고칠 수 있어요.</small>`
+ if(c.s===4)return `<p>${i&&rows34[c.k]?'예시를 열기 전에 초고를 다듬어 보세요.':esc(i?l[2][1]:c.L[1][1])}</p><label>나의 초고<textarea id="draft31" maxlength="2000" rows="4" placeholder="첫 문장부터 써 보세요.">${esc(reg20().writing[c.id]||'')}</textarea></label><small>이 기기에 저장돼요. 글쓰기에서 이어서 고칠 수 있어요.</small>`
  const src=(i?c.L[0][1]:c.L[0][2][1]).trim()
  const pieces=src.split(/(?<=[.!?])\s+/u),line=pieces.at(-1),words=line.split(/\s+/)
  let idx=words.findIndex(x=>/^[A-Za-z]{3,}/.test(x)&&!['the','and','for','but'].includes(x.toLowerCase()))
@@ -4236,6 +4253,8 @@ function try31(c,i){
  return `<h3>앞에서 읽은 문장을 완성해 보세요.</h3><p>${esc(words.join(' '))}</p><label>빈칸에 들어갈 말<input type="text" maxlength="120" id="recall31" placeholder="말로 답하고 원문을 봐도 좋아요."></label>${btn('원문과 비교','compare31','prime24')}<div id="feedback31" role="status" data-line="${esc(line)}" data-word="${esc(answer)}"></div>`
 }
 function flow31(c,i){
+ const row=rows34[c.k]
+ if(i&&row&&c.s!==2)return {transfer:true,intro:row[1],title:'생각의 실마리',parts:[row[0]],math:false}
  const l=c.L[i],first=c.L[0][2][1],math=c.s===2
  const intro=i&&!math&&c.s!==4?['예문에서 첫 설명을 뒷받침하는 말을 찾아보세요.','예문을 소리 내어 읽고 배운 표현이 어디에 쓰였는지 짚어 보세요.','','예시에서 관찰한 사실과 그 이유를 나누어 설명해 보세요.'][c.s]:l[1]
  const block=math?l[2]:[l[2][0],i&&c.s!==4?first:l[2][1]]
@@ -4245,7 +4264,7 @@ function flow31(c,i){
  const end=parts.pop()
  parts.push(['이 문장이 앞의 내용을 어떻게 정리하는지 말해 보세요. ','첫 문장과 비교해 어떤 표현이 중요한지 찾아보세요. ','','이 설명의 근거가 되는 관찰을 찾아보세요. '][c.s]+end)
  }
- return {intro,title,parts,math,answer:block[2]}
+ return {intro,title,parts,math,answer:block[2],extra:row?.[i]}
 }
 function room26(c){
  const i=+current22.slice(-1),l=c.L[i],writing=c.s===4,f=flow31(c,i)
@@ -4254,10 +4273,10 @@ function room26(c){
  return `<div class="study24 room26 class31 ${S.large28?'large28':''}">${bar('단원 수업','school20')}
  <article><div class="title26">${art24(S.age)}<div><small>${grade20(c.g)} · ${subjects20[c.s]} · ${c.t+1}학기</small><h1>${esc(c.name)}</h1><p>${i+1}차시　${esc(l[0])}</p></div></div>
  ${stage32(c)}${tools28()}
- <div class="pages26 path31"><section class="concept31"><small>01　${tags[S.age]}</small><h2>${esc(f.intro)}</h2>${board22(c,i)}${board31(c,i)}
+ <div class="pages26 path31"><section class="concept31"><small>01　${tags[S.age]}</small><h2>${esc(f.intro)}</h2>${f.extra?'<p class="teach34">'+esc(f.extra)+'</p>':f.transfer?'':missing34()}${board22(c,i)}${board31(c,i)}
  ${i?'<details><summary>이전 수업 돌아보기</summary><p>'+esc(c.L[0][1])+'</p></details>':''}</section>
- <section class="walk31"><div class="line"><small>02　${f.math?'예제 풀이':writing?'글쓰기 안내':'예시 해설'}</small>${btn(icon('sound',18),'example26:0','icon','예시 듣기')}</div><h3>${esc(f.title)}</h3><ol>${f.parts.map(p=>'<li>'+esc(p)+'</li>').join('')}</ol>${f.math?'<b>답　'+esc(String(f.answer))+'</b>':''}</section></div>
- ${lab32(c)}<section class="work31"><small>03　${writing?'직접 쓰기':'직접 연습'} · 점수에 반영되지 않아요</small>${try31(c,i)}</section>
+ <section class="walk31"><div class="line"><small>02　${f.transfer?'원리 떠올리기':f.math?'예제 풀이':writing?'글쓰기 안내':'예시 해설'}</small>${btn(icon('sound',18),'example26:0','icon','예시 듣기')}</div><h3>${esc(f.title)}</h3><ol>${f.parts.map(p=>'<li>'+esc(p)+'</li>').join('')}</ol>${f.math?'<b>답　'+esc(String(f.answer))+'</b>':''}</section></div>
+ ${lab32(c)}<section class="work31"><small>03　${writing?'직접 쓰기':'직접 연습'} · 점수에 반영되지 않아요</small>${practice34(c,i,f)}</section>
  ${note29()}<footer>${i?btn('이전 수업','study22:'+c.k+'-0'):''}${btn(esc(next)+icon('chev',16),'learned22','prime24')}</footer></article></div>`
 }
 function play31(c){
@@ -4336,7 +4355,7 @@ function koAction25(a){
  if(a==='lesson25'&&page==='room22'){
  let c=lesson22(),l=c.L[+current22.slice(-1)]
  let i=+current22.slice(-1),f=flow31(c,i)
- return read25([f.intro,!i&&guides31[c.k]?.[1],f.title,...f.parts,f.math?'답은 '+f.answer:''].filter(Boolean).join('. '))
+ return read25([f.intro,f.extra,!i&&guides31[c.k]?.[1],f.title,...f.parts,f.math?'답은 '+f.answer:''].filter(Boolean).join('. '))
  }
  if(a==='stop25')return stopAudio()
  if(a==='narrator25')return koDialog25()
@@ -4444,6 +4463,7 @@ sheet.addEventListener('click',e=>{if(e.target===sheet){paused=false;closeSheet(
 document.addEventListener('click',e=>{
  let b=e.target.closest('button[data-a]');if(!b)return
  let [a,v]=b.dataset.a.split(':'),c=course(),r=c.round
+ if(a==='explain34'&&page==='room22'){const answer=b.closest('.more34')?.querySelector('.answer34');if(answer){stopAudio();return read25(answer.textContent)}return}
  if(a==='zoom33')return open33();if(a.endsWith('32'))return act32(a,v,b)
  if(page==='room22'&&(a==='lesson25'||a==='cue24'&&+v<2)&&$('.stage32'))return narrate32()
  if(['read31','mouth31','feed31','reset31','number31','check31','compare31'].includes(a))return act31(a,v,b)
