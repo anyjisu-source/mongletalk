@@ -1040,6 +1040,7 @@ var sync50=window.sync53&&window.save51?window.sync53({btn,openSheet:x=>openShee
 }}):null
 const seek63=window.find63?.({btn,icon,esc,openSheet:x=>openSheet(x),closeSheet:()=>closeSheet(),sheet,shuffle:a=>shuffle(a),reg:()=>reg20(),kor:()=>kor46,bank:()=>bank54,grade:g=>grade20(g),subjects:()=>subjects20,plan:(g,s)=>plan22(g,s),go:p=>go(p),syllabus,S,act:(a,v)=>a==='learn47'?talk47.open(+v):a==='theme62'?(voc62.pick('en'),go('voca62'),voc62.act(a,v)):a==='themeJ'?(voc62.pick('ja'),go('voca62'),voc62.act('theme62',v)):kor46.act(a,v)})
 const sound64=window.say64?.({btn,icon,esc,lang:()=>S.lang,stop:()=>stopAudio(),log:()=>{log()[S.lang]=(log()[S.lang]||0)+1;save()}})
+const pen69w=window.pen69?.({btn,icon,esc,sheet,openSheet:x=>openSheet(x),closeSheet:()=>closeSheet(),toast:x=>toast(x),save:()=>save(),render:()=>render(),day:()=>day(),reg:()=>reg20(),grade:g=>grade20(g),did:()=>{log().completed=(log().completed||0)+1;window.earn62?.(2)}})
 const wpad67=window.pad67?.({btn,icon,esc,openSheet:x=>openSheet(x),who:()=>S.learner||'나',day:()=>day()})
 const gr65=window.more65?.({btn,icon,esc,shuffle:a=>shuffle(a),S:()=>S,save:()=>save(),render:()=>render(),go:p=>go(p),sheet,openSheet:x=>openSheet(x),closeSheet:()=>closeSheet(),syllabus,course:()=>paths18[Math.max(1,S.age)].flat(),speak:(w,done)=>speak(w,S.speed,done),stop:()=>stopAudio(),ready:()=>!!window.azure60?.ready(),open47:i=>talk47.open(i),log:n=>{log()[S.lang]=(log()[S.lang]||0)+n;log().completed=(log().completed||0)+n},mark:n=>mon58?.add(S.lang,n)})
 const voc62=window.voca62?.({btn,icon,esc,shuffle:a=>shuffle(a),day:n=>day(n),S:()=>S,save:()=>save(),render:()=>render(),go:p=>go(p),openSheet:x=>openSheet(x),closeSheet:()=>closeSheet(),sheet,stop:()=>stopAudio(),ready:()=>!!window.azure60?.ready(),say:(w,r=1,done,l='en')=>{stopAudio();azure60.read(l,[w],{rate:(S.speed||1)*r*.92,done:ok=>done?.(ok)})},log:(ok,l='en')=>{log()[l]=(log()[l]||0)+1;log().completed=(log().completed||0)+1},mark:(n,l='en')=>mon58?.add(l,n)})
@@ -1421,7 +1422,7 @@ function goals10(){
  return [v.days[d]||0,Object.keys(v.days).filter(k=>k>=w&&k<=d&&v.days[k]>=3).length,w]
 }
 /* 학원 수업과 시험을 마치면 회화와 같은 코인을 준다. 초등까지만 화면에 보인다 */
-window.earn62=(n=2)=>{for(let i=0;i<n;i++)earn10();save();return reg20().g<6?'<p class="coin62">코인 '+n*2+'개를 받았어요. 모은 코인은 '+town10().gold+'개예요.</p>':''}
+window.earn62=(n=2)=>{if(reg20().g>5)return '';for(let i=0;i<n;i++)earn10();save();return reg20().g<6?'<p class="coin62">코인 '+n*2+'개를 받았어요. 모은 코인은 '+town10().gold+'개예요.</p>':''}
 function earn10(){
  let v=town10(),d=day()
  v.days[d]=(v.days[d]||0)+1;v.xp++;v.gold+=2
@@ -2191,6 +2192,7 @@ function strict51(raw){
  if(p.school20!==undefined){
  let r=p.school20,key20=k=>/^(0|[1-9][0-9]{0,2})$/.test(k)&&+k<240
  good(dict(r)&&num(r.g,11)&&num(r.s,5)&&[3,5,7,10].includes(r.goal))
+ if(r.essay69!=null)good(pen69w?pen69w.valid(r.essay69):dict(r.essay69))
  if(r.seeds!=null)good(dict(r.seeds)&&Object.entries(r.seeds).every(([k,v])=>key20(k)&&num(v,4)))
  good((r.v21==null||[1,2].includes(r.v21))&&(!r.test21||validExam21(r.test21,false))&&(r.results21==null||Array.isArray(r.results21)&&r.results21.length<=50&&r.results21.every(x=>validExam21(x,true))))
  good(Object.keys(r.miss).every(k=>+k<192))
@@ -2884,7 +2886,7 @@ function school20(){
  let next=all.slice(s*4).concat(all.slice(0,s*4)).find(i=>!r.done[i]),week=day(-((new Date().getDay()+6)%7)),total=Object.entries(r.read22||{}).filter(([k,d])=>(k.endsWith("-1")||k.includes("-v"))&&d>=week&&d<=day()).length+Object.entries(r.days).reduce((n,[d,a])=>n+(d>=week&&d<=day()?a.length:0),0)
  let subnote=s===4?'글쓰기 심화 · 직접 쓰고 고쳐 보기':g<2&&s===1?'영어 미리 배우기 · 교과 시작 전':g<2&&s===3?'슬기로운 생활 연계 탐구':g>=10?'선택과목 예시 · 학교별 순서가 달라요':'교과 연계 기초 · 개념과 확인 문제'
  let pick=(n,a,on)=>btn(n,a,on?'sel20':'')
- return '<div class="school20 academy27"'+theme20(s)+'><div class="mast20">'+btn('‹ 몽글엠스쿨','home','back20','몽글엠스쿨 홈')+''+btn(grade20(g)+icon('down',14),'grade24','gradeBtn24')+btn(esc(S.learner||'나')+' ▾','who20','user20','학습자 관리')+'</div>'+subjects30(g,s)+classroom24(g,s)+week27(total,r,g,miss)+'<div class="grid20"><section class="card20"><h2>'+subjects20[s]+' 수업</h2>'+catalog22(g,s)+''+(ids.length?'<details class="past22"><summary>이전 연습 및 기록</summary>':'<details hidden>')+ids.map((id,i)=>btn('<i>'+(r.miss[id]?'↻':r.done[id]?'✓':'0'+(i+1))+'</i><span>'+units20[id][0]+'<small>'+tag21(id)+(r.miss[id]?'오답 복습':r.done[id]?'완료 · 다시 보기':r.writing[id]?'이어서 쓰기':s===4?'생각 정리 · 글쓰기':'개념 · 확인 문제')+'</small></span>›','open20:'+id,'lesson20')).join('')+(s===4?'':btn((s===2?'숫자를 바꾼 ':'')+'단원 평가 4문제'+(r.best[ids[0]]!=null?' · 최고 '+r.best[ids[0]]+'/4':''),'exam20','pale20'))+'</details></section><aside>'+notebook27(g,miss)+bookmarks28(g)+deck21()+'</aside></div><details class="info20"><summary>학습 범위와 교육과정 안내</summary><p>2022 개정 교육과정을 참고해 재구성한 학년별 입문 수업이에요. 초등 국어 번호 단원에는 자체 학습지가 있어요. 학기 평가는 기존 문항을 다시 활용해요. 전체 교과서 진도나 모든 성취기준을 다루지는 않아요. 2026학년도 중3·고3은 이전 교육과정이 적용되며 2027학년도부터 개정 과정이 적용돼요.</p><p>초등 1·2학년 영어는 예비 과정, 과학은 통합교과 연계예요. 논술은 전 학년 보충 활동이에요. 고등 선택과목은 학교와 이수 계획에 따라 달라요.</p><a href="https://ncic.re.kr/" target="_blank" rel="noopener">국가교육과정정보센터 ↗</a></details></div>'
+ return '<div class="school20 academy27"'+theme20(s)+'><div class="mast20">'+btn('‹ 몽글엠스쿨','home','back20','몽글엠스쿨 홈')+''+btn(grade20(g)+icon('down',14),'grade24','gradeBtn24')+btn(esc(S.learner||'나')+' ▾','who20','user20','학습자 관리')+'</div>'+subjects30(g,s)+classroom24(g,s)+week27(total,r,g,miss)+'<div class="grid20"><section class="card20"><h2>'+subjects20[s]+' 수업</h2>'+catalog22(g,s)+(s===4?pen69w?.card(g)||'':'')+(ids.length?'<details class="past22"><summary>이전 연습 및 기록</summary>':'<details hidden>')+ids.map((id,i)=>btn('<i>'+(r.miss[id]?'↻':r.done[id]?'✓':'0'+(i+1))+'</i><span>'+units20[id][0]+'<small>'+tag21(id)+(r.miss[id]?'오답 복습':r.done[id]?'완료 · 다시 보기':r.writing[id]?'이어서 쓰기':s===4?'생각 정리 · 글쓰기':'개념 · 확인 문제')+'</small></span>›','open20:'+id,'lesson20')).join('')+(s===4?'':btn((s===2?'숫자를 바꾼 ':'')+'단원 평가 4문제'+(r.best[ids[0]]!=null?' · 최고 '+r.best[ids[0]]+'/4':''),'exam20','pale20'))+'</details></section><aside>'+notebook27(g,miss)+bookmarks28(g)+deck21()+'</aside></div><details class="info20"><summary>학습 범위와 교육과정 안내</summary><p>2022 개정 교육과정을 참고해 재구성한 학년별 입문 수업이에요. 초등 국어 번호 단원에는 자체 학습지가 있어요. 학기 평가는 기존 문항을 다시 활용해요. 전체 교과서 진도나 모든 성취기준을 다루지는 않아요. 2026학년도 중3·고3은 이전 교육과정이 적용되며 2027학년도부터 개정 과정이 적용돼요.</p><p>초등 1·2학년 영어는 예비 과정, 과학은 통합교과 연계예요. 논술은 전 학년 보충 활동이에요. 고등 선택과목은 학교와 이수 계획에 따라 달라요.</p><a href="https://ncic.re.kr/" target="_blank" rel="noopener">국가교육과정정보센터 ↗</a></details></div>'
 }
 let work20=null
 function begin20(ids,mode){stopTutor21();
@@ -3515,7 +3517,7 @@ function parent21(){
  let r=reg20(),g=r.g,tests=(r.results21||[]).filter(t=>t.g===g),wrong=wrong20(g)
  let count=missed27(g).reduce((n,c)=>n+r.errors27[c.k].length,wrong.length+koWrong50(g))
  let days=Array.from({length:7},(_,i)=>day(i-6)),read=Object.entries(r.read22||{}).filter(([k])=>k.startsWith(g+'-'))
- let active=days.map(d=>[0,1,3,5].some(s=>kor46?.active?.(g,d,s))||r.bank54?.act?.[g]?.includes(d)||r.dates37?.[g+'_'+d]||read.some(([,v])=>v===d)||(r.days[d]||[]).some(id=>Math.floor(id%48/4)===g)||tests.some(x=>x.d===d))
+ let active=days.map(d=>Object.values(r.essay69||{}).some(w=>w?.done&&w.d===d)||[0,1,3,5].some(s=>kor46?.active?.(g,d,s))||r.bank54?.act?.[g]?.includes(d)||r.dates37?.[g+'_'+d]||read.some(([,v])=>v===d)||(r.days[d]||[]).some(id=>Math.floor(id%48/4)===g)||tests.some(x=>x.d===d))
  let plans=subjects20.map((_,i)=>plan22(g,i)),ko50=subjects20.map((_,i)=>kor46?.tally(g,i)),span50=(l,i)=>ko50[i]?.[1]?ko50[i]:[l.filter(c=>c.ready).length,l.length],all={length:plans.reduce((n,l,i)=>n+span50(l,i)[1],0)},done=plans.reduce((n,l,i)=>n+span50(l,i)[0],0),step50=subjects20.map((_,i)=>kor46?.steps?.(g,i))
  let heading=S.age<2?'우리 아이 학습 기록':S.age<4?'학습 리포트':'나의 학습 리포트'
  let week=days.map((d,i)=>`<div class="${active[i]?'did28':''}"><small>${'일월화수목금토'[new Date(d+'T12:00:00').getDay()]}</small><b>${+d.slice(-2)}</b><span>${active[i]?'✓':'·'}</span></div>`).join('')
@@ -4625,6 +4627,7 @@ document.addEventListener('click',e=>{
  if(a==='weak63'){const [g,s,t,...x]=v.split('|'),r=reg20();r.g=+g;r.s=+s;(r.terms27??={})[g+'-'+s]=+t;go('school20');kor46?.on(+g,+s,+t);return x[0]==='unit54'?bank54.act(x[0],x[1]):kor46.act(x[0],x[1])}
  if(a==='score64')return sound64?.open(lineOf(run.id),expr(run.id)[0],run.m===2&&!run.fb?r=>{run.pron=r.total;scored(true,r.heard)}:null)
  if(a==='open67')return wpad67?.open()
+ if(a.endsWith('69')&&pen69w)return pen69w.act(a,v)
  if(a.endsWith('65')&&gr65)return gr65.act(a,v)
  if(a.endsWith('64')&&sound64)return sound64.act(a,v)
  if(a.endsWith('63')&&seek63)return seek63.act(a,v)

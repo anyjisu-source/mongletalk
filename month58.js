@@ -14,6 +14,7 @@ function past(only){
  for(const [k,v] of Object.entries(r.read22||{})){if(only&&v!==only)continue;const [g,s,t,j]=k.split('-').map(Number);put(v,s,d.unit(g,s,t,j)||'교과 수업')}
  for(const k of Object.keys(r.dates37||{}))put(k.split('_')[1]||'',2,'집중 수업')
  for(const [k,ids] of Object.entries(r.days||{}))if(Array.isArray(ids)&&(!only||k===only))ids.forEach(id=>{const x=d.old(id);if(x)put(k,x[0],x[1])})
+ for(const [k,w] of Object.entries(r.essay69||{}))if(w?.done)put(w.d,4,'글 · '+(window.PEN69?.[+k.split('-')[0]]?.split('\n')[+k.split('-')[1]]?.split('|')[1]||'글감 창고'))
  const tests=(r.bank54?.exam||[]);tests.forEach(x=>put(x.d,x.s,'시험 '+x.hit+' / '+x.n))
  for(const l of Object.values(r.bank54?.act||{}))l.forEach(x=>{if(!tests.some(t=>t.d===x))put(x,2,'수학 문제 은행')})
  return map
