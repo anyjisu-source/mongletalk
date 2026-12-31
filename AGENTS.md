@@ -31,11 +31,12 @@ AI(챗GPT, Claude)와 사람 모두 고치기 전에 이 파일을 먼저 읽습
 | `app8.js` | 화면 전환, 기록 저장, 회화 코스, 놀이 | |
 | `home52.js` | 위쪽 메뉴, 첫 페이지, 시간표 | 52 |
 | `korean46.js`, `subj57.js` | 학원 수업 화면과 단원 평가 | 46 |
-| `kor46-*.js` | 초등 국어 수업 내용 | |
+| `kor46-*.js`, `kor57-*.js` | 초등 국어, 중·고등 국어 수업 내용 | |
 | `eng57-*.js`, `sci57-*.js`, `soc57-*.js` | 영어, 과학, 사회 수업 내용 | |
 | `bank54.js`, `math54-*.js`, `fig61.js` | 수학 문제 은행, 시험, 도형 그림 | 54 |
 | `talk47.js`, `talk47-data.js`, `talk60-data.js` | 회화 수업 | 47 |
-| `voca62.js`, `voca62-data.js` | 영어 낱말장 | 62 |
+| `voca62.js`, `voca62-data.js`, `voca62-ja.js` | 영어, 일본어 낱말장 | 62 |
+| `say64.js`, `lib/speech-sdk-1.53.js` | 발음 점수(마이크로소프트 도구 그대로) | 64 |
 | `find63.js` | 찾기, 학습지 인쇄 | 63 |
 | `month58.js` | 월간 수업 체크 | 58 |
 | `pic61.js`, `pic61-data.js`, `scene61/` | 장면 그림과 실제 사진 | |

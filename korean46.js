@@ -331,14 +331,14 @@ function makeUnit(ix,u,row,d){
 let units=first,cur=0
 const shelf={},GR=()=>(cur%100)>>1,SU=()=>Math.floor(cur/100)
 /* 영어(1), 과학(3), 사회(5)는 자료(SUBJ57)와 틀(subj57.js)로 만든다. 번호 ix = 과목*100 + 학년*2 + 학기 */
-const other=(ix)=>(window.SUBJ57?.[ix]||[]).map((d,u)=>window.make57(d,ix,{key61:({1:'e',3:'s',5:'h'})[Math.floor(ix/100)]+ix+'.'+u,say,act,ask,askq,toq,list,card,vocab,graph,read,scene,quote,glue,paginate,shuffle,esc,last}))
+const other=(ix)=>(window.SUBJ57?.[ix]||[]).map((d,u)=>window.make57(d,ix,{key61:({0:'k',1:'e',3:'s',5:'h'})[Math.floor(ix/100)]+ix+'.'+u,say,act,ask,askq,toq,list,card,vocab,graph,read,scene,quote,glue,paginate,shuffle,esc,last}))
 function build(ix){
- if(ix>99)return other(ix)
+ if(ix>99||ix>11)return other(ix)
  const rows=window.books45?.[ix]||[],data=window.KOR46||{},out=ix?[]:first.slice(0,2)
  for(let u=out.length;u<rows.length&&data[ix+'.'+u];u++)out.push(makeUnit(ix,u,rows[u],data[ix+'.'+u]))
  return out
 }
-const has57=(g,s)=>s===0?g<6:!!(window.SUBJ57?.[s*100+g*2]&&window.make57)
+const has57=(g,s)=>s===0&&g<6?true:!!(window.SUBJ57?.[s*100+g*2]&&window.make57)
 const on=(g,s,t)=>{if(!has57(g,s))return false;const ix=s*100+g*2+t,u=shelf[ix]??=build(ix);if(!u.length)return false;cur=ix;units=u;return true}
 /* ---------- 진도 저장 ---------- */
 const db=()=>{const r=reg20(),d=r.kor46??={};d.done??={};d.pos??={};d.best??={};d.miss??=[];d.text??={};return d}
@@ -360,7 +360,7 @@ function hero(){
 }
 function panel(){
  const d=db(),n=next(),m=missed()
- return '<div class="c46"><h3>차시별 수업</h3><p>'+['선생님 설명 → 시범 → 함께 하기 → 혼자 하기 → 연습 문제 순서로 배워요.','낱말 → 표현 → 읽기 → 말하고 쓰기 순서로 배워요.','','개념 → 탐구 → 생활 속 과학 순서로 배워요.','','핵심 내용 → 자료 읽기 → 이야기로 정리하기 순서로 배워요.'][SU()]+'</p>'+(SU()===1&&GR()<9?btn('<b>초등 영어 낱말장 800</b><small>하루 10개, 듣고 쓰고 고르기</small>','open62:en','voc62'):'')+units.map((u,i)=>{const fin=u.lessons.filter((_,j)=>d.done[key(i,j)]).length,best=d.best[tkey(i)];return '<details class="unit46" '+((n?n.u:0)===i?'open':'')+'><summary>'+(P61?.thumb(({0:'k',1:'e',3:'s',5:'h'})[SU()]+cur+'.'+i)||'')+'<span><small>'+(i+1)+'단원 · '+fin+' / '+u.lessons.length+'차시</small><b>'+u.name+'</b></span></summary><p>'+u.goal+'</p>'+u.lessons.map((l,j)=>{const k=key(i,j),b=d.best[k];return '<article class="'+(n?.k===k?'now46':'')+'"><b>'+(d.done[k]?'✓ ':'')+(j+1)+'차시　'+l.name+'</b><small>'+l.goal+'</small><div>'+btn(d.done[k]?'다시 배우기':d.pos[k]?'이어서 배우기':'수업 시작','open46:'+k,'go46')+(d.done[k]?btn('연습 문제'+(b!=null?' · 최고 '+b+'/'+num(l):''),'quiz46:'+k,'q46'):'<span>수업을 마치면 문제가 열려요</span>')+'</div></article>'}).join('')+(canTest(i)?btn((i+1)+'단원 평가 '+total(i)+'문제'+(best!=null?' · 최고 '+best+'/'+total(i):''),'test46:'+i,'q46 wide46'):'<span class="lock46">'+(i+1)+'단원 평가 · 모든 차시를 마치면 열려요</span>')+btn('학습지 인쇄','paper63:k|'+cur+'.'+i,'print46')+'</details>'}).join('')+(m.length?btn('틀린 문제 다시 풀기 · '+m.length+'개','miss46','q46 wide46'):'')+'<details><summary>수업 기준</summary><p>'+(SU()?'2022 개정 교육과정의 내용을 바탕으로 이 사이트에서 정한 단원 순서예요. 학교 교과서와 순서나 지문이 다를 수 있어요.':'2022 개정 교육과정 국어의 학기별 단원 순서를 따라 만들었어요. 설명과 글, 문제는 직접 만든 것이라 학교 교과서의 지문과는 달라요.')+'</p></details></div>'
+ return '<div class="c46"><h3>차시별 수업</h3><p>'+[GR()>5?'개념 → 방법 익히기 → 글 읽기 순서로 배워요.':'선생님 설명 → 시범 → 함께 하기 → 혼자 하기 → 연습 문제 순서로 배워요.','낱말 → 표현 → 읽기 → 말하고 쓰기 순서로 배워요.','','개념 → 탐구 → 생활 속 과학 순서로 배워요.','','핵심 내용 → 자료 읽기 → 이야기로 정리하기 순서로 배워요.'][SU()]+'</p>'+(SU()===1&&GR()<9?btn('<b>초등 영어 낱말장 800</b><small>하루 10개, 듣고 쓰고 고르기</small>','open62:en','voc62'):'')+units.map((u,i)=>{const fin=u.lessons.filter((_,j)=>d.done[key(i,j)]).length,best=d.best[tkey(i)];return '<details class="unit46" '+((n?n.u:0)===i?'open':'')+'><summary>'+(P61?.thumb(({0:'k',1:'e',3:'s',5:'h'})[SU()]+cur+'.'+i)||'')+'<span><small>'+(i+1)+'단원 · '+fin+' / '+u.lessons.length+'차시</small><b>'+u.name+'</b></span></summary><p>'+u.goal+'</p>'+u.lessons.map((l,j)=>{const k=key(i,j),b=d.best[k];return '<article class="'+(n?.k===k?'now46':'')+'"><b>'+(d.done[k]?'✓ ':'')+(j+1)+'차시　'+l.name+'</b><small>'+l.goal+'</small><div>'+btn(d.done[k]?'다시 배우기':d.pos[k]?'이어서 배우기':'수업 시작','open46:'+k,'go46')+(d.done[k]?btn('연습 문제'+(b!=null?' · 최고 '+b+'/'+num(l):''),'quiz46:'+k,'q46'):'<span>수업을 마치면 문제가 열려요</span>')+'</div></article>'}).join('')+(canTest(i)?btn((i+1)+'단원 평가 '+total(i)+'문제'+(best!=null?' · 최고 '+best+'/'+total(i):''),'test46:'+i,'q46 wide46'):'<span class="lock46">'+(i+1)+'단원 평가 · 모든 차시를 마치면 열려요</span>')+btn('학습지 인쇄','paper63:k|'+cur+'.'+i,'print46')+'</details>'}).join('')+(m.length?btn('틀린 문제 다시 풀기 · '+m.length+'개','miss46','q46 wide46'):'')+'<details><summary>수업 기준</summary><p>'+(SU()||GR()>5?'2022 개정 교육과정의 내용을 바탕으로 이 사이트에서 정한 단원 순서예요. 학교 교과서와 순서나 지문이 다를 수 있어요.':'2022 개정 교육과정 국어의 학기별 단원 순서를 따라 만들었어요. 설명과 글, 문제는 직접 만든 것이라 학교 교과서의 지문과는 달라요.')+'</p></details></div>'
 }
 /* ---------- 수업 진행 ---------- */
 let live=null,seq=0
@@ -542,13 +542,13 @@ const grade=(g,s=0)=>has57(g,s)?[0,1].map(t=>s*100+g*2+t).map(ix=>[ix,shelf[ix]?
 const steps=(g,s=0)=>{const d=db();let n=0,all=0;for(const [ix,us] of grade(g,s))us.forEach((u,i)=>u.lessons.forEach((_,j)=>{all++;if(d.done[(ix?ix+'.':'')+i+'-'+j])n++}));return [n,all]}
 const wrong=g=>[0,1,3,5].flatMap(s=>grade(g,s).map(x=>x[0])).map(ix=>[ix,(ix?db().more?.[ix]||[]:db().miss).filter(valid).length])
 /* 학년에서 다음에 할 차시(또는 연습 문제, 단원 평가)를 찾는다 */
-const todo=(g,s=0)=>{for(const t of [0,1]){if(!on(g,s,t))return null;const n=next();if(!n)continue;const name=n.test?'':(s?units[n.u].name+' · ':'')+units[n.u].lessons[n.l].name;return {t,name:n.test?units[n.u].name+' 평가':n.quiz?name+' 연습 문제':name,go:n.test||n.quiz?'풀기':db().pos[n.k]?'이어서':'시작',act:n.test?['test46',String(n.u)]:n.quiz?['quiz46',n.k]:['open46',n.k]}}return null}
+const todo=(g,s=0)=>{for(const t of [0,1]){if(!on(g,s,t))return null;const n=next();if(!n)continue;const name=n.test?'':(s||g>5?units[n.u].name+' · ':'')+units[n.u].lessons[n.l].name;return {t,name:n.test?units[n.u].name+' 평가':n.quiz?name+' 연습 문제':name,go:n.test||n.quiz?'풀기':db().pos[n.k]?'이어서':'시작',act:n.test?['test46',String(n.u)]:n.quiz?['quiz46',n.k]:['open46',n.k]}}return null}
 /* 시험에 쓸 단원 이름과 문제 */
 const book=(g,s=0)=>grade(g,s).flatMap(([ix,us])=>us.map((u,j)=>({t:ix%2,j,name:u.name})))
 const pool=(g,t,j,s=0)=>{const ix=s*100+g*2+t,u=(shelf[ix]??=build(ix))[j];return u?u.lessons.flatMap(l=>l.set.flatMap(([f,n,...a])=>Array.from({length:Math.min(2,n)},()=>f(...a)))).filter(q=>!q[4]).map(([q,board,o,why])=>[q,o[0],why,{w:o.slice(1),f:board?art(board).replace(/ go46s/g,''):''}]):[]}
 const active=(g,date,s=0)=>{const d=db();return grade(g,s).some(([ix,us])=>us.some((u,i)=>u.lessons.some((_,j)=>d.done[(ix?ix+'.':'')+i+'-'+j]===date)))}
 /* 기록 열쇠로 과목과 수업 이름을 찾는다 */
-const title=k=>{const [a,b]=k.includes('.')?k.split('.'):['0',k],ix=+a,[u,l]=b.split('-').map(Number),g=(ix%100)>>1,s=Math.floor(ix/100);if(!has57(g,s))return null;const y=(shelf[ix]??=build(ix))[u],x=y?.lessons[l];return x&&{s,g,name:s?y.name+' · '+x.name:x.name}}
+const title=k=>{const [a,b]=k.includes('.')?k.split('.'):['0',k],ix=+a,[u,l]=b.split('-').map(Number),g=(ix%100)>>1,s=Math.floor(ix/100);if(!has57(g,s))return null;const y=(shelf[ix]??=build(ix))[u],x=y?.lessons[l];return x&&{s,g,name:s||g>5?y.name+' · '+x.name:x.name}}
 /* 찾기: 학년과 과목의 단원, 차시 이름 / 학습지: 차시마다 문제 다섯 개씩 */
 const outline=(g,s)=>{if(!has57(g,s))return null;const keep=[cur,units],out=[];for(const t of [0,1])if(on(g,s,t))units.forEach((u,j)=>out.push({t,j,name:u.name,more:String(u.goal||'')+' '+u.lessons.map(l=>l.goal||'').join(' ')+' '+(s?JSON.stringify(window.SUBJ57?.[cur]?.[j]?.w||''):''),lessons:u.lessons.map((l,x)=>({k:key(j,x),name:l.name}))}));[cur,units]=keep;return out}
 const paper=k=>{const [ix,u]=k.split('.').map(Number),g=(ix%100)>>1,s=Math.floor(ix/100),keep=[cur,units];if(!on(g,s,ix%2))return null;const x=units[u];let items=[]

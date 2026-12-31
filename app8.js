@@ -4009,7 +4009,7 @@ function status27(c){
 }
 function classroom24(g,s){
  kor46?.theme(g,s)
- if(s&&kor46?.has(g,s)){const t=term27(g,s).t;kor46.on(g,s,t);return `<section class="hero24 campus24">${art24(S.age)}<div>${kor46.hero()}</div></section>`}
+ if((s||g>5)&&kor46?.has(g,s)){const t=term27(g,s).t;kor46.on(g,s,t);return `<section class="hero24 campus24">${art24(S.age)}<div>${kor46.hero()}</div></section>`}
  if(!term27(g,s).list.length)return '<section class="hero24 campus24"><div><small>'+subjects20[s]+'</small><h1>수업을 불러오고 있어요</h1><p>잠시 뒤에도 그대로이면 새로고침해 주세요.</p></div></section>'
  let {list,t,now:c}=term27(g,s),d=deep23[c.k],n=d?progress23(c.k):Number(c.done[0]),a=S.age
  if(!s&&g<6&&wb42)return `<section class="hero24 campus24">${art24(a)}<div>${kor46?.on(g,s,t)?kor46.hero():wb42.hero(g,t)}</div></section>`
@@ -4021,8 +4021,8 @@ function classroom24(g,s){
 function catalog22(g,s){
  kor46?.theme(g,s)
  let {list,p,t,now}=term27(g,s)
- return `${s===3?'<p class="teach34">'+(!window.SCIENCE35?'추가 자료 연결 실패 · 인터넷 연결 후 새로고침해 주세요.':g<2?'생활 속 과학 탐구 · 통합교과 연계':g<6?'지학사 단원 순서 참고 · 학기별 4단원':g<9?'중학 과학 주제별 탐구 · 학교별 순서 확인':g===9?'통합과학 1·2 주제별 탐구':'선택과목 탐구 · 학교별 이수 학년 확인')+'</p>':''}<div class="term27">${!s&&g<6&&wb42?wb42.tabs(g,t):[0,1].map(i=>{let units=p.filter(c=>c.t===i),k=s&&kor46?.has(g,s)?kor46.term(g,s,i):[units.filter(c=>c.ready).length,units.length];return btn((i+1)+'학기 <small>'+k[0]+' / '+k[1]+'</small>','term27:'+i,i===t?'on27':'')}).join('')}</div>
- ${kor46?.on(g,s,t)?kor46.panel():''}${list.length&&examPanel?.panel(g,s,t,list)||''}${!s&&g<6&&wb42?wb42.panel(g,t):s===2?dashboard37(list,g,t):''}${s&&kor46?.has(g,s)&&list.length?'<details class="old57"><summary>짧은 요약 수업과 단원 평가</summary>':''}<div class="path27">${list.map(c=>{
+ return `${s===3?'<p class="teach34">'+(!window.SCIENCE35?'추가 자료 연결 실패 · 인터넷 연결 후 새로고침해 주세요.':g<2?'생활 속 과학 탐구 · 통합교과 연계':g<6?'지학사 단원 순서 참고 · 학기별 4단원':g<9?'중학 과학 주제별 탐구 · 학교별 순서 확인':g===9?'통합과학 1·2 주제별 탐구':'선택과목 탐구 · 학교별 이수 학년 확인')+'</p>':''}<div class="term27">${!s&&g<6&&wb42?wb42.tabs(g,t):[0,1].map(i=>{let units=p.filter(c=>c.t===i),k=(s||g>5)&&kor46?.has(g,s)?kor46.term(g,s,i):[units.filter(c=>c.ready).length,units.length];return btn((i+1)+'학기 <small>'+k[0]+' / '+k[1]+'</small>','term27:'+i,i===t?'on27':'')}).join('')}</div>
+ ${kor46?.on(g,s,t)?kor46.panel():''}${list.length&&examPanel?.panel(g,s,t,list)||''}${!s&&g<6&&wb42?wb42.panel(g,t):s===2?dashboard37(list,g,t):''}${(s||g>5)&&kor46?.has(g,s)&&list.length?'<details class="old57"><summary>짧은 요약 수업과 단원 평가</summary>':''}<div class="path27">${list.map(c=>{
  let on=c.k===now.k&&c.score==null
  let text=c.ready?'다시 읽기':c.done[0]?'이어 보기':'수업 보기'
  let name=esc(c.name)
@@ -4030,7 +4030,7 @@ function catalog22(g,s){
  ${deep23[c.k]?menu23(c):`<div class="unitHead27"><small>${on?'추천　·　':''}${status27(c)}</small><h3>${name}</h3></div>
  <div class="lessons27">${c.L.map((l,i)=>i&&!c.done[0]?'<span>'+icon('book',15)+' '+esc(l[0])+'</span>':btn(icon('book',15)+esc(l[0])+(c.done[i]?' ✓':''),'study22:'+c.k+'-'+i,'',''+text+' '+esc(l[0]))).join('')}
  ${c.ready?btn(c.s===4?'글쓰기':'단원 평가','exam27:'+c.k,'test27'):''}</div>`}${c.s===2&&bank54?bank54.button({k54:[c.g,c.t,c.j].join('-')}):''}${unit37(c)}${labPanel?.link(c)||pen40?.link(c)||reader38?.link(c)||''}</div></section>`
- }).join('')}</div>${s&&kor46?.has(g,s)&&list.length?'</details>':''}
+ }).join('')}</div>${(s||g>5)&&kor46?.has(g,s)&&list.length?'</details>':''}
  <details class="guide27" ${s===5?'hidden':''}><summary>수업 범위와 참고 자료</summary><p>${scope21(g,s)} · ${g===0&&(s===0||s===2)?'첫 단원은 차시별 수업, 나머지는 요약 수업이에요.':'선별한 주제로 구성한 학기별 요약 수업이에요.'}</p>${source21(g,s)}</details>`
 }
 function missed27(g){
