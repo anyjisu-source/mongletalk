@@ -11,7 +11,7 @@ function picker(first){
  openSheet('<div class="who52"><h2>'+(first?esc(S.learner)+' 학습자는 몇 학년인가요?':'누가 공부하나요?')+'</h2><p>고른 학년에 맞춰 홈, 학원, 회화의 그림과 내용이 함께 바뀌어요.</p><h3>학교 들어가기 전</h3><div>'+pick('유아','a0',S.age===0,'그림과 소리 놀이')+'</div>'+[['초등학교',0,6],['중학교',6,3],['고등학교',9,3]].map(([n,b,c])=>'<h3>'+n+'</h3><div>'+Array.from({length:c},(_,i)=>pick((i+1)+'학년','g'+(b+i),g===b+i)).join('')+'</div>').join('')+'<h3>어른</h3><div>'+pick('대학생','a4',S.age===4,'캠퍼스와 면접')+pick('일반','a5',S.age===5,'생활과 업무')+'</div><small>회화 진도는 유아, 초등, 중등, 고등, 대학생, 일반으로 나누어 보관해요. 학원 기록은 학년마다 남아요.</small></div>')
 }
 /* ---------- 시간표 ---------- */
-const week='일월화수목금토',list=()=>[...names().map((n,i)=>[String(i),n]),['talk',d.lang()+' 회화'],['read','복습']]
+const week='일월화수목금토',list=()=>[...names().map((n,i)=>[String(i),n]).filter(x=>d.open(+x[0])),['talk',d.lang()+' 회화'],['read','복습']]
 const plan=()=>{const S=d.S();return S.plan52&&Object.values(S.plan52).some(x=>x?.length)?S.plan52:null}
 function planner(){
  const p=d.S().plan52||{}
@@ -25,7 +25,7 @@ function today(){
  for(const k of keys){
   if(k==='read')continue
   if(k==='talk'){const x=d.talk();rows.push({k,name:d.lang()+' 회화',...x,ico:'mic'});continue}
-  if(!names()[k])continue
+  if(!names()[k]||!d.open(+k))continue
   const x=d.next(g??r.g,+k);rows.push({k,name:names()[k],...x,ico:['book','talk','grid','target','edit','home'][k]||'book'})
  }
  const n=d.review();if(n.total)rows.push({k:'read',name:'복습',title:n.text,act:n.act,done:false,ico:'book'})
@@ -39,7 +39,7 @@ function card(){
  +rows.map(x=>btn('<i class="k52 k52'+x.k+'">'+(x.done?icon('check',20):icon(x.ico,20))+'</i><span><small>'+esc(x.name)+(x.sub?' · '+esc(x.sub):'')+'</small><strong>'+esc(x.title)+'</strong></span><em>'+(x.done?'오늘 함':x.go||'시작')+'</em>',x.act,'job52'+(x.done?' did52':''))).join('')
  +'<div class="days52" aria-label="이번 주 공부한 날">'+dots+'</div></section>'
 }
-const chips=()=>'<section class="pick52"><h2>과목 고르기</h2><div>'+names().map((n,i)=>btn('<i class="k52 k52'+i+'">'+icon(['book','talk','grid','target','edit','home'][i]||'book',22)+'</i>'+n,'go52:'+i)).join('')+btn('<i class="k52 k52talk">'+icon('mic',22)+'</i>회화','road')+'</div></section>'
+const chips=()=>'<section class="pick52"><h2>과목 고르기</h2><div>'+names().map((n,i)=>!d.open(i)?'':btn('<i class="k52 k52'+i+'">'+icon(['book','talk','grid','target','edit','home'][i]||'book',22)+'</i>'+n,'go52:'+i)).join('')+btn('<i class="k52 k52talk">'+icon('mic',22)+'</i>회화','road')+'</div></section>'
 const links=L=>'<div class="links52">'+L.map(([n,a,i])=>btn(icon(i,18)+n,a)).join('')+'</div>'
 function home(){
  const S=d.S(),a=S.age,top=d.intro(a),used=!!(d.reg().last27||d.reg().kor46)
