@@ -1,26 +1,13 @@
 /* 화면 그림 목록. 그림은 art51 폴더에 있고, 그 그림을 쓰는 화면이 열릴 때만 내려받는다 */
-:root{--ages16:url('./art51/ages16.webp')}
-:root{--atlas17:url('./art51/atlas17.webp')}
-:root{--icons18:url('./art51/atlas18.webp')}
 :root{--board14:url('./art51/board14.webp');}
-:root{--bunny12-0:url('./art51/bunny12-0.webp');--bunny12-1:url('./art51/bunny12-1.webp');}
-:root{--cafe16:url('./art51/cafe16.webp')}
 :root{--decor16:url('./art51/decor16.webp')}
-:root{--fields13:url('./art51/fields13.webp');}
-:root{--friends13:url('./art51/friends13.webp');}
-:root{--island17:url('./art51/island17.webp')}
-:root{--lake16:url('./art51/lake16.webp')}
 .img33.p0{background-image:url('./art51/lesson33-0.webp')}
 .img33.p1{background-image:url('./art51/lesson33-1.webp')}
 .img33.p2{background-image:url('./art51/lesson33-2.webp')}
 .img33.p3{background-image:url('./art51/lesson33-3.webp')}
 .img33.p4{background-image:url('./art51/lesson33-4.webp')}
 .img33.p5{background-image:url('./art51/lesson33-5.webp')}
-:root{--more13:url('./art51/more13.webp');}
-:root{--island18:url('./art51/pastel18.webp')}
 :root{--pieces16:url('./art51/pieces16.webp')}
-:root{--rooms13:url('./art51/rooms13.webp');}
 :root{--sprites15:url('./art51/sprites15.webp')}
 :root{--toys15:url('./art51/toys15.webp')}
-:root{--valley12-0:url('./art51/valley12-0.webp');--valley12-1:url('./art51/valley12-1.webp');}
-:root{--woods16:url('./art51/woods16.webp')}
+:root{--valley12-0:url('./art51/valley12-0.webp');}
