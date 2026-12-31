@@ -87,3 +87,10 @@ body #sheet:has(.keep76){width:min(900px,96vw)}.keep76{color:#2b1608;text-align:
 body .s46 .board46 .web46>b{background:#ffe27a!important;border-color:#ffe27a!important;color:#1b2333!important;-webkit-mask-image:none!important;mask-image:none!important}
 @media(max-width:599px){.s46 .talk46 span,.s46 .cap57{text-wrap:balance}}
 .toy15.toy76{background-size:contain;background-position:center;background-repeat:no-repeat}
+/* 리포트 잠금 */
+.gate76{max-width:420px;margin:6vh auto;padding:34px 28px;display:grid;gap:16px;justify-items:stretch;text-align:center;background:#fff;border:3px solid #3a2417;border-radius:24px}
+.gate76 img{width:92px;margin:0 auto}.gate76 h1{font-size:24px;margin:0}
+.pin76{display:grid;gap:8px;font-weight:700;font-size:17px;text-align:center}
+.pin76 input{width:100%;box-sizing:border-box;height:60px;font-size:28px;letter-spacing:.35em;text-align:center;border:2.5px solid #3a2417;border-radius:16px;background:#fffdf4;color:#1b2333}
+.set76{display:grid;gap:14px}.foot76{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin:14px 0;padding:12px 16px;background:#fffffff0;border-radius:16px}
+.set76 .sum76 b{font-size:30px}
