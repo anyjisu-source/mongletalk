@@ -1,0 +1,3 @@
+import {createRequire} from 'module';const {ESLint}=createRequire('/tmp/lint/')('eslint')
+const e=new ESLint({cwd:'/tmp/lint',useEslintrc:false,ignore:false,overrideConfig:{env:{browser:true,es2022:true},parserOptions:{ecmaVersion:2022},rules:{'no-unused-vars':['error',{args:'none',caughtErrors:'none'}],'no-dupe-keys':'error','no-unreachable':'error','no-dupe-else-if':'error','no-duplicate-case':'error','no-func-assign':'error','no-redeclare':'error','no-self-compare':'error','no-constant-condition':'error','no-empty-pattern':'error'}}})
+for(const r of await e.lintFiles(['*.js']))for(const m of r.messages)console.log(r.filePath.split('/').pop()+':'+m.line+' '+m.ruleId+' '+m.message.slice(0,110))

@@ -180,7 +180,7 @@ function run45(){
  voice45(narration45(),!(u.options||u.pause||u.trace||u.end))
 }
 function draw45(){
- const {n,course,idx,order,ok,error}=live,u=slide45(),q=data45(),{j,s,k,reading,open}=course
+ const {n,course,idx,order,ok,error}=live,u=slide45(),q=data45(),{j,k,reading}=course
  const lesson=u.z,board=u.board,go=(!u.options||ok)&&!u.trace
  let task='',words=u.words
  const controls=btn('▶ 다시 듣기','listenK42','soft')+btn(live.auto?'Ⅱ 자동 멈춤':'▶ 선생님과 시작','autoK42','soft play45')
@@ -228,7 +228,7 @@ function end45(){
 }
 function handle44(a,v){
  ++seq45
- const {c,n,idx}=live,r=c.db.learn[-1],db=data45(),u=slide45()
+ const {c,idx}=live,r=c.db.learn[-1],db=data45(),u=slide45()
  if(a==='listK42'){
  live.auto=false
  openSheet('<section class="ws42 kid44"><h2>어떤 글자를 배울까요?</h2>'+['모음','첫 자음','받침'].map((title,i)=>'<h3>'+title+'</h3><div class="menu44">'+play.map(([w,s],j)=>(j<10?0:j<24?1:2)===i?btn((r.completed44[j]?'✓ ':'')+s,'selectK42:'+j,'soft'):'').join('')+'</div>').join('')+'</section>');return

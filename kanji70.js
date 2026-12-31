@@ -72,7 +72,7 @@ for(const t of ['pointerup','pointercancel'])sheet.addEventListener(t,e=>{
 })
 /* ---------- 확인 문제 ---------- */
 function start(gr){
- const l=L.slice(gr*N,gr*N+N),pick=(x,f)=>{const ok=f(x),o=[...new Set(shuffle(l.filter(y=>y!==x).concat(shuffle(L.slice())).map(f)).filter(y=>y&&y!==ok))].slice(0,3);return shuffle([ok,...o])}
+ const l=L.slice(gr*N,gr*N+N)
  I=-1;Q={g:gr,i:0,hit:0,pick:null,l:shuffle(l.slice()).map((x,i)=>{
   const k=i%3,w=x.w[Math.floor(Math.random()*x.w.length)]
   if(k===0){const o=shuffle([x.c,...shuffle(l.filter(y=>y!==x).map(y=>y.c)).slice(0,3)]);return {k,x,q:x.m,ok:x.c,o}}

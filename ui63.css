@@ -48,7 +48,6 @@
 }
 @media(min-width:760px) and (orientation:portrait){#app .stage{min-height:calc(100svh - 90px);display:flex;flex-direction:column;gap:6px}#app .stage>.phrase{min-height:30svh}#app .stage>.pieces.selectedWords{min-height:15svh}#app .stage>*{flex:none}}
 /* 어른 화면의 배너는 메뉴마다 다른 장면을 쓴다 */
-#app.skin5 .banner25.ban-road .scene24,#app.skin5 .banner25.ban-road .art17:before{background-image:url(./scene61/a5.0.webp)!important}#app.skin5 .banner25.ban-talk .scene24,#app.skin5 .banner25.ban-talk .art17:before{background-image:url(./scene61/a5.0.webp)!important}#app.skin5 .banner25.ban-book .scene24,#app.skin5 .banner25.ban-book .art17:before{background-image:url(./scene61/a5.0.webp)!important}#app.skin5 .banner25.ban-chart .scene24,#app.skin5 .banner25.ban-chart .art17:before{background-image:url(./scene61/a5.1.webp)!important}
 #app .first25{grid-column:1/-1;text-align:center;padding:24px}#app .first25 h2{margin:0 0 4px}#app .first25 p{margin:0 0 14px;font-size:16px}#app .first25 button{margin:0 auto}
 #app .advice63{margin-bottom:16px}#app .advice63 p{font-size:16px;margin:0 0 10px;line-height:1.6}#app .advice63 h2:not(:first-child){margin-top:18px}
 #app .advice63 button{display:flex;align-items:center;gap:11px;width:100%;text-align:left;background:#f4f7f9;border:0;border-radius:13px;padding:9px 14px;margin:0 0 7px;box-shadow:none;color:#1b2939;font-size:16.5px;font-weight:500;min-height:50px}#app .advice63 span{flex:1;min-width:0;word-break:keep-all;line-height:1.4}#app .advice63 em{font-style:normal;font-weight:700;color:#a5382a}

@@ -171,7 +171,7 @@ body #sheet:has(.play54,.q62) .shclose button,body #sheet:has(.play54,.q62) .shc
 @media(max-width:599px){#sheet .b54.play54 .two54>section:first-child,#app .slate32{border-image-width:9px 92px 30px 9px!important;padding:20px 18px 38px!important}#sheet .b54.play54 .top54 small,#sheet .q62 .top62 small{font-size:15px;padding:4px 11px}}
 #sheet .b54 .pad54 button:last-child{color:#fff!important;border-color:transparent;box-shadow:0 2px 0 #0004;font-size:21px!important}
 #sheet :is(.ws42,.lesson36,.s70)>small:first-child{width:fit-content;justify-self:start;margin-right:60px}
-body #sheet[open] .shclose button{background:#fff!important;color:#1b2738!important;border-radius:50%!important;box-shadow:0 2px 7px #0004!important}
+body #sheet .shclose button{background:#fff!important;color:#1b2738!important;border-radius:50%!important;box-shadow:0 2px 7px #0004!important}
 
 /* 칠판 위 버튼, 표시, 도표 글자까지 모두 분필 글씨 */
 body .s46 :is(.spread46,.page46,.cover46,.cb73) :is(button,button *,text,tspan,.tap46 span):not(.read46 *,.tile73 text,.mt73 text,.fig54 text){font-family:var(--chalk73)!important}

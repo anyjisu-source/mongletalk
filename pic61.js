@@ -87,9 +87,9 @@ document.head.insertAdjacentHTML('beforeend',`<style>
 #zoom61 .scn61{cursor:zoom-out;border-radius:18px}#zoom61 .ph61 span{aspect-ratio:auto;background:none;text-align:center}#zoom61 .ph61 img{width:auto!important;height:auto!important;max-width:100%;max-height:78dvh;margin:auto;object-fit:contain;border-radius:14px}
 #zoom61 .ph61 figcaption{color:#fff;text-align:center;font-size:18px;padding:12px}#zoom61 .ph61 small{color:#cdd6e4;font-size:13px}#zoom61 button{display:block;margin:14px auto 4px;min-height:48px;padding:8px 34px;border:0;border-radius:12px;background:#fff;color:#14213a;font:700 17px Pretendard,sans-serif;cursor:pointer}
 /* 과목 배너 */
-.hero61{display:block;object-fit:cover}#app .campus24:has(.hero61):after{content:none!important}
-@media(min-width:621px){.hero61{position:absolute;right:0;top:0;width:54%;height:100%;-webkit-mask-image:linear-gradient(90deg,transparent,#000 26%);mask-image:linear-gradient(90deg,transparent,#000 26%)}#app .campus24:has(.hero61)>div>:not(.hero61){position:relative}#app .campus24:has(.hero61)>div:last-child{position:static;width:100%;max-width:none}#app .campus24:has(.hero61)>div>:is(h1,p,small){max-width:47%}}
-@media(max-width:620px){#app .campus24:has(.hero61)>div:last-child{width:100%;max-width:none}.hero61{width:100%;height:auto;aspect-ratio:2.2/1;border-radius:16px;margin:0 0 14px}}
+.hero61{display:block;object-fit:cover}
+@media(min-width:621px){.hero61{position:absolute;right:0;top:0;width:54%;height:100%;-webkit-mask-image:linear-gradient(90deg,transparent,#000 26%);mask-image:linear-gradient(90deg,transparent,#000 26%)}}
+@media(max-width:620px){.hero61{width:100%;height:auto;aspect-ratio:2.2/1;border-radius:16px;margin:0 0 14px}}
 /* 일반 단계 배너: 밤 사무실 사진 대신 일상 대화 장면 */
 #app.skin5 :is(.hero24,.banner25,.title26) .scene24,#app.skin5 .art17:before{background:url(./scene61/a5.0.webp) 50% 58%/cover no-repeat!important;filter:none!important}
 .limg61{display:block;width:100%;height:auto;aspect-ratio:2/1;object-fit:cover;border-radius:16px;margin:2px 0 14px}@media(max-width:759px){.limg61{aspect-ratio:2.5/1}}

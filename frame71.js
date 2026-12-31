@@ -5,7 +5,7 @@ const ci75=(n,c)=>window.ci75(n,c)
 const {btn,icon,esc}=d
 let open={}                                   // 펼쳐 둔 단원: '학년-과목-학기' → 번호
 const pic=(u,cls)=>u.pic&&d.pic(u.pic,cls)||(u.tile?'<span class="'+cls+'">'+u.tile+'</span>':'')
-const NAMES=['국어','영어','수학','과학','논술','사회'],IC=['book','talk','calc','flask','edit','globe']
+const NAMES=['국어','영어','수학','과학','논술','사회']
 /* ---------- 단원 자료를 한 모양으로 ---------- */
 function mathRows(x){
  return x.list.map(c=>{const k54=[c.g,c.t,c.j].join('-'),deep=x.deep(c),over=c.score!=null
@@ -48,6 +48,7 @@ function school(x){
 function act(a,v,el){
  if(a!=='unit71')return
  const box=document.querySelector('.units71');if(!box)return
+ box.classList.add('mv75')
  const list=[...box.children],cur=list[+v],one=getComputedStyle(cur).display!=='contents',was=cur.classList.contains('on71'),h=cur.querySelector('.uh71'),y=h.getBoundingClientRect().top
  list.forEach((x,i)=>{const on=i===+v&&!(one&&was);x.classList.toggle('on71',on);x.querySelector('.uh71').setAttribute('aria-expanded',on)})
  open[box.dataset.key]=+v

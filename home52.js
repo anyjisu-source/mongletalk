@@ -1,8 +1,8 @@
 /* 홈 화면, 학년 고르기, 시간표 · 버튼 동작은 이름이 52로 끝난다 */
 window.home52=d=>{
 const ci75=(n,c)=>window.ci75(n,c),act75=(a,f)=>window.act75(a,f)
-const {btn,icon,openSheet,closeSheet,esc,day,save,render,go,toast}=d
-const names=()=>d.subjects(),short=g=>(g<6?'초':g<9?'중':'고')+(g<6?g+1:g<9?g-5:g-8)
+const {btn,icon,openSheet,closeSheet,esc,day,save,render,go}=d
+const names=()=>d.subjects()
 const ageOf=g=>g<6?1:g<9?2:3
 /* 학원은 학년(0~11), 언어공부는 단계(유아~일반)를 따로 기억한다 */
 const grade=()=>d.reg().g,chosen=()=>{const S=d.S(),r=d.reg();return Number.isInteger(S.grade52)||!!(r.last27||Object.keys(r.kor46?.done||{}).length||Object.keys(r.kor46?.pos||{}).length)}
@@ -55,7 +55,7 @@ function card(){
  +rows.map(x=>btn('<i class="k52 k52'+x.k+'">'+(x.done?ci75('t-star'):names()[x.k]?ci75(['m-kor','m-eng','m-math','m-sci','m-essay','m-soc'][x.k]):ci75(x.k==='talk'?'m-talk':'t-books'))+'</i><span><small>'+esc(x.name)+(x.sub?' · '+esc(x.sub):'')+'</small><strong>'+esc(x.title)+'</strong></span><em>'+(x.done?'오늘 함':x.go||'시작')+'</em>',x.act,'job52'+(x.done?' did52':''))).join('')
  +'<div class="days52" aria-label="이번 주 공부한 날">'+dots+'</div></section>'
 }
-const links=L=>'<div class="links52">'+L.map(([n,a,i])=>btn(icon(i,18)+n,a)).join('')+'</div>'
+
 const pics=l=>'<span class="pics59" aria-hidden="true">'+l.map(x=>'<img src="./pic74/'+x+'.webp" alt="" loading="lazy">').join('')+'</span>'
 /* ---------- 첫 페이지 ---------- */
 function home(){
@@ -70,7 +70,7 @@ function home(){
 /* ---------- 나이마다 다른 하루 순서와 테마 ---------- */
 const GAME=['mole','flip','bingo','shop'],GN={mole:'두더지 친구',flip:'짝꿍 카드',bingo:'그림 빙고',shop:'심부름 가게'}
 function flow(x){
- const S=d.S(),w=new Date().getDay(),g=GAME[w%4],talk=[x.act],play=['놀이로 마무리',GN[g]+'에서 배운 낱말을 찾아요','start72:'+g,'game'],word=['낱말 10개','듣고, 고르고, 써 봐요','open62','edit'],gram=['문법 하나','예문으로 규칙을 찾아요','open65:g','grid'],read=['짧은 글 읽기','한 문장씩 듣고 뜻을 짚어요','open65:r','book'],dict=['따라 말하고 받아쓰기','들은 문장을 그대로 옮겨요','dictStart:'+d.unitNow(),'sound']
+ const S=d.S(),w=new Date().getDay(),g=GAME[w%4],play=['놀이로 마무리',GN[g]+'에서 배운 낱말을 찾아요','start72:'+g,'game'],word=['낱말 10개','듣고, 고르고, 써 봐요','open62','edit'],gram=['문법 하나','예문으로 규칙을 찾아요','open65:g','grid'],read=['짧은 글 읽기','한 문장씩 듣고 뜻을 짚어요','open65:r','book'],dict=['따라 말하고 받아쓰기','들은 문장을 그대로 옮겨요','dictStart:'+d.unitNow(),'sound']
  return [
   [['소리 흉내','동물 소리를 듣고 따라 해요','safari','sound'],['몸으로 말하기','토끼 말을 듣고 움직여요','start72:simon','game'],['그림 보고 말하기',x.title,x.act,'mic'],play],
   S.up71?[['오늘의 대화',x.title,x.act,'mic'],word,w%2?gram:read,['낱말 기차','낱말을 이어 문장을 만들어요','start72:train','game']]:[['몸으로 말하기','토끼 말을 듣고 움직여요','start72:simon','game'],['오늘의 대화',x.title,x.act,'mic'],word,play],

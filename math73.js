@@ -9,7 +9,7 @@ window.math73=(()=>{
 const I='#f7f4e8',P='#dccbff',O='#ffc46b',G='#a9efbc',B='#a6d8ff',D='#123a2c',FILL={p:'#b9a2f57a',o:'#f7a457c2',g:'#6fcf8c80',b:'#6db7ef85',y:'#f5cf4f85',w:'#ffffff14',n:'none'},INK={p:P,o:O,g:G,b:B,i:I,s:'#c4d3c8'}
 /* 식 표기를 화면 글자로 */
 const view=s=>String(s).replace(/\{([^{}/]+)\/([^{}]+)\}/g,'<span class="fr54"><i>$1</i><i>$2</i></span>').replace(/\^\{([^{}]*)\}/g,'<sup>$1</sup>').replace(/_\{([^{}]*)\}/g,'<sub>$1</sub>')
-const has=(s,...a)=>a.some(x=>s.includes(x))
+
 /* 읽을 때: 분수, 지수, 기호를 말로 바꾼다 */
 const voice=s=>String(s).replace(/<svg[\s\S]*?<\/svg>/g,' ').replace(/<span class="fr54"><i>([\s\S]*?)<\/i><i>([\s\S]*?)<\/i><\/span>/g,'$2분의 $1').replace(/<sup>2<\/sup>|²/g,'의 제곱').replace(/<sup>3<\/sup>|³/g,'의 세제곱').replace(/<sup>′<\/sup>|′/g,' 프라임').replace(/<sup>([^<]*)<\/sup>/g,'의 $1제곱').replace(/<sub>([^<]*)<\/sub>/g,' $1').replace(/<[^>]+>/g,' ').replace(/\{([^{}/]+)\/([^{}]+)\}/g,'$2분의 $1').replace(/\^\{2\}/g,'의 제곱').replace(/\^\{3\}/g,'의 세제곱').replace(/[_^]\{([^{}]*)\}/g,' $1 ')
  .replace(/cm의 제곱/g,'제곱센티미터').replace(/cm의 세제곱/g,'세제곱센티미터').replace(/(\d)\s*m의 제곱/g,'$1 제곱미터').replace(/×/g,' 곱하기 ').replace(/÷/g,' 나누기 ').replace(/(^|[(=,\s])[−-](?=\d|[a-z])/g,'$1마이너스 ').replace(/−/g,' 빼기 ').replace(/ \+ /g,' 더하기 ').replace(/ = /g,' 는 ').replace(/ ≤ /g,' 작거나 같다 ').replace(/ ≥ /g,' 크거나 같다 ').replace(/ [<＜] /g,' 작다 ').replace(/ [>＞] /g,' 크다 ').replace(/√/g,'루트 ').replace(/π/g,'파이').replace(/→/g,', ').replace(/°/g,'도').replace(/%/g,'퍼센트').replace(/□/g,'네모').replace(/\s+/g,' ').trim()
@@ -120,7 +120,7 @@ function item(k,i,g){
 }
 const Z=x=>x+(/[.!?]$/.test(x)?'':'.')
 function make(d,ix,u,H){
- const {say,act,ask,list,card,quote,glue,paginate,graph,scene}=H,g=(ix%100)>>1,k=[g,ix%2,u].join('-'),soft=g<4,pol=(a,b)=>soft?a:b,mid=g>5
+ const {say,glue,paginate,graph}=H,g=(ix%100)>>1,k=[g,ix%2,u].join('-'),soft=g<4,pol=(a,b)=>soft?a:b
  const tile='<div class="tile73">'+(window.tile71?.(2,g,d.n)||'')+'</div>',FG=s=>fig(s,graph),V=view
  const cd=([h,,e,s])=>FG(s)+'<div class="card46"><b>'+V(h)+'</b><p>'+(e.includes('{')?V(e):glue(e))+'</p></div>'
  const L=(...a)=>'<ol class="list46">'+a.map(x=>'<li>'+(x.includes('{')?V(x):glue(x))+'</li>').join('')+'</ol>'

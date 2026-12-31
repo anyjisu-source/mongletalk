@@ -16,7 +16,7 @@ const split=s=>{const x=s.charCodeAt(0)-44032;return [CHO[Math.floor(x/588)],JUN
 const last=x=>{const w=names[x]||x;return (w.charCodeAt(w.length-1)-44032)%28}
 const jo=(x,a,b)=>x+(last(x)?a:b)
 const eul=x=>jo(x,'을','를'),iga=x=>jo(x,'이','가'),wa=x=>jo(x,'과','와'),eun=x=>jo(x,'은','는'),ya=x=>jo(x,'이에요','예요')
-const ro=x=>x+(last(x)&&last(x)!==8?'으로':'로')
+
 const q46=w=>'‘'+w+'’'+(last(w)?'이에요':'예요')
 const pick=a=>a[Math.floor(Math.random()*a.length)]
 /* ---------- 칠판 그림 ---------- */
@@ -52,11 +52,7 @@ Object.assign(files,window.KORART||{})
 const faces=new RegExp(Object.keys(files).sort((a,b)=>b.length-a.length).join('|'),'g')
 const art=html=>String(html).replace(/\.\/(img46|pic73)\//g,'./pic74/').replace(faces,e=>'<img class="img46" alt="" src="./pic74/'+files[e]+'">')
 const things={나비:'🦋',오리:'🦆',포도:'🍇',바나나:'🍌',토마토:'🍅',기차:'🚂',나무:'🌳',버스:'🚌',사자:'🦁',여우:'🦊',고구마:'🍠',아기:'👶',소:'🐄',우유:'🥛',피아노:'🎹',지구:'🌍',바지:'👖',모자:'🎩',학교:'🏫',거울:'🪞',연필:'✏️',곰:'🐻',달:'🌙',별:'⭐',문:'🚪',집:'🏠',밥:'🍚',공:'⚽',손:'✋',종:'🔔',북:'🥁',불:'🔥',물:'💧',산:'⛰️',방:'🛏️',밤:'🌃',국:'🍲',약:'💊',담:'🧱',강:'🏞️',눈:'👁️',우산:'☂️',수박:'🍉',가방:'🎒',당근:'🥕',양말:'🧦',기린:'🦒',신발:'👟',장갑:'🧤',다리:'🦵',거미:'🕷️',가지:'🍆',고추:'🌶️',고기:'🥩',모기:'🦟',사슴:'🦌',소라:'🐚',주스:'🧃',자동차:'🚗',커피:'☕',피자:'🍕',하마:'🦛',라디오:'📻',치즈:'🧀',거북:'🐢',비누:'🧼',휴지:'🧻',야구:'⚾',버섯:'🍄',문어:'🐙',감자:'🥔',국수:'🍜',목도리:'🧣',입:'👄',달걀:'🥚',물고기:'🐟',눈사람:'⛄',안경:'👓',반지:'💍',낙타:'🐪',악어:'🐊',독수리:'🦅',돌:'🪨',사탕:'🍬',구름:'☁️',얼음:'🧊',자전거:'🚲',비:'🌧️',책:'📖',구두:'👞',발:'🦶'}
-const near=/오리|나비|포도|바나나|토마토|기차|나무|사자|여우|고구마|우유|피아노|모자|학교|거울|우산|수박|가방|당근|양말|기린|신발/g
-function cards(text,board,solo){
- const quoted=[...text.matchAll(/‘([가-힣]+)’/g)].map(x=>x[1]).filter(w=>solo||w.length>1),found=[...new Set([...quoted,...(text.match(near)||[])])].filter(w=>things[w]&&!board.includes(things[w])).slice(0,4)
- return found.length?'<div class="cards46">'+found.map(w=>'<figure>'+art(things[w])+'<figcaption>'+w+'</figcaption></figure>').join('')+'</div>':''
-}
+
 /* 입 모양 [가로, 세로, 혀 위치, 설명] */
 const lips={ㅏ:[31,31,0,'입을 크게 벌려요'],ㅓ:[24,20,0,'조금 덜 벌려요'],ㅗ:[14,14,0,'둥글게 모아요'],ㅜ:[10,9,0,'앞으로 쭉 내밀어요'],ㅡ:[34,6,0,'옆으로 살짝 벌려요'],ㅣ:[38,11,0,'옆으로 길게 벌려요'],ㅁ:[31,0,0,'입술을 꼭 닫아요'],ㅂ:[31,0,0,'입술을 꼭 닫아요'],ㄴ:[29,13,1,'혀끝이 윗니 뒤에 닿아요'],ㅇ:[26,19,0,'입을 벌리고 코를 울려요']}
 const mouth=k=>{const [x,y,up,tip]=lips[k];return '<figure class="lips46"><svg viewBox="0 0 120 100" role="img" aria-label="'+k+' 입 모양">'+(y?'<ellipse cx="60" cy="50" rx="'+(x+9)+'" ry="'+(y+9)+'" class="lipo"/><ellipse cx="60" cy="50" rx="'+x+'" ry="'+y+'" class="lipi"/>'+(y>8?'<path d="M'+(60-x*.6)+' '+(50-y*.68)+'h'+x*1.2+'" class="teeth"/><path d="M'+(60-x*.52)+' '+(up?50:50+y*.62)+'q'+x*.52+' '+(up?-y*.7:-y*.42)+' '+x*1.04+' 0" class="tongue"/>':''):'<path d="M'+(60-x-6)+' 50Q60 30 '+(66+x)+' 50Q60 72 '+(54-x)+' 50" class="lipo"/><path d="M'+(60-x)+' 50q'+x+' 6 '+2*x+' 0" class="shut"/>')+'</svg><figcaption><b>'+k+'</b>'+tip+'</figcaption></figure>'}
@@ -377,11 +373,11 @@ function rows(){
 const basis=()=>SU()||GR()>5?'2022 개정 교육과정의 내용을 바탕으로 이 사이트에서 정한 단원 순서예요. 학교 교과서와 순서나 지문이 다를 수 있어요.':'2022 개정 교육과정 국어의 학기별 단원 순서를 따라 만들었어요. 설명과 글, 문제는 직접 만든 것이라 학교 교과서의 지문과는 달라요.'
 /* ---------- 수업 진행 ---------- */
 let live=null,seq=0
-const speak=(words,done)=>{const id=++seq,here=live;read25(words,undefined,undefined,undefined,false,()=>{if(done&&id===seq&&live===here&&sheet.open)setTimeout(()=>{if(id===seq&&live===here&&sheet.open&&sheet.querySelector('.s46'))done()},900)})}
+
 const hush=()=>{seq++;stopAudio()}
 const page=()=>live.L.pages[live.i]
 const step=()=>live.L.steps[page().ix[0]]
-function enter(i){live.i=i;live.pick=null;live.ok=false;live.order=shuffle((step().options||[]).map((_,x)=>x));db().pos[live.k]=i;save();draw()}
+function enter(i){window.mv75=i<live.i?'prev':'next';live.i=i;live.pick=null;live.ok=false;live.order=shuffle((step().options||[]).map((_,x)=>x));db().pos[live.k]=i;save();draw()}
 const cutUp=t=>t.split(/(?<=[.!?])\s+/).reduce((a,x)=>{if(a.length&&(a.at(-1).length<9||x.length<7))a[a.length-1]+=' '+x;else a.push(x);return a},[])
 const lines=(t,wait)=>cutUp(t).map(x=>'<span class="'+(wait?'wait46':'')+'">'+glue(x)+'</span>').join(' ')
 const showAll=()=>sheet.querySelectorAll('.wait46').forEach(x=>x.classList.remove('wait46'))
@@ -544,7 +540,7 @@ function act46(a,v){
  if(a==='pick46'&&q[2][+v]!=null)return hush(),answer(+v)
  if(a==='sound46')return hearQ(q)
  if(a==='say46')return read25(q[0]+' '+live.order.map(x=>q[2][x]).join('. ')+'.')
- if(a==='next46'&&live.pick!=null){hush();live.i++;live.pick=null;live.order=null;return question()}
+ if(a==='next46'&&live.pick!=null){hush();window.mv75='next';live.i++;live.pick=null;live.order=null;return question()}
  return
  }
  const s=step()
@@ -748,21 +744,6 @@ document.head.insertAdjacentHTML('beforeend',`<style>
 @media(max-height:560px) and (orientation:landscape){.s46 .board46,.s46 .left46 .board46{min-height:90px!important}.s46 footer{position:static}}
 @media(max-width:859px){.s46 .full46{max-height:none}.s46 .voc46 dt{min-width:3.4em}}
 /* 학년대별 과목 화면 */
-:root[data-band]:not([data-band='']) .campus24:before{display:none!important}
-:root[data-band]:not([data-band='']) .campus24>:is(img,svg,picture),:root[data-band]:not([data-band='']) .campus24>div:not(:last-child){display:none!important}
-:root[data-band=a] .campus24{background:linear-gradient(100deg,#ffd9a3 45%,#ffbf87)!important}
-:root[data-band=b] .campus24{background:linear-gradient(100deg,#0d7377 45%,#17959a)!important}
-:root[data-band=c] .campus24{background:linear-gradient(100deg,#2b3a75 45%,#46589c)!important}
-:root[data-band=a] .campus24 :is(h1,p,small){color:#4a2411!important;text-shadow:none!important}
-:root:is([data-band=b],[data-band=c]) .campus24 :is(h1,p,small){color:#fff!important;text-shadow:none!important}
-:root:is([data-band=b],[data-band=c]) #app .school20 .campus24 :is(.prime24,.go46,.primary){background:#fff!important;color:#17324a!important}
-#app .academy27 .campus24 :is(.prime24,.hear27,.mute27){margin:10px 6px 0 0!important}
-:root[data-band]:not([data-band='']) .campus24{position:relative;overflow:hidden}
-:root[data-band=a] .campus24:after{content:'가 나 다'!important;inset:auto 4% auto auto;top:50%;width:auto;height:auto;background:none;position:absolute;transform:translateY(-50%) rotate(-5deg);font-size:clamp(54px,9vw,116px);font-weight:800;color:#fff;letter-spacing:-.02em;pointer-events:none}
-:root[data-band=b] .campus24:after{content:''!important;position:absolute;inset:0 0 0 58%;background:repeating-linear-gradient(#ffffff2e 0 1.5px,transparent 1.5px 28px),linear-gradient(90deg,#ff9d7d 0 2px,transparent 2px);pointer-events:none}
-:root[data-band=c] .campus24:after{content:'“ ”'!important;inset:2% 6% auto auto;width:auto;height:auto;background:none;position:absolute;font:800 clamp(110px,17vw,220px)/1 Georgia,serif;color:#ffffff26;pointer-events:none}
-:root[data-band=a][data-subj='1'] .campus24:after{content:'A B C'!important}:root[data-band=a][data-subj='2'] .campus24:after{content:'1 2 3'!important}:root[data-band=a]:is([data-subj='3'],[data-subj='4']) .campus24:after{content:none!important}
-@media(max-width:620px){:root[data-band=a] .campus24:after{font-size:40px;top:auto;bottom:-10px;transform:rotate(-5deg);opacity:.8}}
 :root[data-band=a] :is(.c46,.paper42) section{border-radius:24px!important;background:#fff3dc!important;border-color:#f3d6a8!important}:root[data-band=b] :is(.c46,.paper42) section{background:#e6f4f1!important;border-color:#bfe0da!important}:root[data-band=c] :is(.c46,.paper42) section{border-radius:8px!important;background:#f1f3f9!important;border-color:#d3daea!important}
 :root[data-band=c] :is(.c46,.paper42) :is(article,button){border-radius:6px!important}#app .c46 button.go46{background:var(--pri)!important}#app .c46 article.now46{outline-color:var(--pri)!important}
 /* 기존 한글 놀이와 국어 학습지도 전체 화면으로 */

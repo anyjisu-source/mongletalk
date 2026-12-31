@@ -1,6 +1,6 @@
 /* 기기 사이 자동 저장. 기록은 가족 암호로 잠근 뒤 올리므로 서버에는 읽을 수 없는 글자만 남는다 */
 window.sync53=d=>{
-const KEY='mongle-sync-53',{btn,openSheet,esc,toast}=d
+const KEY='mongle-sync-53',{btn,openSheet}=d
 let conf=null,busy=false,again=false,timer=0,state='',last='',keyObj=null
 try{conf=JSON.parse(localStorage.getItem(KEY)||'null')}catch{}
 const enc=new TextEncoder(),b64=u=>{let s='';u=new Uint8Array(u);for(let i=0;i<u.length;i+=8192)s+=String.fromCharCode(...u.subarray(i,i+8192));return btoa(s)},un=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0))

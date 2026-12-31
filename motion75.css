@@ -1,0 +1,28 @@
+/* 부드러운 화면 전환. '움직임 줄이기'를 켠 기기에서는 쓰지 않는다 */
+@media(prefers-reduced-motion:no-preference){
+ /* 화면 이동 */
+ #app main.mv-next{animation:nx75 .34s cubic-bezier(.22,.8,.3,1) backwards}#app main.mv-prev{animation:pv75 .34s cubic-bezier(.22,.8,.3,1) backwards}#app main.mv-in{animation:up75 .3s cubic-bezier(.22,.8,.3,1) backwards}
+ @keyframes nx75{from{opacity:0;transform:translateX(30px)}}@keyframes pv75{from{opacity:0;transform:translateX(-30px)}}@keyframes up75{from{opacity:0;transform:translateY(16px)}}@keyframes in75{from{opacity:0}}
+ /* 창 열기와 닫기 */
+ dialog{transition:opacity .2s ease,transform .26s cubic-bezier(.2,.9,.3,1.1),overlay .26s allow-discrete,display .26s allow-discrete;opacity:0;transform:translateY(14px) scale(.975)}
+ dialog[open]{opacity:1;transform:none}@starting-style{dialog[open]{opacity:0;transform:translateY(18px) scale(.97)}}
+ dialog::backdrop{transition:opacity .22s,overlay .26s allow-discrete,display .26s allow-discrete;opacity:0}dialog[open]::backdrop{opacity:1}@starting-style{dialog[open]::backdrop{opacity:0}}
+ dialog:not([open]){pointer-events:none}
+ /* 수업 넘기기: 칠판은 그대로 두고 쓴 내용만 바뀐다 */
+ #sheet .mv-next :is(.blk46,.page46>*,.two46>.side46,.two47>*,.chat47,.end47){animation:nx75 .36s cubic-bezier(.22,.8,.3,1) backwards}#sheet .mv-prev :is(.blk46,.page46>*,.two46>.side46,.two47>*,.chat47,.end47){animation:pv75 .36s cubic-bezier(.22,.8,.3,1) backwards}
+ #sheet :is(.mv-next,.mv-prev) :is(.blk46+.blk46,.two46>.side46,.two47>*+*){animation-delay:.07s}
+ .s46 .bar46 i{transition:width .45s cubic-bezier(.22,.8,.3,1)}
+ /* 답을 고른 뒤 */
+ #sheet .yes46,#sheet .yes47{animation:pop75 .38s cubic-bezier(.3,1.6,.5,1)}#sheet .no46,#sheet .no47{animation:sh75 .34s ease}
+ @keyframes pop75{0%{transform:scale(.97)}55%{transform:scale(1.025)}}@keyframes sh75{20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
+ /* 상 */
+ .win75>*{animation:win75 .55s cubic-bezier(.3,1.7,.5,1) backwards}.win75>:nth-child(2){animation-delay:.12s}.win75>:nth-child(3){animation-delay:.24s}@keyframes win75{from{opacity:0;transform:scale(.3) rotate(-14deg)}}
+ /* 단원 펼치기 */
+ .units71.mv75 .on71 .ub71{animation:up75 .28s cubic-bezier(.22,.8,.3,1) backwards}
+ /* 누르는 느낌 */
+ #app button,#sheet button{transition:transform .14s ease,background-color .18s ease,box-shadow .18s ease,border-color .18s ease,color .18s ease,filter .18s ease}
+ #app button:active:not(:disabled),#sheet button:active:not(:disabled){transform:scale(.97)}
+ @media(hover:hover){#app :is(.main71,.pick52,.cards52,.doors59,.tests59,.topics25,.flow52) button:hover:not(:disabled){transform:translateY(-2px)}#sheet footer button:hover:not(:disabled){filter:brightness(1.05)}}
+}
+/* 전환 효과를 지원하지 않는 브라우저나 움직임 줄이기에서는 바로 보인다 */
+@media(prefers-reduced-motion:reduce){dialog[open]{opacity:1;transform:none}}

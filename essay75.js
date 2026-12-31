@@ -341,7 +341,7 @@ e:[['가장 약한 근거는?','친구 한 명이 좋다고 했다.','열흘 동
 })
 window.essay75=(()=>{
 function make(d,ix,H){
- const {say,act,askq,toq,list,card,quote,glue,esc,paginate}=H,g=(ix%100)>>1,soft=g<4,pol=(a,b)=>soft?a:b
+ const {say,act,list,card,quote,glue,paginate}=H,g=(ix%100)>>1,soft=g<4,pol=(a,b)=>soft?a:b
  const names=d.k.map(x=>x[0]),flow='<ol class="flow46g">'+d.k.map(([n,t])=>'<li><span><b>'+n+'</b><br>'+glue(t.split('. ')[0].replace(/\.$/,'')+'.')+'</span></li>').join('')+'</ol>'
  const tile='<div class="tile73">'+(window.tile71?.(4,g,d.n)||'')+'</div>'
  /* 좋은 글을 짜임에 맞추어 문장 단위로 나눈다. 따옴표 안의 마침표에서는 끊지 않는다 */
