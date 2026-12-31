@@ -66,15 +66,46 @@ function home(){
  +btn(icon('search',21)+'<span>단원, 회화 표현, 낱말 찾기</span>','find63','seekbar59')
  +'<div class="under59">'+card()+d.month()+'</div></div>'
 }
+/* ---------- 나이마다 다른 하루 순서와 테마 ---------- */
+const GAME=['mole','flip','bingo','shop'],GN={mole:'두더지 친구',flip:'짝꿍 카드',bingo:'그림 빙고',shop:'심부름 가게'}
+function flow(x){
+ const S=d.S(),w=new Date().getDay(),g=GAME[w%4],talk=[x.act],play=['놀이로 마무리',GN[g]+'에서 배운 낱말을 찾아요','start72:'+g,'game'],word=['낱말 10개','듣고, 고르고, 써 봐요','open62','edit'],gram=['문법 하나','예문으로 규칙을 찾아요','open65:g','grid'],read=['짧은 글 읽기','한 문장씩 듣고 뜻을 짚어요','open65:r','book'],dict=['따라 말하고 받아쓰기','들은 문장을 그대로 옮겨요','dictStart:'+d.unitNow(),'sound']
+ return [
+  [['소리 흉내','동물 소리를 듣고 따라 해요','safari','sound'],['몸으로 말하기','토끼 말을 듣고 움직여요','start72:simon','game'],['그림 보고 말하기',x.title,x.act,'mic'],play],
+  S.up71?[['오늘의 대화',x.title,x.act,'mic'],word,w%2?gram:read,['낱말 기차','낱말을 이어 문장을 만들어요','start72:train','game']]:[['몸으로 말하기','토끼 말을 듣고 움직여요','start72:simon','game'],['오늘의 대화',x.title,x.act,'mic'],word,play],
+  [['오늘의 표현',x.title,x.act,'mic'],dict,gram,['친구와 말하기 미션','상황을 골라 네 번 주고받아요','talk','talk']],
+  [['오늘의 표현',x.title,x.act,'mic'],dict,read,['내 생각 말하기','까닭을 붙여 자유롭게 말해요','lobby','talk']],
+  [['오늘의 표현',x.title,x.act,'mic'],['상황 연습','캠퍼스와 여행에서 바로 써요','talk','talk'],read,['자유 대화','주제를 골라 이어 말해요','lobby','mic']],
+  [['오늘의 표현',x.title,x.act,'mic'],['어제 배운 말 다시','잊기 전에 한 번 더 봐요','book','book'],['상황 연습','오늘 겪을 일로 연습해요','talk','talk'],['5분 자유 대화','배운 말을 내 이야기로 말해요','lobby','mic']]][S.age]
+}
+const doneFlow=()=>{const S=d.S(),f=S.flow52;return f?.d===day()&&f.l===S.lang&&f.a===S.age?f.i:[]}
+const how=a=>['소리와 몸짓으로 먼저 익혀요','듣고 말한 다음 놀이로 다져요','듣고 따라 말한 다음 규칙을 찾아요','읽고 들은 내용으로 내 생각을 말해요','배운 표현을 실제 상황에 옮겨요','하루 표현 하나를 내 이야기로 만들어요'][a]
+function steps(x){
+ const a=d.S().age,F=flow(x),D=doneFlow(),n=F.findIndex((_,i)=>!D.includes(i))
+ return '<section class="flow52"><div class="head52"><h2>오늘의 순서</h2><b>'+D.length+' / '+F.length+'</b><small>'+how(a)+'</small></div><ol>'+F.map(([t,s,k,i],j)=>'<li class="'+(D.includes(j)?'did52 ':'')+(j===n?'now52':'')+'"><button type="button" data-a="step52:'+j+'"><i>'+(D.includes(j)?icon('check',20):icon(i,22))+'</i><span><small>'+(j+1)+'단계</small><b>'+t+'</b><em>'+esc(s)+'</em></span></button></li>').join('')+'</ol></section>'
+}
+const THEME=[
+ [['동물 친구',90,53,129,130],['내 몸과 옷',91,50,51,56],['먹고 놀기',1,52,138,135],['바깥 놀이',0,126,134,137],['꿈과 상상',5,54,139,145]],
+ null,
+ [['학교생활',12,18,19,15],['동아리와 축제',13,14,20,102],['친구 사이',16,104,66,44],['생각 나누기',17,107,106,105]],
+ [['진로와 학교',18,21,108,102],['발표와 토론',22,23,107,89],['자료 읽기',110,111,112,113],['여행과 만남',24,64,28,26]],
+ [['캠퍼스 첫날',114,24,25,26],['팀 과제와 발표',27,117,88,89],['교환학생',28,69,70,61],['면접과 연구',118,116,29,119]],
+ [['동네 생활',30,34,68,85],['카페와 식당',120,31,62,73],['여행',69,70,33,154],['집과 건강',150,122,123,86],['마음 나누기',125,151,158,152],['취미 이야기',149,155,159,72]]]
+const KID=[['학교생활',96,7,97,8],['친구와 인사',6,48,36,98],['우리 집',49,58,51,61],['가게와 음식',59,41,52,38],['계절과 날씨',40,147,100,56]],UP=[['여행을 떠나요',69,70,65,80],['문제를 풀어요',42,67,74,77],['약속과 초대',9,66,44,45],['의견 말하기',101,11,46,47],['탐구와 안내',10,99,81,79]]
+let pickT={}
+function themes(){
+ const S=d.S(),L=S.age===1?(S.up71?UP:KID):THEME[S.age],k=S.age+(S.up71?'u':''),n=pickT[k]??Math.floor(Date.now()/6048e5)%L.length,[,...u]=L[n]
+ return '<section class="thm52"><div class="head52"><h2>테마로 배우기</h2>'+btn('전체 코스','road','link52')+'</div><div class="chips52" role="group" aria-label="테마">'+L.map(([t],i)=>btn(t,'theme52:'+i,i===n?'on52':'')).join('')+'</div><div class="cards52">'+u.map(i=>btn((window.pic61?.pic('t'+i,'cimg52')||'')+'<b>'+d.unit(i)+'</b>','learn47:'+i)).join('')+'</div></section>'
+}
 /* ---------- 언어공부 첫 화면 · 유아 놀이와 회화 ---------- */
 function lang(){
  const S=d.S(),a=S.age,top=d.intro(a),x=d.talk(),n=d.words()
  const now='<section class="today52"><div class="head52"><h2>오늘의 '+d.lang()+' 회화</h2></div>'+(window.pic61?.pic('t'+(String(x.act).match(/:(\d+)/)||[])[1],'limg61')||'')+btn('<i class="k52 k52talk">'+icon(x.done?'check':'mic',20)+'</i><span><small>'+esc(x.sub)+'</small><strong>'+esc(x.title)+'</strong></span><em>'+(x.done?'한 번 더':x.go||'시작')+'</em>',x.act,'job52')+(n?btn('<i class="k52 k52read">'+icon('book',20)+'</i><span><small>복습</small><strong>오늘 볼 표현 '+n+'개</strong></span><em>복습</em>','book','job52'):'')+'</section>'
  const play=(t,l)=>'<section class="pick52"><h2>'+t+'</h2><div>'+l.map(([n,k,i])=>btn('<i class="k52 k52'+i+'">'+icon(i,22)+'</i>'+n,k)).join('')+'</div></section>'
  const sc='<section class="scn52"><div class="head52"><h2>상황별로 말하기</h2>'+btn('모두 보기','talk','link52')+'</div><div class="topics25">'+d.scenes()+'</div></section>'
- if(a===0)return '<div class="home52 kid52">'+top+d.village()+now+play('놀이',[['글자 쓰기','glyphs','edit'],['풍선 톡톡','fun10:0','star'],['소리섬','safari','sound'],['놀이 광장','games10','grid'],['스티커북','album9','book'],['내 마을','townPage10','home']])+sc+'</div>'
- if(a===1)return '<div class="home52">'+top+now+play('바로 가기',[d.S().lang==='ja'?['일본어 한자','kanji70','edit']:['단계별 코스','road','grid'],['상황 회화','talk','talk'],[(d.S().lang==='ja'?'일본어':'영어')+' 낱말장','open62','edit'],['문법 지도','open65:g','grid'],['짧은 글 읽기','open65:r','book'],['단어 도감','cards17','book'],['글자 놀이','glyphs','edit'],['내 마을','townPage10','home'],['찾기','find63','search']])+sc+(S.up71?'':'<section class="play52"><div class="head52"><h2>쉬는 시간 놀이</h2>'+btn('모두 보기','games10','link52')+'</div>'+d.island()+'</section>')+'</div>'
- return '<div class="home52">'+top+now+play('바로 가기',[['상황 회화','talk','talk'],['자유 대화','lobby','sound'],[(d.S().lang==='ja'?'일본어':'영어')+' 낱말장','open62','edit'],['문법 지도','open65:g','grid'],['짧은 글 읽기','open65:r','book'],d.S().lang==='ja'?['일본어 한자','kanji70','edit']:['저장한 표현','saved17','star'],['글자 쓰기','glyphs','edit'],['학습 기록','chart','chart'],['찾기','find63','search']])+sc+'</div>'
+ if(a===0)return '<div class="home52 kid52">'+top+steps(x)+d.village()+now+play('놀이',[['글자 쓰기','glyphs','edit'],['풍선 톡톡','fun10:0','star'],['소리섬','safari','sound'],['놀이 광장','games10','grid'],['스티커북','album9','book'],['내 마을','townPage10','home']])+themes()+sc+'</div>'
+ if(a===1)return '<div class="home52">'+top+steps(x)+now+play('바로 가기',[d.S().lang==='ja'?['일본어 한자','kanji70','edit']:['단계별 코스','road','grid'],['상황 회화','talk','talk'],[(d.S().lang==='ja'?'일본어':'영어')+' 낱말장','open62','edit'],['문법 지도','open65:g','grid'],['짧은 글 읽기','open65:r','book'],['단어 도감','cards17','book'],['글자 놀이','glyphs','edit'],['내 마을','townPage10','home'],['찾기','find63','search']])+themes()+sc+(S.up71?'':'<section class="play52"><div class="head52"><h2>쉬는 시간 놀이</h2>'+btn('모두 보기','games10','link52')+'</div>'+d.island()+'</section>')+'</div>'
+ return '<div class="home52">'+top+steps(x)+now+play('바로 가기',[['상황 회화','talk','talk'],['자유 대화','lobby','sound'],[(d.S().lang==='ja'?'일본어':'영어')+' 낱말장','open62','edit'],['문법 지도','open65:g','grid'],['짧은 글 읽기','open65:r','book'],d.S().lang==='ja'?['일본어 한자','kanji70','edit']:['저장한 표현','saved17','star'],['글자 쓰기','glyphs','edit'],['학습 기록','chart','chart'],['찾기','find63','search']])+themes()+sc+'</div>'
 }
 /* ---------- 학원 시험, 오답 화면 ---------- */
 function exams(){
@@ -93,6 +124,11 @@ function act(a,v){
   closeSheet();return go(g==null?'lang59':'school20')
  }
  if(a==='lang52'){if(S.lang!==v){S.lang=v;d.reset();save()}render();return level()}
+ if(a==='theme52'){pickT[S.age+(S.up71?'u':'')]=+v;return render()}
+ if(a==='step52'){
+  const k=flow(d.talk())[+v]?.[2];if(!k)return
+  const D=doneFlow().slice();if(!D.includes(+v))D.push(+v);S.flow52={d:day(),l:S.lang,a:S.age,i:D};save()
+  const b=document.createElement('button');b.dataset.a=k;b.hidden=true;document.body.append(b);b.click();b.remove();return}
  if(a==='plan52')return planner()
  if(a==='slot52'){const [w,k]=v.split('-'),p=S.plan52??={},x=p[w]??=[];const i=x.indexOf(k);if(i<0){x.push(k);const o=list().map(y=>y[0]);x.sort((a,b)=>o.indexOf(a)-o.indexOf(b))}else x.splice(i,1);S.since58??=day();save();return planner()}
  if(a==='base52'){const g=grade();S.since58??=day();S.plan52=!chosen()?{1:['talk'],2:['talk'],3:['talk'],4:['talk'],5:['talk']}:g<2?{1:['0','2'],2:['0','talk'],3:['0','2'],4:['0','talk'],5:['2','talk']}:{1:['0','2'],2:['1','3'],3:['0','2'],4:['1',names()[5]?'5':'4'],5:['2','talk'],6:['read']};save();return planner()}
