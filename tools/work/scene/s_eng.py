@@ -1,0 +1,35 @@
+from s_soc import *
+def abc(x,y,s=.62,L='ABC',C=('#e4572e','#ffc533','#4a86c8')):
+    for i,t in enumerate(L):
+        xx=x+(i-(len(L)-1)/2)*(s+.08);box(xx,y,0,s,s,s,C[i%3],bev=.05);T(t,xx,y-s/2-.005,s*.2,s*.8,'#ffffff',.01)
+Q['e100.0']=lambda:(classroom(),abc(0,-.75),p('kb',-1.55,-.6,.5,l='down',r='give',face='happy'),p('kg',1.55,-.6,-.5,l='cheer',r='down',face='talk'))
+def rainbow(x=0,y=4,R=1.95):[tube([(x+math.cos(a)*(R-i*.12),y,math.sin(a)*(R-i*.12)) for a in [k*PI/14 for k in range(15)]],.062,c) for i,c in enumerate(('#ef4b4b','#ff9a3a','#ffd84a','#5fc46a','#3f9bff','#4a5fd8','#8a5cd8'))]
+Q['e101.0']=lambda:(outside(),rainbow(),emo('strawberry',-.75,-.7,.62),emo('banana',.05,-.7,.62),emo('red-apple',.85,-.7,.6),p('kg',-1.8,-.7,.5,l='down',r='point',face='happy'),p('kb',1.85,-.7,-.5,l='cheer',r='down',face='talk'))
+Q['e105.1']=lambda:(home('#5aa9a4'),box(-.05,-.85,0,.62,.46,.4,'#c98f5c'),p('kb',-.85,-.6,.6,l='down',r='give',face='happy'),p('gm',.9,-.5,-.5,l='give',r='down',face='happy'),p('kt',2.0,-.6,-.4,l='hold',r='hold',hold='potted-plant',hs=.45,face='talk'))
+Q['e110.1']=lambda:(track(),emo('elephant',-1.45,-.35,1.35),emo('rabbit-face',.35,-.6,.7),emo('turtle',1.5,-.8,.5),emo('chequered-flag',2.35,-.1,.95))
+Q['e111.1']=lambda:(park(False),p('kc',-1.1,-.65,.7,l='down',r='cheer',face='happy'),p('kg',-.1,-.75,.6,l='cheer',r='down',face='happy'),emo('toothbrush',1.1,-.85,.5),emo('red-apple',1.7,-.85,.4),emo('books',2.3,-.7,.45))
+Q['e114.0']=lambda:(home('#c9a0dc'),easel(.35,-.45,'sunflower'),p('tg',-.75,-.65,.6,l='down',r='give',face='happy'),emo('paintbrush',-.18,-.95,.3,.72),emo('artist-palette',1.35,-.8,.42))
+Q['e114.1']=lambda:(setup(),room('#d9b98a','#8a5a3c'),[ (box(x,1.6,0,1.9,.6,.06,'#7a4a30'),[(box(x,1.6,.5+r*.5,1.9,.6,.05,'#7a4a30'),[box(x-.82+i*.137,1.5,.06+r*.5,.1,.42,.4,['#3b2a20','#4a3426','#5a3f2c'][(i+r)%3],bev=.008) for i in range(13)]) for r in range(4)]) for x in(-2.4,0,2.4)],p('mg',-1.0,-.6,.4,l='down',r='point',face='talk'),p('tg',.55,-.65,-.3,l='hold',r='hold',hold='scroll',hs=.3,face='oh'))
+Q['e115.1']=lambda:(street(seed=6),emo('fireengine',1.1,.85,1.25),person(-.75,-.85,0,.3,**{**CAST['m'],'top':'#d9a13a','bottom':'#3b3b46','style':'cap','hat':'#e4433a','r':'cheer','face':'happy'}),p('kb',.35,-.95,-.4,l='cheer',r='down',face='happy'),emo('sports-medal',-1.9,-.85,.55))
+Q['e116.0']=lambda:(night(130,True,mx=2.6,mz=2.5),emo('telescope',.2,-.65,1.05),p('tb',-.75,-.65,.6,l='down',r='point',face='oh'),bubble(-1.85,-.4,1.4,'red-question-mark',.55,flip=True))
+Q['e118.0']=lambda:(outside(),[building(-3.4+i*1.7,3.6,1.5,2.4+.4*(i%2),['#cfd9e6','#f6b7a0','#bcd9e8','#d9cbe8','#c8e0b8'][i],rows=3,cols=2) for i in range(5)],[box(-1.2+i*1.2,.1,0,1.0,.6,.26,'#b98b5e',bev=.03) for i in range(3)],[emo(n,-1.5+i*.6,.0,.36,.24) for i,n in enumerate(('tomato','carrot','sunflower','tulip','green-salad'))],p('gm',-1.35,-.75,.5,l='down',r='give',face='happy'),p('tb',.4,-.75,-.3,l='hold',r='hold',hold='bucket',hs=.34),p('kg',1.4,-.75,-.5,l='wave',r='down',face='happy'))
+Q['e119.0']=lambda:(park(),p('w3',0,-.1+.2,.1,sit=True,z=.06,l='belly',r='belly',face='sleep'),emo('bird',1.4,-.6,.36),cloud(0,2.1,.5,3))
+Q['e119.1']=lambda:(outside(),[flower(-2.3+i*.46,-.15+(i%3)*.22,1.35,['#ffd34d','#f78fa7','#ffffff','#b79be0'][i%4]) for i in range(11)],[emo('honeybee',x,-.55,h,z,flip=f) for x,h,z,f in((-1.2,.42,.95,False),(.25,.55,1.15,True),(1.45,.4,.8,False))],emo('honey-pot',2.0,-.9,.5))
+Q['e120.0']=lambda:(winter(),p('m',-.2,-.75,.3,l='belly',r='chin',face='sad',top='#e4572e'),[ball(-1.0-i*.35,-.6+.08*(i%2),.01,.06,'#c9d8ea',(1.3,.8,.3)) for i in range(5)],sign(1.35,-.4,1.3,'#c98f5c','red-question-mark',.45))
+Q['e120.1']=lambda:(campus(),ballotbox(0,-.9,0,.95),p('w',-.85,-.75,.5,l='down',r='give',face='happy'),p('w2',.95,-.75,-.5,l='cheer',r='down',face='talk'),p('gm',-1.75,-.6,.4,l='down',r='cheer',face='happy'),p('w3',1.85,-.6,-.4,l='cheer',r='down',face='happy'))
+Q['e121.0']=lambda:(setup(sky='#e6dcc8',amb=.75,power=.8),room('#b98f66','#8a5a3c'),[box(s*3.2,1.6,0,.2,5,5,'#8a5a3c',ry=s*.5,bev=0) for s in(-1,1)],cyl(0,2.02,1.6,.44,.04,'#ffffff',rx=PI/2),cyl(0,1.98,1.6,.37,.04,'#cfeaff',rx=PI/2,emit=.55),box(0,1.94,1.25,.03,.02,.74,'#ffffff',bev=0),box(0,1.94,1.605,.74,.02,.03,'#ffffff',bev=0),box(.75,-.35,0,1.2,.7,.5,'#7a4a30',bev=.05),box(.75,.0,.5,1.2,.08,.62,'#8a5a3c',bev=.05,rx=-.25),emo('open-book',.75,-.55,.32,.5),p('tg',-.55,-.65,.6,l='chin',r='give',face='oh'),box(-2.0,.9,0,.7,.6,.55,'#d9b184'),box(-1.9,.9,.55,.5,.45,.4,'#c98f5c'))
+Q['e122.1']=lambda:(outside('#4cb4dd',hill=False),cyl(0,.4,-.05,2.6,.22,'#a6d884',v=64,bev=.08),tree(-1.35,1.3,1.0,'#58a566','pine'),tree(1.5,1.4,1.1,'#58a566','pine'),emo('wolf',-1.0,-.6,.75,.17),emo('moose',.75,-.35,1.0,.17),emo('evergreen-tree',.0,1.0,1.2,.17))
+Q['e123.0']=lambda:(lab(),benchtable(0,-.45,2.2),emo('petri',-.45,-.5,.45,.62),emo('microscope',.35,-.5,.5,.62),p('mg',-1.45,-.25,.55,l='hold',r='down',top='#ffffff',face='oh'),bubble(1.45,-.2,1.4,'light-bulb',.62,flip=True))
+Q['e123.1']=lambda:(beach(),parasol(-2.2,.4),emo('icecream',-.95,-.8,.62),emo('person-swimming',.95,1.2,.6,.0),p('kb',-1.75,-.75,.4,l='down',r='cheer',face='happy'),[box(1.2+i*.26,-.75,0,.18,.18,.25+.2*i,'#f2914a') for i in range(4)],[box(1.29+i*.26,-.55,0,.18,.18,.2+.18*i,'#2e86ab') for i in range(4)])
+# 자유 대화의 그림 회화 다섯 장면 (대화 문장에 나오는 물건이 꼭 보이게)
+def pasta(x,y,z):
+    cyl(x,y,z,.24,.035,'#ffffff',bev=.012);q=random.Random(4)
+    for i in range(11):
+        a=q.random()*6.28;r=.05+q.random()*.08;tube([(x+math.cos(a+k*.7)*r*(1.25-k*.05),y+math.sin(a+k*.7)*r,z+.05+k*.012) for k in range(8)],.012,'#f4cf6b')
+    ball(x,y,z+.12,.085,'#d8402b',(1.2,1.1,.6));ball(x+.03,y-.03,z+.17,.03,'#4c9f4c',(1.4,1,.5))
+def cola(x,y,z):cyl(x,y,z,.075,.28,'#e4f4fb',r2=.09,alpha=.25,rough=.06);cyl(x,y,z+.01,.068,.2,'#ff8a3a',r2=.08,rough=.15);tube([(x,y,z+.1),(x+.04,y,z+.34),(x+.1,y,z+.38)],.012,'#e4334a')
+Q['p0']=lambda:(L[69](),box(-1.95,1.9,1.35,1.05,.06,.5,'#1f4f7a',bev=.04),T('GATE 7',-1.95,1.86,1.5,.27,'#ffffff',.01))
+Q['p1']=lambda:(L[70](),emo('bell',.62,-.05,.24,.86))
+Q['p2']=lambda:(rest0(),pasta(-.42,-.4,.72),pasta(.42,-.4,.72),cola(-.1,-.55,.72),cola(.14,-.5,.72),p('st',2.0,-.2,-.5,l='hold',r='hold',hold='clipboard',face='happy'))
+Q['p3']=lambda:(playground(),emo('soccer-ball',0,-.95,.38),p('kb',-.75,-.85,.5,l='down',r='cheer',face='happy'),p('kg',.75,-.85,-.5,l='give',r='down',face='happy'))
+Q['p4']=lambda:(clothes(),counter(1.25,-.1,1.7,.8,'#ffffff','#c98f5c',.55,'#f78fa7'),p('sf',1.6,.4,-.4,l='table',r='table',face='happy'),p('w3',-.65,-.6,.65,l='hold',r='hold',hold='blue-shirt',hs=.52,face='talk'),emo('running-shoe',.85,-.2,.34,.8),emo('running-shoe',1.25,-.2,.34,.8))
