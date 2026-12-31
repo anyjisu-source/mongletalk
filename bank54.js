@@ -10,6 +10,7 @@ const last=s=>{s=s.replace(/<[^>]+>|\s+$/g,'');let m=s.match(/\{(\d+)\/\d+\}$/);
 const josa=s=>{const P=[[/(은\(는\)|는\(은\))/,'은','는'],[/을\(를\)/,'을','를'],[/이\(가\)/,'이','가'],[/과\(와\)|와\(과\)/,'과','와'],[/\(으\)로/,'으로','로']];for(let g=0;g<30;g++){let hit=null;for(const [x,a,b] of P){const m=s.match(x);if(m&&(!hit||m.index<hit.m.index))hit={m,a,b}}if(!hit)break;const f=last(s.slice(0,hit.m.index));const w=hit.a==='으로'?(f.b&&!f.r?hit.a:hit.b):f.b?hit.a:hit.b;s=s.slice(0,hit.m.index)+w+s.slice(hit.m.index+hit.m[0].length)}return s}
 /* {a/b} 분수, ^{ } 위첨자, _{ } 아래첨자 */
 const view=s=>josa(String(s)).replace(/\^\{([^{}]*)\}/g,'<sup>$1</sup>').replace(/_\{([^{}]*)\}/g,'<sub>$1</sub>').replace(/\{([^{}/]+)\/([^{}]+)\}/g,'<span class="fr54"><i>$1</i><i>$2</i></span>').replace(/^-/,'−').replace(/([가-힣)]) (?=[^ ]{1,2}$)/,'$1\u00a0')
+window.bank54V=view
 const spoken=s=>josa(String(s)).replace(/<[^>]+>/g,' ').replace(/\{([^{}/]+)\/([^{}]+)\}/g,'$2분의 $1').replace(/\^\{2\}/g,'의 제곱').replace(/\^\{3\}/g,'의 세제곱').replace(/[_^]\{([^{}]*)\}/g,' $1 ').replace(/×/g,' 곱하기 ').replace(/÷/g,' 나누기 ').replace(/−/g,' 빼기 ').replace(/□/g,'네모')
 const val=s=>{s=String(s).replace(/−/g,'-').replace(/\{|\}/g,'').trim().replace(/\s+/g,' ');const n=s[0]==='-'?-1:1;s=s.replace(/^-\s*/,'');let m;if(m=s.match(/^(\d+) (\d+)\/(\d+)$/))return +m[3]?n*(+m[1]+m[2]/m[3]):NaN;if(m=s.match(/^(\d+)\/(\d+)$/))return +m[2]?n*m[1]/m[2]:NaN;return /^\d+(\.\d+)?$|^\.\d+$/.test(s)?n*s:NaN}
 const gcd=(a,b)=>b?gcd(b,a%b):a

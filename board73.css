@@ -1,0 +1,103 @@
+/* 수업 칠판. 사용자가 준 칠판 그림(pic73/board.webp)을 테두리째 늘여 쓰고, 안의 글과 표는 분필 색으로 바꾼다
+   칠판: 설명 화면(.spread46), 문제 왼쪽(.page46), 수업 표지(.cover46), 마무리(.cb73) */
+/* 글씨체 */
+:root body{--chalk73:Chalk73,Pretendard,"Apple SD Gothic Neo","Malgun Gothic",sans-serif}:root[data-band=c] body{--chalk73:Chalk73b,Pretendard,"Apple SD Gothic Neo","Malgun Gothic",sans-serif}
+body .s46 :is(.spread46,.page46,.cover46,.cb73){--card:transparent;--bg:#ffffff14;--soft:#ffffff1f;--pri:#ffe27a;--line:#ffffff4d;--navy:#fdfbf2;--red:#ffb0c0;--green:#a9efbc;--sec:#a6d8ff;--ink:#fdfbf2;--rad:14px;
+ position:relative;color:#fdfbf2;background:#02442a00;border:0;border-radius:4px;box-shadow:0 6px 18px #0b1f1540;padding:clamp(20px,2.3vw,34px) clamp(18px,2.4vw,36px) 46px;
+ border-style:solid;border-width:0;border-image-source:url(./pic73/board.webp);border-image-slice:24 296 92 24 fill;border-image-width:13px 134px 42px 13px;border-image-repeat:stretch;isolation:isolate}
+body .s46 .spread46{margin-top:12px;gap:clamp(18px,2.4vw,40px)}
+body .s46 .cb73{margin:10px 0 14px}
+/* 칠판 하나를 두 칸으로 나누어 쓴다 */
+body .s46 .spread46 .blk46{background:none;border:0;border-radius:0;padding:0;box-shadow:none!important}
+body .s46 .spread46 .blk46+.blk46{border-top:3px dashed #ffffff40;padding-top:18px}
+.s46 .tab46s{color:#cfe9d8!important}.s46 .tab46s b{background:none!important;color:#ffe27a!important;border:2.5px solid #ffe27a;border-radius:50%!important;width:34px;height:34px;padding:0!important;display:grid;place-items:center;font-size:19px!important;box-sizing:border-box;flex:none}
+@media(min-width:860px) and (min-aspect-ratio:11/10){body .s46 .spread46 .blk46+.blk46{border-top:0;padding-top:0;border-left:3px dashed #ffffff40;padding-left:clamp(18px,2.4vw,40px)}}
+/* 글씨 */
+body .s46 :is(.spread46,.page46,.cover46,.cb73) :is(h2,h3,.tit46,.cap57,.cap46t,.card46>b,.tab46s,.txt46,.word46 b,.row46 b,.sum46 b,.big46,.eq73,.sq73,.tr73,.tb73,.work73,.flow46g,.vs46,.web46,.chart46,.voc46 dt,.miss57,.list46,.fig46 figcaption,.cards46 figcaption,.tap46 span,table,.tab46),
+body .s46 :is(.spread46,.page46,.cover46,.cb73) :is(h2,h3,.tit46,.cap57,.card46>b,.tab46s,.txt46,.word46,.row46,.sum46,.eq73,.sq73,.tr73,.tb73,.work73,.flow46g,.vs46,.web46,.chart46,.miss57,.list46,.voc46 dt,table) :is(p,b,span,i,small,strong,em,li,td,th,figcaption):not(.en57){font-family:var(--chalk73)!important}
+body #sheet .s46 :is(.spread46,.page46,.cover46,.cb73) :is(h2,h3,p,b,i,span,small,strong,em,li,dt,dd,td,th,summary,figcaption,blockquote,s,mark):not(.read46,.read46 *,.essay46 textarea,.pic *){font-family:var(--chalk73)!important;font-weight:400!important;-webkit-text-stroke:.022em currentColor}
+/* 분필 가루: 글씨에 잔 구멍과 결을 낸다(사진과 종이에는 쓰지 않는다) */
+.s46 :is(.spread46,.page46,.cover46,.cb73) :is(.talk46 p,.tab46s,.card46,.list46,.eq73,.tb73,.sq73,.tr73,.work73,.fig73,.flow46g,.vs46,.web46,.chart46,.voc46,.miss57,.tit46,.cap57,.quo46,.row46,.tip46,.pair57,.how46,.tab54,.tab46,.word46>b,.aim46,.flow46,h2,h3),
+.t47 :is(.two47,.chat47,.end47) :is(h2,.mean47,.hint47,small,.row47>div,.note47,.use47,.say47>div,.swap47>p){-webkit-mask-image:url(./pic73/chalk.webp);mask-image:url(./pic73/chalk.webp);-webkit-mask-size:210px;mask-size:210px}
+.fg73 text{-webkit-text-stroke:.4px currentColor}
+body .s46 :is(.spread46,.page46,.cover46,.cb73) :is(h2,h3,p,li,dd,td,th,small,span:not(.wait46),strong,figcaption){color:inherit}
+body .s46 :is(.spread46,.page46,.cover46) :is(.tit46,.txt46){color:#fdfbf2}
+.s46 .blk46 .board46,.s46 .page46 .board46{color:#fdfbf2}
+/* 선생님 말 */
+body .s46 .spread46 .talk46{background:#0000002e;border:0;border-radius:14px;padding:14px 18px}
+body .s46 .spread46 .talk46 span{color:#eef6ee}body .s46 .spread46 .talk46 .now46{color:#ffe27a;font-weight:600}body .s46 .spread46 .talk46 .wait46{opacity:.5}
+/* 글자 쓰기 */
+.s46 .board46 .pen46{background:linear-gradient(#ffffff38,#ffffff38) center/1px 100% no-repeat,linear-gradient(#ffffff38,#ffffff38) center/100% 1px no-repeat;border:2px solid #ffffff80;border-radius:6px}
+.s46 .board46 .pen46 path{stroke:#fdfbf2}.s46 .board46 .pen46 .ink1{stroke:#ffb0c0}.s46 .board46 .pen46 .ink2{stroke:#a6d8ff}.s46 .board46 .pen46 .dim46{stroke:#ffffff52}
+.s46 .page46 .pad46{background:#0000002b;border-radius:10px}.s46 .page46 .pad46 .pen46{border-color:#ffffff66;background:none}.s46 .page46 .pad46 .pen46 path{stroke:#ffffff47}
+.s46 .sum46 i,.s46 .board46 .sum46 i{color:#cfe9d8!important}
+/* 그림과 사진: 자석으로 붙인 종이 */
+.s46 :is(.spread46,.page46,.cover46) .img46{background:#fffdf4;border-radius:20%;padding:5px;box-sizing:border-box;box-shadow:0 2px 5px #0005}
+.s46 :is(.spread46,.page46,.cover46) :is(.scn61,.crp61,.cov71,.recall71>img,.big61),.s46 :is(.spread46,.page46,.cover46) photo-61{border:6px solid #fffdf4;border-radius:5px!important;box-shadow:0 3px 9px #0006;box-sizing:border-box}
+.s46 :is(.scn61,.crp61) photo-61,.s46 photo-61 img{border:0!important;box-shadow:none!important}
+.s46 :is(.board46>svg,.tile73 svg,.mt73 svg,.fig54,.lips46 svg,.sv67){background:#fffdf6;border-radius:6px;box-shadow:0 3px 9px #0006}
+.s46 .mt73{display:block;width:100%}.s46 .mt73 svg{display:block;width:100%;height:auto;max-height:34dvh}.s46 .board46>.fig54{padding:10px;box-sizing:border-box}
+.s46 .scene46{background:none!important;border-bottom:4px solid #ffffff40;border-radius:0}
+/* 지문은 칠판에 붙인 종이 */
+body .s46 :is(.spread46,.page46) .read46{background:#fffdf4;border-radius:4px;box-shadow:0 3px 9px #0006;padding:clamp(14px,1.7vw,24px);box-sizing:border-box;color:#141c2c}
+body .s46 :is(.spread46,.page46) .read46 :is(p,span,b){color:#141c2c!important}body .s46 :is(.spread46,.page46) .read46 .now46{background:#ffedb0}
+.s46 .page46 .full46+.down46{color:#ffe27a}
+/* 상자와 표 */
+.s46 :is(.spread46,.page46,.cb73) .card46 p{background:none;border:0;border-left:4px solid #ffb0c0;border-radius:0;padding:4px 0 4px 16px;color:#fdfbf2}
+.s46 :is(.spread46,.page46,.cb73) .card46>b{color:#ffe27a;text-decoration:underline;text-decoration-color:#ffe27a80;text-decoration-thickness:3px;text-underline-offset:7px}
+.s46 :is(.spread46,.page46,.cb73) .quo46{background:none;border-left:4px solid #ffb0c0;border-radius:0;color:#fdfbf2!important}body .s46 :is(.spread46,.page46) .quo46 :is(span,b){color:#fdfbf2!important}
+.s46 :is(.spread46,.page46,.cover46,.cb73) .list46 li{border-bottom:2px dashed #ffffff33}.s46 :is(.spread46,.page46,.cover46,.cb73) .list46 li:before{color:#ffb0c0;font-family:var(--chalk73)}
+.s46 .voc46 div{background:none!important;border-bottom:2px dashed #ffffff38!important;border-radius:0!important;padding:8px 4px}.s46 .voc46 .hear46{background:#ffffff1f!important;border-radius:8px!important}.s46 .voc46 dt{color:#ffe27a}.s46 .voc46 dd{color:#fdfbf2}
+.s46 mark{background:none;color:#ffe27a;border-bottom:3px solid #ffb0c0}
+.s46 .board46 .flow46g span{background:none;border:0;border-bottom:2px dashed #ffffff40;border-radius:0;color:#fdfbf2;padding:8px 6px}.s46 .board46 .flow46g li:before{background:#0f5135;border:2.5px solid #ffe27a;color:#ffe27a;box-sizing:border-box;line-height:32px;font-family:var(--chalk73)}.s46 .board46 .flow46g li:not(:last-child):after{background:#ffffff59}
+.s46 .board46 .flow46g li span b,.s46 .board46 .web46 li b{color:#ffe27a}
+.s46 .board46 .vs46{background:none;border:3px solid #ffffff8c}.s46 .board46 .vs46 :is(th,td){background:none!important;color:#fdfbf2;border-color:#ffffff59!important}.s46 .board46 .vs46 tr:first-child th:nth-child(2){color:#ffe27a!important}.s46 .board46 .vs46 tr:first-child th:nth-child(3){color:#a6d8ff!important}.s46 .board46 .vs46 [scope=row]{color:#ffb0c0!important}
+.s46 .board46 .chart46{background:none;border:0;padding:6px 4px}.s46 .board46 .chart46 figcaption small,.s46 .board46 .axis46 em{color:#cfe9d8}.s46 .board46 .axis46 i{background:#ffffff2e}.s46 .board46 .axis46 i:first-child{background:#ffffffbf}.s46 .board46 .br46 u{background:repeating-linear-gradient(115deg,#ffe27a 0 7px,#ffe27ac9 7px 10px)}.s46 .board46 .br46 b{color:#ffe27a}.s46 .board46 .br46:nth-child(3n) u{background:repeating-linear-gradient(115deg,#ffb0c0 0 7px,#ffb0c0c9 7px 10px)}.s46 .board46 .br46:nth-child(3n+1) u{background:repeating-linear-gradient(115deg,#a6d8ff 0 7px,#a6d8ffc9 7px 10px)}
+.s46 .board46 .web46>b{background:none;border:3px solid #ffe27a;color:#ffe27a}.s46 .board46 .web46 li{background:none;border:2.5px solid #ffffff73;border-top:5px solid #ffb0c0;color:#fdfbf2}
+.s46 :is(.spread46,.page46,.cb73) .miss57 p{background:none;border-bottom:2px dashed #ffffff38;border-radius:0;padding:8px 2px;font-size:calc(var(--fs)*19px)}.s46 :is(.spread46,.page46,.cb73) .miss57 b{color:#ffe27a;font-size:1.12em}.s46 :is(.spread46,.page46,.cb73) .miss57 span{color:#fdfbf2}.s46 :is(.spread46,.page46) .miss57 s{color:#ffb0c0;text-decoration-thickness:2px;font-size:1.05em}
+.s46 .miss73 p{font-size:clamp(21px,2.1vw,30px)!important}.s46 .miss73 small{display:block;font-size:16px;color:#cfe9d8!important}
+.s46 :is(.cap57,.sum57 b){color:#ffe27a!important}.s46 .gap57{color:#ffe27a;border-color:#ffe27a}
+.s46 :is(.spread46,.page46,.cb73) .word57>div{background:#ffffff14;border:2px solid #ffffff59}.s46 :is(.spread46,.page46,.cb73) .word57 b{color:#fdfbf2}.s46 :is(.spread46,.page46,.cb73) .word57 span{color:#cfe9d8}
+.s46 :is(.spread46,.page46,.cb73) .pair57 .en57,.s46 :is(.spread46,.page46,.cb73) .en57{color:#fdfbf2}.s46 :is(.spread46,.page46,.cb73) .pair57 small{color:#cfe9d8}.s46 .hear46.en57,.s46 .word57 .hear46{background:#ffe27a40!important}.s46 .read46.full57 .en57{color:#141c2c}
+.s46 table.tab46 :is(td,th),.s46 .tab46 th{border:2px solid #ffffff73;background:none;color:#fdfbf2}.s46 .tab46 .on46{background:#ffe27a40;color:#ffe27a}
+.s46 .board46 .tab54{border:2.5px solid #ffffff8c;color:#fdfbf2;background:none}.s46 .board46 .tab54 :is(th,td){background:none;border-color:#ffffff59;color:#fdfbf2}.s46 .board46 .tab54 th{color:#ffe27a}
+/* 아래쪽 낱말, 눌러 읽기, 꼭 기억 */
+.s46 :is(.spread46,.page46) .cards46 figure{background:#ffffff1a}.s46 :is(.spread46,.page46) .cards46 .img46{padding:3px}
+.s46 :is(.spread46,.page46) .tap46 span{background:none;border:2px solid #ffffff80;color:#fdfbf2}.s46 :is(.spread46,.page46) .tap46 :is(.hear46,.on46){background:#ffe27a33;border-color:#ffe27a}
+.s46 :is(.spread46,.page46) .tip46{border-left:0;padding:4px 0;color:#fdfbf2}.s46 :is(.spread46,.page46) .tip46 b{color:#ffb0c0}
+.s46 .page46 .fill46{border-top:2px dashed #ffffff33}.s46 .page46 .how46 li{color:#eef6ee}.s46 .page46 .note46{background:#ffffff14;border:0}.s46 .page46 .note46 summary{color:#ffe27a}
+.s46 .page46 .essay46 p{color:#fdfbf2}.s46 .page46 .essay46 textarea{border-radius:4px;box-shadow:0 3px 9px #0006;border:0}
+/* 문제 화면: 질문도 칠판에 */
+.s46.quiz46 .page46 h3,.s46.quiz46 .page46 h3 span{color:#fdfbf2}.s46.quiz46 .page46 h3 b{color:#ffe27a}#sheet .s46 .page46 .soft{background:#ffffff1a!important;color:#fdfbf2!important;border-color:#ffffff80}
+/* 표지 */
+.s46 .cover46 h2{color:#fdfbf2;font-size:clamp(32px,3.9vw,52px)}.s46 .cover46 h3{color:#ffe27a}.s46 .cover46 .aim46,.s46 .cover46 .flow46,.s46 .cover46 p{color:#eef6ee}.s46 .cover46 .big1{color:#ffe27a;font-family:var(--chalk73)!important}
+.s46 .recall71 b{color:#ffe27a}
+/* 화면 바탕은 교실 벽 색 */
+@media(max-width:759px){body .s46 :is(.spread46,.page46,.cover46,.cb73){border-image-width:9px 92px 30px 9px;padding:20px 17px 36px}body .s46 .spread46 .talk46{padding:11px 13px}}
+
+/* 분수는 줄 안에 나란히 */
+.s46 :is(.talk46,.miss57,.opt46,.voc46,.list46) span.fr54{display:inline-flex!important;margin:0 .15em!important;color:inherit!important;font-size:.82em!important}
+.s46 .board46 :is(.flow46g,.vs46,.chart46,.web46){--ink:#fdfbf2;--line:#ffffff66;--sec:#a6d8ff}
+:root{--wall73:#f3ead8}:root[data-band=b]{--wall73:#e6ece4}:root[data-band=c]{--wall73:#e7e9ec}
+body #sheet:has(.s46){background:var(--wall73)}body #sheet .s46 footer{background:var(--wall73);z-index:3;padding-top:4px}
+@media(min-width:1200px){body #sheet .s46 .spread46 .talk46 p{font-size:calc(var(--fs)*clamp(20px,1.75vw,27px))}}
+
+/* ---------- 회화 수업도 칠판에서 ---------- */
+#sheet .t47 :is(.two47,.chat47,.end47){--a:#ffe27a;--soft:#ffffff1f;--ink:#fdfbf2;--sub:#d5ebdc;color:#fdfbf2;padding:clamp(20px,2.3vw,32px) clamp(18px,2.4vw,34px) 46px;gap:clamp(18px,2.4vw,38px);box-shadow:0 6px 18px #0b1f1540;border:0 solid;border-image-source:url(./pic73/board.webp);border-image-slice:24 296 92 24 fill;border-image-width:13px 134px 42px 13px;border-image-repeat:stretch;isolation:isolate;background:none;border-radius:4px}
+#sheet .t47 :is(.two47,.chat47,.end47) .card47{background:none;border-radius:0;padding:0;box-shadow:none;border:0}#sheet .t47 :is(.two47,.chat47,.end47) .card47+.card47{border-left:3px dashed #ffffff40;padding-left:clamp(18px,2.4vw,38px)}
+#sheet .t47 :is(.two47,.chat47,.end47) :is(h2,strong,p,span,em,b){color:inherit}#sheet .t47 :is(.two47,.chat47,.end47) p,#sheet .t47 :is(.two47,.chat47,.end47) .hint47{color:#d5ebdc}#sheet .t47 :is(.two47,.chat47,.end47) :is(.card47,.line47)>small,#sheet .t47 :is(.two47,.chat47,.end47) .use47 small{color:#ffe27a;font-family:var(--chalk73)!important;font-size:17px}
+#sheet .t47 :is(.two47,.chat47,.end47) :is(p,.note47 span:not([lang]),.use47 em,.hint47,.swap47>p){font-family:var(--chalk73)!important;font-weight:400}#sheet .t47 :is(.two47,.chat47,.end47) h2:not([lang]),#sheet .t47 :is(.two47,.chat47,.end47) .mean47{font-family:var(--chalk73)!important;color:#fdfbf2}#sheet .t47 :is(.two47,.chat47,.end47) rt{color:#ffc9d5}#sheet .t47 :is(.two47,.chat47,.end47) .big47{color:#fdfbf2}
+#sheet .t47 :is(.two47,.chat47,.end47) :is(.scn61,.crp61,.pic47){border:6px solid #fffdf4;border-radius:5px!important;box-shadow:0 3px 9px #0006;box-sizing:border-box}#sheet .t47 :is(.two47,.chat47,.end47) .pic47{background:#fffdf4}#sheet .t47 :is(.two47,.chat47,.end47) :is(.scn61,.crp61) :is(photo-61,img){border:0!important;box-shadow:none!important}
+#sheet .t47 :is(.two47,.chat47,.end47) .row47,#sheet .t47 :is(.two47,.chat47,.end47) .use47{border-color:#ffffff33}#sheet .t47 :is(.two47,.chat47,.end47) .note47{background:#0000002e}#sheet .t47 :is(.two47,.chat47,.end47) .note47 span{color:#eef6ee}
+#sheet .t47 :is(.two47,.chat47,.end47) .swap47{border-color:#ffffff59}#sheet .t47 :is(.two47,.chat47,.end47) .swap47>p{color:#fdfbf2}#sheet .t47 :is(.two47,.chat47,.end47) .peek47{background:none;border-color:#ffe27a;color:#ffe27a}
+#sheet .t47 :is(.two47,.chat47,.end47) :is(.soft47,.ear47){background:#ffffff24;color:#ffe27a}#sheet .t47 :is(.two47,.chat47,.end47) :is(.pick47,.hear47){background:#ffe27a;color:#17352a}
+#sheet .t47 :is(.two47,.chat47,.end47) .say47>div{background:#ffffff17}#sheet .t47 :is(.two47,.chat47,.end47) .right47>div{background:#ffe27a21}#sheet .t47 :is(.two47,.chat47,.end47) .say47>b{background:#ffe27a;color:#17352a}#sheet .t47 :is(.two47,.chat47,.end47) .right47>b{background:#ffb0c0;color:#17352a}#sheet .t47 :is(.two47,.chat47,.end47) .now47>div{border-color:#ffe27a}
+#sheet .t47 :is(.two47,.chat47,.end47) .mini47{background:#ffffff17}#sheet .t47 :is(.two47,.chat47,.end47) .use47 p b{background:#ffffff26;color:#fdfbf2}#sheet .t47 :is(.two47,.chat47,.end47) .use47 .me47 b{background:#ffe27a;color:#17352a}#sheet .t47 :is(.two47,.chat47,.end47) .use47 strong{color:#fdfbf2}#sheet .t47 :is(.two47,.chat47,.end47) .use47 em{color:#d5ebdc}
+#sheet .t47 :is(.two47,.chat47,.end47) .opts47 button{background:#fffdf4;border-color:#fffdf4;color:#17322e}#sheet .t47 :is(.two47,.chat47,.end47) .opts47 button :is(span,i){color:inherit}#sheet .t47 :is(.two47,.chat47,.end47) .opts47 .yes47{background:#d6f3df;border-color:#2f8757}#sheet .t47 :is(.two47,.chat47,.end47) .opts47 .no47{background:#ffdcd6;border-color:#c4564b}#sheet .t47 :is(.two47,.chat47,.end47) .res47{color:#ffe27a}
+@media(max-width:859px){#sheet .t47 :is(.two47,.chat47,.end47){border-image-width:9px 92px 30px 9px;padding:20px 17px 38px}#sheet .t47 :is(.two47,.chat47,.end47) .card47+.card47{border-left:0;border-top:3px dashed #ffffff40;padding:18px 0 0}}
+#sheet .t47 :is(.two47,.chat47,.end47) :is(p,.use47 em){font-size:18px}#sheet .t47 :is(.two47,.chat47,.end47) .note47 span{font-size:clamp(19px,1.6vw,22px)}
+/* 작은 글씨는 결을 옅게 넣어 또렷하게 */
+.s46 :is(.spread46,.page46,.cover46,.cb73) :is(.talk46 p,.tip46,.how46,.vs46,.flow46,.aim46,.miss57,.voc46,.pair57,.tab46s,.tb73,.chart46,.web46,.word46>b,.row46),.t47 :is(.two47,.chat47,.end47) :is(.mean47,.hint47,small,.row47>div,.note47,.use47,.say47>div,.swap47>p){-webkit-mask-image:url(./pic73/chalk2.webp);mask-image:url(./pic73/chalk2.webp)}
+.s46 .tab46s{font-size:19px}.s46 :is(.spread46,.page46) .ex46>b,.s46 .page46 .how46>b{font-size:18px}
+/* 영어도 분필로. 일본어는 글자 모양을 배우는 중이라 또렷한 글꼴 그대로 */
+#sheet .t47:not(.ja47) :is(.two47,.chat47,.end47) :is(h2[lang],strong[lang],.big47){font-family:var(--chalk73)!important;font-weight:400;-webkit-text-stroke:.022em currentColor}#sheet .t47 :is(.two47,.chat47,.end47) :is(p,small,.note47 span,h2,em){-webkit-text-stroke:.02em currentColor}
