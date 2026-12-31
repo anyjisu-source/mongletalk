@@ -14,3 +14,39 @@
 #app .hub25 .primary,#sheet .primary{background-color:var(--a24,#176b63)}
 #app .end62p{align-self:center;font-size:24px;padding:0 4px}
 #app .score64{display:flex;align-items:center;justify-content:center;gap:9px;width:100%;min-height:56px;border:0;border-radius:16px;background:var(--a24,#176b63);color:#fff;font-size:18px;font-weight:700;margin:4px 0 10px;box-shadow:none}
+/* 넓은 화면: 수학 풀이, 과학 탐구, 논술, 독해 수업을 두 칸으로 펼친다 */
+@media(min-width:760px){
+#sheet:has(:is(.lesson36,.experiment41,.studio40,.read38)){width:min(1100px,95vw);max-height:94dvh}
+#sheet :is(.lesson36,.experiment41,.studio40,.read38){display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:30px;row-gap:12px;align-items:start;font-size:18px;padding:6px 14px 14px}
+#sheet :is(.lesson36,.experiment41,.studio40,.read38)>*{grid-column:1/-1;margin-block:0}
+#sheet :is(.lesson36,.experiment41,.studio40,.read38) p{font-size:18px;line-height:1.7}
+#sheet :is(.lesson36,.experiment41,.studio40,.read38)>h2{font-size:28px}
+#sheet :is(.lesson36,.experiment41,.studio40,.read38)>button.soft{grid-column:auto;justify-self:start}
+#sheet :is(.experiment41,.studio40,.read38)>button.soft+button.soft{justify-self:start}
+#sheet .lesson36:has(>.line36)>.fig36{grid-column:1;grid-row:5/span 6;align-self:stretch;display:grid;align-content:center;min-height:300px;box-sizing:border-box}
+#sheet .lesson36>.line36{grid-column:2}
+#sheet .experiment41>figure{grid-column:1;grid-row:6/span 3;margin:0}
+#sheet .experiment41>figure svg{max-height:340px}
+#sheet .experiment41>.results41,#sheet .experiment41>.results41~*{grid-column:2}
+#sheet .studio40>.sand40:has(+.pad40){grid-column:1}#sheet .studio40>.sand40+.pad40{grid-column:2}
+#sheet .read38>.guide38{grid-column:1;align-self:stretch}#sheet .read38>.guide38+svg{grid-column:2;width:100%;height:auto;max-height:190px}
+}
+/* 태블릿 세로: 놀이판과 연습 화면을 화면 높이에 맞춰 키운다 */
+@media(min-width:621px) and (orientation:portrait){
+#app .scene16{height:min(97svh,152vw);aspect-ratio:auto;background-size:auto 100%;background-position:46% center}
+#app .scene16 .choose16 b{font-size:28px}#app .sky16 .choose16 b{font-size:58px}#app .cafe16 .choose16 b{font-size:24px}#app .scene16 h2{font-size:27px}#app .scene16 .request16{font-size:32px}#app .scene16 footer>*{font-size:22px}
+}
+@media(min-width:760px){
+#app .stage>.phrase{padding:28px 30px;min-height:230px;display:flex;flex-direction:column;justify-content:space-between}
+#app .stage>.phrase h2{font-size:34px;line-height:1.4}#app .stage>.phrase>p{font-size:24px}
+#app .stage>p{font-size:18px}
+#app .stage>.pieces{gap:12px;min-height:84px;padding:12px;align-items:center}#app .stage>.pieces button{font-size:24px;min-height:64px!important;padding:10px 24px;border-radius:16px}
+#app .stage>.pieces small{font-size:17px}
+#app .stage>.answers{gap:13px}#app .stage>.answers button{font-size:22px;min-height:72px!important}
+#app .stage>.primary.wide,#app .stage>.score64{min-height:62px!important;font-size:20px}
+#app .stage .compose textarea{font-size:20px;min-height:96px}
+}
+@media(min-width:760px) and (orientation:portrait){#app .stage{min-height:calc(100svh - 90px);display:flex;flex-direction:column;gap:6px}#app .stage>.phrase{min-height:30svh}#app .stage>.pieces.selectedWords{min-height:15svh}#app .stage>*{flex:none}}
+/* 어른 화면의 배너는 메뉴마다 다른 장면을 쓴다 */
+#app.skin5 .banner25.ban-road .scene24,#app.skin5 .banner25.ban-road .art17:before{background-image:url(./scene61/t126.webp)!important}#app.skin5 .banner25.ban-talk .scene24,#app.skin5 .banner25.ban-talk .art17:before{background-image:url(./scene61/t150.webp)!important}#app.skin5 .banner25.ban-book .scene24,#app.skin5 .banner25.ban-book .art17:before{background-image:url(./scene61/t30.webp)!important}#app.skin5 .banner25.ban-chart .scene24,#app.skin5 .banner25.ban-chart .art17:before{background-image:url(./scene61/k11.1.webp)!important}
+#app .first25{grid-column:1/-1;text-align:center;padding:24px}#app .first25 h2{margin:0 0 4px}#app .first25 p{margin:0 0 14px;font-size:16px}#app .first25 button{margin:0 auto}

@@ -4114,7 +4114,7 @@ function teaching24(c){
 
 function agePicker24(){return hm52.level()}
 function banner25(titles,caption,extra=''){
- return `<section class="banner25">${art24(S.age)}<div><small>${ages[S.age]}　·　${language()}</small><h1>${titles[S.age]}</h1><p>${caption}</p>${extra}</div></section>`
+ return `<section class="banner25 ban-${page}">${art24(S.age)}<div><small>${ages[S.age]}　·　${language()}</small><h1>${titles[S.age]}</h1><p>${caption}</p>${extra}</div></section>`
 }
 function heading25(name,extra=''){return `<div class="line heading25"><h2>${name}</h2>${extra}</div>`}
 function talk25(){
@@ -4147,7 +4147,7 @@ function chart25(){
  let hero=banner25(labels,`${esc(S.learner||'나')}　·　${streak()}일 연속 학습`,btn(icon('chart',17)+' 영역별 분석','coach19','prime24'))
  let bars=days.map((d,i)=>{let ms=S.log[d]?.ms||0;return btn(`<i style="height:${ms?Math.max(5,ms/peak*100):2}%"></i><small>${p===7?d.slice(8):i===0||i===p-1?d.slice(8):''}</small>`,'date25:'+d,focus===d?'active25':'',d+' '+duration(ms))}).join('')
  return `<div class="hub25">${hero}${heading25('최근 '+p+'일',btn(p===7?'30일 보기':'7일 보기','period8','soft'))}
- <div class="nums25">${[['학습 일수',days.filter(studied).length+'일'],['학습 시간',Math.floor(sum('ms')/60000)+'분'],['완료 횟수',sum('rounds')+'회']].map(([t,v])=>`<div class="box25"><small>${t}</small><strong>${v}</strong></div>`).join('')}</div>
+ <div class="nums25">${sum('ms')<60000&&!sum('rounds')?'<div class="box25 first25"><h2>아직 기록이 없어요</h2><p>첫 수업을 마치면 여기에 날짜와 시간이 쌓여요.</p>'+btn('첫 수업 시작하기','learn47:'+group(track().lv??0)[0],'prime24')+'</div>':[['학습 일수',days.filter(studied).length+'일'],['학습 시간',Math.floor(sum('ms')/60000)+'분'],['완료 횟수',sum('rounds')+'회']].map(([t,v])=>`<div class="box25"><small>${t}</small><strong>${v}</strong></div>`).join('')}</div>
  <div class="split25"><section class="box25"><h2>날짜별 학습 시간</h2><div class="bar25">${bars}</div><div class="line"><small>${days[0].slice(5)} ~ ${day().slice(5)}</small><small>영어 ${sum('en')}회 · 일본어 ${sum('ja')}회</small></div></section>
  <section class="box25" aria-live="polite"><div class="line">${btn('‹','date25:'+days[Math.max(0,days.indexOf(focus)-1)],'icon','이전 날짜')}<h2>${focus===day()?'오늘':focus.slice(5).replace('-','월 ')+'일'}의 활동</h2>${btn('›','date25:'+days[Math.min(p-1,days.indexOf(focus)+1)],'icon','다음 날짜')}</div>
  ${[['학습 시간',duration(record.ms||0)],['영어 연습',(record.en||0)+'회'],['일본어 연습',(record.ja||0)+'회'],['완료한 회화',(record.rounds||0)+'개'],['복습한 표현',(record.reviews||0)+'개']].map(([t,v])=>`<div class="line fact25"><span>${t}</span><b>${v}</b></div>`).join('')}</section></div>
