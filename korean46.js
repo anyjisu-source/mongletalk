@@ -273,11 +273,13 @@ const turns=h=>h.replace(/(<span[^>]*>)\/[\s\u00a0]/g,'<br>$1').replace(/[\s\u00
 const read=(x,pic)=>(pic?'<div class="mini46"><i>'+pic+'</i></div>':'')+'<div class="read46"><p>'+(x.includes(' / ')?turns(lines(x)):lines(x))+'</p></div>'
 const card=(h,x)=>'<div class="card46"><b>'+glue(h)+'</b><p>'+glue(x)+'</p></div>'
 const vocab=v=>'<dl class="voc46">'+v.map(([w,m])=>'<div role="button" tabindex="0" data-say="'+w+'. '+m+'"><dt>'+w+'</dt><dd>'+glue(m)+'</dd></div>').join('')+'</dl>'
+/* 좁은 칸: 한 글자만 떨어지지 않게 묶고 괄호 앞에서 줄을 바꾼다 */
+const tight=x=>x.replace(/(?<!\S)([가-힣]) (?=\S)/g,'$1'+NB).replace(/ (\S)$/,NB+'$1').replace(/(\S)\(/g,'$1<wbr>(')
 function graph(g){
  const [kind,...a]=String(g||'').split('|')
  if(kind==='flow')return '<ol class="flow46g">'+a.map(x=>'<li>'+glue(x)+'</li>').join('')+'</ol>'
- if(kind==='vs'){const [x,y,...rows]=a;return '<table class="vs46"><tr><th></th><th>'+x+'</th><th>'+y+'</th></tr>'+rows.map(q=>{const [h,l,m]=q.split(':');return '<tr><th>'+h+'</th><td>'+l+'</td><td>'+m+'</td></tr>'}).join('')+'</table>'}
- if(kind==='bar'){const [name,...b]=a,v=b.map(x=>x.split(':')),m=Math.max(...v.map(x=>parseFloat(x[1])));return '<figure class="chart46"><figcaption>'+name+'</figcaption>'+v.map(([l,n])=>'<div><span>'+l+'</span><i style="width:'+Math.round(parseFloat(n)/m*100)*.58+'%"></i><b>'+n+'</b></div>').join('')+'</figure>'}
+ if(kind==='vs'){const [x,y,...rows]=a;return '<table class="vs46"><tr><th></th><th>'+x+'</th><th>'+y+'</th></tr>'+rows.map(q=>{const [h,l,m]=q.split(':');return '<tr><th>'+tight(h)+'</th><td>'+tight(l)+'</td><td>'+tight(m)+'</td></tr>'}).join('')+'</table>'}
+ if(kind==='bar'){const [name,...b]=a,v=b.map(x=>x.split(':')),m=Math.max(...v.map(x=>parseFloat(x[1])));return '<figure class="chart46"><figcaption>'+name+'</figcaption>'+v.map(([l,n])=>'<div><span>'+tight(l)+'</span><i style="width:'+Math.round(parseFloat(n)/m*100)*.58+'%"></i><b>'+n+'</b></div>').join('')+'</figure>'}
  if(kind==='web'){const [c,...b]=a;return '<div class="web46"><b>'+c+'</b><ul>'+b.map(x=>{const i=x.indexOf(' · ');return '<li>'+(i>0?'<b>'+x.slice(0,i)+'</b>'+x.slice(i+3):x)+'</li>'}).join('')+'</ul></div>'}
  return ''
 }
@@ -652,7 +654,7 @@ document.head.insertAdjacentHTML('beforeend',`<style>
 .s46 .opt46 button{line-height:1.45}.s46.quiz46 .opt46 button:has(i+*){}
 #app .c46 .unit46{border:1px solid #d9cfae;border-radius:18px;margin:12px 0;padding:14px;background:#fff3dc}:root[data-band=b] #app .c46 .unit46{background:#e6f4f1;border-color:#bfe0da;border-radius:14px}:root[data-band=c] #app .c46 .unit46{background:#f1f3f9;border-color:#d3daea;border-radius:8px}
 #app .c46 .unit46>summary{cursor:pointer;list-style:none;position:relative;padding-right:30px}#app .c46 .unit46>summary::-webkit-details-marker{display:none}#app .c46 .unit46>summary:after{content:'';position:absolute;right:6px;top:50%;width:9px;height:9px;margin-top:-7px;border:solid #5a6478;border-width:0 2px 2px 0;transform:rotate(45deg)}#app .c46 .unit46[open]>summary:after{margin-top:-2px;transform:rotate(-135deg)}#app .c46 .unit46>summary b{display:block;font-size:18px}#app .c46 .unit46>summary small{font-size:14px;color:#5a6478}
-.s46 .vs46 td,.s46 .web46 li{text-wrap:balance;word-break:keep-all}.s46 .web46 li b{display:block;color:var(--pri);margin-bottom:2px}@media(max-width:599px){.s46 .vs46{border-spacing:4px;font-size:16px}.s46 .vs46 td{padding:8px 7px}.s46 .vs46 th{white-space:normal;max-width:4.4em}}
+.s46 .vs46 td,.s46 .web46 li{text-wrap:balance;word-break:keep-all}.s46 .web46 li b{display:block;color:var(--pri);margin-bottom:2px}@media(max-width:599px){.s46 .vs46{border-spacing:4px;font-size:16px}.s46 .vs46 td{padding:8px 7px}.s46 .vs46 td{width:37%}.s46 .vs46 th{white-space:normal;max-width:7em}}
 .s46 .mini46{line-height:0}.s46 .mini46 i{font-style:normal}.s46 .blk46 .mini46 .img46{width:clamp(70px,13vmin,128px)}:root[data-band=c] .s46 .blk46 .mini46 .img46{width:clamp(48px,8vmin,76px)}:root[data-band=c] .s46 .blk46 .mini46{margin-bottom:6px}
 :root[data-band=a] .s46 .read46 p{font-size:clamp(24px,2.5vw,34px);line-height:1.8}:root[data-band=a] .s46 .full46 p{font-size:calc(var(--z,1)*clamp(20px,1.9vw,26px))}:root[data-band=a] .s46 .quo46{font-size:clamp(22px,2.2vw,30px)}:root[data-band=a] .s46 .card46>b{font-size:clamp(24px,2.5vw,34px)}:root[data-band=a] .s46 .card46 p{font-size:clamp(21px,2.1vw,29px)}
 :root[data-band=b] .s46 .read46 p{font-size:clamp(20px,2vw,27px)}:root:is([data-band=b],[data-band=c]) .s46 .full46 p{font-size:calc(var(--z,1)*clamp(18px,1.6vw,23px))}

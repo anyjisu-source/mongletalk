@@ -1,7 +1,7 @@
 /* 문제 은행과 시험 · 버튼 동작은 이름이 54로 끝난다. 수학 문제는 math54-*.js, 다른 과목은 수업에 딸린 문제를 쓴다 */
 window.bank54=d=>{
 const {btn,icon,openSheet,closeSheet,esc,save,day,toast,read,stop}=d,sheet=d.sheet
-const M=window.MATH54||{},LV=[['기본',[0,1],8],['응용',[2,3],8],['심화',[4],5],['섞어서',[0,1,2,3,4],15]]
+const M=()=>window.MATH54||{},LV=[['기본',[0,1],8],['응용',[2,3],8],['심화',[4],5],['섞어서',[0,1,2,3,4],15]]
 const db=()=>{const r=d.reg(),b=r.bank54??={};b.best??={};b.miss??=[];b.exam??=[];b.sum??={};b.act??={};return b}
 const mix=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
 let L=null,box=''
@@ -16,9 +16,9 @@ const gcd=(a,b)=>b?gcd(b,a%b):a
 const need=q=>/기약분수/.test(q)
 function right(x,s){const [q,a]=x;if(Math.abs(val(s)-val(a))>1e-9||Number.isNaN(val(s)))return false;if(need(q)){const m=s.replace(/−/g,'-').match(/(\d+)\/(\d+)\s*$/);if(m&&gcd(+m[1],+m[2])>1)return 'half'}return true}
 /* 수학 문제 하나 만들기 */
-function make(k,i,seen){for(let n=0;n<40;n++){const x=M[k][i](),o={...(x[3]||{})};if(o.w){o.w=[...new Set(o.w.map(String))].filter(y=>y!==String(x[1]));if(!o.w.length)continue}const id=x[0]+(o.f||'');if(seen?.has(id)&&n<30)continue;seen?.add(id);return {k,i,x:[x[0],String(x[1]),x[2],o]}}}
+function make(k,i,seen){for(let n=0;n<40;n++){const x=M()[k][i](),o={...(x[3]||{})};if(o.w){o.w=[...new Set(o.w.map(String))].filter(y=>y!==String(x[1]));if(!o.w.length)continue}const id=x[0]+(o.f||'');if(seen?.has(id)&&n<30)continue;seen?.add(id);return {k,i,x:[x[0],String(x[1]),x[2],o]}}}
 function set(k,lv){const [,g,n]=LV[lv],seen=new Set();return mix(Array.from({length:n},(_,j)=>make(k,g[j%g.length],seen)))}
-const has=k=>!!M[k],star=k=>{const b=db().best;return [0,1,2].map(l=>(b[k+'-'+l]??0)>=.8?'★':'☆').join('')}
+const has=k=>!!M()[k],star=k=>{const b=db().best;return [0,1,2].map(l=>(b[k+'-'+l]??0)>=.8?'★':'☆').join('')}
 const button=c=>has(c.k54)?btn('<span>문제 은행</span><b aria-label="마친 단계 '+[0,1,2].filter(l=>(db().best[c.k54+'-'+l]??0)>=.8).length+'개">'+star(c.k54)+'</b>','unit54:'+c.k54,'bank54'):''
 /* ---------- 수학 단원 화면 ---------- */
 function unit(k){
