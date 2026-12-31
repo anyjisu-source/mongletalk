@@ -211,6 +211,9 @@ H='''
 521.0 field:potato,tomato,ship market:money-bag,ship,earth
 521.1 wear:tools,alarm-clock,cloud lib:books,bulb,ship
 521.2 field:airplane,ship,cry hallR:asia,handshake
+521.3 class:vote,bar-chart alley:placard,loudspeaker,two
+521.4 mart:receipt,down,bags field:cloud,office,scale
+521.5 alley:snowflake,house,sun rail:office,school,down
 522.0 class:bar-chart,clipboard,mic lab:hush,hand,memo
 522.1 wear:puz,angry-face,scale campus:up,heart,cap
 522.2 rest:pizza,rice,puz market:handshake,scarf,two
@@ -220,6 +223,9 @@ H='''
 523.0 field:dog,cow,heart park:tree,earth,butterfly
 523.1 lib:scale,books,two campus:placard,hand
 523.2 field:bird,mountain,handshake air:package,milk,heart
+523.3 campus:page,hand,key hallR:scale,two,scroll
+523.4 park:water-wave,tree,heart campus:hall,scale,bulb
+523.5 hallR:asia,scroll,hand air:package,bird,handshake
 '''
 S='''
 300.0 F:ear,nose,hand C:package,two
