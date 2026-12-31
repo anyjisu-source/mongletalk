@@ -1,5 +1,5 @@
 /* 영어·일본어 코스 수업 화면 · 원고는 talk47-data.js · 버튼 동작은 이름이 47로 끝난다 */
-window.talk47=({syllabus,courseReadings,btn,icon,openSheet,closeSheet,speak,stopAudio,jp,S,save,track,launch,hangul,esc,shuffle,sheet,toast,eRead})=>{
+window.talk47=({syllabus,courseReadings,btn,icon,openSheet,closeSheet,speak,stopAudio,jp,S,save,track,launch,hangul,esc,shuffle,sheet,toast,eRead,wrong})=>{
 const T=window.TALK47||{},RUN=/(?:[一-龯々〆ヶ〇]+\{[^}]+\})+/g
 const plain=s=>String(s).replace(/\{[^}]*\}/g,'')
 const kanaText=s=>String(s).replace(/[一-龯々〆ヶ〇]+\{([^}]+)\}/g,'$1')
@@ -46,7 +46,7 @@ const used=j=>{const r=talkRows(),x=r.findIndex(q=>q.ref===j);if(x<0)return '';c
 const swaps=()=>T[L.i][1].flatMap(e=>[e[2],e[3]])
 const ear=(act,label='듣기')=>btn(icon('sound',18),act,'ear47',label)
 function questions(){
- const all=[...syllabus[L.i].rows.map((r,j)=>({ko:r[0],text:line(L.i,j),html:jp()?rowRuby(L.i,j):esc(line(L.i,j))})),...swaps().map(w=>({ko:w[0],text:plain(w[lang()]),html:show(w)}))]
+ const all=[...syllabus[L.i].rows.map((r,j)=>({ko:r[0],text:line(L.i,j),html:jp()?rowRuby(L.i,j):esc(line(L.i,j)),row:j})),...swaps().map((w,n)=>({ko:w[0],text:plain(w[lang()]),html:show(w),row:n>>1}))]
  const key=x=>x.ko.replace(/[^가-힣0-9]/g,''),mix=shuffle(all.slice(3)),out=[]
  const others=(q,n)=>{const seen=new Set([key(q),q.text]),o=[];for(const x of shuffle(all.slice()))if(!seen.has(key(x))&&!seen.has(x.text)){seen.add(key(x));seen.add(x.text);o.push(x);if(o.length===n)break}return o}
  const n=S.age===0?1:2
@@ -72,7 +72,7 @@ function draw(play=true){
  }
  else if(p===5){
   const q=L.qs[L.q]
-  if(!q){const ok=L.hit,n=L.qs.length;body='<section class="card47 end47"><small>확인 문제 결과</small><h2>'+n+'문제 중 '+ok+'문제를 맞혔어요</h2><p>'+(ok===n?'아주 잘했어요. 이제 정리하고 연습으로 넘어가요.':'틀린 문장은 아래에서 한 번 더 듣고 따라 말해 보세요.')+'</p>'+L.miss.map((x,n)=>'<div class="row47 left47">'+ear('miss47:'+n)+'<div><strong lang="'+S.lang+'">'+x.html+'</strong><p>'+glue(x.ko)+'</p></div></div>').join('')+btn('새 문제로 다시 풀기','again47','soft47')+'</section>'}
+  if(!q){const ok=L.hit,n=L.qs.length;body='<section class="card47 end47"><small>확인 문제 결과</small><h2>'+n+'문제 중 '+ok+'문제를 맞혔어요</h2><p>'+(ok===n?'아주 잘했어요. 이제 정리하고 연습으로 넘어가요.':'틀린 문장은 복습 카드에 넣어 두었어요. 아래에서 한 번 더 듣고 따라 말해 보세요.')+'</p>'+L.miss.map((x,n)=>'<div class="row47 left47">'+ear('miss47:'+n)+'<div><strong lang="'+S.lang+'">'+x.html+'</strong><p>'+glue(x.ko)+'</p></div></div>').join('')+btn('새 문제로 다시 풀기','again47','soft47')+'</section>'}
   else{
    const done=L.pick!=null,title={hear:'소리를 듣고 뜻을 골라요',say:'이 말을 '+(jp()?'일본어':'영어')+'로 어떻게 할까요?',talk:'빈칸에 들어갈 말을 골라요'}[q.k]
    const ask=q.k==='hear'?btn(icon('sound',26)+' 듣기','qsay47','hear47')+(done?'<strong lang="'+S.lang+'">'+q.q.html+'</strong>':''):q.k==='say'?'<h2>'+glue(q.q.ko)+'</h2>':'<div class="mini47"><b>'+q.before.who+'</b><strong lang="'+S.lang+'">'+q.before.html+'</strong></div><div class="mini47"><b>'+q.q.who+'</b><strong>'+(done?q.q.html:'＿＿＿＿')+'</strong><p>'+glue(q.q.ko)+'</p></div>'
@@ -118,7 +118,7 @@ function act(a,v){
  if(a==='peek47'){L.open[+v]=true;keep();return sayIt(L.p===4?talkRows()[+v].text:plain(T[L.i][1][L.p-1][+v][lang()]))}
  if(a==='role47'){stopAudio();L.run=0;L.role=v||'';L.open={};return keep()}
  if(a==='qsay47')return sayIt(L.qs[L.q].q.text)
- if(a==='pick47'){if(L.pick!=null)return;const q=L.qs[L.q];L.pick=+v;if(q.opts[+v]===q.q)L.hit++;else L.miss.push(q.q);keep();return sayIt(q.q.text)}
+ if(a==='pick47'){if(L.pick!=null)return;const q=L.qs[L.q];L.pick=+v;if(q.opts[+v]===q.q)L.hit++;else{L.miss.push(q.q);const j=q.q.row??q.q.ref;if(j!=null){wrong?.(L.i*3+j);save()}}keep();return sayIt(q.q.text)}
  if(a==='qnext47'){if(L.pick==null)return;stopAudio();L.q++;L.pick=null;return draw()}
  if(a==='again47'){L.qs=null;return go(5)}
  if(a==='start47'){const i=L.i,t=track();stopAudio();L.run=0;t.learn47??={};t.learn47[i]=true;save();L=null;return launch(i,0)}

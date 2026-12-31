@@ -470,6 +470,7 @@ function result(){
 }
 /* ---------- 버튼 처리 ---------- */
 function act46(a,v){
+ if(a==='note46'){const ix=+v;if(!on(ix>>1,0,ix%2))return;a='miss46'}
  if(a==='close46'){hush();closeSheet();return}
  if(a==='open46'||a==='quiz46'){
  const x=all().find(x=>x.k===v);if(!x)return
@@ -515,7 +516,12 @@ sheet.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target
 const theme=(g,s=0)=>{const d=document.documentElement.dataset;d.band=g<2?'a':g<4?'b':g<6?'c':'';d.subj=s}
 /* 과목 카드에 보일 [마친 단원, 전체 단원] · 한 단원의 차시를 모두 들으면 마친 것으로 센다 */
 const tally=g=>{const d=db();let n=0,all=0;for(const ix of [g*2,g*2+1])(shelf[ix]??=build(ix)).forEach((u,i)=>{all++;if(u.lessons.every((_,j)=>d.done[(ix?ix+'.':'')+i+'-'+j]))n++});return [n,all]}
-return {tally,theme,extra,things,files,on,hero,panel,act:act46,check:{units:first,build,makeUnit,cutUp,glue,gen,open,closed,draws,split,comp}}
+/* 학년 전체의 [들은 차시, 전체 차시], 학기별 오답 수, 그날 공부했는지 */
+const grade=g=>[g*2,g*2+1].map(ix=>[ix,shelf[ix]??=build(ix)])
+const steps=g=>{const d=db();let n=0,all=0;for(const [ix,us] of grade(g))us.forEach((u,i)=>u.lessons.forEach((_,j)=>{all++;if(d.done[(ix?ix+'.':'')+i+'-'+j])n++}));return [n,all]}
+const wrong=g=>[g*2,g*2+1].map(ix=>[ix,(ix?db().more?.[ix]||[]:db().miss).filter(valid).length])
+const active=(g,date)=>{const d=db();return grade(g).some(([ix,us])=>us.some((u,i)=>u.lessons.some((_,j)=>d.done[(ix?ix+'.':'')+i+'-'+j]===date)))}
+return {steps,wrong,active,tally,theme,extra,things,files,on,hero,panel,act:act46,check:{units:first,build,makeUnit,cutUp,glue,gen,open,closed,draws,split,comp}}
 }
 document.head.insertAdjacentHTML('beforeend',`<style>
 #app .c46,.s46{line-height:1.7;color:#22393f;word-break:keep-all;overflow-wrap:anywhere;text-align:left}

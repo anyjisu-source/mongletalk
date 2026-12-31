@@ -1205,7 +1205,7 @@ for(let [idx,[name,...r]] of newRows18.entries()){
  syllabus.push({i,name,lv:idx%6,rows:r.map(x=>x.split('~'))})
 }
 /* 수업(talk47)은 여기서 연결해 고친 일본어 표기와 새 과가 모든 화면에 반영되게 한다 */
-const talk47=window.talk47?.({syllabus,courseReadings,btn,icon,openSheet,closeSheet,speak:(...x)=>speak(...x),stopAudio:()=>stopAudio(),jp:()=>jp(),S,save:()=>save(),track:()=>track(),launch:(...x)=>launch(...x),hangul:v=>hangul(v),esc,shuffle,sheet,toast:x=>toast(x),eRead:()=>eRead})
+const talk47=window.talk47?.({syllabus,courseReadings,btn,icon,openSheet,closeSheet,speak:(...x)=>speak(...x),stopAudio:()=>stopAudio(),jp:()=>jp(),S,save:()=>save(),track:()=>track(),launch:(...x)=>launch(...x),hangul:v=>hangul(v),esc,shuffle,sheet,toast:x=>toast(x),eRead:()=>eRead,wrong:id=>{grade(id,false)}})
 const activeLevel18=i=>{let l=paths18[S.age].findIndex(u=>u.includes(i));return l<0?syllabus[i].lv:l}
 const subjectTrack18=(subject,age)=>S.tracks[subjectRegistry18[subject].key(age)]??={lv:null,done:{},cards:{},glyph:{},resume:null}
 const questions18=[["고양이가 내는 소리는?",0,"야옹","멍멍","짹짹"],["눈으로 할 동작은?",1,"눈을 감아 봐.","눈을 크게 떠요.","고개를 돌려요."],["마지막에 달라고 한 것은?",2,"수건","비누","양말"],["기차에 누구를 태울까?",1,"곰","토끼","강아지"],["물을 준 뒤 무엇이 보였지?",2,"작은 잎","열매","꽃"],["길을 알려 준 친구는?",1,"새","곰","고양이"],["친구는 무엇을 빌리고 싶을까?",0,"파란색","빨간색","노란색"],["책은 몇 권일까?",1,"두 권","한 권","세 권"],["몇 시에 만나기로 했을까?",2,"세 시","네 시","두 시"],["반납하는 요일은?",2,"금요일","목요일","토요일"],["우산을 챙기는 이유는?",0,"내일은 비가 올 거야.","눈이 와서","햇볕이 강해서"],["축구를 고른 학생이 몇 명 더 많을까?",2,"네 명","여섯 명","열여섯 명"],["왜 연습 장소를 바꾸었을까?",1,"체육관은 닫혀 있어요.","금요일에 비가 와서","연습이 취소돼서"],["말하는 사람이 직접 맡은 일은?",1,"표 만들기","자료 수집","결과 발표"],["상대에게 부탁한 일은?",1,"먼저 시작하기","버스를 기다리기","도착 시간을 다시 정하기"],["글에서 제안한 해결책은?",1,"처음에는 조금씩 받자.","식사 시간 줄이기","메뉴 늘리기"],["게시물을 바로 공유하면 곤란한 이유는?",0,"이 사진은 작년에 찍혔어.","사진 촬영 장소가 불분명해서","제목에 사진이 없어서"],["두 입장을 고려한 절충안은?",2,"한 달만 시범 운영해 보면 어떨까?","당장 전면 시행","계획을 영구 취소"],["신청 기한을 둔 이유로 가장 적절한 것은?",1,"좌석이 한정돼 있어서","강당이 공사 중이라서","신청자가 없어서"],["총시간이 같은데 평균이 줄어든 이유는?",0,"참여자는 두 배가 됐어.","활동 시간이 두 배로 늘어서","참여자가 줄어서"],["실험에서 의도적으로 달리한 조건은?",1,"빛의 유무","물의 양","식물의 개수"],["필자가 지지하는 정책은?",2,"누구나 공원을 이용할 수 있게 하기","공원 입장료 인상","기존 공원의 운영 시간 단축"],["표본의 대표성이 떨어지는 이유는?",0,"독서 동아리 회원만 응답했다.","응답자가 전교생이라서","여러 학교를 함께 조사해서"],["두 수치가 함께 올라도 단정할 수 없는 이유는?",2,"다른 요인이 두 수치에 영향을 줬을 수 있다.","두 수치가 서로 반대라서","변화가 전혀 없어서"],["다른 곳으로 이동해야 하는 이유는?",1,"오늘은 장소가 바뀌었어요.","세미나가 취소돼서","강의가 끝나서"],["당장 수강이 어렵다면 어떤 조치를 요청했나?",1,"대기 명단에 올려 주세요.","다른 강의 취소","수업료 환불"],["마감 연장을 요청하는 근거는?",1,"자료를 아직 못 받았어요.","발표 일정이 바뀌어서","담당 교수가 없어서"],["발표 끝부분에 남겨야 할 것은?",2,"질문 시간을 남겨 둡시다.","사례 조사","팀원 소개"],["기한을 지키기 위해 제안한 조치는?",1,"저는 역할을 재분배하자고 제안했습니다.","제출일 변경","팀원 추가 모집"],["결과를 더 신뢰할 수 있게 하는 방법은?",2,"별도 연구로 결과를 검증해야 합니다.","가정을 생략","원자료 폐기"],["주문한 음료를 어디에서 마실 계획일까?",1,"포장해서 가져간다.","매장에서 마신다.","주문을 취소한다."],["전화를 다시 걸 시점은?",2,"점심 후에 다시 걸게요.","회의 시작 직전","내일 오전"],["객실을 바꾸려는 이유는?",0,"방에 난방이 안 됩니다.","방이 좁아서","소음이 커서"],["실제로 도착한 수량은?",1,"아흔 개","열 개","백십 개"],["납기를 맞추기 위해 제시한 대안은?",2,"일부를 먼저 보낼까요?","전량 취소","자재 변경"],["기존 단가를 유지하기 위한 협상 카드는?",1,"주문 물량 보장","선결제","납기 연장"]]
@@ -2277,15 +2277,17 @@ function export8(){
  const a=document.createElement('a'),url=URL.createObjectURL(new Blob([backupData()],{type:'application/json'}))
  a.href=url;a.download='MongleTalk-'+S.learner+'-'+day()+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),5000)
 }
-function checkCopy(raw){
+function checkCopy(raw){return window.save51?save51.rescue(raw,strict51):strict51(raw)}
+function strict51(raw){
  if(raw.length>2500000)throw Error()
  const good=(x)=>{if(!x)throw Error('invalid')}
  const dict=o=>!!o&&typeof o==='object'&&!Array.isArray(o)
  const num=(n,max=1e9)=>Number.isInteger(n)&&n>=0&&n<=max
  const data=JSON.parse(raw,(k,v)=>{
  good(!/^(?:__proto__|constructor|prototype|family|cloudKey|token|password|secret|apiKey|memory8)$/i.test(k)&&!/[<>"'&]/.test(k))
- if(typeof v==='string')good(!/[<>]/.test(v)&&v.length<8000)
+ if(typeof v==='string')good(window.save51?v.length<40000:!/[<>]/.test(v)&&v.length<8000)
  return v})
+ if(window.save51&&dict(data.profile))save51.clean(data.profile)
  let p=data.profile
  good(data.app==='MongleTalk'&&data.v===2&&dict(p)&&typeof p.learner==='string'&&p.learner.trim()&&p.learner.length<=32&&num(p.age,5)&&['ja','en'].includes(p.lang)&&[10,15,20].includes(p.goal)&&num(p.voice,2)&&typeof p.speed==='number'&&p.speed>0&&p.speed<=2&&/^\d\d:\d\d$/.test(p.time)&&dict(p.log)&&dict(p.tracks)&&dict(p.z)&&Array.isArray(p.z.done)&&dict(p.z.cards))
  if(p.school20!==undefined){
@@ -2344,7 +2346,7 @@ function checkCopy(raw){
 function previewCopy(raw){
  try{pendingCopy=checkCopy(raw)}catch{pendingCopy=null;toast('유효한 몽글엠스쿨 백업이 아니에요. 기존 기록은 유지했어요.');return}
  let same=famList().findIndex(x=>x.learner===pendingCopy.learner);if(linking21){stopLink8();linking21=false}
- openSheet(`<h2>학습 기록 가져오기</h2><p>${esc(pendingCopy.learner)} · ${Object.keys(pendingCopy.log).length}일 기록</p><p>${same<0?'새 학습자로 추가하고 전환해요.':'같은 이름의 학습 기록 전체를 이 파일로 바꿔요. 원래 기록은 설정에서 먼저 내보낼 수 있어요.'}</p>${same===0&&pendingCopy.school20?btn('학원 기록만 합치기','fileMerge21','soft wide'):''}${btn(same<0?'추가하기':'덮어쓰고 전환','accept8','primary wide')}${btn('취소','dismiss','link wide')}`)
+ openSheet(`<h2>학습 기록 가져오기</h2><p>${esc(pendingCopy.learner)} · ${Object.keys(pendingCopy.log).length}일 기록</p><p>${same<0?'새 학습자로 추가하고 전환해요.':'같은 이름의 학습 기록 전체를 이 파일로 바꿔요. 원래 기록은 설정에서 먼저 내보낼 수 있어요.'}</p>${pendingCopy.lost51?'<p><b>읽지 못한 항목 '+pendingCopy.lost51.length+'개는 빼고 가져와요.</b> '+esc(pendingCopy.lost51.join(', '))+'</p>':''}${same===0&&pendingCopy.school20?btn('학원 기록만 합치기','fileMerge21','soft wide'):''}${btn(same<0?'추가하기':'덮어쓰고 전환','accept8','primary wide')}${btn('취소','dismiss','link wide')}`)
 }
 document.addEventListener('change',async e=>{
  if(e.target.id==='load8'&&e.target.files[0]){
@@ -2367,7 +2369,7 @@ function profileAction(a,k){
  case 'export8':export8();break
  case 'reset8':openSheet(`<h2>학습자 초기화</h2><p><b>${esc(S.learner)}</b>의 영어·일본어 진도, 복습, 게임, 대화 기억과 설정을 모두 지워요. 다른 가족의 기록은 유지해요.</p>${btn('먼저 백업하기','export8','soft wide')}<label>확인하려면 학습자 이름을 입력해 주세요<input id="erase8" autocomplete="off" class="field8"></label>${btn('기록 초기화','erase8','danger8 wide')}${btn('취소','dismiss','link wide')}`);break
  case 'erase8':if($('#erase8').value.trim()===S.learner)persistSwap({...freshPerson(S.learner),family:S.family});else toast('학습자 이름이 일치하지 않아요.');break
- case 'accept8':if(pendingCopy)persistSwap({...pendingCopy,family:famList().filter(x=>x.learner!==pendingCopy.learner)});break
+ case 'accept8':if(pendingCopy)delete pendingCopy.lost51,persistSwap({...pendingCopy,family:famList().filter(x=>x.learner!==pendingCopy.learner)});break
  default:return false
  }
  return true
@@ -3636,18 +3638,18 @@ function report37(list){
 }
 function parent21(){
  let r=reg20(),g=r.g,tests=(r.results21||[]).filter(t=>t.g===g),wrong=wrong20(g)
- let count=missed27(g).reduce((n,c)=>n+r.errors27[c.k].length,wrong.length)
+ let count=missed27(g).reduce((n,c)=>n+r.errors27[c.k].length,wrong.length+koWrong50(g))
  let days=Array.from({length:7},(_,i)=>day(i-6)),read=Object.entries(r.read22||{}).filter(([k])=>k.startsWith(g+'-'))
- let active=days.map(d=>r.dates37?.[g+'_'+d]||read.some(([,v])=>v===d)||(r.days[d]||[]).some(id=>Math.floor(id%48/4)===g)||tests.some(x=>x.d===d))
- let plans=subjects20.map((_,i)=>plan22(g,i)),all=plans.flat(),done=all.filter(c=>c.ready).length
+ let active=days.map(d=>kor46?.active?.(g,d)||r.dates37?.[g+'_'+d]||read.some(([,v])=>v===d)||(r.days[d]||[]).some(id=>Math.floor(id%48/4)===g)||tests.some(x=>x.d===d))
+ let plans=subjects20.map((_,i)=>plan22(g,i)),ko50=g<6&&kor46?.tally(g),span50=(l,i)=>!i&&ko50?.[1]?ko50:[l.filter(c=>c.ready).length,l.length],all={length:plans.reduce((n,l,i)=>n+span50(l,i)[1],0)},done=plans.reduce((n,l,i)=>n+span50(l,i)[0],0),step50=g<6&&kor46?.steps?.(g)
  let heading=S.age<2?'우리 아이 학습 기록':S.age<4?'학습 리포트':'나의 학습 리포트'
  let week=days.map((d,i)=>`<div class="${active[i]?'did28':''}"><small>${'일월화수목금토'[new Date(d+'T12:00:00').getDay()]}</small><b>${+d.slice(-2)}</b><span>${active[i]?'✓':'·'}</span></div>`).join('')
  return `<div class="report28">${bar(heading,'school20')}<div class="summary28"><div class="ring28" style="--pct:${100*done/all.length}%"><b>${done} / ${all.length}</b></div><div><small>${esc(S.learner||'나')} · ${grade20(g)} · 두 학기 합계</small><h1>수업을 마친 단원 ${done}개</h1><p>최근 7일 활동 ${active.filter(Boolean).length}일　·　남은 오답 ${count}개</p></div></div>
  <div class="split28"><div><section class="paper28"><h2>과목별 진도</h2><small>과목을 누르면 수업 목록이 열려요.</small>
  ${plans.map((list,i)=>{
- let n=list.filter(c=>c.ready).length,ids=ids20(g,i),a=tests.flatMap(t=>t.ans.filter((_,j)=>field21(t.ids[j])===i))
+ let [n,size]=span50(list,i),ids=ids20(g,i),a=tests.flatMap(t=>t.ans.filter((_,j)=>field21(t.ids[j])===i))
  let detail=i===4?'작성 중 '+ids.filter(id=>r.writing[id]&&!r.done[id]).length+'편':a.length?'시험 정답 '+a.filter(y=>y===0).length+' / '+a.length+' (재도전 포함)':'시험 기록 없음'
- return btn(`<span><strong>${subjects20[i]}</strong>　${n} / ${list.length}단원<progress value="${n}" max="${list.length}"></progress><small>기존 연습 ${ids.filter(id=>r.done[id]).length} / ${ids.length}　·　${detail}</small></span>${icon('chev',17)}`,'subject28:'+i,'row28 tone28'+i)
+ return btn(`<span><strong>${subjects20[i]}</strong>　${n} / ${size}단원<progress value="${n}" max="${size}"></progress><small>${!i&&step50?'들은 수업 '+step50[0]+' / '+step50[1]+'차시':'이전 연습 '+ids.filter(id=>r.done[id]).length+' / '+ids.length}　·　${detail}</small></span>${icon('chev',17)}`,'subject28:'+i,'row28 tone28'+i)
  }).join('')}</section>
  ${report37(plans[2])}<section class="paper28">${history21(g)}</section></div>
  <div><section class="paper28"><h2>최근 7일</h2><div class="days28">${week}</div><small>수업 단계별 마지막 완료일과 연습·시험 기록 기준</small></section>
@@ -3752,6 +3754,7 @@ function mergeSchool21(a,b,prefer=false){
  if(!a.writing[k]||prefer)r.writing[k]=v
  if(r.writing[k]!==v&&!a.done[k]||r.writing[k]!==a.writing[k]&&!b.done[k])delete r.done[k]
  }
+ if(window.save51)for(const k in b)if(!['g','s','v21','goal','read22','scores22','done','days','best','miss','seeds','writing','results21','test21'].includes(k))r[k]=save51.mix(a[k],b[k],prefer?'b':'a',k)
  r.results21=[...new Map([...(r.results21||[]),...(b.results21||[])].map(x=>[x.uid,x])).values()].sort((x,y)=>x.start-y.start).slice(-50)
  return r
 }
@@ -4162,9 +4165,11 @@ function catalog22(g,s){
 function missed27(g){
  return subjects20.flatMap((_,i)=>plan22(g,i)).filter(c=>c.ready&&reg20().errors27?.[c.k]?.length)
 }
+function koWrong50(g){return g<6?(kor46?.wrong?.(g)||[]).reduce((n,x)=>n+x[1],0):0}
 function notebook27(g,miss){
- let units=missed27(g),r=reg20(),num=c=>r.errors27[c.k].length,total=miss.length+units.reduce((n,c)=>n+num(c),0)
+ let units=missed27(g),r=reg20(),num=c=>r.errors27[c.k].length,ko=g<6?kor46?.wrong?.(g)||[]:[],total=miss.length+koWrong50(g)+units.reduce((n,c)=>n+num(c),0)
  return `<section class="card20 mistakes27"><div class="line"><h2>${S.age<2?'다시 도전':'오답 노트'}</h2><b>${total}문제</b></div>
+ ${ko.filter(x=>x[1]).map(([ix,n])=>btn('<span><small>국어 · '+(ix%2+1)+'학기</small>국어 수업 문제</span><b>'+n+'개</b>'+icon('chev',16),'note46:'+ix,'retry27')).join('')}
  ${units.map(c=>btn('<span><small>'+subjects20[c.s]+' · '+(c.t+1)+'학기</small>'+esc(c.name)+'</span><b>'+num(c)+'개</b>'+icon('chev',16),'retry27:'+c.k,'retry27')).join('')}
  ${miss.length?btn('기존 연습 오답 풀기','retry20','pale20')+miss.map(id=>btn(subjects20[Math.floor(id/48)]+' · '+units20[id][0]+'　›','singleRetry20:'+id,'small20')).join(''):''}
  ${total?'<small>다시 맞힌 문제는 목록에서 빠져요.</small>':'<p>이 학년의 단원 평가와 연습에서 틀린 문제가 여기에 모여요.</p>'}</section>`
@@ -4196,7 +4201,7 @@ function mark27(c,x){
  if(x.pick!==2&&i<0)list.push(q)
 }
 function week27(total,r,g,miss){
- let n=missed27(g).reduce((v,c)=>v+r.errors27[c.k].length,miss.length)
+ let n=missed27(g).reduce((v,c)=>v+r.errors27[c.k].length,miss.length+koWrong50(g))
  return `<div class="metrics27"><div class="meter27" style="--portion:${Math.min(100,total*100/r.goal)}%"><b>${total}</b></div><details><summary>이번 주 ${total} / ${r.goal}수업</summary><p>전체 학년 · 월요일부터 오늘까지</p><div class="week20">${[3,5,7,10].map(x=>btn(x+'개','goal20:'+x,x===r.goal?'sel20':'')).join('')}</div></details>${btn(icon('book',18)+' 오답 '+n,'note27','notes27')}</div>`
 
 }
