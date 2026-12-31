@@ -98,7 +98,7 @@ function playAll(){
   if(n>=rows.length){L.run=0;return}
   if(L.role===rows[n].who&&!L.open[n])return setTimeout(()=>turn(n+1),Math.max(1800,rows[n].text.length*(jp()?230:110)))
   sheet.querySelectorAll('.say47')[n]?.scrollIntoView({block:'nearest',behavior:'smooth'})
-  speak(rows[n].text,kid()?.8:S.speed,ok=>{if(ok===false)return L.run=0;setTimeout(()=>turn(n+1),350)})
+  window.voice53?.role(rows[n].who==='B'?'m':'f');speak(rows[n].text,kid()?.8:S.speed,ok=>{if(ok===false)return L.run=0;setTimeout(()=>turn(n+1),350)})
  };turn(0)
 }
 function act(a,v){
@@ -111,7 +111,7 @@ function act(a,v){
  if(a==='say47')return sayIt(line(L.i,+v))
  if(a==='slow47')return sayIt(line(L.i,+v),.6)
  if(a==='swap47'){const [j,n]=v.split('-').map(Number);return sayIt(plain(T[L.i][1][j][n][lang()]))}
- if(a==='line47')return sayIt(talkRows()[+v].text)
+ if(a==='line47'){const x=talkRows()[+v];window.voice53?.role(x.who==='B'?'m':'f');return sayIt(x.text)}
  if(a==='miss47')return sayIt(L.miss[+v].text)
  if(a==='play47'){stopAudio();return playAll()}
  if(a==='hide47'){L.hide=!L.hide;L.open={};return keep()}

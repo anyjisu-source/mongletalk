@@ -191,7 +191,7 @@ try{Object.assign(S,JSON.parse(localStorage.getItem(key)||'{}'))}catch{}
 let page='home',draft={},mic=null,flashTimer,currentDay=day(),last=Date.now(),paused=false,reviewAll=false
 const course=()=>S[S.lang],language=()=>S.lang==='en'?'영어':'일본어',locale=()=>S.lang==='en'?'en-US':'ja-JP'
 let saved8=null;try{saved8=localStorage.getItem(key)}catch{}
- function save(){try{let prior=localStorage.getItem(key);if(prior!==saved8){toast('다른 탭에서 기록이 바뀌었어요. 새로고침해 주세요.');return}let txt=JSON.stringify(S);localStorage.setItem(key,txt);saved8=txt}catch{toast('저장 공간을 확인해 주세요. 기록이 유지되지 않을 수 있어요.')}}
+ function save(){try{let prior=localStorage.getItem(key);if(prior!==saved8){toast('다른 탭에서 기록이 바뀌었어요. 새로고침해 주세요.');return}let txt=JSON.stringify(S);if(txt!==saved8){S.t51=Date.now();txt=JSON.stringify(S);sync50?.changed()}localStorage.setItem(key,txt);saved8=txt}catch{toast('저장 공간을 확인해 주세요. 기록이 유지되지 않을 수 있어요.')}}
 function toast(t){$('#toast').textContent=t;$('#toast').classList.add('show');clearTimeout(flashTimer);flashTimer=setTimeout(()=>$('#toast').classList.remove('show'),3600)}
 const esc=x=>String(x).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))
 const btn=(text,act,cls='',label='')=>`<button type="button" data-a="${act}" class="${cls}" ${label?'aria-label="'+label+'"':''}>${text}</button>`
@@ -454,6 +454,7 @@ async function recordSpeech(live){
 }
 
 function stopAudio(){
+ window.voice53?.stop()
  end32()
  ttsJob?.abort();ttsJob=null;
  stopCapture()
@@ -560,7 +561,7 @@ const voices18=[['am_michael','Michael','미국',0],['af_bella','Bella','미국'
 function active18(){return voices18.find(v=>v[0]===course().local18&&v[3]===S.voice)||voices18[S.voice]}
 function tools18(){
  let list=window.speechSynthesis?.getVoices().filter(v=>v.lang.toLowerCase().startsWith(S.lang))||[]
- return '<div class="studio18"><h2>'+language()+' 목소리</h2><div class="line">'+voiceInfo(true)+btn(icon("sound",16)+" 미리 듣기","previewVoice","soft")+'</div><h3>기기 음성 · '+list.length+'개</h3>'+voiceBar()+'<label>직접 선택<select id="voiceList"><option value="">자동 선택</option>'+list.map(v=>'<option '+(course().voices?.[S.voice]===v.name?'selected':'')+'>'+esc(v.name)+'</option>').join('')+'</select></label><small>기기의 음성이 적으면 같은 화자의 높낮이가 달라져요. 아이는 어린이풍 합성음이에요.</small>'+
+ return '<div class="studio18"><h2>'+language()+' 목소리</h2>'+(window.voice53?'<div class="light41"><label>녹음 음성 <output>'+(S.rec53===false?'꺼짐':'켜짐')+'</output></label><p>수업과 대화 문장은 미리 녹음한 목소리로 들려줘요. 키를 넣지 않아도 어느 기기에서나 같은 소리가 나요. 녹음이 없는 문장만 아래에서 고른 음성으로 읽어요.</p>'+btn(S.rec53===false?'녹음 음성 켜기':'녹음 음성 끄기','rec53','soft wide')+'</div>':'')+'<div class="line">'+voiceInfo(true)+btn(icon("sound",16)+" 미리 듣기","previewVoice","soft")+'</div><h3>기기 음성 · '+list.length+'개</h3>'+voiceBar()+'<label>직접 선택<select id="voiceList"><option value="">자동 선택</option>'+list.map(v=>'<option '+(course().voices?.[S.voice]===v.name?'selected':'')+'>'+esc(v.name)+'</option>').join('')+'</select></label><small>기기의 음성이 적으면 같은 화자의 높낮이가 달라져요. 아이는 어린이풍 합성음이에요.</small>'+
  (!jp()?'<h3>영어 전용 음성 · 미국과 영국</h3><div id="dl18">'+voiceBox()+'</div>'+(kokoro?'<div class="cast18">'+voices18.map(([id,name,region,role],i)=>btn(name+'<small>'+region+' · '+voiceNames[role]+'</small>','local18:'+i,voiceMode&&active18()[0]===id?'primary':'soft')).join('')+'</div>':loadingVoice?'':btn('전용 음성 받기 · 11종','betterVoice','primary wide')):'')+voiceStudio()+btn('완료','dismiss','primary wide space')+'</div>'
 }
 function voiceOptions(){return tools18()}
@@ -655,6 +656,8 @@ function playEnglish(src,rate,done){
  }catch{done(false)}
 }
 function mainVoice(v,rate,done,deviceOnly=false){
+ /* 미리 녹음한 문장이 있으면 그것부터. 클라우드 음성을 골랐으면 그 선택을 따른다 */
+ if(!deviceOnly&&window.voice53&&S.rec53!==false&&!(jp()?azVoice&&azKey:speaker&&cloudKey||kokoro&&voiceMode)&&voice53.play(S.lang,v,rate,done,()=>mainVoice(v,rate,done,true),S.voice===0?'m':'f'))return
  if(!deviceOnly&&jp()&&azVoice&&azKey&&v.length<=430)return naturalSay(v,rate,done)
  if(!deviceOnly&&!jp()&&speaker&&cloudKey&&v.length<=430)return naturalSay(v,rate,done)
  if(!deviceOnly&&kokoro&&voiceMode&&!jp())return localSay(v,rate,done)
@@ -1208,6 +1211,13 @@ for(let [idx,[name,...r]] of newRows18.entries()){
  syllabus.push({i,name,lv:idx%6,rows:r.map(x=>x.split('~'))})
 }
 /* 수업(talk47)은 여기서 연결해 고친 일본어 표기와 새 과가 모든 화면에 반영되게 한다 */
+/* 다른 기기 기록을 합칠 때: 문제를 푸는 중이면 미루고, 홈이나 목록 화면이면 바로 바꾼다 */
+var sync50=window.sync53&&window.save51?window.sync53({btn,openSheet:x=>openSheet(x),esc,toast:x=>toast(x),family:()=>famList(),check:p=>checkCopy(JSON.stringify({app:'MongleTalk',v:2,date:day(),profile:p})),apply:list=>{
+ const calm=['home','school20','road','talk','book','chart'].includes(page)&&!calling&&!speaking&&(!sheet.open||sheet.querySelector('.sync53'))
+ if(!calm||localStorage.getItem(key)!==saved8)return false
+ const me=list.find(x=>x.learner===S.learner)||list[0];for(const k of Object.keys(S))delete S[k];Object.assign(S,me,{family:list.filter(x=>x!==me)})
+ save();const open=sheet.open;if(!open)render();return true
+}}):null
 const hm52=window.home52?.({btn,icon,openSheet,closeSheet,esc,day,save:()=>save(),render:()=>render(),go:p=>go(p),toast:x=>toast(x),S:()=>S,reg:()=>reg20(),ages:['유아','초등','중등','고등','대학생','일반'],subjects:()=>subjects20,lang:()=>language(),intro:a=>intro24(a),village:()=>village10(),island:()=>island52(),next:(g,s)=>nextLesson52(g,s),start:v=>startLesson52(v),talk:()=>talk52(),review:()=>review52(),reset:()=>{picture8=-1;part8=0;filterLv=-1;deckFilter=sceneFilter=0;glyphPage=0}})
 const talk47=window.talk47?.({syllabus,courseReadings,btn,icon,openSheet,closeSheet,speak:(...x)=>speak(...x),stopAudio:()=>stopAudio(),jp:()=>jp(),S,save:()=>save(),track:()=>track(),launch:(...x)=>launch(...x),hangul:v=>hangul(v),esc,shuffle,sheet,toast:x=>toast(x),eRead:()=>eRead,wrong:id=>{grade(id,false)}})
 const activeLevel18=i=>{let l=paths18[S.age].findIndex(u=>u.includes(i));return l<0?syllabus[i].lv:l}
@@ -2386,7 +2396,7 @@ document.addEventListener('change',async e=>{
  }
 })
 function storage8(){
- openSheet(`<h2>기록 관리</h2><p>${esc(S.learner)}의 외국어와 학원 기록, 논술을 내보내요. AI 기억과 연결 키는 제외해요. 개인 파일이니 안전하게 보관하세요.</p>${btn('JSON 백업 저장','export8','soft wide')}<label>백업 불러오기<input id="load8" class="field8" type="file" accept=".json,application/json"></label>${btn('다른 기기로 기록 보내기','sync8','soft wide space')}${btn('현재 학습자 초기화','reset8','danger8 wide space')}`)
+ openSheet(`<h2>기록 관리</h2><p>${esc(S.learner)}의 외국어와 학원 기록, 논술을 내보내요. AI 기억과 연결 키는 제외해요. 개인 파일이니 안전하게 보관하세요.</p>${sync50?btn(sync50.on()?'자동 저장 연결됨 · 자세히':'자동 저장과 기기 연결','sync53','primary wide'):''}${btn('JSON 백업 저장','export8','soft wide')}<label>백업 불러오기<input id="load8" class="field8" type="file" accept=".json,application/json"></label>${btn('다른 기기로 기록 보내기','sync8','soft wide space')}${btn('현재 학습자 초기화','reset8','danger8 wide space')}`)
 }
 function profileAction(a,k){
  switch(a){
@@ -3768,7 +3778,7 @@ function ask21(){
 let linking21=false,incoming21=null
 function connect21(){
  stopLink8();linking21=true
- openSheet('<div class="box21"><h2>학원 기록 동기화</h2><p>'+esc(S.learner)+' · 같은 Wi-Fi의 내 기기 두 대에서 이 화면을 열어요. 같은 이름의 학습자만 합칠 수 있어요. 외국어 기록은 설정의 전체 백업을 이용하세요.</p><p>① 첫 기기에서 연결 시작 → 두 번째 기기에 내 코드 전달<br>② 두 번째 기기에서 응답 생성 → 첫 기기에 응답 코드 전달<br>③ 첫 기기에서 연결 완료 후 양쪽에서 보내기와 합치기를 확인하세요.</p><small>코드에는 네트워크 정보가 있어요. 내 기기에만 공유하세요. 전송 시 학습자 이름, 학원 성적, 논술 원문이 포함돼요.</small><textarea class="field8" id="other8" placeholder="상대 기기의 코드"></textarea><div class="pair">'+btn('① 연결 시작','rtc8:0','soft')+btn('② 응답 생성','rtc8:1','soft')+'</div><textarea class="field8" id="local8" placeholder="내 코드" readonly></textarea>'+btn('내 코드 복사','copy8','link')+btn('③ 연결 완료','rtc8:2','soft wide')+'<div id="wire8" role="status"></div><div id="merge21"></div><details><summary>직접 연결이 어려우면 백업 사용</summary><p>한 기기에서 전체 백업을 받아 다른 기기에서 불러온 뒤 학원만 합치세요. 파일에는 외국어 기록도 포함돼요.</p>'+btn('전체 백업 저장','export8','soft wide')+'<label>백업 파일 열기<input type="file" id="load8" accept=".json,application/json"></label></details></div>')
+ openSheet('<div class="box21"><h2>학원 기록 동기화</h2><p>'+esc(S.learner)+' · 같은 Wi-Fi의 내 기기 두 대에서 이 화면을 열어요. 같은 이름의 학습자만 합칠 수 있어요. 외국어 기록은 설정의 전체 백업을 이용하세요.</p>'+(sync50?btn('코드 없이 자동으로 연결하기','sync53','primary wide'):'')+'<p>① 첫 기기에서 연결 시작 → 두 번째 기기에 내 코드 전달<br>② 두 번째 기기에서 응답 생성 → 첫 기기에 응답 코드 전달<br>③ 첫 기기에서 연결 완료 후 양쪽에서 보내기와 합치기를 확인하세요.</p><small>코드에는 네트워크 정보가 있어요. 내 기기에만 공유하세요. 전송 시 학습자 이름, 학원 성적, 논술 원문이 포함돼요.</small><textarea class="field8" id="other8" placeholder="상대 기기의 코드"></textarea><div class="pair">'+btn('① 연결 시작','rtc8:0','soft')+btn('② 응답 생성','rtc8:1','soft')+'</div><textarea class="field8" id="local8" placeholder="내 코드" readonly></textarea>'+btn('내 코드 복사','copy8','link')+btn('③ 연결 완료','rtc8:2','soft wide')+'<div id="wire8" role="status"></div><div id="merge21"></div><details><summary>직접 연결이 어려우면 백업 사용</summary><p>한 기기에서 전체 백업을 받아 다른 기기에서 불러온 뒤 학원만 합치세요. 파일에는 외국어 기록도 포함돼요.</p>'+btn('전체 백업 저장','export8','soft wide')+'<label>백업 파일 열기<input type="file" id="load8" accept=".json,application/json"></label></details></div>')
 }
 function mergeSchool21(a,b,prefer=false){
  let r=JSON.parse(JSON.stringify(a));r.seeds??={}
@@ -4825,7 +4835,7 @@ function pause(end=false){if(page==='chat'){hang();drawChat()}
  openSheet('<h2>'+(end?'오늘 목표 달성!':'잠시 쉬어가요')+'</h2><p>'+(end?'오늘 '+S.goal+'분을 채웠어요. 지금까지의 진행 상황을 저장했어요.':'남은 시간 '+duration(left())+' · 지금까지의 진행 상황을 저장했어요.')+'</p>'+btn(end?'오늘은 여기까지':'계속하기',end?'exit':'continue','primary wide')+btn(end?'추가 연습 계속하기':'홈으로',end?'continue':'exit','soft wide space'))
 }
 function tick(){
- if(mic||calling||speaking||capture||recorder?.state==='recording'||window.speechSynthesis?.speaking||player&&!player.paused)nowActive()
+ if(mic||calling||speaking||capture||recorder?.state==='recording'||window.speechSynthesis?.speaking||window.voice53?.playing()||player&&!player.paused)nowActive()
  let now=Date.now(),d=new Date()
  if(day()!==currentDay){currentDay=day();if(!['learn','test','zero','chat','practice','trace','glyphs','quest','placement','puzzleView','isle','dictate','phonics8','playroom9','class20','room22','quiz22','story19','lab19','mini17','valleyGame','mini17'].includes(page)&&!sheet.open)render();save()}
  if(S.alarm&&S.time===pad(d.getHours())+':'+pad(d.getMinutes())&&S.alertDay!==day()&&!document.hidden){
@@ -4851,6 +4861,8 @@ sheet.addEventListener('click',e=>{if(e.target===sheet){paused=false;closeSheet(
 document.addEventListener('click',e=>{
  let b=e.target.closest('button[data-a]');if(!b)return
  let [a,v]=b.dataset.a.split(':'),c=course(),r=c.round
+ if(a==='rec53'){S.rec53=S.rec53===false;stopAudio();save();return openSheet(voiceOptions())}
+ if(a.endsWith('53')&&sync50)return sync50.act(a,v)
  if(a.endsWith('52')&&hm52){stopAudio();return hm52.act(a,v)}
  if(a.endsWith('47')&&talk47)return talk47.act(a,v)
  if(a.endsWith('46')&&kor46)return kor46.act(a,v)
