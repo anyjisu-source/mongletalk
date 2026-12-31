@@ -1,0 +1,88 @@
+/* 영어 보충 단원 초등 1~3학년(각 학기 목록 뒤에 붙는다) · 형식 설명은 subj57.js
+   낱말과 예문은 "영어=뜻|영어=뜻" 으로 줄여 적고 u() 가 풀어 준다 */
+;(()=>{const S=window.SUBJ57??={},P=x=>x.split('|').map(y=>y.split('=')),u=window.eng76=(ix,n,s,h,w,p,t,r,q,e)=>(S[ix]??=[]).push({n,s,h,w:P(w),p:p.map(([a,b,c])=>[a,b,P(c)]),t,r:P(r),q,e})
+u(100,'우리 가족','👨‍👩‍👧 💗 🏠','엄마, 아빠, 할머니! 우리 집에는 누가 사나요? 가족을 부르는 영어를 배우고 한 사람씩 소개해 봐요.',
+'mom=엄마|dad=아빠|sister=언니, 누나, 여동생|brother=오빠, 형, 남동생|baby=아기|grandma=할머니|grandpa=할아버지|family=가족',
+[['가족을 소개해요','옆에 있는 사람을 소개할 때는 This is my를 써요. my는 ‘나의’예요.','This is my [mom/moms/a mom].=이분은 우리 엄마예요.|This is [my/me/I] dad.=이분은 우리 아빠예요.|[This is/This am/These is] my baby brother.=얘는 내 남동생이에요.'],
+['사랑한다고 말해요','좋아하고 아끼는 마음은 I love로 말해요.','I [love/loves/loving] my family.=나는 우리 가족을 사랑해요.|I love [you/your/yours], Grandma.=할머니, 사랑해요.']],
+'My Family','Look! This is my family.=보세요! 우리 가족이에요.|This is my dad. He is tall.=이분은 우리 아빠예요. 키가 커요.|This is my mom. She is kind.=이분은 우리 엄마예요. 다정해요.|This is my baby sister.=얘는 내 여동생이에요.|She is one.=한 살이에요.|I love my family.=나는 우리 가족을 사랑해요.',
+[['아빠는 어떤가요?','키가 커요','작아요','빨라요','He is tall이라고 했어요.'],['여동생은 몇 살인가요?','한 살','두 살','세 살','She is one이에요.'],['누가 다정하다고 했나요?','엄마','아빠','할머니','She is kind는 엄마 이야기예요.'],['할머니를 뜻하는 낱말은 무엇인가요?','grandma','grandpa','brother','grandpa는 할아버지예요.']],
+['가족 두 사람을 This is my로 소개해 보세요.','This is my mom. This is my brother. I love my family.','이분은 우리 엄마예요. 얘는 내 남동생이에요. 나는 우리 가족을 사랑해요.',['This is my로 시작했나요?','두 사람을 소개했나요?','끝에 점을 찍었나요?']])
+u(100,'맛있는 과일','🍎 🍌 🍇','빨간 사과, 노란 바나나! 과일 가게에 가서 먹고 싶은 과일을 영어로 말해 봐요. 공손한 말도 함께 배워요.',
+'apple=사과|banana=바나나|grape=포도|orange=오렌지|pear=배|please=부탁해요|thank you=고마워요|yummy=맛있는',
+[['달라고 말해요','원하는 것 뒤에 please를 붙이면 공손한 말이 돼요.','An apple, [please/pleases/thanks].=사과 하나 주세요.|A [banana/bananas/an banana], please.=바나나 하나 주세요.|[An/A/Two] orange, please.=오렌지 하나 주세요.'],
+['주고받으며 말해요','건네줄 때는 Here you are, 받을 때는 Thank you라고 해요.','[Here/Hear/Her] you are.=여기 있어요.|[Thank/Thanks/Think] you.=고마워요.']],
+'At the Fruit Shop','Hello! An apple, please.=안녕하세요! 사과 하나 주세요.|Here you are.=여기 있어요.|Thank you. A banana, please.=고맙습니다. 바나나도 하나 주세요.|This one is big and yellow.=이건 크고 노랗단다.|Yum! It is yummy.=냠! 맛있어요.|Thank you. Goodbye!=고맙습니다. 안녕히 계세요!',
+[['무엇을 먼저 샀나요?','사과','바나나','포도','An apple, please라고 먼저 말했어요.'],['과일 맛은 어떤가요?','맛있어요','매워요','짜요','yummy는 ‘맛있는’이에요.'],['건네줄 때 하는 말은 무엇인가요?','Here you are.','Thank you.','Goodbye.','‘여기 있어요’라는 뜻이에요.'],['바르게 쓴 것은 무엇인가요?','an apple','a apple','an banana','apple은 a, e, i, o, u 소리로 시작해서 an을 써요.']],
+['먹고 싶은 과일 두 가지를 달라고 써 보세요.','An apple, please. A pear, please. Thank you.','사과 하나 주세요. 배 하나 주세요. 고맙습니다.',['please를 붙였나요?','a와 an을 골라 썼나요?','고맙다는 말을 넣었나요?']])
+u(101,'모양','⭕ ⭐ 🔺','시계는 동그라미, 창문은 네모! 우리 둘레에는 모양이 숨어 있어요. 모양 이름을 영어로 찾아봐요.',
+'circle=동그라미|square=네모|triangle=세모|star=별|heart=하트|shape=모양|round=둥근|find=찾다',
+[['무슨 모양인지 말해요','하나를 가리키며 It is a로 말해요. 줄여서 It’s라고도 해요.','It is a [circle/circles/round].=그것은 동그라미예요.|It’s [a/an/is] star.=그것은 별이에요.|[It is/It are/It am] a triangle.=그것은 세모예요.'],
+['맞는지 물어요','Is를 맨 앞으로 보내면 묻는 말이 돼요.','[Is it/It is/Is] a square?=그것은 네모인가요?|No, it [isn’t/not/aren’t].=아니요, 아니에요.']],
+'Shape Hunt','Let’s find shapes!=모양을 찾아보자!|Look at the clock. It is a circle.=시계를 봐. 동그라미야.|Look at the window. Is it a circle?=창문을 봐. 동그라미니?|No, it isn’t. It’s a square.=아니. 네모야.|Look up! I see a star.=위를 봐! 별이 보여.|Good job! We found three shapes.=잘했어! 우리는 모양 세 개를 찾았어.',
+[['시계는 무슨 모양인가요?','동그라미','네모','세모','The clock is a circle이에요.'],['창문은 무슨 모양인가요?','네모','동그라미','하트','It’s a square라고 했어요.'],['모양을 모두 몇 개 찾았나요?','세 개','두 개','네 개','three shapes라고 했어요.'],['묻는 말은 무엇인가요?','Is it a star?','It is a star.','It isn’t a star.','Is가 맨 앞에 오면 묻는 말이에요.']],
+['방에서 찾은 모양 두 가지를 써 보세요.','It is a circle. It’s a square.','그것은 동그라미예요. 그것은 네모예요.',['a를 썼나요?','It is나 It’s로 시작했나요?','끝에 점을 찍었나요?']])
+u(101,'반대말','🐘 🐜 🔥','코끼리는 크고 개미는 작아요. 불은 뜨겁고 얼음은 차가워요. 짝이 되는 반대말을 함께 외우면 두 배로 쉬워요.',
+'big=큰|small=작은|hot=뜨거운|cold=차가운|long=긴|short=짧은|up=위로|down=아래로',
+[['어떤지 말해요','크기나 온도를 말할 때 It is 뒤에 그 말을 바로 써요. 여기에는 a를 붙이지 않아요.','It is [big/a big/bigs].=그것은 커요.|The soup is [hot/a hot/hots].=국이 뜨거워요.|My pencil [is/are/am] short.=내 연필은 짧아요.'],
+['아니라고 말해요','is 뒤에 not을 넣으면 ‘아니에요’가 돼요.','It is [not/no/don’t] cold.=그것은 차갑지 않아요.|The ant is [not big/no big/big not].=개미는 크지 않아요.']],
+'The Elephant and the Ant','The elephant is big.=코끼리는 커요.|The ant is small.=개미는 작아요.|The ant goes up, up, up!=개미가 위로, 위로, 위로 올라가요!|Now the ant is up. The elephant is down.=이제 개미는 위에, 코끼리는 아래에 있어요.|“I am not small now!”=“나는 이제 작지 않아!”|“You are my big friend,” says the elephant.=“너는 나의 큰 친구야.” 코끼리가 말해요.',
+[['개미는 어디로 갔나요?','위로','아래로','옆으로','goes up이라고 했어요.'],['코끼리는 개미를 무엇이라고 불렀나요?','큰 친구','작은 동생','빠른 친구','my big friend라고 했어요.'],['처음에 작다고 한 동물은 무엇인가요?','개미','코끼리','토끼','The ant is small이에요.'],['hot의 반대말은 무엇인가요?','cold','long','up','뜨거운의 반대는 차가운이에요.']],
+['반대말 한 쌍을 골라 두 문장을 써 보세요.','The elephant is big. The ant is small.','코끼리는 커요. 개미는 작아요.',['반대되는 말을 골랐나요?','is를 썼나요?','big 앞에 a를 붙이지 않았나요?']])
+u(102,'옷 입기','👕 👖 🧦','아침마다 무엇을 입나요? 셔츠와 바지, 양말까지! 입는 순서대로 영어로 말해 봐요.',
+'shirt=셔츠|pants=바지|socks=양말|shoes=신발|hat=모자|coat=외투|wear=입다|put on=입다, 신다',
+[['입으라고 말해요','Put on 뒤에 옷 이름을 붙여요. 모자도 신발도 모두 put on이에요.','Put [on/in/up] your shoes.=신발을 신어요.|[Put/Puts/Putting] on your hat.=모자를 써요.|Put on [your/you/yours] coat.=외투를 입어요.'],
+['둘이 한 짝인 옷','pants, socks, shoes는 두 개가 한 짝이라 s가 붙어 있어요.','These are my [socks/sock/a socks].=이것은 내 양말이에요.|My pants [are/is/am] blue.=내 바지는 파란색이에요.']],
+'Get Dressed!','It is cold today.=오늘은 추워요.|Put on your shirt and pants.=셔츠와 바지를 입어요.|Put on your red socks.=빨간 양말을 신어요.|Where is my hat?=내 모자는 어디 있지요?|Oh, it is on the dog!=앗, 강아지가 쓰고 있어요!|Ha ha! The dog is ready, too.=하하! 강아지도 준비됐네요.',
+[['오늘 날씨는 어떤가요?','추워요','더워요','비가 와요','It is cold today예요.'],['양말은 무슨 색인가요?','빨간색','파란색','노란색','red socks라고 했어요.'],['모자는 누가 쓰고 있었나요?','강아지','아기','엄마','it is on the dog라고 했어요.'],['두 개가 한 짝인 것은 무엇인가요?','shoes','hat','coat','신발은 두 개가 한 짝이에요.']],
+['오늘 입은 옷 두 가지를 색과 함께 써 보세요.','My shirt is white. My pants are blue.','내 셔츠는 하얀색이에요. 내 바지는 파란색이에요.',['pants 뒤에 are를 썼나요?','색을 넣었나요?','두 문장을 썼나요?']])
+u(102,'탈것','🚌 🚲 🚂','학교에 갈 때, 할머니 댁에 갈 때 무엇을 타나요? 탈것의 이름과 타고 간다는 말을 배워요.',
+'car=자동차|bus=버스|bike=자전거|train=기차|ship=배|plane=비행기|go=가다|fast=빠른',
+[['무엇을 타고 가는지 말해요','by 뒤에 탈것 이름을 그대로 써요. a를 붙이지 않아요.','I go by [bus/a bus/buses].=나는 버스를 타고 가요.|We go [by/on/in] train.=우리는 기차를 타고 가요.|I go to school by [bike/a bike/bikes].=나는 자전거를 타고 학교에 가요.'],
+['무엇이 어떤지 말해요','탈것을 가리켜 어떤지 말해 봐요.','The plane [is/are/am] fast.=비행기는 빨라요.|The ship is very [big/bigs/a big].=배는 아주 커요.']],
+'To Grandma’s House','We go to Grandma’s house.=우리는 할머니 댁에 가요.|First, we go by train.=먼저 기차를 타고 가요.|Choo choo! The train is fast.=칙칙폭폭! 기차는 빨라요.|Then we go by bus.=그다음 버스를 타고 가요.|The bus is slow, but I see cows.=버스는 느리지만 소가 보여요.|“Hello, Grandma!”=“할머니, 안녕하세요!”',
+[['먼저 무엇을 탔나요?','기차','버스','비행기','First, we go by train이에요.'],['버스에서 무엇을 보았나요?','소','말','바다','I see cows라고 했어요.'],['어디에 갔나요?','할머니 댁','학교','동물원','Grandma’s house예요.'],['바른 문장은 무엇인가요?','I go by bus.','I go by a bus.','I go bus by.','by 뒤에는 a 없이 써요.']],
+['어디에 무엇을 타고 가는지 두 문장으로 써 보세요.','I go to school by bus. The bus is big.','나는 버스를 타고 학교에 가요. 버스는 커요.',['by를 썼나요?','탈것 앞에 a를 빼고 썼나요?','가는 곳을 썼나요?']])
+u(103,'우리 집','🏠 🛏️ 🍳','엄마는 부엌에, 동생은 방에! 집 안에서 누가 어디에 있는지 영어로 말해 봐요.',
+'house=집|kitchen=부엌|bedroom=침실|bathroom=욕실|living room=거실|door=문|bed=침대|in=~ 안에',
+[['어디에 있는지 말해요','in the 뒤에 방 이름을 붙이면 ‘~에 있어요’가 돼요.','Mom is [in/on/by] the kitchen.=엄마는 부엌에 있어요.|I am in [the/a my/my the] bedroom.=나는 침실에 있어요.|Dad [is/are/am] in the living room.=아빠는 거실에 있어요.'],
+['어디 있는지 물어요','Where로 물어요. 뒤에 is와 이름이 와요.','[Where/What/Who] is Dad?=아빠는 어디 있어요?|Where [is/are/am] the cat?=고양이는 어디 있어요?']],
+'Hide and Seek','One, two, three! Where are you?=하나, 둘, 셋! 너 어디 있니?|Are you in the kitchen? No.=부엌에 있니? 아니네.|Are you in the bathroom? No.=욕실에 있니? 아니네.|I hear a sound in the bedroom.=침실에서 소리가 들려.|You are in the bed!=침대 속에 있구나!|Ha ha, you found me!=하하, 나를 찾았네!',
+[['무슨 놀이를 하나요?','숨바꼭질','공놀이','그림 그리기','Hide and Seek은 숨바꼭질이에요.'],['어디에서 소리가 났나요?','침실','부엌','욕실','in the bedroom이라고 했어요.'],['친구는 어디에 숨어 있었나요?','침대 속','문 뒤','거실','in the bed라고 했어요.'],['‘어디’를 묻는 말은 무엇인가요?','Where','What','Who','Where는 자리를 물어요.']],
+['가족이 지금 어디에 있는지 두 문장으로 써 보세요.','Mom is in the kitchen. I am in my bedroom.','엄마는 부엌에 있어요. 나는 내 침실에 있어요.',['in을 썼나요?','I 뒤에 am을 썼나요?','두 사람을 썼나요?']])
+u(103,'배고플 때','🍚 🥛 🥪','배에서 꼬르륵 소리가 나요. 먹고 싶은 것과 마시고 싶은 것을 말하고, 친구에게도 물어봐요.',
+'hungry=배고픈|thirsty=목마른|want=원하다|rice=밥|bread=빵|milk=우유|water=물|juice=주스',
+[['원하는 것을 말해요','갖고 싶거나 먹고 싶은 것은 I want로 말해요.','I [want/wants/am want] water.=나는 물을 원해요.|I want [some/a/an] bread.=나는 빵을 원해요.|I am hungry. I [want/wanting/hungry] rice.=나는 배고파요. 밥을 원해요.'],
+['원하는지 물어요','Do you want로 물어요.','[Do/Are/Is] you want milk?=우유 마실래?|No, thank you. I [want/wants/am] juice.=아니, 괜찮아. 나는 주스를 원해.']],
+'Snack Time','I am hungry.=나 배고파.|Do you want some bread?=빵 먹을래?|Yes, please!=응, 줘!|Do you want some milk, too?=우유도 마실래?|No, thank you. I want water.=아니, 괜찮아. 나는 물을 원해.|Here you are. Let’s eat!=여기 있어. 먹자!',
+[['배고픈 아이는 무엇을 먹었나요?','빵','밥','사과','some bread를 달라고 했어요.'],['무엇을 마시고 싶어 했나요?','물','우유','주스','I want water라고 했어요.'],['우유를 거절할 때 한 말은 무엇인가요?','No, thank you.','Yes, please.','Let’s eat!','공손하게 거절하는 말이에요.'],['목이 마를 때 하는 말은 무엇인가요?','I am thirsty.','I am hungry.','I am happy.','thirsty는 ‘목마른’이에요.']],
+['배고프거나 목마를 때 하고 싶은 말을 두 문장으로 써 보세요.','I am thirsty. I want some water.','나는 목말라요. 물을 원해요.',['I am으로 기분을 말했나요?','I want를 썼나요?','some을 써 보았나요?']])
+u(104,'나이와 생일','🎂 🎁 🕯️','친구의 생일잔치에 초를 몇 개 꽂을까요? 나이를 묻고 축하하는 말을 배우면 멋진 손님이 될 수 있어요.',
+'old=나이가 ~인|year=해, 년|birthday=생일|cake=케이크|candle=초|present=선물|happy=행복한|open=열다',
+[['나이를 묻고 답해요','How old로 물어요. 답할 때는 I’m 뒤에 숫자를 붙여요. years old는 빼도 괜찮아요.','How [old/many/much] are you?=너는 몇 살이니?|I’m nine [years/year/a year] old.=나는 아홉 살이야.|How old [is/are/am] your sister?=네 여동생은 몇 살이니?'],
+['축하하고 선물해요','생일에는 Happy birthday, 선물을 줄 때는 This is for you라고 해요.','[Happy/Good/Nice] birthday!=생일 축하해!|This is [for/to/of] you.=이건 너를 위한 거야.']],
+'Happy Birthday, Mina!','Happy birthday, Mina!=미나야, 생일 축하해!|Thank you for coming.=와 줘서 고마워.|How old are you now?=이제 몇 살이야?|I’m ten years old.=열 살이야.|This is for you. Open it!=이건 네 선물이야. 열어 봐!|Wow, a yellow umbrella! I love it.=와, 노란 우산이네! 정말 마음에 들어.',
+[['미나는 몇 살이 되었나요?','열 살','아홉 살','여덟 살','I’m ten years old예요.'],['선물은 무엇인가요?','노란 우산','노란 모자','케이크','a yellow umbrella라고 했어요.'],['미나는 선물이 어떻다고 했나요?','정말 마음에 든다고','너무 크다고','색이 싫다고','I love it이라고 했어요.'],['나이를 묻는 말은 무엇인가요?','How old are you?','How are you?','Who are you?','How are you?는 어떻게 지내는지 묻는 말이에요.']],
+['내 나이와 가족 한 사람의 나이를 써 보세요.','I’m ten years old. My brother is seven years old.','나는 열 살이에요. 내 동생은 일곱 살이에요.',['years에 s를 붙였나요?','is와 am을 골라 썼나요?','두 사람의 나이를 썼나요?']])
+u(104,'가지고 있니?','✏️ 📏 🖍️','지우개가 없을 때 친구에게 어떻게 물어볼까요? 있는지 묻고, 빌리고, 고맙다고 말하는 법을 배워요.',
+'have=가지다|pencil=연필|eraser=지우개|ruler=자|crayon=크레용|glue=풀|use=쓰다|sure=물론',
+[['가지고 있는지 물어요','Do you have로 물어요. have는 바꾸지 않아요.','[Do/Are/Is] you have a ruler?=너 자 있어?|Do you [have/has/having] an eraser?=너 지우개 있어?|Yes, I [do/am/have do].=응, 있어.'],
+['없다고 말해요','don’t를 have 앞에 넣어요.','No, I [don’t/not/am not]. Sorry.=아니, 없어. 미안해.|I [don’t have/not have/don’t has] glue.=나는 풀이 없어.']],
+'I Need an Eraser','Oh no! I don’t have an eraser.=이런! 나 지우개가 없어.|Jimin, do you have an eraser?=지민아, 너 지우개 있어?|No, I don’t. Ask Sora.=아니, 없어. 소라에게 물어봐.|Sora, do you have an eraser?=소라야, 지우개 있어?|Yes, I do. I have two!=응, 있어. 두 개 있어!|Thank you. You are a good friend.=고마워. 넌 좋은 친구야.',
+[['무엇이 필요했나요?','지우개','연필','자','I don’t have an eraser라고 했어요.'],['지우개를 가진 친구는 누구인가요?','소라','지민','선생님','Sora가 Yes, I do라고 했어요.'],['소라는 지우개를 몇 개 가지고 있었나요?','두 개','한 개','세 개','I have two라고 했어요.'],['Do you have a pencil?에 알맞은 답은 무엇인가요?','Yes, I do.','Yes, I am.','Yes, it is.','Do로 물으면 do로 답해요.']],
+['내 필통에 있는 것과 없는 것을 써 보세요.','I have a pencil and a ruler. I don’t have glue.','나는 연필과 자가 있어요. 풀은 없어요.',['have와 don’t have를 모두 썼나요?','물건 앞에 a를 붙였나요?','대문자로 시작했나요?']])
+u(105,'날씨','☀️ 🌧️ ⛄','창밖을 봐요. 오늘 날씨는 어떤가요? 날씨를 묻고 답하면 무엇을 입고 무엇을 하고 놀지 정할 수 있어요.',
+'weather=날씨|sunny=화창한|rainy=비 오는|cloudy=흐린|windy=바람 부는|snowy=눈 오는|umbrella=우산|outside=밖에',
+[['날씨를 묻고 답해요','How’s the weather?로 물어요. 답은 It’s로 시작해요.','How’s [the weather/weather/a weather]?=날씨가 어때?|[It’s/Is/It] sunny.=화창해.|It’s [rainy/rain/rains] and cold.=비가 오고 추워.'],
+['날씨에 맞게 말해요','Let’s나 Take를 써서 할 일을 말해요.','[Take/Takes/Taking] your umbrella.=우산을 가져가.|It’s snowy. [Let’s/Let/Lets] make a snowman.=눈이 와. 눈사람을 만들자.']],
+'Rain, Rain, Go Away','How’s the weather, Dad?=아빠, 날씨가 어때요?|It’s rainy. You can’t play soccer today.=비가 와. 오늘은 축구를 못 하겠구나.|Oh, no! I am sad.=아, 이런! 슬퍼요.|Let’s make paper boats.=종이배를 만들자.|Look! The boat can go fast.=봐요! 배가 빨리 가요.|I like rainy days now.=이제 비 오는 날이 좋아요.',
+[['오늘 날씨는 어떤가요?','비가 와요','눈이 와요','화창해요','It’s rainy예요.'],['하려던 것은 무엇인가요?','축구','수영','눈싸움','You can’t play soccer today라고 했어요.'],['무엇을 만들었나요?','종이배','눈사람','종이비행기','paper boats예요.'],['날씨를 묻는 말은 무엇인가요?','How’s the weather?','How are you?','How old are you?','weather가 날씨예요.']],
+['오늘 날씨와 하고 싶은 일을 써 보세요.','It’s sunny and windy. Let’s fly a kite.','화창하고 바람이 불어요. 연을 날리자.',['It’s로 시작했나요?','Let’s를 써 보았나요?','날씨에 맞는 일인가요?']])
+u(105,'누구일까요?','👩‍⚕️ 🧑‍🏫 👮','사진 속 사람은 누구일까요? He와 She를 구별해서 가족과 이웃을 소개해 봐요.',
+'who=누구|he=그(남자)|she=그(여자)|uncle=삼촌, 아저씨|aunt=이모, 고모|cousin=사촌|teacher=선생님|friend=친구',
+[['누구인지 물어요','Who로 물어요. 남자는 he, 여자는 she예요.','[Who/What/Where] is she?=그분은 누구니?|Who [is/are/am] he?=그 사람은 누구니?|[She/He/It] is my aunt.=그분은 우리 이모야.'],
+['어떤 사람인지 말해요','He’s나 She’s 뒤에 어떤 사람인지 붙여요.','He is [my/me/mine] uncle.=그분은 우리 삼촌이야.|She is a [teacher/teach/teachers].=그분은 선생님이야.']],
+'The Old Photo','Look at this photo.=이 사진을 봐.|Who is the baby?=아기는 누구야?|The baby is me!=아기는 나야!|Who is she?=그분은 누구야?|She is my aunt. She is a teacher.=우리 이모야. 선생님이야.|And he is my grandpa. He is young here!=그리고 이분은 우리 할아버지야. 여기서는 젊으시네!',
+[['사진 속 아기는 누구인가요?','말하는 아이','아이의 사촌','아이의 동생','The baby is me라고 했어요.'],['이모의 직업은 무엇인가요?','선생님','의사','요리사','She is a teacher예요.'],['할아버지는 사진에서 어때 보이나요?','젊어 보여요','슬퍼 보여요','키가 작아 보여요','young은 ‘젊은’이에요.'],['이모를 가리키는 말은 무엇인가요?','she','he','it','이모는 여자라서 she를 써요.']],
+['가족사진 속 두 사람을 소개해 보세요.','She is my aunt. He is my cousin.','그분은 우리 이모예요. 얘는 내 사촌이에요.',['he와 she를 맞게 썼나요?','my를 썼나요?','두 사람을 소개했나요?']])
+})()

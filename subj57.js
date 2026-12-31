@@ -39,7 +39,7 @@ if(sub===1){
  const L2={name:'표현 배우기',goal:d.p.map(x=>x[0]).join(' · '),plan:list(...d.p.map(x=>x[0])),steps:[
   say(0,pairs([ex[0]]),polite('이 문장은 언제 쓸까요? 우리말 뜻을 보고 떠올려 봐요. 오늘은 이런 문장을 스스로 만들어 봐요.','이 문장이 어떤 상황에 쓰이는지 떠올려 보세요. 오늘은 이런 문장을 직접 만들어 봅시다.')),
   ...d.p.map(([h,x,e])=>({...say(1,'<b class="cap57">'+glue(h)+'</b>'+pairs(e),x),en:e.map(y=>right(y[0]))})),
-  ...(d.p.length%2?[]:[say(2,'<b class="cap57">자주 틀려요</b><div class="miss57">'+gaps.slice(0,4).map(([x])=>{const a=alts(x);return '<p><s>'+esc(x.replace(/\[[^\]]+\]/,a[1]))+'</s><b>'+esc(right(x))+'</b></p>'}).join('')+'</div>','많이 틀리는 문장이에요. 줄이 그어진 문장이 왜 틀렸는지 말해 보고, 아래의 바른 문장을 소리 내어 읽어요.')]),
+  ...(d.p.length%2?[]:[say(2,'<b class="cap57">자주 틀려요</b><div class="miss57">'+gaps.slice(0,gaps.slice(0,4).reduce((n,[x])=>n+right(x).length,0)>120?3:4).map(([x])=>{const a=alts(x);return '<p><s>'+esc(x.replace(/\[[^\]]+\]/,a[1]))+'</s><b>'+esc(right(x))+'</b></p>'}).join('')+'</div>','많이 틀리는 문장이에요. 줄이 그어진 문장이 왜 틀렸는지 말해 보고, 아래의 바른 문장을 소리 내어 읽어요.')]),
   ...gaps.slice(0,3).map(x=>toAsk(blank(x),right(x[0])+' '+x[1])),
   act(4,pairs(ex.slice(0,5)),'문장을 하나씩 소리 내어 읽어요. 낱말 하나를 내 이야기로 바꾸어 한 번 더 말해 보세요.'),
   say(5,'<div class="sum57">'+d.p.map(([h,,e])=>'<p><b>'+glue(h)+'</b>'+en(e[0][0])+'</p>').join('')+'</div>','오늘 배운 표현을 정리해요. 표현마다 예문 하나씩은 외워 두면 바로 쓸 수 있어요.')],
