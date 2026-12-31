@@ -141,3 +141,8 @@ body #sheet .s46.end46>h2{background:#fffffff2;border-radius:16px;padding:8px 18
 /* 대화 수업: 아래 단추가 칠판의 지우개 그림과 글에 반쯤 걸치지 않게 받침을 깐다 */
 body #sheet .t47 .foot47{background:#fffaf0f5!important;border-radius:20px 20px 0 0;padding:7px 14px max(7px,env(safe-area-inset-bottom))!important;margin-top:4px;box-shadow:0 -2px 10px #1b233314!important;z-index:3}
 @media(min-width:760px) and (max-height:830px){body #sheet .t47 .two47{padding-top:14px;padding-bottom:36px}body #sheet .t47 .two47 .scn61{width:86%}body #sheet .t47 .top47{margin-top:6px}}
+/* 보호자 설정으로 들어가는 단추와 창 */
+#sheet button.entry77,#sheet .admin77 .row77{width:100%;display:grid;grid-template-columns:auto 1fr auto;gap:14px;align-items:center;text-align:left;min-height:66px;margin:10px 0;padding:10px 16px;border:2.5px solid #3a2417;border-radius:18px;background:#fff3cf;color:#2a1c10;box-shadow:none;height:auto;white-space:normal}
+#sheet .entry77 img{width:38px;height:38px;object-fit:contain}#sheet :is(.entry77,.row77) :is(b,small){display:block;color:inherit;word-break:keep-all}#sheet :is(.entry77,.row77) b{font-size:18px}#sheet :is(.entry77,.row77) small{font-size:15px;margin-top:2px;opacity:1;color:#5a4630}
+#sheet .entry77.new77e{background:#ffe08a}#sheet .admin77{text-align:left}#sheet .admin77 .row77{background:#fffdf7;border-color:#cbbd9a}#sheet .admin77 .row77.on77{background:#e4f3ea;border-color:#1f7a55}
+#sheet .admin77 ul{margin:6px 0 0;padding-left:22px;line-height:1.8;font-size:17px;color:#2a3346}#sheet .admin77 h3{margin:18px 0 0}

@@ -1794,7 +1794,7 @@ function persistSwap(next){
  S=next;saved8=JSON.stringify(next);hang();stopAI();clearRec();location.reload();return true
 }
 function people(){
- openSheet(`<h2>학습자 관리</h2><p>이름마다 학습과 복습을 따로 기록해요. 이름을 누르면 그 학습자로 바뀌고, 지우기는 보호자 번호가 있어야 해요.</p>`+famList().map((p,i)=>'<div class="who77">'+btn(kp76.face(p)+`<b>${esc(p.learner)}</b><small>${ages[p.age]} · ${p.lang==='ja'?'일본어':'영어'} · ${i?'전환':'학습 중'}</small>`,'person:'+i,i?'tierBtn':'tierBtn master')+btn('지우기','del77:'+i,'del77',p.learner+' 학습자 지우기')+'</div>').join('')+
+ openSheet(`<h2>학습자 관리</h2><p>이름마다 학습과 복습을 따로 기록해요. 이름을 누르면 그 학습자로 바뀌고, 지우기는 보호자 번호가 있어야 해요.</p>`+gd77.entry()+famList().map((p,i)=>'<div class="who77">'+btn(kp76.face(p)+`<b>${esc(p.learner)}</b><small>${ages[p.age]} · ${p.lang==='ja'?'일본어':'영어'} · ${i?'전환':'학습 중'}</small>`,'person:'+i,i?'tierBtn':'tierBtn master')+btn('지우기','del77:'+i,'del77',p.learner+' 학습자 지우기')+'</div>').join('')+
  `${''}`+btn(kp76.face()+'내 얼굴 바꾸기','faces76','soft wide face76b')+`<h3>학습자 이름</h3><input class="field8" id="learner8" maxlength="16" value="${esc(S.learner)}" aria-label="학습자 이름"><div class="pair">${btn('이름 변경','rename8','soft')}${btn('새 학습자 추가','new8','primary')}</div><p>새 이름을 적고 추가하면 새 학습자로 전환해요. 회화에서 불리는 이름은 별도로 설정할 수 있어요.</p>`)
 }
 function freshPerson(learner){return {learner,age:S.age,lang:S.lang,en:fresh(),ja:fresh(),goal:15,log:{},speed:.9,time:'20:00',alarm:false,say:false,since:day(),tracks:{},voice:1,z:{i:0,done:[],cards:{}}}}
@@ -3741,6 +3741,7 @@ function settings25(init=true){
  openSheet(`<div class="prefs25"><h2>학습 설정</h2><p>${esc(S.learner||'나')} · ${ageName()} · ${language()}</p>
  <div class="filters25">${['학습','목소리','기록 관리'].map((x,i)=>btn(x,'pref25:'+i,i===tab?'sel25':'')).join('')}</div>
  <section ${tab===0?'':'hidden'}>${window.light41?.()||''}<h3>하루 목표</h3>${choice([10,15,20,30,40,60].map(n=>[n,n+'분']),draft.goal,'setgoal')}<small>학원 수업과 언어공부를 모두 합친 하루 학습 시간이에요.</small>
+ ${gd77.entry()}
  ${tile24('학습 알림','alarm','bell',S.alarm?S.time:'알림 시간 설정',1)}
  <h3>${language()} 4턴 회화 난이도</h3>${c.level===null?'<p>실력 테스트를 마치면 자동으로 정해져요.</p>':choice([['auto','자동'],...levels.map((n,i)=>[i,n])],draft.level,'setlevel')+'<small>자동 모드에서는 대화 결과에 따라 단계가 바뀌어요.</small>'}
  ${btn('실력 테스트','retest','link')}${tile24('학습 단계','ages','home',ageName())}${tile24('코스 단계 선택','levelSheet','book',track().lv==null?'단계 고르기 전':tiers[track().lv],2)}</section>
@@ -3748,7 +3749,7 @@ function settings25(init=true){
  ${btn(icon('sound',18)+(azure60.ready()?' 목소리와 속도 바꾸기':' Azure 목소리 연결하기'),'voices','prime24 wide')}
  <label class="line space"><b>상대방 대사 자동 재생</b><input type="checkbox" id="say" ${draft.say?'checked':''}></label>
  <p>마이크를 쓰면 브라우저의 음성 인식 서비스로 음성이 전송될 수 있어요.</p></section>
- <section ${tab===2?'':'hidden'}>${tile24('학습자 변경 및 추가','people','home',esc(S.learner||'나'))}${tile24('실력 테스트와 분석','coach19','chart','학습 현황',2)}${tile24('백업과 기기 동기화','storage8','save','학습 기록 관리',1)}
+ <section ${tab===2?'':'hidden'}>${gd77.entry()}${tile24('학습자 변경 및 추가','people','home',esc(S.learner||'나'))}${tile24('실력 테스트와 분석','coach19','chart','학습 현황',2)}${tile24('백업과 기기 동기화','storage8','save','학습 기록 관리',1)}
  <p>학습 기록은 이 브라우저에 저장돼요.</p><details><summary>초기화 옵션</summary><p>현재 학습자의 진도와 기록을 지우기 전에 백업해 주세요.</p>${btn('학습자 초기화','reset8','danger8 wide')}</details></section>
  ${tab===2?'':btn('변경사항 저장','primarySave','prime24 wide')}</div>`)
 }
