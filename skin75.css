@@ -62,3 +62,5 @@ body #sheet:has(.play54,.q62) .shclose{display:grid!important;place-items:center
 @media(min-width:760px){body:has(#app main.session .stage32){background:linear-gradient(#fffaf052,#fffaf052) fixed,var(--room75) center bottom/cover no-repeat fixed!important}body:has(#app main.session .stage32) #app{background:none!important}body:has(#app:is(.skin2,.up71) .stage32){--room75:url(./pic75/roomb.webp)}body:has(#app.skin3 .stage32){--room75:url(./pic75/roomc.webp)}}
 body #app .stage32 .deckbar32 button{background:none!important;border:0 solid!important;border-radius:0!important;box-shadow:none!important;border-image:url(./pic75/b-white.webp) 34 fill/19px stretch!important;color:#2b1608!important;min-height:58px}
 body #app .stage32 .deckbar32 button.listen32{border-image:url(./pic75/b-yellow.webp) 40 34 28 112 fill/20px 17px 14px 56px stretch!important;border-image-outset:6px 0 0!important;color:#3a1c06!important;padding:0 34px 0 48px!important}
+/* 논술: 짜임 세 칸은 한 줄로 */
+.s46 .tri75 ul{grid-template-columns:repeat(3,minmax(0,1fr))!important}.s46 .tri75 li{text-align:center;padding:10px 4px!important}
