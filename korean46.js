@@ -423,12 +423,24 @@ const recall=()=>'<div class="recall71">'+upic(live.u,'')+(live.L.plan?'<b>배�
 function intro(){
  const L=live.L
  openSheet('<section class="s46 intro46">'+top(school()+' '+term(),(live.u+1)+'단원 '+units[live.u].name)+'<div class="cover46 keep41"><div>'+upic(live.u,'cov71')+tc74(2,'hi74')+'<p class="big1">'+no2(live.l+1)+'</p><h2>'+L.name+'</h2><p class="aim46">'+L.goal+'</p></div><div><h3>이번 시간에 배울 내용</h3>'+(L.plan||L.steps.at(-1).board)+'<h3>수업 순서</h3><p class="flow46">'+stages.map(x=>'<span>'+x+'</span>').join('')+'<span>연습 문제 '+num(L)+'</span></p><p>준비물　공책, 연필'+(!L.how&&/거울/.test(JSON.stringify(L.steps))?', 작은 거울':'')+'</p></div></div><footer>'+btn('수업 시작','begin46','primary')+'</footer></section>')
+ fitSoon()
  read25('안녕하세요. 오늘은 '+L.name+' 시간이에요. '+L.goal+' 공책과 연필을 준비하고 시작해요.')
 }
 const words=()=>{const s=step();return live.ok?s.yes:live.pick!=null?s.no[live.pick-1]:s.words}
 /* 우리말 설명이 끝나면 화면의 영어 문장을 차례로 읽는다 */
 const follow=(list,then)=>{const id=++seq,here=live;let i=0;const go=()=>{if(id!==seq||live!==here||!sheet.open)return;if(i>=list.length)return then?.();const x=list[i++];sheet.querySelectorAll('[data-en]').forEach(e=>e.classList.toggle('hear46',e.dataset.en===x));let used=false;const nx=()=>{if(!used){used=true;setTimeout(go,350)}};sayEn(x,ok=>ok===false?setTimeout(nx,x.length*80+900):nx());setTimeout(nx,x.length*160+25000)};go()}
 function narrate(){const s=step(),P=page(),en=live.pick==null?P.ix.flatMap(x=>live.L.steps[x].en||[]):[],then=P.plain&&live.auto?()=>enter(live.i+1):null;talk(P.plain?P.ix.flatMap(x=>{const q=live.L.steps[x];return [...(q.read?cutUp(q.read).map(x=>x.replace(/\/ /g,'')):[]),...cutUp(q.words)]}):cutUp(words()),s.options&&live.pick==null?live.order.map(x=>s.options[x]).join('. ')+'.':'',en.length?()=>follow(en,then):then)}
+/* PC와 태블릿에서는 수업 한 화면이 아래 단추에 가리지 않게, 넘치는 만큼만 칠판 내용을 조금 줄인다(최소 78%) */
+function fit46(){
+ const b=[...sheet.querySelectorAll('.s46:not(.end46)>:is(.spread46,.cover46),.s46:not(.end46)>.two46')][0],f=sheet.querySelector('.s46 footer')
+ if(!b||innerWidth<760||innerHeight>innerWidth||sheet.querySelector('.s46 canvas,.s46 .full46,.s46 textarea'))return
+ b.style.zoom=''
+ const box=()=>{let e=b;while(e&&e!==document.body){if(e.scrollHeight>e.clientHeight+3&&/auto|scroll/.test(getComputedStyle(e).overflowY))return e;e=e.parentElement}return null}
+ let z=1;while(box()&&z>.79){z=Math.round((z-.04)*100)/100;b.style.zoom=z}
+ if(box()&&z<.8)b.style.zoom=.88
+}
+let fitT;const fitSoon=()=>{fit46();clearTimeout(fitT);fitT=setTimeout(fit46,700)}
+addEventListener('resize',()=>{if(sheet.open&&sheet.querySelector('.s46'))fitSoon()})
 function draw(){
  const s=step(),n=live.L.pages.length,go=!s.options||live.ok
  let task=''
@@ -446,6 +458,7 @@ function draw(){
  }
  if(s.write)pad()
  fitPas()
+ fitSoon()
  narrate()
 }
 /* 긴 지문: 큰 화면은 글자를 조금 줄여 한눈에, 휴대폰은 보기 아래에 접어 둔다 */
@@ -489,6 +502,7 @@ function question(){
  live.order??=shuffle(q[2].map((_,x)=>x))
  const p=live.pick,ok=p===0
  openSheet('<section class="s46 quiz46">'+top(live.title,live.i<live.first?(live.i+1)+' / '+live.first:'틀린 문제 다시')+'<div class="two46"><div class="left46"><div class="page46 keep41"><h3><b>'+no2(live.i+1)+'</b><span>'+glue(q[0])+'</span></h3><div class="board46">'+art(redraw(q[1],p!=null))+'</div>'+(q[4]?btn('소리 듣기','sound46','soft wide46'):'')+'</div></div><div class="side46"><div class="opt46">'+live.order.map((x,n)=>'<button type="button" data-a="pick46:'+x+'" '+(p!=null?'disabled':'')+' class="'+(p!=null&&!x?'yes46':p===x?'no46':'')+'"><i>'+'①②③'[n]+'</i>'+glue(q[2][x])+'</button>').join('')+'</div>'+(p!=null?'<div class="talk46 with74 '+(ok?'good46':'hint46')+'" role="status">'+tc74(ok?3:4)+'<p><b>'+(ok?'정답':'오답 풀이')+'</b>'+lines(q[3])+'</p></div>':'')+'</div></div><footer><div class="bar46"><i style="width:'+100*(live.i+(p!=null))/live.items.length+'%"></i></div>'+(p!=null?btn(live.i===live.items.length-1?'결과 보기':'다음 문제','next46','primary'):btn('문제 듣기','say46','soft'))+'</footer></section>')
+ fitSoon()
  fitPas()
  if(p!=null)read25((ok?'맞았어요. ':'다시 살펴봐요. ')+q[3]);else if(q[4])hearQ(q)
 }
