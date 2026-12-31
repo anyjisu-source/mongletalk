@@ -33,8 +33,8 @@ def bg(k):
     f,i=BG[k];im=src(f).convert('RGB');w,h=im.width//2,im.height//2;im=im.crop((i%2*w+3,i//2*h+3,(i%2+1)*w-3,(i//2+1)*h-3));s=W/im.width;im=im.resize((W,round(im.height*s)),Image.LANCZOS);return im.crop((0,im.height-H-round((im.height-H)*.35),W,im.height-round((im.height-H)*.35)))
 def put(cv,im,x,base,h):
     w=round(im.width*h/im.height);im=im.resize((w,round(h)),Image.LANCZOS);sh=Image.new('RGBA',cv.size);ImageDraw.Draw(sh).ellipse((x-w*.4,base-13,x+w*.4,base+12),fill=(30,25,40,105));cv.alpha_composite(sh.filter(ImageFilter.GaussianBlur(5)));cv.alpha_composite(im,(round(x-w/2),round(base-h)))
-def draw(b,people,bub=(),floor=()):
-    cv=bg(b).convert('RGBA');n=len(people);X={0:[],1:[330],2:[265,695],3:[180,480,780],4:[130,365,600,835]}[n]
+def draw(b,people,bub=(),floor=(),pos=None):
+    cv=bg(b).convert('RGBA');n=len(people);X={0:[],1:[330],2:[265,695],3:[180,480,780],4:[130,365,600,835]}[n];X=pos or X
     if n==1 and not bub and not floor:X=[480]
     for i,t in enumerate(floor):
         im=thing(t);c=480 if n!=1 else 660;put(cv,im,c+(i-(len(floor)-1)/2)*130,458,min(125,125*im.height/im.width))

@@ -59,7 +59,7 @@ const kid=()=>S.age<2
 const who74=()=>S.age===0||S.age===1&&!S.up71?'a':S.age<3?'b':'c',tc74=n=>'<img class="tc74 t74'+who74()+'" src="./pic74/t'+who74()+n+'.webp" alt="">'
 function head(){return '<div class="top47"><small>'+(jp()?'일본어':'영어')+' 수업</small><b>'+esc(syllabus[L.i].name)+'</b><div class="nav47" role="navigation" aria-label="수업 순서">'+steps.map((x,n)=>btn('<i>'+(n<L.p||L.seen>n?'✓':n+1)+'</i><span>'+x+'</span>','step47:'+n,n===L.p?'on47':'')).join('')+'</div></div>'}
 function foot(next='다음',act='next47',extra=''){return '<div class="foot47">'+(L.p?btn('이전','back47','soft47'):'<span></span>')+extra+btn(next,act,'main47')+'</div>'}
-function draw(play=true){
+function draw(play=true){/* 첫 페이지나 찾기에서 바로 열어도 나이에 맞는 그림(유아·초등 1~3은 동물 친구)을 쓴다 */P61?.kid(S.age===0||S.age===1&&!S.up71);
  const i=L.i,[scene,ex,,]=T[i],p=L.p,rows=syllabus[i].rows;let body='',f=foot()
  if(p===0)body='<div class="two47 keep41"><section class="card47 intro47">'+pic(i)+tc74(2)+'<small>오늘의 장면</small><h2>'+glue(scene)+'</h2><p>'+(kid()?'소리를 듣고 큰 소리로 따라 해 봐요.':'문장을 먼저 듣고 뜻을 짐작해 보세요. 자세한 설명은 다음 화면부터 나와요.')+'</p>'+btn(icon('sound',18)+' 대화 먼저 들어 보기','play47','soft47')+'</section><section class="card47"><small>배울 표현 세 가지</small>'+rows.map((r,j)=>'<div class="row47">'+ear('say47:'+j)+'<div><strong lang="'+S.lang+'">'+(jp()?rowRuby(i,j):esc(r[1]))+'</strong><p>'+glue(r[0])+'</p></div></div>').join('')+'</section></div>'
  else if(p<4){

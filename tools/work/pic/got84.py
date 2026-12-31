@@ -10,7 +10,7 @@ K='''
 1.1 C:sun,pencil F:chicken,egg
 1.2 V:cal,sun,umbrella C:crayon,pic
 1.3 B:think,heart W:backpack,camera
-1.4 C:open-book,mag W:leg,fox
+1.4 C:open-book,mag W:feet,fox
 1.5 F:blossom,butterfly C:open-book,eyes
 1.6 V:four-o-clock,house,red-apple C:scissors,memo
 1.7 F:frog,rabbit C:open-book,mic
@@ -146,7 +146,7 @@ H='''
 505.0 T:fish,ship I:coat,house
 505.1 K:rice,bow C:phone,cal
 505.2 V:house,wait B:heart,handshake
-506.0 alley:school,postbox,train park:ruler,mountain
+506.0 alley:school,b-post,b-station park:ruler,mountain
 506.1 lib:mag,books,camera palace:bust,crown
 506.2 alley:two,bulb hallR:vote,placard
 507.0 wear:office,bus,school market:handshake,carrot,fish
