@@ -60,28 +60,41 @@ const plain=x=>{const t=document.createElement('template');t.innerHTML=String(x?
 function keep(t,s,q){const b=book(),l=q.map(r=>r.map(plain));b.res.push({uid:Date.now().toString(36)+digits(4),d:day(),t:plain(t),s,h:l.filter(r=>r[1]===r[2]).length,n:l.length,q:l});b.res=b.res.slice(-30);d.save()}
 const rows=l=>'<ol class="ans77">'+l.map(([q,m,a,w])=>'<li class="'+(m===a?'ok77':'no77')+'"><b>'+esc(q)+'</b><p>'+(m===a?'맞음':'내 답 '+esc(m||'쓰지 않음'))+' · 정답 <strong>'+esc(a)+'</strong></p>'+(w&&m!==a?'<p>'+esc(w)+'</p>':'')+'</li>').join('')+'</ol>'
 const paper=l=>veil(()=>rows(l.map(r=>r.map(plain))))
-/* ---------- 리포트 위쪽: 날짜별 확인 도장과 평가 답안 ---------- */
-const nm=c=>c==='en'?'영어 회화':c==='ja'?'일본어 회화':d.subjects()[c]||'',when=k=>(+k.slice(5,7))+'월 '+(+k.slice(8))+'일'
-function report(){
- const b=book(),map=d.all(),days=Array.from({length:7},(_,i)=>day(-i)).filter(k=>map[k]&&Object.keys(map[k]).length),res=b.res.slice().reverse()
- return '<section class="paper28 chk77"><h2>보호자 확인</h2><p>공부한 날마다 살펴보고 도장을 찍어 주세요. 한마디를 남기면 학습자의 첫 페이지와 달력에 보여요.</p>'
- +(days.length?'<ul>'+days.map(k=>{const min=Math.round((d.S().log?.[k]?.ms||0)/6e4);return '<li><div><b>'+when(k)+(min?' · '+min+'분':'')+'</b>'+Object.entries(map[k]).map(([c,l])=>'<p><em>'+nm(c)+'</em> '+esc(l.join(', ')||'수업')+'</p>').join('')+(b.ok[k]!=null&&b.ok[k]!=='✓'?'<p class="word77">“'+esc(b.ok[k])+'”</p>':'')+'</div>'+btn(b.ok[k]!=null?icon('check',16)+' 확인함':'확인하기','stamp77:'+k,b.ok[k]!=null?'did77':'prime24')+'</li>'}).join('')+'</ul>':'<p>최근 7일 동안 공부한 기록이 없어요.</p>')
- +'<h2>평가 답안</h2>'+(res.length?'<p>단원 평가와 시험에서 고른 답이에요. 최근 30번까지 남아요.</p>'+res.map(r=>'<details><summary><span>'+when(r.d)+' · '+esc(r.t)+'</span><b>'+r.h+' / '+r.n+'</b></summary>'+rows(r.q)+'</details>').join(''):'<p>단원 평가나 시험을 보면 고른 답과 정답이 여기에 모여요.</p>')+'</section>'
+/* ---------- 보호자 페이지: 탭 네 개 ---------- */
+let tab=0,onlyBad=true
+const TABS=['오늘 확인','평가 답안','진도','설정'],nm=c=>c==='en'?'영어 회화':c==='ja'?'일본어 회화':d.subjects()[c]||'',when=k=>(+k.slice(5,7))+'월 '+(+k.slice(8))+'일',wk=k=>'일월화수목금토'[new Date(k+'T12:00:00').getDay()]
+const tabs=()=>'<div class="tabs77" role="tablist">'+TABS.map((t,i)=>'<button type="button" role="tab" data-a="tab77:'+i+'" aria-selected="'+(i===tab)+'">'+t+'</button>').join('')+'</div>'
+const minOf=(p,k)=>Math.round((p.log?.[k]?.ms||0)/6e4),had=k=>{const b=book().ok[k];return b!=null}
+const tests=k=>book().res.filter(r=>r.d===k)
+function today(){
+ const b=book(),map=d.all(),k0=day(0),S=d.S(),days=Array.from({length:7},(_,i)=>day(-i)),n=k=>Object.values(map[k]||{}).reduce((t,l)=>t+Math.max(1,l.length),0),t0=tests(k0),m0=minOf(S,k0),fam=d.family(),wait=days.filter(k=>n(k)&&!had(k)).length
+ const card=(t,v,s,c='')=>'<div class="'+c+'"><small>'+t+'</small><b>'+v+'</b><span>'+s+'</span></div>'
+ return '<section class="paper28 now77"><h2>'+esc(S.learner||'나')+' · 오늘 '+when(k0)+' '+wk(k0)+'요일</h2><div class="big77">'
+ +card('공부 시간',m0+'분',m0>=S.goal?'목표 '+S.goal+'분을 채웠어요':'목표까지 '+(S.goal-m0)+'분',m0>=S.goal?'ok77':'')
+ +card('들은 수업',n(k0)+'개',n(k0)?Object.keys(map[k0]).map(nm).join(', '):'아직 없어요',n(k0)?'ok77':'')
+ +card('평가',t0.length?t0.at(-1).h+' / '+t0.at(-1).n:'없음',t0.length?(t0.length>1?t0.length+'번 봤어요. 마지막 점수예요':t0[0].t):'오늘 본 평가가 없어요',t0.length?(t0.at(-1).h/t0.at(-1).n>=.7?'ok77':'low77'):'')
+ +card('보호자 확인',had(k0)?'했어요':n(k0)?'기다려요':'–',wait?'확인 안 한 날 '+wait+'일':'밀린 확인이 없어요',had(k0)?'ok77':wait?'low77':'')+'</div>'
+ +(n(k0)?btn(had(k0)?icon('check',18)+' 오늘 확인함 · 한마디 고치기':'오늘 공부 확인하기','stamp77:'+k0,had(k0)?'did77 wide':'prime24 wide'):'')+'</section>'
+ +'<section class="paper28 chk77"><div class="line77"><h2>지난 7일</h2>'+(wait>1?btn('밀린 '+wait+'일 한 번에 확인','all77','soft'):'')+'</div><ul>'+days.map(k=>{const l=Object.entries(map[k]||{}),ts=tests(k),c=n(k);return c?'<li><details'+(k===k0?' open':'')+'><summary><b>'+when(k)+' <i>'+wk(k)+'</i></b><span>'+minOf(S,k)+'분 · 수업 '+c+'개'+(ts.length?' · 평가 '+ts.map(r=>r.h+'/'+r.n).join(', '):'')+'</span></summary>'+l.map(([s,x])=>'<p><em>'+nm(s)+'</em> '+esc(x.join(', ')||'수업')+'</p>').join('')+(had(k)&&b.ok[k]!=='✓'?'<p class="word77">남긴 말 “'+esc(b.ok[k])+'”</p>':'')+'</details>'+btn(had(k)?icon('check',16)+' 확인함':'확인','stamp77:'+k,had(k)?'did77':'prime24')+'</li>':'<li class="off77"><b>'+when(k)+' <i>'+wk(k)+'</i></b><span>공부 기록 없음</span></li>'}).join('')+'</ul></section>'
+ +(fam.length>1?'<section class="paper28 fam77"><h2>다른 학습자</h2><ul>'+fam.map((p,i)=>i?'<li><div><b>'+esc(p.learner)+'</b><span>오늘 '+minOf(p,k0)+'분 · 수업 '+(Array.isArray(p.log?.[k0]?.v58)?p.log[k0].v58.length:0)+'개</span></div>'+btn('이 학습자 보기','view77:'+i,'soft')+'</li>':'').join('')+'</ul></section>':'')
 }
-const foot=()=>'<div class="set77">'+btn('잠그고 나가기','shut77','prime24')+btn('보호자 번호 바꾸기','change77','soft')+btn('연습 문제 답도 가리기 · '+(strict()?'켜짐':'꺼짐'),'strict77','soft')+'</div>'
-/* 학습자 관리와 설정에서 들어가는 보호자 설정. 창을 닫으면 다시 잠긴다 */
-let admin=false
-const entry=()=>btn('<img src="./pic75/pr-lock.webp" alt=""><span><b>보호자 설정</b><small>'+(has()?'번호 바꾸기 · 답 가리기 · 리포트':'아직 번호가 없어요. 눌러서 정해 주세요')+'</small></span>'+icon('chev',16),'set77','entry77'+(has()?'':' new77e'))
-function settings(){
- admin=true
- openSheet('<div class="admin77"><h2>보호자 설정</h2><p>이 창을 닫으면 다시 잠겨요.</p>'
- +btn(icon('chart',20)+'<span><b>보호자 리포트</b><small>공부 기록, 평가 답안, 확인 도장</small></span>','report77','row77')
- +btn(icon('chart',20)+'<span><b>언어 기록</b><small>날짜별 학습 시간과 자주 틀린 표현</small></span>','chart77','row77')
- +btn(icon('edit',20)+'<span><b>보호자 번호 바꾸기</b><small>복구 번호도 새로 나와요</small></span>','change77','row77')
- +btn(icon('check',20)+'<span><b>연습 문제 답도 가리기</b><small>'+(strict()?'켜짐 · 틀려도 정답 대신 다시 풀게 해요':'꺼짐 · 연습 문제는 풀이를 바로 보여 줘요')+'</small></span>','strict77','row77'+(strict()?' on77':''))
- +btn(icon('home',20)+'<span><b>학습자 관리</b><small>학습자 추가, 이름 변경, 지우기</small></span>','people','row77')
- +'<h3>지금 잠겨 있는 것</h3><ul><li>보호자 리포트와 언어 기록</li><li>단원 평가와 시험의 정답과 풀이</li><li>학습지 답지</li><li>학습자 지우기와 기록 비우기</li></ul></div>')
+function papers(){
+ const res=book().res.slice().reverse()
+ if(!res.length)return '<section class="paper28"><h2>평가 답안</h2><p>단원 평가나 시험을 보면 고른 답과 정답, 풀이가 여기에 모여요.</p></section>'
+ return '<section class="paper28 chk77"><div class="line77"><h2>평가 답안</h2>'+btn(onlyBad?'맞힌 문제도 보기':'틀린 문제만 보기','bad77','soft')+'</div><p>최근 30번까지 남아요. 누르면 펼쳐져요.</p>'+res.map((r,i)=>{const l=onlyBad?r.q.filter(q=>q[1]!==q[2]):r.q,p=Math.round(r.h/r.n*100);return '<details'+(i?'':' open')+'><summary><span><b>'+esc(r.t)+'</b><small>'+when(r.d)+' · '+(r.n-r.h?'틀린 문제 '+(r.n-r.h)+'개':'모두 맞았어요')+'</small></span><strong class="'+(p>=70?'ok77':'low77')+'">'+r.h+' / '+r.n+'</strong></summary>'+(l.length?rows(l):'<p>틀린 문제가 없어요.</p>')+'</details>'}).join('')+'</section>'
 }
+const row=(ic,t,s,a,on)=>btn(icon(ic,20)+'<span><b>'+t+'</b><small>'+s+'</small></span>'+icon('chev',16),a,'row77'+(on?' on77':''))
+function setup(){
+ const s=d.safe().state(),sync=d.sync?.()
+ return '<section class="paper28 admin77"><h2>기록 지키기</h2>'+row('save','자동 저장 기록',s.safe,'shelf78',true)+row('bell','공부 끝 알림 (보호자 휴대폰)',s.alert,'phone78',s.on)+(sync==null?'':row('chart','다른 기기에서 그대로 보기',sync?'연결됨 · 보호자 휴대폰에서도 이 리포트를 볼 수 있어요':'연결 안 됨 · 저장 서버를 한 번 만들어야 해요','sync53',sync))
+ +'<h2>잠금</h2>'+row('edit','보호자 번호 바꾸기','복구 번호도 새로 나와요','change77')+row('check','연습 문제 답도 가리기',strict()?'켜짐 · 틀려도 정답 대신 다시 풀게 해요':'꺼짐 · 연습 문제는 풀이를 바로 보여 줘요','strict77',strict())
+ +'<h2>학습자</h2>'+row('home','학습자 관리','추가, 이름 변경, 지우기','people')+row('chart','언어 기록','날짜별 학습 시간과 자주 틀린 표현','chart77')
+ +'<h2>번호가 있어야 보이는 것</h2><ul class="lock77"><li>이 보호자 페이지와 언어 기록</li><li>단원 평가와 시험의 정답과 풀이</li><li>학습지 답지</li><li>학습자 지우기와 기록 비우기</li></ul></section>'
+}
+/* 진도 탭의 내용은 app8.js 의 parent21 이 넣는다 */
+const page=progress=>tabs()+'<div class="body77">'+[today,papers,progress,setup][tab]()+'</div><div class="foot76"><small>5분 동안 만지지 않거나 다른 화면으로 가면 다시 잠겨요.</small>'+btn('잠그고 나가기','shut77','prime24')+'</div>'
+const entry=()=>btn('<img src="./pic75/pr-lock.webp" alt=""><span><b>보호자 페이지</b><small>'+(has()?'오늘 확인 · 평가 답안 · 진도 · 설정':'아직 번호가 없어요. 눌러서 정해 주세요')+'</small></span>'+icon('chev',16),'set77','entry77'+(has()?'':' new77e'))
+const enterPage=t=>{tab=t;opened=true;last=Date.now();d.close();d.go('parent21')}
 /* 학습자에게 보이는 도장 */
 const seen=k=>{const v=d.S().guard77?.ok?.[k];return v==null?'':'<p class="word77">'+window.ci75('t-star')+'<span>보호자가 확인했어요'+(v==='✓'?'':'<b>“'+esc(v)+'”</b>')+'</span></p>'}
 const home=()=>{for(let i=0;i<3;i++){const k=day(-i),x=seen(k);if(x)return x.replace('보호자가 확인했어요',(i?when(k):'오늘')+' 공부를 보호자가 확인했어요')}return ''}
@@ -103,21 +116,27 @@ function act(a,v){
  if(a==='cancel77')return box?.close()
  if(a==='lost77'){sum=[12+Math.floor(Math.random()*8),13+Math.floor(Math.random()*7)];const f=then;draw('lost');then=f;return}
  if(a==='back77'){const f=then;draw('pin');then=f;return}
- if(a==='open77')return ask('리포트는 보호자만 볼 수 있어요.',()=>{opened=true;last=Date.now();d.render()})
+ if(a==='open77')return ask('이 페이지는 보호자만 볼 수 있어요.',()=>{opened=true;last=Date.now();d.render()})
  if(a==='see77'){const f=veils.get(v);if(f)ask('평가의 정답과 풀이는 보호자만 볼 수 있어요.',()=>{const e=document.querySelector('[data-v77="'+v+'"]');if(e){const n=document.createElement('div');n.className='seen77';n.innerHTML=f();e.replaceWith(n)}});return}
  if(a==='del77')return remove(+v)
  if(a==='erase77'){const p=d.family()[+v];if(p&&p.learner===sure){sure='';d.erase(+v)}return}
  if(a==='file77')return d.file(+v)
- if(a==='set77')return ask('보호자 설정은 보호자만 열 수 있어요.',settings)
- if(shut()&&!(admin&&document.querySelector('#sheet[open] .admin77'))){admin=false;return}
- if(a==='report77'||a==='chart77'){opened=true;admin=false;last=Date.now();d.close();return d.go(a==='chart77'?'chart':'parent21')}
+ if(a==='set77')return ask('보호자 페이지는 보호자만 열 수 있어요.',()=>enterPage(0))
+ if(shut())return
+ if(a==='tab77'){tab=+v;d.render();return scrollTo(0,0)}
+ if(a==='bad77'){onlyBad=!onlyBad;return d.render()}
+ if(a==='chart77')return d.go('chart')
+ if(a==='view77'){try{sessionStorage.view77=Date.now()}catch{}return d.swap(+v)}
+ if(a==='all77'){const map=d.all();for(let i=0;i<7;i++){const k=day(-i);if(map[k]&&Object.keys(map[k]).length&&!had(k))book().ok[k]='✓'}d.save();d.render();return d.toast('밀린 날을 모두 확인했어요.')}
  if(a==='shut77'){opened=false;return d.go('home')}
  if(a==='change77'){why='';draw('make');then=()=>d.toast('보호자 번호를 바꿨어요.');return}
- if(a==='strict77'){put(KEY,{...conf(),h:strict()?0:1});shut()?settings():d.render();return d.toast(strict()?'연습 문제에서도 정답을 바로 보여 주지 않아요.':'연습 문제에서는 풀이를 바로 보여 줘요.')}
+ if(a==='strict77'){put(KEY,{...conf(),h:strict()?0:1});d.render();return d.toast(strict()?'연습 문제에서도 정답을 바로 보여 주지 않아요.':'연습 문제에서는 풀이를 바로 보여 줘요.')}
  if(a==='stamp77')return stamp(v)
  if(a==='word77'){const e=document.querySelector('textarea#word77');if(e)e.value=WORDS[+v];return}
  if(a==='mark77'){book().ok[v]=document.querySelector('textarea#word77')?.value.trim().replace(/[<>]/g,'')||'✓';const o=book().ok;for(const k of Object.keys(o).sort().slice(0,-120))delete o[k];d.save();d.close();return d.render()}
  if(a==='unmark77'){delete book().ok[v];d.save();d.close();return d.render()}
 }
-return {entry,act,ask,shut,left,gate,veil,paper,keep,strict,report,foot,seen,home,bury,alive}
+/* 다른 학습자 보기로 넘어온 직후에는 번호를 다시 묻지 않는다 */
+try{const t=+sessionStorage.view77;delete sessionStorage.view77;if(t&&Date.now()-t<15000)setTimeout(()=>{tab=0;opened=true;d.go('parent21')},60)}catch{}
+return {entry,act,ask,shut,left,gate,veil,paper,keep,strict,page,seen,home,bury,alive}
 }

@@ -1050,10 +1050,13 @@ const kan70=window.kanji70?.({btn,icon,esc,shuffle:a=>shuffle(a),S:()=>S,save:()
 const gr65=window.more65?.({btn,icon,esc,shuffle:a=>shuffle(a),S:()=>S,save:()=>save(),render:()=>render(),go:p=>go(p),sheet,openSheet:x=>openSheet(x),closeSheet:()=>closeSheet(),syllabus,course:()=>paths18[Math.max(1,S.age)].flat(),speak:(w,done)=>speak(w,S.speed,done),stop:()=>stopAudio(),ready:()=>!!window.azure60?.ready(),open47:i=>talk47.open(i),log:n=>{log()[S.lang]=(log()[S.lang]||0)+n;log().completed=(log().completed||0)+n},mark:n=>mon58?.add(S.lang,n)})
 const voc62=window.voca62?.({btn,icon,esc,shuffle:a=>shuffle(a),day:n=>day(n),S:()=>S,save:()=>save(),render:()=>render(),go:p=>go(p),openSheet:x=>openSheet(x),closeSheet:()=>closeSheet(),sheet,stop:()=>stopAudio(),ready:()=>!!window.azure60?.ready(),say:(w,r=1,done,l='en')=>{stopAudio();azure60.read(l,[w],{rate:(S.speed||1)*r*.92,done:ok=>done?.(ok)})},log:(ok,l='en')=>{log()[l]=(log()[l]||0)+1;log().completed=(log().completed||0)+1},mark:(n,l='en')=>mon58?.add(l,n)})
 const mon58=window.month58?.({btn,icon,esc,day,log:d=>log(d),save:()=>save(),render:()=>render(),go:p=>go(p),S:()=>S,reg:()=>reg20(),kor:()=>kor46,subjects:()=>subjects20,plan:()=>hm52.plan(),unit:(g,s,t,j)=>plan22(g,s).find(c=>c.t===t&&c.j===j)?.name,old:id=>{for(const s of [0,1,2,3])for(let g=0;g<12;g++)if(ids20(g,s).includes(id))return [s,units20[id]?.[0]||'연습']}})
-const gd77=window.gd77=window.guard77({btn,icon,esc,openSheet:x=>openSheet(x),day:n=>day(n),toast:x=>toast(x),S:()=>S,save:()=>save(),render:()=>render(),page:()=>page,go:p=>go(p),close:()=>closeSheet(),all:()=>mon58.all(),subjects:()=>subjects20,family:()=>famList(),file:i=>export8(famList()[i]),erase:i=>{
- const l=famList(),[p]=l.splice(i,1);if(!p||!l.length||!persistSwap({...l[0],family:l.slice(1)}))return
+const gd77=window.gd77=window.guard77({btn,icon,esc,openSheet:x=>openSheet(x),day:n=>day(n),toast:x=>toast(x),S:()=>S,save:()=>save(),render:()=>render(),page:()=>page,go:p=>go(p),close:()=>closeSheet(),all:()=>mon58.all(),subjects:()=>subjects20,family:()=>famList(),file:i=>export8(famList()[i]),swap:i=>{const f=famList(),p=f.splice(i,1)[0];if(p)persistSwap({...p,family:f})},safe:()=>sf78,sync:()=>sync50?sync50.on():null,erase:async i=>{
+ const l=famList(),[p]=l.splice(i,1);if(!p||!l.length)return
+ /* 화면이 새로 열리기 전에 자동 저장본까지 지운다 */
+ await sf78.forget(p.learner);if(!persistSwap({...l[0],family:l.slice(1)},true))return
  gd77.bury(p.learner);wpad67?.forget(p.learner);try{sessionStorage.said77='“'+p.learner+'” 학습자를 지웠어요.'}catch{}
 }})
+const sf78=window.sf78=window.safe78({btn,icon,esc,openSheet:x=>openSheet(x),day:n=>day(n),S:()=>S,all:()=>mon58.all(),subjects:()=>subjects20,raw:()=>backupData(),may:()=>!gd77.shut(),busy:()=>!!window.azure60?.playing(),restore:raw=>previewCopy(raw),file:x=>{const a=document.createElement('a'),u=URL.createObjectURL(new Blob([x.raw],{type:'application/json'}));a.href=u;a.download='MongleTalk-'+x.who+'-'+x.date+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(u),5000)}})
 try{if(sessionStorage.said77){const t=sessionStorage.said77;delete sessionStorage.said77;setTimeout(()=>toast(t),600)}}catch{}
 const kp76=window.keep76({btn,openSheet:x=>openSheet(x),S:()=>S,save:()=>save(),render:()=>render(),all:()=>mon58.all(),toast:x=>toast(x),close:()=>closeSheet()})
 const hm52=window.home52?.({face:()=>kp76.face(),btn,icon,openSheet,closeSheet,esc,day,save:()=>save(),render:()=>render(),go:p=>go(p),toast:x=>toast(x),S:()=>S,reg:()=>reg20(),age:()=>ageName(),subjects:()=>subjects20,open:s=>open57(reg20().g,s),page:()=>page,sound:()=>azure60.ready(),long:g=>grade20(g),month:()=>mon58.mini(),did:c=>mon58.did(c),words:()=>listCards().length+due().length,wrongs:g=>wrongs52(g),lang:()=>language(),intro:a=>intro24(a),village:()=>village10(),next:(g,s)=>nextLesson52(g,s),start:v=>startLesson52(v),talk:()=>talk52(),unit:i=>syllabus[i].name,unitNow:()=>(next30(track().lv??0)||{i:group(track().lv??0)[0]}).i,scenes:()=>mix66().slice(0,3).map(card66).join(''),review:()=>review52(),reset:()=>{picture8=-1;part8=0;filterLv=-1;deckFilter=sceneFilter=0;glyphPage=0}})
@@ -1788,9 +1791,10 @@ function studied(d){
  return !!h&&(d<S.since?h.ms>=1000:h.rounds>0||h.completed>0||h.ms>=180000)
 }
 function famList(){let {family,...active}=S;return [active,...family]}
-function persistSwap(next){
+function persistSwap(next,quiet){
  if(localStorage.getItem(key)!==saved8)return toast("다른 탭의 기록을 확인한 뒤 새로고침해 주세요.")
  try{localStorage.setItem(key,JSON.stringify(next))}catch{toast('저장 공간이 부족해 변경하지 않았어요.');return}
+ sf78.leave(quiet)
  S=next;saved8=JSON.stringify(next);hang();stopAI();clearRec();location.reload();return true
 }
 function people(){
@@ -2609,7 +2613,7 @@ function source21(g,s){
 }
 function deck21(){
  let r=reg20(),test=r.test21
- return '<div class="deck21">'+btn('시험 대비',bank54?'exam54':'prep21','','시험 대비')+btn('보호자 리포트','parent21')+btn('기기 동기화','connect21')+btn('학습지 인쇄','all63')+'</div>'+(test?btn('진행 중인 '+name68(test)+' 이어 풀기 · '+test.ans.filter(x=>x>=0).length+'/'+test.ids.length,'resume21','pale20'):'')
+ return '<div class="deck21">'+btn('시험 대비',bank54?'exam54':'prep21','','시험 대비')+btn('보호자 페이지','parent21')+btn('기기 동기화','connect21')+btn('학습지 인쇄','all63')+'</div>'+(test?btn('진행 중인 '+name68(test)+' 이어 풀기 · '+test.ans.filter(x=>x>=0).length+'/'+test.ids.length,'resume21','pale20'):'')
 }
 const examNames21=['중간 대비','기말 대비','수능 미니 모의고사','시험 오답 연습']
 let config21=null, report21=null
@@ -3124,16 +3128,16 @@ function report37(list){
  }).join('')+'<small>힌트를 보거나 오답을 낸 최근 단계를 표시해요. 해당 문제를 혼자 다시 풀면 목록에서 사라져요.</small></section>'
 }
 function parent21(){
- if(gd77.shut())return '<div class="report28">'+bar('보호자 리포트','school20')+gd77.gate()+'</div>'
+ if(gd77.shut())return '<div class="report28">'+bar('보호자 페이지','school20')+gd77.gate()+'</div>'
  let r=reg20(),g=r.g,tests=(r.results21||[]).filter(t=>t.g===g),wrong=wrong20(g)
  let count=missed27(g).reduce((n,c)=>n+r.errors27[c.k].length,wrong.length+koWrong50(g))
  let days=Array.from({length:7},(_,i)=>day(i-6)),read=Object.entries(r.read22||{}).filter(([k])=>k.startsWith(g+'-'))
  let active=days.map(d=>Object.values(r.essay69||{}).some(w=>w?.done&&w.d===d)||[0,1,2,3,4,5].some(s=>kor46?.active?.(g,d,s))||r.bank54?.act?.[g]?.includes(d)||r.dates37?.[g+'_'+d]||read.some(([,v])=>v===d)||(r.days[d]||[]).some(id=>Math.floor(id%48/4)===g)||tests.some(x=>x.d===d))
  let plans=subjects20.map((_,i)=>plan22(g,i)),ko50=subjects20.map((_,i)=>kor46?.tally(g,i)),span50=(l,i)=>ko50[i]?.[1]?ko50[i]:[l.filter(c=>c.ready).length,l.length],all={length:plans.reduce((n,l,i)=>n+span50(l,i)[1],0)},done=plans.reduce((n,l,i)=>n+span50(l,i)[0],0),step50=subjects20.map((_,i)=>kor46?.steps?.(g,i))
- let heading='보호자 리포트'
+ let heading='보호자 페이지'
  let week=days.map((d,i)=>`<div class="${active[i]?'did28':''}"><small>${'일월화수목금토'[new Date(d+'T12:00:00').getDay()]}</small><b>${+d.slice(-2)}</b><span>${active[i]?'✓':'·'}</span></div>`).join('')
- return `<div class="report28">${bar(heading,'school20')}<div class="summary28"><div class="ring28" style="--pct:${100*done/all.length}%"><b>${done} / ${all.length}</b></div><div><small>${esc(S.learner||'나')} · ${grade20(g)} · 두 학기 합계</small><h1>수업을 마친 단원 ${done}개</h1><p>최근 7일 활동 ${active.filter(Boolean).length}일　·　남은 오답 ${count}개</p></div></div>
- ${gd77.report()}${advice63(g)}
+ return `<div class="report28 page77">${bar(heading,'school20')}${gd77.page(()=>`<div class="summary28"><div class="ring28" style="--pct:${100*done/all.length}%"><b>${done} / ${all.length}</b></div><div><small>${esc(S.learner||'나')} · ${grade20(g)} · 두 학기 합계</small><h1>수업을 마친 단원 ${done}개</h1><p>최근 7일 활동 ${active.filter(Boolean).length}일　·　남은 오답 ${count}개</p></div></div>
+ ${advice63(g)}
  <div class="split28"><div><section class="paper28"><h2>과목별 진도</h2><small>과목을 누르면 수업 목록이 열려요.</small>
  ${plans.map((list,i)=>{
  if(!open57(g,i))return ''
@@ -3144,7 +3148,7 @@ function parent21(){
  ${report37(plans[2])}<section class="paper28">${bank54?.history(g)||''}${history21(g)}</section></div>
  <div><section class="paper28"><h2>최근 7일</h2><div class="days28">${week}</div><small>수업 단계별 마지막 완료일과 연습·시험 기록 기준</small></section>
  <div class="paper28">${notebook27(g,wrong)}</div>${bookmarks28(g)}</div></div>
- <div class="foot76"><small>현재 학습자와 선택한 학년의 기록이에요.</small>${gd77.foot()}</div></div>`
+ <p class="note78">지금 학습자와 고른 학년의 기록이에요.</p>`)}</div>`
 }
 
 function tag21(i){
@@ -4207,6 +4211,7 @@ document.addEventListener('click',e=>{
  if(a==='score64')return sound64?.open(lineOf(run.id),expr(run.id)[0],run.m===2&&!run.fb?r=>{run.pron=r.total;scored(true,r.heard)}:null)
  if(a==='open67')return wpad67?.open()
  if(a.endsWith('77'))return gd77.act(a,v)
+ if(a.endsWith('78'))return sf78.act(a,v)
  if(a.endsWith('72')&&pl72){stopAudio();return pl72.act(a,v)}
  if(a.endsWith('71')&&fr71)return fr71.act(a,v)
  if(a.endsWith('70')&&kan70)return kan70.act(a,v)

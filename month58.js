@@ -70,7 +70,7 @@ function view(){
  +(hit.length?'<ul class="list58">'+hit.map(c=>'<li><u class="c58'+c+'">'+name(c)+'</u><div>'+(got[c].length?got[c]:['수업']).map(t=>'<p>'+esc(t)+'</p>').join('')+'</div></li>').join('')+'</ul>':'<p class="none58">'+(focus>now?'아직 오지 않은 날이에요.':'이날 들은 수업이 없어요.')+'</p>')+(window.gd77?.seen(focus)||'')
  +(focus<=now?'<details class="own58" '+(own.length?'open':'')+'><summary>직접 체크하기</summary><p>문제집이나 학교 공부처럼 사이트 밖에서 한 공부도 표시할 수 있어요.</p><div>'+CODES.filter(mine).map(c=>btn((own.includes(c)?icon('check',15):'')+name(c),'check58:'+focus+'_'+c,own.includes(c)?'on58b':'')).join('')+'</div></details>':'')+'</section>'
  +'<section class="box58"><h2>이달의 과목별 수업</h2>'+(s.n?'<div class="per58">'+CODES.filter(c=>s.per[c]).sort((a,b)=>s.per[b]-s.per[a]).map(c=>'<p><b>'+name(c)+'</b><i><u class="c58'+c+'" style="width:'+Math.round(s.per[c]/top*100)+'%"></u></i><span>'+s.per[c]+'개</span></p>').join('')+'</div>':'<p class="none58">수업을 마치면 여기에 모여요.</p>')+'</section>'
- +'<div class="more58">'+btn(icon('cal',18)+' 시간표 '+(d.plan()?'바꾸기':'만들기'),'plan52','soft58')+btn(icon('chart',18)+' 보호자 리포트','parent21','soft58')+btn(icon('chart',18)+' 언어 기록','chart','soft58')+'</div></div></div></div>'
+ +'<div class="more58">'+btn(icon('cal',18)+' 시간표 '+(d.plan()?'바꾸기':'만들기'),'plan52','soft58')+btn(icon('chart',18)+' 보호자 페이지','parent21','soft58')+btn(icon('chart',18)+' 언어 기록','chart','soft58')+'</div></div></div></div>'
 }
 /* 첫 페이지에 넣는 작은 달력 */
 function mini(){

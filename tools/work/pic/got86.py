@@ -8,6 +8,8 @@ A='''
 d8 rest b2 g1 : curry-rice glass-of-milk
 d56 wear b3 mo : billed-cap running-shoe
 d167 alley g1 b1 : children-crossing school
+d45 rail y3 z2 : train bus
+dk11.5 bus b3 : hourglass-not-done bus
 d33 alley y4 gm : world-map luggage
 d61 cafe z3 : telephone-receiver
 d121 bus y3 : telephone-receiver

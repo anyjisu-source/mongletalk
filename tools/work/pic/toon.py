@@ -91,7 +91,7 @@ k11.1 yard g6 b4 : speaker-high-volume bar-chart
 k11.2 park g3 b7 : movie-camera red-question-mark
 k11.3 rest gp b6 : laptop red-question-mark
 k11.4 room g7 : mobile-phone speech-balloon
-k11.5 bus b3 : hourglass-not-done station
+k11.5 bus b3 : hourglass-not-done train
 k12.0 field g4 : house-with-garden leaf-fluttering-in-wind
 k12.1 field b6 : bird page-facing-up
 k12.2 class tw b3 : books input-latin-letters
@@ -242,7 +242,7 @@ e123.1 beach tw b3 : shortcake chart-increasing
 30 alley mo fa : sunrise
 31 rest cl mo : hot-beverage
 32 living mo fa : telephone-receiver calendar
-33 alley tm gm : luggage hotel
+33 alley tm gm : world-map luggage
 34 alley fa gp : musical-note zzz
 35 mart cl fa : hiking-boot
 36 class b1 g9 b3
@@ -254,7 +254,7 @@ e123.1 beach tw b3 : shortcake chart-increasing
 42 bus g9 tm : backpack red-question-mark
 43 park b1 g2 : bicycle
 44 park g9 b2 : wrapped-gift calendar
-45 bus tm tw : station bus
+45 bus tm tw : train bus
 46 living mo fa : beach-with-umbrella mountain
 47 lib tw tm : red-question-mark bar-chart
 48 park b1 tw
@@ -279,7 +279,7 @@ e123.1 beach tw b3 : shortcake chart-increasing
 67 mart tm cl : purse red-question-mark
 68 alley mo fa : house-with-garden
 69 bus tw cl : luggage airplane
-70 living tm cl : hotel key
+70 living tm cl : luggage key
 71 mart mo cl : t-shirt
 72 beach fa tm : person-swimming
 73 rest mo ch : pot-of-food hot-pepper
@@ -371,7 +371,7 @@ e123.1 beach tw b3 : shortcake chart-increasing
 159 living gm g1 : musical-keyboard
 home class b1 g1
 p0 bus tw cl : airplane luggage
-p1 living tm cl : hotel key
+p1 living tm cl : luggage key
 p2 rest mo ch : pot-of-food
 p3 park b1 g1 +soccer-ball
 p4 mart mo cl : t-shirt
@@ -431,11 +431,11 @@ e123.0 lab dr f7 : test-tube light-bulb
 30 alley z1 fa : sunrise
 31 cafe y1 cl : hot-beverage
 32 living z3 : calendar
-33 alley y4 gm : hotel
+33 alley y4 gm : luggage
 34 alley y1 gp : musical-note zzz
 35 wear z1 cl : hiking-boot
 37 wear g2 cl : t-shirt
-45 rail y3 z2 : station bus
+45 rail y3 z2 : train bus
 46 cafe y1 z1 : beach-with-umbrella mountain
 47 lib y2 z1 : red-question-mark bar-chart
 59 wear g3 cl : purse

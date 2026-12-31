@@ -28,7 +28,7 @@ const box=(a,b,c)=>svg(330,220,poly([[30,22],[250,22],[250,166],[30,166]])+tx(14
 /* ---------- 문제 글을 읽고 그리기 ---------- */
 const N='(-?[\\d.]+)',KO={삼:3,사:4,오:5,육:6,칠:7,팔:8,구:9,십:10}
 const ratio=(a,b,W=230,H=150)=>{let r=a/b;r=Math.max(.5,Math.min(2.6,r));return r>W/H?[W,W/r]:[H*r,H]}
-const rect=(a,b,ta,tb,o={})=>{const [w,h]=ratio(a,b),x=30,y=18;return svg(w+110,h+58,poly([[x,y],[x+w,y],[x+w,y+h],[x,y+h]])+sq([x,y+h],[x+w,y+h],[x,y],13)+(o.in||'')+(o.diag?dash([[x,y+h],[x+w,y]])+tx(x+w/2-16,y+h/2-8,o.diag,Q):'')+tx(x+w/2,y+h+31,ta,ta==='?'?Q:{})+tx(x+w+12,y+h/2+7,tb,{...(tb==='?'?Q:{}),a:'start'}))}
+const rect=(a,b,ta,tb,o={})=>{const [w,h]=ratio(a,b),x=30,y=18;return svg(w+110,h+58,poly([[x,y],[x+w,y],[x+w,y+h],[x,y+h]])+sq([x,y+h],[x+w,y+h],[x,y],13)+(o.in||'')+(o.mid?tx(x+w/2,y+h/2+6,o.mid,{s:Math.min(20,w/String(o.mid).length*1.55)}):'')+(o.diag?dash([[x,y+h],[x+w,y]])+tx(x+w/2-16,y+h/2-8,o.diag,Q):'')+tx(x+w/2,y+h+31,ta,ta==='?'?Q:{})+tx(x+w+12,y+h/2+7,tb,{...(tb==='?'?Q:{}),a:'start'}))}
 /* 두 각으로 세모 그리기: 밑각 A, B (도) */
 const triA=(A,B,ta,tb,tc,o={})=>{const a=A*PI/180,b=B*PI/180,W=230;let h=W/(1/Math.tan(a)+1/Math.tan(b)),k=Math.min(1,170/h);const w=W*k;h*=k;const x0=Math.max(40,40-h/Math.tan(a)),P=[x0,h+26],R=[x0+w,h+26],T=[x0+h/Math.tan(a),26],r=Math.max(R[0],T[0])+42
  return svg(r,h+68,poly([P,R,T])+ang(P,R,T,ta,28,A<35?34:22)+ang(R,T,P,tb,28,B<35?34:22)+(tc?ang(T,P,R,tc,26,24):'')+(o.add?.(P,R,T)||''))}
@@ -47,10 +47,12 @@ const round=(r,h,tr,th,cone,slant)=>{const k=Math.min(2.6,Math.max(.7,h/r)),R=72
 const circle=(o={})=>{const c=[130,122],R=98;return svg(o.w||270,244,cir(...c,R)+(o.r?dash([c,[c[0]+R,c[1]]])+tx(c[0]+R/2,c[1]-10,o.r,o.r==='?'?Q:{}):'')+(o.d?dash([[c[0]-R,c[1]],[c[0]+R,c[1]]])+tx(c[0]+(o.r?-R/2:0),c[1]+(o.r?30:-12),o.d,o.d==='?'?Q:{}):'')+dot(...c)+(o.add||''))}
 /* 좌표평면 */
 const plane=(x0,x1,y0,y1,draw,u)=>{const k=u||Math.min(300/(x1-x0),250/(y1-y0)),X=v=>20+(v-x0)*k,Y=v=>16+(y1-v)*k,W=40+(x1-x0)*k,H=32+(y1-y0)*k,st=[1,2,5,10,20,50].find(s=>s*k>=26)||100;let g=''
- for(let v=Math.ceil(x0/st)*st;v<=x1;v+=st)g+='<path d="M'+n1(X(v))+' 10V'+n1(H-10)+'" stroke="#e1e7ef" stroke-width="1.5"/>'+(v?tx(X(v),Y(0)+20,String(v).replace('-','−'),{s:14,w:600,c:'#4a586a'}):'')
- for(let v=Math.ceil(y0/st)*st;v<=y1;v+=st)g+='<path d="M12 '+n1(Y(v))+'H'+n1(W-12)+'" stroke="#e1e7ef" stroke-width="1.5"/>'+(v?tx(X(0)-8,Y(v)+5,String(v).replace('-','−'),{s:14,w:600,a:'end',c:'#4a586a'}):'')
+ /* 점의 이름표와 겹치는 눈금 숫자는 적지 않는다 */
+ const D=draw(X,Y,[x0,x1,y0,y1]),wide=s=>s.length*.55,area=(x,y,z,a,s)=>{const w=wide(s)*z;return [a==='end'?x-w:a==='start'?x:x-w/2,y-z,a==='end'?x:a==='start'?x+w:x+w/2,y+3]},B=[...D.matchAll(/<text x="([\d.-]+)" y="([\d.-]+)" font-size="([\d.]+)"[^>]*?text-anchor="(\w+)"[^>]*>([^<]*)/g)].map(m=>area(+m[1],+m[2],+m[3],m[4],m[5])),free=(x,y,z,a,s)=>{const q=area(x,y,z,a,s);return !B.some(b=>b[0]<q[2]&&q[0]<b[2]&&b[1]<q[3]&&q[1]<b[3])},tk=(x,y,s,o)=>free(x,y,o.s,o.a,s)?tx(x,y,s,o):''
+ for(let v=Math.ceil(x0/st)*st;v<=x1;v+=st)g+='<path d="M'+n1(X(v))+' 10V'+n1(H-10)+'" stroke="#e1e7ef" stroke-width="1.5"/>'+(v?tk(X(v),Y(0)+20,String(v).replace('-','−'),{s:14,w:600,c:'#4a586a'}):'')
+ for(let v=Math.ceil(y0/st)*st;v<=y1;v+=st)g+='<path d="M12 '+n1(Y(v))+'H'+n1(W-12)+'" stroke="#e1e7ef" stroke-width="1.5"/>'+(v?tk(X(0)-8,Y(v)+5,String(v).replace('-','−'),{s:14,w:600,a:'end',c:'#4a586a'}):'')
  g+='<path d="M8 '+n1(Y(0))+'H'+n1(W-6)+'M'+n1(X(0))+' '+n1(H-6)+'V8" stroke="'+INK+'" stroke-width="2.5"/><path d="M'+n1(W-4)+' '+n1(Y(0))+'l-10-5v10ZM'+n1(X(0))+' 4l-5 10h10Z" fill="'+INK+'"/>'+tx(W-10,Y(0)-10,'x',{s:16})+tx(X(0)+14,18,'y',{s:16})+tx(X(0)-9,Y(0)+17,'O',{s:14,w:600})
- return '<svg viewBox="0 0 '+n1(W)+' '+n1(H)+'" class="fig54 fig61" role="img" aria-label="좌표평면">'+g+draw(X,Y,[x0,x1,y0,y1])+'</svg>'}
+ return '<svg viewBox="0 0 '+n1(W)+' '+n1(H)+'" class="fig54 fig61" role="img" aria-label="좌표평면">'+g+D+'</svg>'}
 const curve=(f,X,Y,[x0,x1,y0,y1])=>{let d='',on=false;for(let i=0;i<=160;i++){const x=x0+(x1-x0)*i/160,y=f(x);if(y<y0||y>y1||!isFinite(y)){on=false;continue}d+=(on?'L':'M')+n1(X(x))+' '+n1(Y(y));on=true}return '<path d="'+d+'" fill="none" stroke="'+HOT+'" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>'}
 const span=(a,p=2)=>{const lo=Math.min(0,...a),hi=Math.max(0,...a);return [lo-p,hi+p]}
 const J=(q)=>q.replace(/−/g,'-').replace(/\{(\d+)\/(\d+)\}/g,'$1/$2')
@@ -59,7 +61,7 @@ function auto(text){
  const R=(re,f)=>{if(m!==null&&m!==undefined&&m.done)return;const k=q.match(new RegExp(re));if(k){const s=f(...k.slice(1).map(x=>x!==undefined&&/^-?[\d.]+$/.test(x)?+x:x));if(s)m={done:1,s}}}
  const c=' cm'
  R('네 변의 합이 '+N+' cm인 직사각형의 가로가 '+N,(s,a)=>rect(a,s/2-a,a+c,'?'))
- R('넓이가 '+N+' cm²인 직사각형의 세로가 '+N,(s,b)=>rect(s/b,b,'?',b+c,{in:tx(140,96,s+' cm²',{s:19})}))
+ R('넓이가 '+N+' cm²인 직사각형의 세로가 '+N,(s,b)=>rect(s/b,b,'?',b+c,{mid:s+' cm²'}))
  R('가로 '+N+' cm, 세로 '+N+' cm인 직사각형의 대각선',(a,b)=>rect(a,b,a+c,b+c,{diag:'?'}))
  R('가로 '+N+' cm, 세로 '+N+' cm, 높이 '+N+' cm인 직육면체',(a,b,h)=>cuboid(a,b,h,a+c,b+c,h+c))
  R('한 모서리가 '+N+' cm인 정육면체',a=>cuboid(1,1,1,a+c,a+c,a+c))
