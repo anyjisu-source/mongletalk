@@ -21,7 +21,9 @@ const scene=(k,alt='',cls='')=>name(k)?'<figure class="scn61 '+cls+'" data-z61="
 /* 글을 읽는 화면: 같은 장면을 문단마다 다른 자리로 가까이 보여 준다 */
 const spots=['8%','92%','50%','28%','72%']
 const diagram=k=>plan.has(k)&&have.has(k)&&photo[k]?'<figure class="scn61 plan61" data-z61="'+k+'"><img src="./scene61/t'+k.slice(1)+'.webp" width="960" height="480" alt="" decoding="async">'+(D.tag[k]||[]).map(([t,x,y])=>'<b style="left:'+x+'%;top:'+y+'%">'+esc(t)+'</b>').join('')+'</figure>':''
-const crop=(k,i=0,cls='')=>name(k)?'<div class="crp61 '+cls+'" aria-hidden="true" style="background-image:url('+src(k)+');background-position:'+spots[i%5]+' 22%"></div>':''
+/* 과학 설명 카드: 단원 사진 대신 카드 내용에 맞는 사진을 쓴다(pic61-data.js 의 card). low 는 볼거리가 아래에 있는 사진 */
+const low={'f3.5':'100%','f3.2':'50%','f2.2':'0%','f1.7':'60%'}
+const crop=(k,i=0,cls='',c=-1)=>{const o=D.card?.[k]?.split(' ')[c],n=o&&o!=='-'?o:name(k);return n?'<div class="crp61 '+cls+'" aria-hidden="true" style="background-image:url(./scene61/'+n.replace(/^s/,'t')+'.webp);background-position:'+(o&&o!=='-'?'50%':spots[i%5])+' '+(low[n]||'22%')+'"></div>':''}
 const thumb=k=>name(k)?'<img class="th61" src="'+src(k)+'" alt="" loading="lazy" decoding="async" width="192" height="96">':''
 /* ---------- 실제 사진 ---------- */
 const P={

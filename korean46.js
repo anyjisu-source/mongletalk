@@ -415,7 +415,7 @@ const pkey=u=>LET[SU()]+cur+'.'+u
 /* 칠판 앞 선생님: 자세 0 가리키기, 1 책, 2 인사, 3 박수, 4 생각, 5 듣기, 6 엄지, 7 쓰기. 부엉이(초1~3), 여자 선생님(초4~중), 남자 선생님(고) */
 const who74=()=>GR()<3?'a':GR()<9?'b':'c',more76={a:{9:'x-w1',10:'x-wing',11:'x-read'},b:{9:'y-f2',10:'y-f3',11:'y-f4'},c:{9:'y-m2',10:'y-m3',11:'y-m4'}},tc74=(n,cls='')=>'<img class="tc74 t74'+who74()+(n>7?' p76x ':' ')+cls+'" src="./'+(n>7?'pic75/'+more76[who74()][n]:'pic74/t'+who74()+n)+'.webp" alt="">',pose74=[2,0,7,5,4,6]
 const upic=(u,cls)=>SU()===2||SU()===4&&!P61?.has(pkey(u))?'<span class="mt73 '+cls+'">'+(window.tile71?.(SU(),GR(),units[u]?.name)||'')+'</span>':P61?.pic(pkey(u),cls)||''
-const dress=(h,i)=>SU()===2||SU()===4?h:/card46/.test(h)&&!/<svg|<img|crp61|scn61|scene46|mini46/.test(h)?(P61?.crop(pkey(live.u),i)||'')+h:h
+const dress=(h,i)=>SU()===2||SU()===4?h:/card46/.test(h)&&!/<svg|<img|crp61|scn61|scene46|mini46/.test(h)?(P61?.crop(pkey(live.u),i,'',+(h.match(/<!--k(\d)-->/)?.[1]??-1))||'')+h:h
 const recall=()=>'<div class="recall71">'+upic(live.u,'')+(live.L.plan?'<b>배운 내용을 떠올려요</b>'+live.L.plan:'')+'</div>'
 function intro(){
  const L=live.L
