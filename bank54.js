@@ -104,7 +104,7 @@ function act(a,v){
  if(a==='unit54')return unit(v)
  if(a==='go54'){const p=v.split('-').map(Number),k=p.slice(0,3).join('-');return start({title:d.units(p[0],2).find(u=>u.t===p[1]&&u.j===p[2])?.name+' · '+LV[p[3]][0],items:set(k,p[3]),key:v,again54:v,g:p[0],s:2})}
  if(a==='miss54'){const m=db().miss.filter(x=>!v||(v.includes('-')?x.k===v:x.k.split('-')[0]===v));if(!m.length)return toast('틀린 문제가 없어요.');return start({title:'수학 오답 복습',items:mix(m).slice(0,20).map(x=>({...x})),again:true,g:+m[0].k.split('-')[0],s:2})}
- if(a==='exam54'){X=null;return menu()}
+ if(a==='exam54'){X=null;const s=+v,r=d.reg();if(v&&d.open(s))X={g:r.g,s,t:new Date().getMonth()>=7||new Date().getMonth()<2?1:0,n:20,on:null};return menu()}
  if(a==='xs54'){X.s=+v;X.on=null;return menu()}
  if(a==='xt54'){X.t=+v;X.on=null;return menu()}
  if(a==='xn54'){X.n=+v;return menu()}

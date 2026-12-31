@@ -531,12 +531,14 @@ const grade=(g,s=0)=>has57(g,s)?[0,1].map(t=>s*100+g*2+t).map(ix=>[ix,shelf[ix]?
 const steps=(g,s=0)=>{const d=db();let n=0,all=0;for(const [ix,us] of grade(g,s))us.forEach((u,i)=>u.lessons.forEach((_,j)=>{all++;if(d.done[(ix?ix+'.':'')+i+'-'+j])n++}));return [n,all]}
 const wrong=g=>[0,1,3,5].flatMap(s=>grade(g,s).map(x=>x[0])).map(ix=>[ix,(ix?db().more?.[ix]||[]:db().miss).filter(valid).length])
 /* 학년에서 다음에 할 차시(또는 연습 문제, 단원 평가)를 찾는다 */
-const todo=(g,s=0)=>{for(const t of [0,1]){if(!on(g,s,t))return null;const n=next();if(!n)continue;const name=n.test?'':units[n.u].lessons[n.l].name;return {t,name:n.test?units[n.u].name+' 평가':n.quiz?name+' 연습 문제':name,go:n.test||n.quiz?'풀기':db().pos[n.k]?'이어서':'시작',act:n.test?['test46',String(n.u)]:n.quiz?['quiz46',n.k]:['open46',n.k]}}return null}
+const todo=(g,s=0)=>{for(const t of [0,1]){if(!on(g,s,t))return null;const n=next();if(!n)continue;const name=n.test?'':(s?units[n.u].name+' · ':'')+units[n.u].lessons[n.l].name;return {t,name:n.test?units[n.u].name+' 평가':n.quiz?name+' 연습 문제':name,go:n.test||n.quiz?'풀기':db().pos[n.k]?'이어서':'시작',act:n.test?['test46',String(n.u)]:n.quiz?['quiz46',n.k]:['open46',n.k]}}return null}
 /* 시험에 쓸 단원 이름과 문제 */
 const book=(g,s=0)=>grade(g,s).flatMap(([ix,us])=>us.map((u,j)=>({t:ix%2,j,name:u.name})))
 const pool=(g,t,j,s=0)=>{const ix=s*100+g*2+t,u=(shelf[ix]??=build(ix))[j];return u?u.lessons.flatMap(l=>l.set.flatMap(([f,n,...a])=>Array.from({length:Math.min(2,n)},()=>f(...a)))).filter(q=>!q[4]).map(([q,board,o,why])=>[q,o[0],why,{w:o.slice(1),f:board?art(board).replace(/ go46s/g,''):''}]):[]}
 const active=(g,date,s=0)=>{const d=db();return grade(g,s).some(([ix,us])=>us.some((u,i)=>u.lessons.some((_,j)=>d.done[(ix?ix+'.':'')+i+'-'+j]===date)))}
-return {has:has57,term:term1,book,pool,todo,steps,wrong,active,tally,theme,extra,things,files,on,hero,panel,act:act46,check:{units:first,build,makeUnit,cutUp,glue,gen,open,closed,draws,split,comp}}
+/* 기록 열쇠로 과목과 수업 이름을 찾는다 */
+const title=k=>{const [a,b]=k.includes('.')?k.split('.'):['0',k],ix=+a,[u,l]=b.split('-').map(Number),g=(ix%100)>>1,s=Math.floor(ix/100);if(!has57(g,s))return null;const y=(shelf[ix]??=build(ix))[u],x=y?.lessons[l];return x&&{s,g,name:s?y.name+' · '+x.name:x.name}}
+return {title,has:has57,term:term1,book,pool,todo,steps,wrong,active,tally,theme,extra,things,files,on,hero,panel,act:act46,check:{units:first,build,makeUnit,cutUp,glue,gen,open,closed,draws,split,comp}}
 }
 document.head.insertAdjacentHTML('beforeend',`<style>
 #app .c46,.s46{line-height:1.7;color:#22393f;word-break:keep-all;overflow-wrap:anywhere;text-align:left}

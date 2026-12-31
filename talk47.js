@@ -1,5 +1,5 @@
 /* 영어·일본어 코스 수업 화면 · 원고는 talk47-data.js · 버튼 동작은 이름이 47로 끝난다 */
-window.talk47=({syllabus,courseReadings,btn,icon,openSheet,closeSheet,speak,stopAudio,jp,S,save,track,launch,hangul,esc,shuffle,sheet,toast,eRead,wrong,role=()=>{}})=>{
+window.talk47=({syllabus,courseReadings,btn,icon,openSheet,closeSheet,speak,stopAudio,jp,S,save,track,launch,hangul,esc,shuffle,sheet,toast,eRead,wrong,role=()=>{},mark58})=>{
 const T=window.TALK47||{},RUN=/(?:[一-龯々〆ヶ〇]+\{[^}]+\})+/g
 const plain=s=>String(s).replace(/\{[^}]*\}/g,'')
 const kanaText=s=>String(s).replace(/[一-龯々〆ヶ〇]+\{([^}]+)\}/g,'$1')
@@ -121,7 +121,7 @@ function act(a,v){
  if(a==='pick47'){if(L.pick!=null)return;const q=L.qs[L.q];L.pick=+v;if(q.opts[+v]===q.q)L.hit++;else{L.miss.push(q.q);const j=q.q.row??q.q.ref;if(j!=null){wrong?.(L.i*3+j);save()}}keep();return sayIt(q.q.text)}
  if(a==='qnext47'){if(L.pick==null)return;stopAudio();L.q++;L.pick=null;return draw()}
  if(a==='again47'){L.qs=null;return go(5)}
- if(a==='start47'){const i=L.i,t=track();stopAudio();L.run=0;t.learn47??={};t.learn47[i]=true;save();L=null;return launch(i,0)}
+ if(a==='start47'){const i=L.i,t=track();stopAudio();L.run=0;t.learn47??={};t.learn47[i]=true;mark58?.(syllabus[i].name+' · 수업');save();L=null;return launch(i,0)}
 }
 const keep=()=>{const y=sheet.scrollTop;draw(false);sheet.scrollTop=y}
 document.head.insertAdjacentHTML('beforeend',`<style>

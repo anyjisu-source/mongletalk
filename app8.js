@@ -201,9 +201,10 @@ function streak(){let i=studied(day())?0:1,k=0;while(studied(day(-i))){k++;i++}r
 function left(){return Math.max(0,S.goal*60000-log().ms)}
 const duration=ms=>pad(Math.floor(ms/60000))+':'+pad(Math.floor(ms/1000)%60)
 const due=(all=false)=>Object.keys(course().deck).filter(id=>all||course().deck[id].due<=day()).sort((a,b)=>course().deck[a].due.localeCompare(course().deck[b].due))
-const navitems=[['home','홈'],['school20','학원'],['road','회화'],['book','복습'],['chart','기록']]
+/* 위쪽 메뉴가 보이는 화면 */
+const navitems=['home','school20','exam59','wrong59','month58','lang59','road','talk','lobby','book','chart'].map(p=>[p])
 /* 학원 화면은 학습자 모드가 아니라 보고 있는 학년의 그림과 말투를 따른다 */
-const look52=()=>hm52&&S.school20&&['school20','room22','quiz22','class20','exam21','review21','parent21'].includes(page)?hm52.ageOf(S.school20.g):S.age
+const look52=()=>{if(!hm52||!S.school20)return S.age;const t=hm52.side(page)||(S.tab59||(hm52.chosen()?'school':'lang'));return t==='school'?hm52.ageOf(S.school20.g):S.age}
 
 function week(){
  let start=-(new Date().getDay()+6)%7
@@ -264,7 +265,7 @@ function go(p){if(page==='class20')stopTutor21();if(page==='lab19'&&p!=='lab19')
  if(page==='chat'&&p!=='chat'){hang();stopAI()}
  if(sheet.open&&hasDialog){window.history?.replaceState({mt8:true,p,age:S.age,lang:S.lang,lv:filterLv,part:part8},'');hasDialog=false}
  else push8(p)
- closeSheet();nowActive();stopAudio();page=p;last=Date.now();paused=false;render();window.scrollTo(0,0)}
+ closeSheet();nowActive();stopAudio();if(hm52?.side(p))S.tab59=hm52.side(p);page=p;last=Date.now();paused=false;render();window.scrollTo(0,0)}
 function frame(title,i,n,content){
  return `<div class="stage"><div class="line">${btn(icon('close',24),'exit','icon','학습 나가기')}<b>${title}</b>${btn(icon('pause',15,true)+'<span id="clock">'+duration(left())+'</span>','pause','soft clock','남은 시간과 일시 정지')}</div><div class="progress"><span style="width:${100*i/n}%"></span></div><div class="line topmeta"><small>${flag(S.lang)} ${language()} · ${page==='test'?'레벨 테스트':page==='zero'?'왕초보':levels[course().round.lv]}</small><small>${Math.min(i+1,n)} / ${n}</small></div>${content}</div>`
 }
@@ -1054,14 +1055,15 @@ for(let [idx,[name,...r]] of newRows18.entries()){
 /* 수업(talk47)은 여기서 연결해 고친 일본어 표기와 새 과가 모든 화면에 반영되게 한다 */
 /* 다른 기기 기록을 합칠 때: 문제를 푸는 중이면 미루고, 홈이나 목록 화면이면 바로 바꾼다 */
 var sync50=window.sync53&&window.save51?window.sync53({btn,openSheet:x=>openSheet(x),esc,toast:x=>toast(x),family:()=>famList(),check:p=>checkCopy(JSON.stringify({app:'MongleTalk',v:2,date:day(),profile:p})),apply:list=>{
- const calm=['home','school20','road','talk','book','chart'].includes(page)&&!calling&&!speaking&&(!sheet.open||sheet.querySelector('.sync53'))
+ const calm=navitems.some(([p])=>p===page)&&page!=='lobby'&&!calling&&!speaking&&(!sheet.open||sheet.querySelector('.sync53'))
  if(!calm||localStorage.getItem(key)!==saved8)return false
  const me=list.find(x=>x.learner===S.learner)||list[0];for(const k of Object.keys(S))delete S[k];Object.assign(S,me,{family:list.filter(x=>x!==me)})
  save();const open=sheet.open;if(!open)render();return true
 }}):null
-const hm52=window.home52?.({btn,icon,openSheet,closeSheet,esc,day,save:()=>save(),render:()=>render(),go:p=>go(p),toast:x=>toast(x),S:()=>S,reg:()=>reg20(),ages:['유아','초등','중등','고등','대학생','일반'],subjects:()=>subjects20,open:s=>open57(hm52?.grade()??reg20().g,s),lang:()=>language(),intro:a=>intro24(a),village:()=>village10(),island:()=>island52(),next:(g,s)=>nextLesson52(g,s),start:v=>startLesson52(v),talk:()=>talk52(),review:()=>review52(),reset:()=>{picture8=-1;part8=0;filterLv=-1;deckFilter=sceneFilter=0;glyphPage=0}})
-const talk47=window.talk47?.({syllabus,courseReadings,btn,icon,openSheet,closeSheet,speak:(...x)=>speak(...x),stopAudio:()=>stopAudio(),jp:()=>jp(),S,save:()=>save(),track:()=>track(),launch:(...x)=>launch(...x),hangul:v=>hangul(v),esc,shuffle,sheet,toast:x=>toast(x),eRead:()=>eRead,wrong:id=>{grade(id,false)},role:g=>{nextRole60=g}})
-window.azure60?.setup({state:()=>S,toast:x=>toast(x),changed:()=>{save();if(!sheet.open&&['home','school20','road','talk','book','chart','lobby'].includes(page))render();else if(sheet.open&&sheet.querySelector('.prefs25'))settings25(false)}})
+const mon58=window.month58?.({btn,icon,esc,day,log:d=>log(d),save:()=>save(),render:()=>render(),go:p=>go(p),S:()=>S,reg:()=>reg20(),kor:()=>kor46,subjects:()=>subjects20,plan:()=>hm52.plan(),unit:(g,s,t,j)=>plan22(g,s).find(c=>c.t===t&&c.j===j)?.name,old:id=>{for(const s of [0,1,2,3])for(let g=0;g<12;g++)if(ids20(g,s).includes(id))return [s,units20[id]?.[0]||'연습']}})
+const hm52=window.home52?.({btn,icon,openSheet,closeSheet,esc,day,save:()=>save(),render:()=>render(),go:p=>go(p),toast:x=>toast(x),S:()=>S,reg:()=>reg20(),ages:['유아','초등','중등','고등','대학생','일반'],subjects:()=>subjects20,open:s=>open57(reg20().g,s),page:()=>page,sound:()=>azure60.ready(),long:g=>grade20(g),month:()=>mon58.mini(),did:c=>mon58.did(c),words:()=>listCards().length+due().length,wrongs:g=>wrongs52(g),lang:()=>language(),intro:a=>intro24(a),village:()=>village10(),island:()=>island52(),next:(g,s)=>nextLesson52(g,s),start:v=>startLesson52(v),talk:()=>talk52(),review:()=>review52(),reset:()=>{picture8=-1;part8=0;filterLv=-1;deckFilter=sceneFilter=0;glyphPage=0}})
+const talk47=window.talk47?.({syllabus,courseReadings,btn,icon,openSheet,closeSheet,speak:(...x)=>speak(...x),stopAudio:()=>stopAudio(),jp:()=>jp(),S,save:()=>save(),track:()=>track(),launch:(...x)=>launch(...x),hangul:v=>hangul(v),esc,shuffle,sheet,toast:x=>toast(x),eRead:()=>eRead,wrong:id=>{grade(id,false)},role:g=>{nextRole60=g},mark58:t=>mon58?.add(S.lang,t)})
+window.azure60?.setup({state:()=>S,toast:x=>toast(x),changed:()=>{save();if(!sheet.open&&navitems.some(([p])=>p===page))render();else if(sheet.open&&sheet.querySelector('.prefs25'))settings25(false)}})
 const activeLevel18=i=>{let l=paths18[S.age].findIndex(u=>u.includes(i));return l<0?syllabus[i].lv:l}
 const subjectTrack18=(subject,age)=>S.tracks[subjectRegistry18[subject].key(age)]??={lv:null,done:{},cards:{},glyph:{},resume:null}
 const questions18=[["고양이가 내는 소리는?",0,"야옹","멍멍","짹짹"],["눈으로 할 동작은?",1,"눈을 감아 봐.","눈을 크게 떠요.","고개를 돌려요."],["마지막에 달라고 한 것은?",2,"수건","비누","양말"],["기차에 누구를 태울까?",1,"곰","토끼","강아지"],["물을 준 뒤 무엇이 보였지?",2,"작은 잎","열매","꽃"],["길을 알려 준 친구는?",1,"새","곰","고양이"],["친구는 무엇을 빌리고 싶을까?",0,"파란색","빨간색","노란색"],["책은 몇 권일까?",1,"두 권","한 권","세 권"],["몇 시에 만나기로 했을까?",2,"세 시","네 시","두 시"],["반납하는 요일은?",2,"금요일","목요일","토요일"],["우산을 챙기는 이유는?",0,"내일은 비가 올 거야.","눈이 와서","햇볕이 강해서"],["축구를 고른 학생이 몇 명 더 많을까?",2,"네 명","여섯 명","열여섯 명"],["왜 연습 장소를 바꾸었을까?",1,"체육관은 닫혀 있어요.","금요일에 비가 와서","연습이 취소돼서"],["말하는 사람이 직접 맡은 일은?",1,"표 만들기","자료 수집","결과 발표"],["상대에게 부탁한 일은?",1,"먼저 시작하기","버스를 기다리기","도착 시간을 다시 정하기"],["글에서 제안한 해결책은?",1,"처음에는 조금씩 받자.","식사 시간 줄이기","메뉴 늘리기"],["게시물을 바로 공유하면 곤란한 이유는?",0,"이 사진은 작년에 찍혔어.","사진 촬영 장소가 불분명해서","제목에 사진이 없어서"],["두 입장을 고려한 절충안은?",2,"한 달만 시범 운영해 보면 어떨까?","당장 전면 시행","계획을 영구 취소"],["신청 기한을 둔 이유로 가장 적절한 것은?",1,"좌석이 한정돼 있어서","강당이 공사 중이라서","신청자가 없어서"],["총시간이 같은데 평균이 줄어든 이유는?",0,"참여자는 두 배가 됐어.","활동 시간이 두 배로 늘어서","참여자가 줄어서"],["실험에서 의도적으로 달리한 조건은?",1,"빛의 유무","물의 양","식물의 개수"],["필자가 지지하는 정책은?",2,"누구나 공원을 이용할 수 있게 하기","공원 입장료 인상","기존 공원의 운영 시간 단축"],["표본의 대표성이 떨어지는 이유는?",0,"독서 동아리 회원만 응답했다.","응답자가 전교생이라서","여러 학교를 함께 조사해서"],["두 수치가 함께 올라도 단정할 수 없는 이유는?",2,"다른 요인이 두 수치에 영향을 줬을 수 있다.","두 수치가 서로 반대라서","변화가 전혀 없어서"],["다른 곳으로 이동해야 하는 이유는?",1,"오늘은 장소가 바뀌었어요.","세미나가 취소돼서","강의가 끝나서"],["당장 수강이 어렵다면 어떤 조치를 요청했나?",1,"대기 명단에 올려 주세요.","다른 강의 취소","수업료 환불"],["마감 연장을 요청하는 근거는?",1,"자료를 아직 못 받았어요.","발표 일정이 바뀌어서","담당 교수가 없어서"],["발표 끝부분에 남겨야 할 것은?",2,"질문 시간을 남겨 둡시다.","사례 조사","팀원 소개"],["기한을 지키기 위해 제안한 조치는?",1,"저는 역할을 재분배하자고 제안했습니다.","제출일 변경","팀원 추가 모집"],["결과를 더 신뢰할 수 있게 하는 방법은?",2,"별도 연구로 결과를 검증해야 합니다.","가정을 생략","원자료 폐기"],["주문한 음료를 어디에서 마실 계획일까?",1,"포장해서 가져간다.","매장에서 마신다.","주문을 취소한다."],["전화를 다시 걸 시점은?",2,"점심 후에 다시 걸게요.","회의 시작 직전","내일 오전"],["객실을 바꾸려는 이유는?",0,"방에 난방이 안 됩니다.","방이 좁아서","소음이 커서"],["실제로 도착한 수량은?",1,"아흔 개","열 개","백십 개"],["납기를 맞추기 위해 제시한 대안은?",2,"일부를 먼저 보낼까요?","전량 취소","자재 변경"],["기존 단가를 유지하기 위한 협상 카드는?",1,"주문 물량 보장","선결제","납기 연장"]]
@@ -1129,7 +1131,7 @@ function subjects30(g,s){
 function stageList(){
  const t=track(),lv=filterLv<0?(t.lv??0):filterLv,ids=group(lv),next=next30(lv),count=ids.reduce((n,i)=>n+completed(i),0)
  const start=next?btn((next.resume?'이어 하기':'다음 학습')+icon('chev',16),next.act,'prime24'):btn('복습하기','today30','prime24')
- return `${hm52?hm52.tabs('road'):''}<section class="courseHub map30">${banner25(['말놀이 길','단계별 모험','레벨별 미션','단계별 학습','학습 로드맵','단계별 코스'],goals18[S.age],btn(ages[S.age]+icon('down',15),'ages','soft'))}
+ return `<section class="courseHub map30">${banner25(['말놀이 길','단계별 모험','레벨별 미션','단계별 학습','학습 로드맵','단계별 코스'],goals18[S.age],btn(ages[S.age]+icon('down',15),'ages','soft'))}
  <div class="levelDock">${tiers.map((n,i)=>btn('<small>Lv. '+(i+1)+'</small>'+n,'showLv:'+i,lv===i?'on':'')).join('')}</div>
  <section class="focus30"><div><small>${tiers[lv]} · ${count} / 30 완료</small><h2>${next?syllabus[next.i].name:'이 단계 학습 완료'}</h2><p>${next?modes[next.m]+(next.resume?' · '+(next.idx+1)+'번째 문제':'')+'　·　':''}${aims[lv]}</p></div>${start}</section>
  <div class="line"><b>${S.age<2?'모험 순서':'단원별 학습'}</b>${t.lv===lv?'<small>✓ 내 단계</small>':btn('이 단계로 설정','manualLv:'+lv,'link')}</div>
@@ -1214,7 +1216,7 @@ function scored(ok,sent='',skip=false,near=false){
 function stepNext(){
  let r=run,t=track();if(!r.fb)return
  if(++r.idx<r.queue.length)return newStep()
- if(!r.review){t.resume=null;if(!r.errors.length){t.done[r.i+'-'+r.m]=true;let l=activeLevel18(r.i);if(group(l).every(i=>completed(i)===3)&&l===t.lv)t.lv=Math.min(5,l+1)}}
+ if(!r.review){t.resume=null;if(!r.errors.length){t.done[r.i+'-'+r.m]=true;mon58?.add(S.lang,syllabus[r.i].name+' · '+modes[r.m]);let l=activeLevel18(r.i);if(group(l).every(i=>completed(i)===3)&&l===t.lv)t.lv=Math.min(5,l+1)}}
  log().rounds++;go('finishPath')
 }
 function finishPath(){
@@ -1362,10 +1364,7 @@ function scenic(){return `<svg class="meadow" viewBox="0 0 430 310" aria-hidden=
 </g>
 <g fill="#196e64"><path d="M65 157v-43l38-9v33c0 16-24 18-22 5q1-8 15-8v-17l-24 6v32q-1 15-21 10-7-10 14-13Z"/><path d="M355 144v-34q17 4 17 18l-10-6v24q-5 15-18 8-6-9 11-10Z"/></g>
 ${[[55,282],[83,259],[359,279],[405,261],[20,304]].map(([x,y],i)=>`<g transform="translate(${x} ${y}) scale(${i%2?.64:1})"><path d="M0 0v34" stroke="#388252" stroke-width="4"/><path fill="${i%2?'#ffe163':'ivory'}" d="M0-7C8-24 18-6 8-2 25 1 14 18 4 8 6 26-13 19-8 6-25 10-19-9-8-5-15-19 1-22 0-7"/><circle r="5" fill="#fa973b"/></g>`).join('')}</svg>`}
-function headerNew(){
- return `<header class="headNew"><div class="top">${btn((S.age<2?charm9(0):icon('book',20))+'몽글엠스쿨','home','brand')}<nav>${btn((S.age<2?charm9(0):icon('book',24))+'<span>몽글엠스쿨</span>','home','railBrand','몽글엠스쿨 홈')}${navitems.map(([p,n])=>btn(icon({school20:'school',road:'talk'}[p]||p,22)+'<span>'+n+'</span>',p,page===p||p==='road'&&page==='talk'?'active':'',n)).join('')}<div class="railEnd">${btn(icon('gear')+'<span>학습 설정</span>','settings','','학습 설정')}</div></nav>
- <div class="tools">${azure60.ready()?'':btn(icon('sound',18)+'<span>소리 연결</span>','voices','mute60','소리 연결')}${btn((hm52?hm52.label():ages[S.age])+icon('down',14),'ages','who','학년 바꾸기')}${btn(flag(S.lang)+language()+icon('down',14),'language','lang')}${btn(icon('bell',21),'alarm','icon '+(S.alarm?'on':''),'학습 알림')}${btn(icon('gear',21),'settings','icon mobgear','설정')}</div></div></header>`
-}
+function headerNew(){return hm52.header()}
 
 // Cloud valley
 const seasons10=['눈꽃','벚꽃','여름','단풍']
@@ -2459,7 +2458,7 @@ function push8(p,dialog=false){
  if(!window.history?.pushState)return
  let state={mt8:true,p,dialog,lv:filterLv,part:part8,age:S.age,lang:S.lang}
  if(page===p&&!dialog&&!hasDialog)return
- if(!dialog&&['home','road','book','talk','chart','safari','glyphs','lobby'].includes(page))window.history.replaceState({...state,p:page,dialog:false},'')
+ if(!dialog&&[...navitems.map(x=>x[0]),'safari','glyphs'].includes(page))window.history.replaceState({...state,p:page,dialog:false},'')
  window.history.pushState(state,'')
 }
 function boot8(){
@@ -2470,7 +2469,7 @@ function boot8(){
  stopTutor21();let state=e.state;hang();clearRec();if(page==='chat'&&!sheet.open)stopAI()
  if(sheet.open){hasDialog=false;paused=false;closeSheet();if(page==='chat')render();if(state?.p===page)return}
  if(!state?.mt8||state.dialog||state.age!==undefined&&(state.age!==S.age||state.lang!==S.lang))page='home'
- else page=['road','home','book','talk','chart','glyphs','safari','school20','lobby','phonics8'].includes(state.p)?state.p:state.p==='practice'?'road':'home'
+ else page=[...navitems.map(x=>x[0]),'glyphs','safari','phonics8'].includes(state.p)?state.p:state.p==='practice'?'road':'home'
  filterLv=state?.lv??-1;part8=state?.part||0;paused=false;render();window.scrollTo(0,0)
  })
 }
@@ -2871,7 +2870,7 @@ function stash20(){
 document.addEventListener('input',e=>{if(e.target.id==='essay20'){if(waiting21)stopTutor21();if($('#reply21'))$('#reply21').textContent='';if($('#scan21'))$('#scan21').textContent='';stash20();for(let j of [0,1])$('#proof20'+j).checked=false}if(e.target.id==='said19'&&pending19)pending19.text=e.target.value})
 function act20(a,v){
  let r=reg20(),n=+v,w=work20
- if(a==='school20'){enter24();go('school20');if(hm52&&S.age>3&&!r.grade24?.[S.age]&&!r.last27&&!r.kor46)grade24();return}
+ if(a==='school20'){enter24();go('school20');if(!hm52.chosen())grade24();return}
  if(a==='who20')return people()
  if(a==='schoolTier20'&&n!==(r.g<6?0:r.g<9?1:2))r.g=[0,6,9][n]
  if(a==='grade20')r.g=n
@@ -4046,15 +4045,7 @@ function week27(total,r,g,miss){
  return `<div class="metrics27"><div class="meter27" style="--portion:${Math.min(100,total*100/r.goal)}%"><b>${total}</b></div><details><summary>이번 주 ${total} / ${r.goal}수업</summary><p>전체 학년 · 월요일부터 오늘까지</p><div class="week20">${[3,5,7,10].map(x=>btn(x+'개','goal20:'+x,x===r.goal?'sel20':'')).join('')}</div></details>${btn(icon('book',18)+' 오답 '+n,'note27','notes27')}</div>`
 
 }
-function enter24(){
- let r=reg20()
- if(r.age24!==S.age){
- let last=r.grade24?.[S.age],g=[0,0,6,9,r.g,r.g][S.age]
- if(Number.isInteger(last)&&last>=0&&last<=11)r.g=last
- else if(S.age<4&&(r.g<g||r.g>=g+(g?3:6)))r.g=g
- r.age24=S.age
- }
-}
+function enter24(){const r=reg20();r.age24=S.age}
 function grade24(){
  let r=reg20()
  openSheet('<h2>학년 선택</h2>'+['초등','중등','고등'].map((name,t)=>`<h3>${name}학교</h3><div class="grade24">`+Array.from({length:t?3:6},(_,i)=>btn((i+1)+'학년','class24:'+([0,6,9][t]+i),r.g===[0,6,9][t]+i?'primary':'soft')).join('')+'</div>').join(''))
@@ -4063,7 +4054,7 @@ let panel24=0
 function act24(a,v){
  if(a==='level24')return levelSheet()
  if(a==='grade24')return grade24()
- if(a==='class24'){let r=reg20();(r.grade24??={})[S.age]=+v;r.age24=S.age;closeSheet();return act20('grade20',v)}
+ if(a==='class24'){closeSheet();if(page==='home'||!hm52.chosen())return hm52.act('me52','g'+v);S.grade52=+v;act20('grade20',v);if(page!=='school20')render();return}
  if(a==='panel24'){
  if(+v===3&&feedback23!==0)return toast('함께 연습에서 답을 먼저 찾아봐요.')
  stopAudio();panel24=+v;render();window.scrollTo(0,0);return
@@ -4089,11 +4080,7 @@ function teaching24(c){
  return `<div class="study24 ${S.large28?"large28":""}">${bar('오늘의 수업','school20')}<article><small>${subjects20[c.s]}　/　${c.name}　·　${label23(d,pos23)}</small><h1>${title}</h1>${i>=2?guide29(i,4):""}${tools28()}<div class="tabs24">${names.map((n,j)=>btn((j+1)+' '+n,'panel24:'+j,i===j?'active24':'')).join('')}</div>${i<2?stage32(c):""}${content}${i===3?deepTask34(c):""}${c.s===2&&i===3?link36(c.g,c.t,c):""}${i===0?play31(c):""}${i===3?reader38?.link(c)||"":""}${note29()}<footer>${i?btn('이전','panel24:'+(i-1)):pos23?btn('앞 수업','read23:'+c.s+'-'+(pos23-1)):''}${btn((i===3?'수업 마치기':names[i+1])+icon('chev',17),i===3?'done23':'panel24:'+(i+1),'prime24')}</footer></article></div>`
 }
 
-function agePicker24(){
- if(hm52)return hm52.picker()
- let hints=['그림과 소리로 놀기','별빛섬 퀘스트','스피킹 미션','주간 학습 계획','캠퍼스와 면접','생활과 업무 회화']
- openSheet('<h2>학습 모드 선택</h2><p>연령에 맞춰 홈과 수업 화면이 바뀌어요.</p><div class="choose24">'+ages.map((x,a)=>btn(art24(a)+'<span>'+x+(a===S.age?' ✓':'')+'<small>'+hints[a]+'</small></span>','age:'+a,'pick24 age24'+a+(a===S.age?' picked24':''))).join('')+'</div><p>언어 진도와 복습은 연령별로 보관해요. 오늘의 학습 시간과 기존 회화 연습 기록은 함께 사용해요. 어린이는 보호자와 함께 이용해 주세요.</p>')
-}
+function agePicker24(){return hm52.level()}
 function banner25(titles,caption,extra=''){
  return `<section class="banner25">${art24(S.age)}<div><small>${ages[S.age]}　·　${language()}</small><h1>${titles[S.age]}</h1><p>${caption}</p>${extra}</div></section>`
 }
@@ -4103,7 +4090,7 @@ function talk25(){
  let ids=[[[0,6,9],[0,5,6,9],[5,3,9,11],[5,7,10,11],[1,4,5,7],[2,8,0,11]][a],[0,3,5,6,9,11],[1,4,7,10],[2,8],topics.map((_,i)=>i)][sceneFilter]
  let top=banner25(['친구와 말해요','오늘의 회화 모험','스피킹 미션','회화 연습실','상황별 회화','회화 연습'],['그림을 보고 함께 이야기해요.','주제를 고르고 내 목소리로 도전해요.','친구와 나눌 표현부터 익혀요.','배운 표현을 대화에서 써 보세요.','캠퍼스부터 여행까지 직접 말해 보세요.','상대의 목소리와 대화 주제를 선택하세요.'][a],btn(icon('mic',19)+' 프리토킹','lobby','prime24'))
  let special=a===4?'<div class="trip25">'+['캠퍼스','여행','면접'].map((x,i)=>tile24(x,'role17:'+(i+1),['book','talk','mic'][i],dialogs17[i+1][0][0],i)).join('')+'</div>':''
- return `${hm52?hm52.tabs('talk'):''}<div class="hub25">${top}${course().round?btn('진행 중인 4턴 대화 이어서 하기 '+icon('chev',16),'resume','soft wide space'):''}${sceneFilter===0?special:''}
+ return `<div class="hub25">${top}${course().round?btn('진행 중인 4턴 대화 이어서 하기 '+icon('chev',16),'resume','soft wide space'):''}${sceneFilter===0?special:''}
  ${heading25(a<2?'어디에서 이야기할까요?':'상황별 4턴 대화',btn('난이도 설정','settings','link'))}
  <div class="filters25">${['맞춤','일상','여행','업무','전체'].map((x,i)=>btn(x,'sceneTab:'+i,sceneFilter===i?'sel25':'')).join('')}</div>
  <div class="topics25">${ids.map(i=>a<2?tile(i):tile24(topics[i],'topic:'+i,'talk','4턴 대화',i%4)).join('')}</div>
@@ -4112,7 +4099,7 @@ function talk25(){
 function review25(){
  let ids=listCards(deckFilter),n=listCards().length,m=due().length
  let hero=banner25(['다시 만난 말','나의 복습 수첩','복습 미션','복습 노트','표현 보관함','맞춤 복습'],`오늘의 표현 ${n}개　·　4턴 회화 복습 ${m}개`,m?btn('회화 복습 시작','review','prime24'):!listCards(3).length?btn('학습 코스 열기','road','prime24'):'')
- return `<div class="hub25">${hero}${hm52&&hm52.grade()!=null?wrongs52(hm52.grade()):''}
+ return `<div class="hub25">${hero}
  ${heading25('표현 카드',btn('저장한 표현 '+icon('chev',14),'saved17','link'))}
  <div class="filters25">${['오늘','어려운 표현','즐겨찾기','전체'].map((x,i)=>btn(x+' '+listCards(i).length,'deckFilter:'+i,deckFilter===i?'sel25':'')).join('')}</div>
  ${ids.length?'<div class="box25 pack30">'+btn(icon('book',22)+'<span>한 장씩 보기<small>'+ids.length+'개 · 뜻을 가리고 듣기</small></span>'+icon('chev',19),'cards30','open30')+'<div class="practice25">'+['듣기','문장 조립','말하기'].map((x,i)=>btn(icon(['sound','edit','mic'][i],19)+x,'drill:'+i,'prime24')).join('')+'</div><small>듣기·조립·말하기는 첫 8개까지 연습해요.</small></div>':`<section class="box25 empty25">${icon('book',32)}<h2>${['오늘 복습할 표현이 없어요','어려운 표현이 없어요','즐겨찾기가 비어 있어요','아직 모은 표현이 없어요'][deckFilter]}</h2><p>${deckFilter===2?'표현 카드의 책갈피를 누르면 여기에 모여요.':'단계별 학습에서 틀리거나 힌트를 본 표현을 모아요.'}</p>${btn(listCards(3).length&&deckFilter!==3?'전체 표현 보기':'학습 코스 열기',listCards(3).length&&deckFilter!==3?'deckFilter:3':'road','soft')}</section>`}
@@ -4540,16 +4527,17 @@ function read25(value,speed=S.koSpeed25||1,_name,_net,repeat=false,complete32=nu
  readParts25(repeat?String(value).split(/[,，]\s*/):[value],{rate:speed*(repeat?.85:S.age<2?.95:1),onstart:complete32?signal33:null,done:ok=>{if(ok)complete32?.();else end32()}})
 }
 
-const views={room22,quiz22,parent21,exam21,review21,class20,school20,story19,lab19,coach19:dashboard19,result19,mini17,townPage10,valleyGame,playroom9,phonics8,dictate,isle,abc,zero,chat,lobby:lobby25,home:dash,road:stageList,talk:talk25,book:review25,chart:chart25,test,learn,result,summary,glyphs:glyphBook,trace,safari,quest,practice,placement,finishPath,puzzleView}
+const views={room22,quiz22,parent21,exam21,review21,class20,school20,story19,lab19,coach19:dashboard19,result19,mini17,townPage10,valleyGame,playroom9,phonics8,dictate,isle,abc,zero,chat,lobby:lobby25,home:dash,lang59:()=>hm52.lang(),exam59:()=>hm52.exams(),wrong59:()=>hm52.wrongs(),month58:()=>mon58.view(),road:stageList,talk:talk25,book:review25,chart:chart25,test,learn,result,summary,glyphs:glyphBook,trace,safari,quest,practice,placement,finishPath,puzzleView}
 function render(){if(auto32)stopAudio();clearTimeout(move12);if(capture)stopCapture();if(mic)stopAudio();
  let style24=document.documentElement.style; const k52=look52();style24.setProperty('--a24',hue24[k52]);style24.setProperty('--bg24',paper24[k52]);style24.setProperty('--t24',tint24[k52]);
- let tabs=navitems.some(([p])=>p===page)||page==='talk',head52=tabs?headerNew():'',body52,own52=S.age
- S.age=k52;try{body52=views[page]()}finally{S.age=own52}
+ window.month58&&mon58?.keep();let tabs=navitems.some(([p])=>p===page),head52=tabs?headerNew():'',body52,own52=S.age
+ /* 학원 화면만 학년에 맞춘 말투로 그린다. 첫 페이지는 언어 단계를 그대로 보여 준다 */
+ if(hm52?.side(page)==='school')S.age=k52;try{body52=views[page]()}finally{S.age=own52}
  app.innerHTML=head52+'<main class="'+(tabs?'':'session')+'">'+body52+'</main>'
- app.className='skin'+k52+(tabs?' tabbed52':''); if(page==='trace'||page==='glyphs')initTrace()
+ app.className='skin'+k52+(tabs?' tabbed52':'');const on59=$('.subs59 [aria-selected=true]');if(on59)on59.parentNode.parentNode.scrollLeft=Math.max(0,on59.offsetLeft-90); if(page==='trace'||page==='glyphs')initTrace()
  save()
 }
-function exit(){if(page==='chat')stopAI();if(page==='learn'&&$('#words'))course().round.draft=$('#words').value;go('home')}
+function exit(){if(page==='chat')stopAI();if(page==='learn'&&$('#words'))course().round.draft=$('#words').value;go(hm52.front())}
 function pause(end=false){if(page==='chat'){hang();drawChat()}
  if(sheet.open)closeSheet();
  stopAudio();paused=true
@@ -4572,6 +4560,9 @@ function tick(){
  if(Math.floor(log().ms/5000)!==Math.floor((log().ms-delta)/5000))save()
  }
  }
+ else if(sheet.open&&!document.hidden&&!paused&&sheet.querySelector('.s46,.t47,.b54:not(.menu54),.ws42')){
+ let delta=now-last;if(delta>=0&&delta<2500&&now-awake<90000){const was=left();log().ms+=delta;if(was>0&&!left())toast('오늘 목표 '+S.goal+'분을 채웠어요!');if(Math.floor(log().ms/5000)!==Math.floor((log().ms-delta)/5000))save()}
+ }
  last=now
 }
 document.addEventListener('visibilitychange',()=>{last=Date.now();if(document.hidden){if(page==='chat'){hang();drawChat()}if(sheet.open&&recorder)closeSheet();stopAudio();save()}else tick()})
@@ -4587,6 +4578,8 @@ document.addEventListener('click',e=>{
  if(a.endsWith('47')&&talk47)return talk47.act(a,v)
  if(a.endsWith('46')&&kor46)return kor46.act(a,v)
  if(a.endsWith('54')&&bank54)return bank54.act(a,v)
+ if(a.endsWith('58')&&mon58){stopAudio();return mon58.act(a,v)}
+ if(a==='level59')return hm52.level()
  if(a.endsWith('43')&&examPanel)return examPanel.act(a,v)
  if(a.endsWith('42')&&wb42)return wb42.act(a,v)
  if(a.endsWith('41')&&labPanel)return labPanel.act(a,v)
@@ -4603,7 +4596,7 @@ document.addEventListener('click',e=>{
  if(calling||speaking){hang();if(!['lobby','exit'].includes(a))drawChat()}}
  if(a==='reason18'){read18(+v===9?-1:+v);return}if(a==='islands17'){openSheet('<h2>별빛섬 원정 지도</h2>'+islandMap10());return}if(act17(a,+v))return;if(do16(a,+v))return;if(schoolAction14(a,+v,b))return;if(touch12(a,+v,b))return;if(act10(a,+v,b))return; if(action9(a,+v))return; if(upAction(a,v,b))return
  if(academyAction(a,v))return
- if(a==='talk'||navitems.some(([p])=>p===a)){if(a==='book')reviewAll=true;go(a);return}
+ if(navitems.some(([p])=>p===a)){if(a==='home'&&!navitems.some(([p])=>p===page))a=hm52.front();if(a==='book')reviewAll=true;go(a);return}
  switch(a){
 case 'compare':stopAudio();compareText=page==='zero'?zeroData[zi][0]:current().ex[r.lv===0?0:1];compareView();break
 case 'recordMe':recordMe(b);break

@@ -2,31 +2,42 @@
 window.home52=d=>{
 const {btn,icon,openSheet,closeSheet,esc,day,save,render,go,toast}=d
 const names=()=>d.subjects(),short=g=>(g<6?'초':g<9?'중':'고')+(g<6?g+1:g<9?g-5:g-8)
-const ageOf=g=>g<6?1:g<9?2:3,student=()=>{const a=d.S().age;return a>0&&a<4}
-/* 학습자 학년. 학생 모드에서만 쓰고, 처음에는 학원에서 보던 학년을 따른다 */
-const grade=()=>{const S=d.S();if(!student())return null;if(!Number.isInteger(S.grade52)||ageOf(S.grade52)!==S.age){const g=d.reg().g;S.grade52=ageOf(g)===S.age?g:[0,0,6,9][S.age]}return S.grade52}
-const label=()=>{const S=d.S(),g=grade();return g==null?d.ages[S.age]:short(g)}
-function picker(first){
- const S=d.S(),g=grade(),pick=(t,v,on,sub='')=>btn(t+(sub?'<small>'+sub+'</small>':''),'me52:'+v,on?'on52':'')
- openSheet('<div class="who52"><h2>'+(first?esc(S.learner)+' 학습자는 몇 학년인가요?':'누가 공부하나요?')+'</h2><p>고른 학년에 맞춰 홈, 학원, 회화의 그림과 내용이 함께 바뀌어요.</p><h3>학교 들어가기 전</h3><div>'+pick('유아','a0',S.age===0,'그림과 소리 놀이')+'</div>'+[['초등학교',0,6],['중학교',6,3],['고등학교',9,3]].map(([n,b,c])=>'<h3>'+n+'</h3><div>'+Array.from({length:c},(_,i)=>pick((i+1)+'학년','g'+(b+i),g===b+i)).join('')+'</div>').join('')+'<h3>어른</h3><div>'+pick('대학생','a4',S.age===4,'캠퍼스와 면접')+pick('일반','a5',S.age===5,'생활과 업무')+'</div><small>회화 진도는 유아, 초등, 중등, 고등, 대학생, 일반으로 나누어 보관해요. 학원 기록은 학년마다 남아요.</small></div>')
+const ageOf=g=>g<6?1:g<9?2:3
+/* 학원은 학년(0~11), 언어공부는 단계(유아~일반)를 따로 기억한다 */
+const grade=()=>d.reg().g,chosen=()=>{const S=d.S(),r=d.reg();return Number.isInteger(S.grade52)||!!(r.last27||Object.keys(r.kor46?.done||{}).length||Object.keys(r.kor46?.pos||{}).length)}
+/* 화면이 어느 탭에 속하는지. 첫 페이지는 '' */
+const SCHOOL=['school20','room22','quiz22','class20','exam21','review21','parent21','exam59','wrong59']
+const side=p=>p==='home'?'':p==='month58'?(d.S().tab59||'school'):SCHOOL.includes(p)?'school':'lang'
+const front=()=>side(d.page())==='school'?'school20':'lang59'
+const SUBS={school:[['school20','과목 수업','book'],['exam59','시험','edit'],['wrong59','오답','target'],['month58','수업 체크','cal']],lang:[['lang59','오늘','home'],['road','코스','grid'],['talk','회화','talk'],['lobby','자유 대화','mic'],['book','복습','book'],['month58','수업 체크','cal']]}
+function header(){
+ const S=d.S(),p=d.page(),t=side(p),tabs=[['home','홈','home',''],['school20','학원','school','school'],['lang59','언어공부','talk','lang']]
+ const nav='<nav aria-label="큰 메뉴">'+tabs.map(([a,n,i,k])=>'<button type="button" data-a="'+a+'" '+(k===t?'aria-current="page"':'')+'>'+icon(i,24)+'<span>'+n+'</span></button>').join('')+'</nav>'
+ const tools=(d.sound()?'':btn(icon('sound',18)+'<span>소리 연결</span>','voices','mute60','소리 연결'))+(t==='school'?btn(d.long(grade())+icon('down',14),'grade24','chip59','학년 바꾸기'):t==='lang'?btn(d.ages[S.age]+icon('down',14),'level59','chip59','단계 바꾸기')+btn(d.lang()+icon('down',14),'language','chip59','언어 바꾸기'):btn(esc(S.learner||'나')+icon('down',14),'people','chip59','학습자 바꾸기'))+btn(icon('gear',22),'settings','gear59','설정')
+ return '<header class="head59"><div>'+btn('<b>몽글엠스쿨</b>','home','logo59','첫 페이지')+nav+'<div class="tools59">'+tools+'</div></div></header>'+(t?'<div class="subs59" role="tablist" aria-label="'+(t==='school'?'학원':'언어공부')+' 메뉴"><div>'+SUBS[t].map(([a,n,i])=>'<button type="button" role="tab" data-a="'+a+'" aria-selected="'+(a===p)+'">'+icon(i,18)+n+'</button>').join('')+'</div></div>':'')
+}
+/* 언어공부 단계 고르기 */
+function level(){
+ const S=d.S(),L=[['유아','그림과 소리 놀이'],['초등','짧은 문장과 이야기'],['중등','학교와 친구 이야기'],['고등','생각 말하기'],['대학생','캠퍼스와 여행'],['일반','생활 회화']]
+ openSheet('<div class="who52"><h2>언어공부 단계</h2><p>단계마다 회화 진도를 따로 보관해요. 학원 학년과는 따로 고를 수 있어요.</p><h3>단계</h3><div class="two52">'+L.map(([n,sub],a)=>btn(n+'<small>'+sub+'</small>','me52:a'+a,S.age===a?'on52':'')).join('')+'</div><h3>언어</h3><div>'+[['en','영어'],['ja','일본어']].map(([k,n])=>btn(n,'lang52:'+k,S.lang===k?'on52':'')).join('')+'</div></div>')
 }
 /* ---------- 시간표 ---------- */
 const week='일월화수목금토',list=()=>[...names().map((n,i)=>[String(i),n]).filter(x=>d.open(+x[0])),['talk',d.lang()+' 회화'],['read','복습']]
 const plan=()=>{const S=d.S();return S.plan52&&Object.values(S.plan52).some(x=>x?.length)?S.plan52:null}
 function planner(){
  const p=d.S().plan52||{}
- openSheet('<div class="plan52"><h2>요일별 시간표</h2><p>공부할 과목을 요일마다 눌러 고르세요. 홈에 그날 할 공부가 자동으로 나와요.</p><div class="grid52" role="group" aria-label="요일별 과목"><span></span>'+[1,2,3,4,5,6,0].map(w=>'<b>'+week[w]+'</b>').join('')+list().map(([k,n])=>'<strong>'+n+'</strong>'+[1,2,3,4,5,6,0].map(w=>btn(p[w]?.includes(k)?icon('check',16):'','slot52:'+w+'-'+k,p[w]?.includes(k)?'on52':'',week[w]+'요일 '+n+(p[w]?.includes(k)?' 선택됨':''))).join('')).join('')+'</div><div class="row52">'+btn('평일 기본 시간표 넣기','base52','soft52')+btn('모두 지우기','wipe52','soft52')+'</div>'+btn('다 정했어요','home','main52')+'</div>')
+ openSheet('<div class="plan52"><h2>요일별 시간표</h2><p>공부할 과목을 요일마다 눌러 고르세요. 홈에 그날 할 공부가 자동으로 나와요.</p><div class="grid52" role="group" aria-label="요일별 과목"><span></span>'+[1,2,3,4,5,6,0].map(w=>'<b>'+week[w]+'</b>').join('')+list().map(([k,n])=>'<strong>'+n+'</strong>'+[1,2,3,4,5,6,0].map(w=>btn(p[w]?.includes(k)?icon('check',16):'','slot52:'+w+'-'+k,p[w]?.includes(k)?'on52':'',week[w]+'요일 '+n+(p[w]?.includes(k)?' 선택됨':''))).join('')).join('')+'</div><div class="row52">'+btn('평일 기본 시간표 넣기','base52','soft52')+btn('모두 지우기','wipe52','soft52')+'</div>'+btn('다 정했어요','done52','main52')+'</div>')
 }
 /* ---------- 오늘 할 공부 ---------- */
 function today(){
- const S=d.S(),w=new Date().getDay(),p=plan(),g=grade(),r=d.reg()
- let keys=p?p[w]||[]:g!=null?['0','2','talk']:S.age===0?['talk','0']:r.last27||r.kor46?['talk',String(r.s)]:['talk']
+ const w=new Date().getDay(),p=plan(),g=grade()
+ let keys=p?p[w]||[]:chosen()?['0','2','talk']:['talk']
  const rows=[]
  for(const k of keys){
   if(k==='read')continue
-  if(k==='talk'){const x=d.talk();rows.push({k,name:d.lang()+' 회화',...x,ico:'mic'});continue}
+  if(k==='talk'){const x=d.talk();x.done=x.done||d.did(d.S().lang);rows.push({k,name:d.lang()+' 회화',...x,ico:'mic'});continue}
   if(!names()[k]||!d.open(+k))continue
-  const x=d.next(g??r.g,+k);rows.push({k,name:names()[k],...x,ico:['book','talk','grid','target','edit','home'][k]||'book'})
+  const x=d.next(g,+k);x.done=x.done||d.did(k);rows.push({k,name:names()[k],...x,ico:['book','talk','grid','target','edit','home'][k]||'book'})
  }
  const n=d.review();if(n.total)rows.push({k:'read',name:'복습',title:n.text,act:n.act,done:false,ico:'book'})
  return {rows,rest:!!p&&!(p[w]||[]).length}
@@ -39,29 +50,49 @@ function card(){
  +rows.map(x=>btn('<i class="k52 k52'+x.k+'">'+(x.done?icon('check',20):icon(x.ico,20))+'</i><span><small>'+esc(x.name)+(x.sub?' · '+esc(x.sub):'')+'</small><strong>'+esc(x.title)+'</strong></span><em>'+(x.done?'오늘 함':x.go||'시작')+'</em>',x.act,'job52'+(x.done?' did52':''))).join('')
  +'<div class="days52" aria-label="이번 주 공부한 날">'+dots+'</div></section>'
 }
-const chips=()=>'<section class="pick52"><h2>과목 고르기</h2><div>'+names().map((n,i)=>!d.open(i)?'':btn('<i class="k52 k52'+i+'">'+icon(['book','talk','grid','target','edit','home'][i]||'book',22)+'</i>'+n,'go52:'+i)).join('')+btn('<i class="k52 k52talk">'+icon('mic',22)+'</i>회화','road')+'</div></section>'
 const links=L=>'<div class="links52">'+L.map(([n,a,i])=>btn(icon(i,18)+n,a)).join('')+'</div>'
+const pics=l=>'<span class="pics59" aria-hidden="true">'+l.map(x=>'<img src="./img46/'+x+'.webp" alt="" loading="lazy">').join('')+'</span>'
+/* ---------- 첫 페이지 ---------- */
 function home(){
- const S=d.S(),a=S.age,top=d.intro(a),used=!!(d.reg().last27||d.reg().kor46)
- if(a===0)return '<div class="home52 kid52">'+top+d.village()+card()+'<section class="pick52"><h2>놀이</h2><div>'+[['글자 쓰기','glyphs','edit'],['풍선 톡톡','fun10:0','star'],['소리섬','safari','sound'],['놀이 광장','games10','grid'],['스티커북','album9','book'],['내 마을','townPage10','home']].map(([n,k,i])=>btn('<i class="k52 k52'+i+'">'+icon(i,22)+'</i>'+n,k)).join('')+'</div></section></div>'
- if(a===1)return '<div class="home52">'+top+card()+chips()+'<section class="play52"><div class="head52"><h2>쉬는 시간 놀이</h2>'+btn('모두 보기','games10','link52')+'</div>'+d.island()+'</section>'+links([['단어 도감','cards17','book'],['내 마을','townPage10','home'],['미션','tasks10','star'],['글자 놀이','glyphs','edit']])+'</div>'
- return '<div class="home52">'+top+card()+(a<4||used?chips():'')+links([['상황 회화','talk','talk'],['AI 자유 대화','lobby','mic'],['저장한 표현','saved17','book'],...(a>=4&&!used?[['학원 과목','school20','school']]:[])])+'</div>'
+ const S=d.S(),t=new Date(),g=grade(),r=d.reg(),s=d.open(r.s)?r.s:0,a=d.next(g,s),b=d.talk(),who=S.learner&&S.learner!=='나'?esc(S.learner)+'님, ':''
+ const door=(k,name,sub,list,now,pic,go,set)=>'<section class="door59 '+k+'59">'+pics(pic)+'<div><small>'+sub+'</small><h2>'+name+'</h2><p>'+list+'</p>'+(now?'<p class="now59"><span>이어서</span><b>'+esc(now)+'</b></p>':'')+'<div class="go59">'+btn(name+' 들어가기'+icon('chev',18),go,'in59')+btn(set[0],set[1],'set59')+'</div></div></section>'
+ return '<div class="first59"><header><p>'+(t.getMonth()+1)+'월 '+t.getDate()+'일 '+week[t.getDay()]+'요일</p><h1>'+who+'오늘은 무엇을 공부할까요?</h1></header>'
+ +'<div class="doors59">'+door('school','학원',d.long(g),names().filter((n,i)=>d.open(i)).join(' · '),chosen()&&a?names()[s]+' · '+a.title:'',['books','straight-ruler','test-tube'],'school20',['학년 바꾸기','grade24'])
+ +door('lang','언어공부',d.lang()+' · '+d.ages[S.age],S.age?'단계별 코스 · 상황 회화 · 자유 대화':'그림 놀이 · 말놀이 · 글자 놀이',b?.title,S.age?['speech-balloon','microphone','globe-showing-asia-australia']:['teddy-bear','speech-balloon','musical-note'],'lang59',['단계와 언어','level59'])+'</div>'
+ +'<div class="under59">'+card()+d.month()+'</div></div>'
 }
-/* 회화 안에서 코스와 상황 회화를 오간다 */
-const tabs=p=>'<div class="tabs52" role="tablist">'+[['road','단계별 코스'],['talk','상황 회화'],['lobby','자유 대화']].map(([k,n])=>'<button type="button" role="tab" data-a="'+k+'" aria-selected="'+(k===p)+'">'+n+'</button>').join('')+'</div>'
+/* ---------- 언어공부 첫 화면 · 유아 놀이와 회화 ---------- */
+function lang(){
+ const S=d.S(),a=S.age,top=d.intro(a),x=d.talk(),n=d.words()
+ const now='<section class="today52"><div class="head52"><h2>오늘의 '+d.lang()+' 회화</h2></div>'+btn('<i class="k52 k52talk">'+icon(x.done?'check':'mic',20)+'</i><span><small>'+esc(x.sub)+'</small><strong>'+esc(x.title)+'</strong></span><em>'+(x.done?'한 번 더':x.go||'시작')+'</em>',x.act,'job52')+(n?btn('<i class="k52 k52read">'+icon('book',20)+'</i><span><small>복습</small><strong>오늘 볼 표현 '+n+'개</strong></span><em>복습</em>','book','job52'):'')+'</section>'
+ const play=(t,l)=>'<section class="pick52"><h2>'+t+'</h2><div>'+l.map(([n,k,i])=>btn('<i class="k52 k52'+i+'">'+icon(i,22)+'</i>'+n,k)).join('')+'</div></section>'
+ if(a===0)return '<div class="home52 kid52">'+top+d.village()+now+play('놀이',[['글자 쓰기','glyphs','edit'],['풍선 톡톡','fun10:0','star'],['소리섬','safari','sound'],['놀이 광장','games10','grid'],['스티커북','album9','book'],['내 마을','townPage10','home']])+'</div>'
+ if(a===1)return '<div class="home52">'+top+now+play('바로 가기',[['단계별 코스','road','grid'],['상황 회화','talk','talk'],['자유 대화','lobby','sound'],['단어 도감','cards17','book'],['글자 놀이','glyphs','edit'],['내 마을','townPage10','home']])+'<section class="play52"><div class="head52"><h2>쉬는 시간 놀이</h2>'+btn('모두 보기','games10','link52')+'</div>'+d.island()+'</section></div>'
+ return '<div class="home52">'+top+now+play('바로 가기',[['단계별 코스','road','grid'],['상황 회화','talk','talk'],['자유 대화','lobby','sound'],['저장한 표현','saved17','book'],['글자 쓰기','glyphs','edit'],['학습 기록','chart','star']])+'</div>'
+}
+/* ---------- 학원 시험, 오답 화면 ---------- */
+function exams(){
+ const g=grade(),r=d.reg(),his=(r.bank54?.exam||[]).filter(x=>x.g===g)
+ return '<div class="page59"><header><h1>시험</h1><p>'+d.long(g)+' · 단원을 골라 문제 수를 정하면 바로 풀고 채점해요.</p></header><div class="tests59">'+names().map((n,i)=>{if(i===4||!d.open(i))return '';const l=his.filter(x=>x.s===i),z=l.at(-1);return '<section><i class="k52 k52'+i+'">'+icon(['book','talk','grid','target','edit','home'][i],22)+'</i><div><h2>'+n+'</h2><p>'+(z?'최근 '+z.hit+' / '+z.n+' · '+l.length+'번 봄':'아직 본 시험이 없어요')+'</p></div>'+btn('시험 보기','exam54:'+i,'in59')+'</section>'}).join('')+'</div>'
+ +(his.length?'<section class="box58"><h2>지난 시험</h2><div class="past59">'+his.slice(-8).reverse().map(x=>'<p><span>'+(+x.d.slice(5,7))+'월 '+(+x.d.slice(8))+'일</span><b>'+(names()[x.s]||'')+'</b><i><u style="width:'+Math.round(x.hit/x.n*100)+'%"></u></i><em>'+x.hit+' / '+x.n+'</em></p>').join('')+'</div></section>':'')+'</div>'
+}
+function wrongs(){const g=grade(),w=d.wrongs(g);return '<div class="page59"><header><h1>오답</h1><p>'+d.long(g)+'에서 틀린 문제를 모았어요. 다시 맞히면 사라져요.</p></header>'+(w||'<section class="box58 empty59">'+pics(['clapping-hands'])+'<h2>남은 오답이 없어요</h2><p>연습 문제나 시험에서 틀린 문제가 여기에 모여요.</p>'+btn('과목 수업으로 가기','school20','in59')+'</section>')+'</div>'}
 function act(a,v){
  const S=d.S()
- if(a==='pick52')return picker()
  if(a==='me52'){
-  const g=v[0]==='g'?+v.slice(1):null;S.age=g==null?+v.slice(1):ageOf(g);S.grade52=g
-  if(g!=null){const r=d.reg();r.g=g;(r.grade24??={})[S.age]=g;r.age24=S.age}
-  closeSheet();d.reset();return go('home')
+  /* 학년을 처음 고를 때만 언어 단계도 같은 나이대로 맞춘다 */
+  const g=v[0]==='g'?+v.slice(1):null,first=!chosen()
+  if(g!=null){d.reg().g=g;S.grade52=g}
+  if(g==null||first){S.age=g==null?+v.slice(1):ageOf(g);d.reset()}
+  closeSheet();return go(g==null?'lang59':'school20')
  }
+ if(a==='lang52'){if(S.lang!==v){S.lang=v;d.reset();save()}render();return level()}
  if(a==='plan52')return planner()
- if(a==='slot52'){const [w,k]=v.split('-'),p=S.plan52??={},x=p[w]??=[];const i=x.indexOf(k);if(i<0){x.push(k);const o=list().map(y=>y[0]);x.sort((a,b)=>o.indexOf(a)-o.indexOf(b))}else x.splice(i,1);save();return planner()}
- if(a==='base52'){const g=grade();S.plan52=g==null?{1:['talk'],2:['talk'],3:['talk'],4:['talk'],5:['talk']}:g<2?{1:['0','2'],2:['0','talk'],3:['0','2'],4:['0','talk'],5:['2','talk']}:{1:['0','2'],2:['1','3'],3:['0','2'],4:['1',names()[5]?'5':'4'],5:['2','talk'],6:['read']};save();return planner()}
+ if(a==='slot52'){const [w,k]=v.split('-'),p=S.plan52??={},x=p[w]??=[];const i=x.indexOf(k);if(i<0){x.push(k);const o=list().map(y=>y[0]);x.sort((a,b)=>o.indexOf(a)-o.indexOf(b))}else x.splice(i,1);S.since58??=day();save();return planner()}
+ if(a==='base52'){const g=grade();S.since58??=day();S.plan52=!chosen()?{1:['talk'],2:['talk'],3:['talk'],4:['talk'],5:['talk']}:g<2?{1:['0','2'],2:['0','talk'],3:['0','2'],4:['0','talk'],5:['2','talk']}:{1:['0','2'],2:['1','3'],3:['0','2'],4:['1',names()[5]?'5':'4'],5:['2','talk'],6:['read']};save();return planner()}
+ if(a==='done52'){closeSheet();return render()}
  if(a==='wipe52'){S.plan52={};save();return planner()}
- if(a==='go52'){const r=d.reg(),g=grade();if(g!=null)r.g=g;r.s=+v;return go('school20')}
+ if(a==='go52'){d.reg().s=+v;return go('school20')}
  if(a==='next52')return d.start(v)
 }
 document.head.insertAdjacentHTML('beforeend',`<style>
@@ -83,9 +114,7 @@ document.head.insertAdjacentHTML('beforeend',`<style>
 .links52{display:flex;flex-wrap:wrap;gap:9px}#app .links52 button{display:flex;align-items:center;gap:8px;background:#fff;border:1px solid #dde4ea;border-radius:99px;padding:10px 16px;min-height:46px;font-size:15px;color:#25323e;box-shadow:none}
 #app .home52 .map17{min-height:0;margin:0;border-radius:24px;overflow:hidden}#app .home52 .h17a1{padding:0;margin:0;background:none}
 @media(max-width:899px){#app.skin1 main:has(.home52){padding-left:14px!important;padding-right:14px!important;box-sizing:border-box}}
-#app.tabbed52 .academy27 .mast20{justify-content:center}#app.tabbed52 .academy27 .mast20 :is(.back20,.user20){display:none}
-.tabs52{display:flex;gap:6px;background:#ffffffb8;border-radius:16px;padding:5px;margin:0 0 16px;max-width:460px}
-#app .tabs52 button{flex:1;border:0;background:none;border-radius:12px;min-height:44px;font-size:15px;font-weight:600;color:#40505e;box-shadow:none;padding:6px 4px;white-space:nowrap}#app .tabs52 button[aria-selected=true]{background:var(--a24);color:#fff}
+#app.tabbed52 .academy27 .mast20{display:none}
 #sheet .who52 h3{margin:16px 0 8px;font-size:16px}#sheet .who52>div{display:flex;flex-wrap:wrap;gap:8px}#sheet .who52 button{flex:1 1 90px;min-height:52px;border:1px solid #d6dee6;background:#fff;color:#23313d;border-radius:14px;font-size:16px;font-weight:600;padding:8px}#sheet .who52 button small{display:block;font-weight:400;font-size:13px;color:#4d5c6b}#sheet .who52 button.on52,#sheet .plan52 button.on52{background:var(--a24);color:#fff;border-color:transparent}#sheet .who52 button.on52 small{color:#fff}#sheet .who52>small{display:block;margin-top:16px;color:#4d5c6b}
 #sheet:has(.plan52),#sheet:has(.who52){max-width:620px;width:min(620px,94vw)}
 .grid52{display:grid;grid-template-columns:minmax(70px,1.6fr) repeat(7,minmax(0,1fr));gap:6px;align-items:center;margin:14px 0}.grid52 b{text-align:center;font-size:14px}.grid52 strong{font-size:15px;font-weight:600}
@@ -93,6 +122,36 @@ document.head.insertAdjacentHTML('beforeend',`<style>
 .row52{display:flex;gap:8px;flex-wrap:wrap}#sheet .soft52{flex:1;min-height:46px;border-radius:13px;border:0;background:#eaf0f4;color:#28414f;font-size:15px}#sheet .main52{width:100%;min-height:54px;border-radius:15px;border:0;background:var(--a24);color:#fff;font-size:17px;font-weight:600;margin-top:12px}
 @media(min-width:900px){.home52{grid-template-columns:1.35fr 1fr;align-items:start}.home52>.hello24,.home52>.links52{grid-column:1/-1}.home52>.play52{grid-column:1}.home52>.play52+.links52{grid-column:2;align-self:start;margin-top:44px}.home52>.pick52>div{grid-template-columns:repeat(3,1fr)}.home52.kid52>.paint12{grid-row:span 2}}
 @media(max-width:420px){.today52{padding:16px 13px}#app .job52{padding:12px 11px;gap:11px}#app .job52 em{padding:9px 11px}}
+.two52{display:grid!important;grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}
+#app .head59{position:sticky;top:0;z-index:12;background:color-mix(in srgb,var(--bg24,#f1f8fb) 90%,transparent);backdrop-filter:blur(10px);margin:0}
+.head59>div{max-width:1180px;margin:0 auto;padding:10px 22px;display:flex;align-items:center;gap:18px;box-sizing:border-box}
+#app .logo59{border:0;background:none;box-shadow:none;padding:6px 0;min-height:44px;color:var(--a24);font-size:21px;letter-spacing:-.04em;white-space:nowrap}#app .logo59 b{font-weight:800}
+#app .head59 nav{display:flex;gap:6px;flex:1;position:static;width:auto;height:auto;min-height:0;padding:0;margin:0;background:none;border:0;box-shadow:none;border-radius:0}#app .head59 nav button{display:flex;align-items:center;justify-content:center;gap:9px;min-height:52px;padding:6px 26px;border:0;border-radius:17px;background:none;box-shadow:none;color:#3d4d5a;font-size:18px;font-weight:650}
+#app .head59 nav button[aria-current]{background:var(--a24);color:#fff}
+.tools59{display:flex;gap:7px;align-items:center;margin-left:auto}#app .chip59{border:1px solid #cfd9e0;background:#fff;color:#28384a;border-radius:99px;min-height:44px;padding:6px 14px;font-size:15px;font-weight:600;box-shadow:none;white-space:nowrap;display:inline-flex;align-items:center;gap:5px}#app .gear59{border:0;background:none;box-shadow:none;width:44px;min-height:44px;padding:0;color:#3d4d5a;display:grid;place-items:center}
+.subs59{max-width:1180px;margin:4px auto 0;padding:0 22px;box-sizing:border-box;overflow-x:auto;scrollbar-width:none}.subs59::-webkit-scrollbar{display:none}.subs59>div{display:flex;gap:6px;background:#ffffffb8;border-radius:17px;padding:5px;width:max-content;min-width:min(100%,560px);box-sizing:border-box}
+#app .subs59 button{flex:1 0 auto;display:inline-flex;align-items:center;justify-content:center;gap:6px;border:0;background:none;box-shadow:none;border-radius:13px;min-height:44px;padding:6px 15px;font-size:16px;font-weight:600;color:#40505e;white-space:nowrap}#app .subs59 button[aria-selected=true]{background:var(--t24);color:var(--a24)}
+#app .head59~main{max-width:1180px;width:100%;margin:0 auto;padding:18px 22px 56px;box-sizing:border-box}
+.first59{display:grid;gap:18px;word-break:keep-all}#app .first59>header,#app .page59>header{background:none;border:0;padding:0;box-shadow:none;display:block;height:auto;position:static}.first59>header p{margin:0;font-size:16px;color:#4d5c6b}#app .first59 h1{font-size:clamp(23px,3.4vw,34px);margin:2px 0 0;letter-spacing:-.03em}
+.doors59{display:grid;grid-template-columns:1fr 1fr;gap:18px}.door59{position:relative;overflow:hidden;border-radius:28px;padding:28px 30px 26px;min-height:290px;display:flex;box-sizing:border-box}.door59>div{position:relative;display:flex;flex-direction:column;align-items:flex-start;width:100%}
+.school59{background:linear-gradient(160deg,#12776f,#0b5a55);color:#fff}.lang59{background:linear-gradient(160deg,#ffe9b8,#ffcf96);color:#4a2c07}
+#app .door59 small{font-size:16px;font-weight:600;color:inherit;opacity:.94}#app .door59 p,#app .door59 p :is(span,b){color:inherit}#app .door59 h2{font-size:clamp(30px,4vw,42px);margin:2px 0 6px;color:inherit;letter-spacing:-.03em}.door59 p{margin:0;font-size:17px;line-height:1.5}
+.now59{display:flex;gap:8px;align-items:baseline;margin-top:14px!important;max-width:100%}.now59 span{flex:none;font-size:14px;border:1px solid currentColor;border-radius:99px;padding:1px 9px;opacity:.9}.now59 b{font-weight:650;overflow-wrap:anywhere}
+.go59{display:flex;gap:10px;flex-wrap:wrap;margin-top:auto;padding-top:20px}#app .in59{display:inline-flex;align-items:center;gap:6px;border:0;border-radius:16px;min-height:52px;padding:8px 20px;font-size:17px;font-weight:650;background:var(--a24);color:#fff;box-shadow:none;white-space:nowrap}#app .school59 .in59{background:#fff;color:#0b5a55}#app .lang59 .in59{background:#7a3f06;color:#fff}
+#app .set59{border:1.5px solid currentColor;border-radius:16px;min-height:52px;padding:8px 16px;font-size:16px;font-weight:600;background:none;color:inherit;box-shadow:none;white-space:nowrap}
+.pics59{display:flex;gap:8px}.door59 .pics59{position:absolute;right:22px;top:22px;gap:4px}.door59 .pics59 img{width:clamp(54px,6vw,86px);height:auto}.door59 .pics59 img:nth-child(2){margin-top:26px}
+.under59{display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:start}
+.page59{display:grid;gap:16px;max-width:1000px;margin:0 auto;word-break:keep-all}#app .page59 h1{font-size:clamp(23px,3vw,30px);margin:0}.page59>header p{margin:4px 0 0;font-size:16.5px;color:#43525f}
+.tests59{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:12px}.tests59 section{display:flex;align-items:center;gap:14px;background:#fff;border-radius:20px;padding:16px;box-shadow:0 1px 8px #1d3a440f}.tests59 section>div{flex:1;min-width:0}#app .tests59 h2{font-size:18px;margin:0}.tests59 p{margin:2px 0 0;font-size:15px;color:#4d5c6b}
+.past59 p{display:grid;grid-template-columns:86px 48px 1fr 64px;gap:10px;align-items:center;font-size:16px;margin:10px 0}.past59 i{height:12px;border-radius:9px;background:#eef2f5;overflow:hidden}.past59 u{display:block;height:100%;background:var(--a24);border-radius:9px}.past59 em{font-style:normal;text-align:right}
+.empty59{display:grid;justify-items:center;text-align:center;padding:34px 20px!important;gap:6px}.empty59 .pics59 img{width:76px}#app .empty59 h2{margin:0}.empty59 p{margin:0 0 12px;font-size:16.5px}
+#app.tabbed52 .studio25>.line:first-child>button:first-child{display:none}
+@media(max-width:959px){.head59>div{gap:10px}#app .head59 nav button{padding:6px 17px}}
+@media(max-width:759px){.head59>div{padding:8px 16px;gap:8px}.subs59{padding:0 16px}#app .head59~main{padding:14px 16px calc(100px + env(safe-area-inset-bottom))}
+#app .head59 nav{position:fixed;inset:auto 0 0;z-index:12;background:#fff;box-shadow:0 -4px 20px #1d3a441f;padding:7px 14px calc(7px + env(safe-area-inset-bottom));gap:8px}#app .head59 nav button{flex:1;flex-direction:column;gap:2px;min-height:56px;padding:4px 2px;font-size:15px}#app .head59{backdrop-filter:none;background:var(--bg24,#f1f8fb)}}
+@media(max-width:759px){.doors59,.under59{grid-template-columns:minmax(0,1fr);gap:13px}.first59{gap:14px}.door59{padding:20px;min-height:0;border-radius:24px}.door59 .pics59{right:14px;top:14px}.door59 .pics59 img{width:46px}.go59{padding-top:16px;width:100%}#app .go59 .in59{flex:1;justify-content:center}
+#app .subs59 button svg{display:none}#app .subs59 button{padding:6px 9px;font-size:15px}#app .subs59>div{min-width:100%;gap:2px}.subs59{margin-top:0}}
+@media(max-width:380px){#app .logo59{font-size:18px}#app .chip59{padding:6px 10px;font-size:14px}.door59 .pics59 img:nth-child(3){display:none}#app .subs59 button{padding:6px 7px;font-size:14.5px}}
 </style>`)
-return {home,tabs,act,picker,label,grade,ageOf,planner,plan}
+return {home,lang,exams,wrongs,header,level,side,front,act,grade,ageOf,planner,plan,chosen}
 }
