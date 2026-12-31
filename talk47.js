@@ -1,5 +1,5 @@
 /* 영어·일본어 코스 수업 화면 · 원고는 talk47-data.js · 버튼 동작은 이름이 47로 끝난다 */
-window.talk47=({syllabus,courseReadings,btn,icon,openSheet,closeSheet,speak,stopAudio,jp,S,save,track,launch,hangul,esc,shuffle,sheet,toast,wrong,role=()=>{},mark58})=>{
+window.talk47=({syllabus,courseReadings,btn,icon,openSheet,closeSheet,speak,stopAudio,jp,S,save,track,launch,hangul,esc,shuffle,sheet,toast,wrong,role=()=>{},mark58,score})=>{
 const T=window.TALK47||{},RUN=/(?:[一-龯々〆ヶ〇]+\{[^}]+\})+/g
 const plain=s=>String(s).replace(/\{[^}]*\}/g,'')
 const kanaText=s=>String(s).replace(/[一-龯々〆ヶ〇]+\{([^}]+)\}/g,'$1')
@@ -62,7 +62,7 @@ function draw(play=true){
  if(p===0)body='<div class="two47"><section class="card47 intro47">'+pic(i)+'<small>오늘의 장면</small><h2>'+glue(scene)+'</h2><p>'+(kid()?'소리를 듣고 큰 소리로 따라 해 봐요.':'문장을 먼저 듣고 뜻을 짐작해 보세요. 자세한 설명은 다음 화면부터 나와요.')+'</p>'+btn(icon('sound',18)+' 대화 먼저 들어 보기','play47','soft47')+'</section><section class="card47"><small>배울 표현 세 가지</small>'+rows.map((r,j)=>'<div class="row47">'+ear('say47:'+j)+'<div><strong lang="'+S.lang+'">'+(jp()?rowRuby(i,j):esc(r[1]))+'</strong><p>'+glue(r[0])+'</p></div></div>').join('')+'</section></div>'
  else if(p<4){
   const j=p-1,e=ex[j],v=line(i,j)
-  body='<div class="two47"><section class="card47 main47c"><small>표현 '+p+'</small><h2 lang="'+S.lang+'" class="big47'+(v.length>(jp()?14:30)?' long47':'')+'">'+(jp()?rowRuby(i,j):esc(v))+'</h2>'+hint(v)+'<p class="mean47">'+glue(rows[j][0])+'</p><div class="btns47">'+btn(icon('sound',18)+' 듣기','say47:'+j,'soft47')+btn('천천히','slow47:'+j,'soft47')+'</div><div class="note47">'+notes(e[lang()-1])+'</div>'+pic(i,'tiny47',j)+'</section>'
+  body='<div class="two47"><section class="card47 main47c"><small>표현 '+p+'</small><h2 lang="'+S.lang+'" class="big47'+(v.length>(jp()?14:30)?' long47':'')+'">'+(jp()?rowRuby(i,j):esc(v))+'</h2>'+hint(v)+'<p class="mean47">'+glue(rows[j][0])+'</p><div class="btns47">'+btn(icon('sound',18)+' 듣기','say47:'+j,'soft47')+btn('천천히','slow47:'+j,'soft47')+(kid()?'':btn(icon('mic',18)+' 발음 점수','score47:'+j,'soft47'))+'</div><div class="note47">'+notes(e[lang()-1])+'</div>'+pic(i,'tiny47',j)+'</section>'
   +'<section class="card47"><div class="line47"><small>바꿔 말하기</small>'+btn(L.hide?'문장 보기':'가리고 말해 보기','hide47','link47')+'</div>'+[2,3].map(n=>{const w=e[n],o=L.hide&&!L.open[n];return '<div class="swap47"><p>'+glue(w[0])+'</p>'+(o?btn('말해 본 뒤 눌러서 확인','peek47:'+n,'peek47'):'<div class="row47">'+ear('swap47:'+j+'-'+n)+'<div><strong lang="'+S.lang+'">'+show(w)+'</strong>'+hint(plain(w[lang()]))+'</div></div>')+'</div>'}).join('')+'<p class="tip47">'+(kid()?'한 문장을 세 번씩 따라 말해 봐요.':'듣고, 따라 말하고, 가린 다음 한 번 더 말해 보세요.')+'</p>'+used(j)+'</section></div>'
  }
  else if(p===4){
@@ -108,6 +108,7 @@ function act(a,v){
  if(a==='next47')return go(Math.min(6,L.p+1))
  if(a==='back47')return go(Math.max(0,L.p-1))
  if(a==='say47')return sayIt(line(L.i,+v))
+ if(a==='score47')return score?.(line(L.i,+v),syllabus[L.i].rows[+v][0])
  if(a==='slow47')return sayIt(line(L.i,+v),.6)
  if(a==='swap47'){const [j,n]=v.split('-').map(Number);return sayIt(plain(T[L.i][1][j][n][lang()]))}
  if(a==='line47'){const x=talkRows()[+v];role(x.who==='B'?'m':'f');return sayIt(x.text)}

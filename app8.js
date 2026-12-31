@@ -1031,11 +1031,12 @@ var sync50=window.sync53&&window.save51?window.sync53({btn,openSheet:x=>openShee
  const me=list.find(x=>x.learner===S.learner)||list[0];for(const k of Object.keys(S))delete S[k];Object.assign(S,me,{family:list.filter(x=>x!==me)})
  save();const open=sheet.open;if(!open)render();return true
 }}):null
-const seek63=window.find63?.({btn,icon,esc,openSheet:x=>openSheet(x),closeSheet:()=>closeSheet(),sheet,shuffle:a=>shuffle(a),reg:()=>reg20(),kor:()=>kor46,bank:()=>bank54,grade:g=>grade20(g),subjects:()=>subjects20,plan:(g,s)=>plan22(g,s),go:p=>go(p),syllabus,S,act:(a,v)=>a==='learn47'?talk47.open(+v):a==='theme62'?(go('voca62'),voc62.act(a,v)):kor46.act(a,v)})
-const voc62=window.voca62?.({btn,icon,esc,shuffle:a=>shuffle(a),day:n=>day(n),S:()=>S,save:()=>save(),render:()=>render(),go:p=>go(p),openSheet:x=>openSheet(x),closeSheet:()=>closeSheet(),sheet,stop:()=>stopAudio(),ready:()=>!!window.azure60?.ready(),say:(w,r=1,done)=>{stopAudio();azure60.read('en',[w],{rate:(S.speed||1)*r*.92,done:ok=>done?.(ok)})},log:ok=>{log().en=(log().en||0)+1;log().completed=(log().completed||0)+1},mark:n=>mon58?.add('en',n)})
+const seek63=window.find63?.({btn,icon,esc,openSheet:x=>openSheet(x),closeSheet:()=>closeSheet(),sheet,shuffle:a=>shuffle(a),reg:()=>reg20(),kor:()=>kor46,bank:()=>bank54,grade:g=>grade20(g),subjects:()=>subjects20,plan:(g,s)=>plan22(g,s),go:p=>go(p),syllabus,S,act:(a,v)=>a==='learn47'?talk47.open(+v):a==='theme62'?(voc62.pick('en'),go('voca62'),voc62.act(a,v)):a==='themeJ'?(voc62.pick('ja'),go('voca62'),voc62.act('theme62',v)):kor46.act(a,v)})
+const sound64=window.say64?.({btn,icon,esc,lang:()=>S.lang,stop:()=>stopAudio(),log:()=>{log()[S.lang]=(log()[S.lang]||0)+1;save()}})
+const voc62=window.voca62?.({btn,icon,esc,shuffle:a=>shuffle(a),day:n=>day(n),S:()=>S,save:()=>save(),render:()=>render(),go:p=>go(p),openSheet:x=>openSheet(x),closeSheet:()=>closeSheet(),sheet,stop:()=>stopAudio(),ready:()=>!!window.azure60?.ready(),say:(w,r=1,done,l='en')=>{stopAudio();azure60.read(l,[w],{rate:(S.speed||1)*r*.92,done:ok=>done?.(ok)})},log:(ok,l='en')=>{log()[l]=(log()[l]||0)+1;log().completed=(log().completed||0)+1},mark:(n,l='en')=>mon58?.add(l,n)})
 const mon58=window.month58?.({btn,icon,esc,day,log:d=>log(d),save:()=>save(),render:()=>render(),go:p=>go(p),S:()=>S,reg:()=>reg20(),kor:()=>kor46,subjects:()=>subjects20,plan:()=>hm52.plan(),unit:(g,s,t,j)=>plan22(g,s).find(c=>c.t===t&&c.j===j)?.name,old:id=>{for(const s of [0,1,2,3])for(let g=0;g<12;g++)if(ids20(g,s).includes(id))return [s,units20[id]?.[0]||'연습']}})
 const hm52=window.home52?.({btn,icon,openSheet,closeSheet,esc,day,save:()=>save(),render:()=>render(),go:p=>go(p),toast:x=>toast(x),S:()=>S,reg:()=>reg20(),ages:['유아','초등','중등','고등','대학생','일반'],subjects:()=>subjects20,open:s=>open57(reg20().g,s),page:()=>page,sound:()=>azure60.ready(),long:g=>grade20(g),month:()=>mon58.mini(),did:c=>mon58.did(c),words:()=>listCards().length+due().length,wrongs:g=>wrongs52(g),lang:()=>language(),intro:a=>intro24(a),village:()=>village10(),island:()=>island52(),next:(g,s)=>nextLesson52(g,s),start:v=>startLesson52(v),talk:()=>talk52(),review:()=>review52(),reset:()=>{picture8=-1;part8=0;filterLv=-1;deckFilter=sceneFilter=0;glyphPage=0}})
-const talk47=window.talk47?.({syllabus,courseReadings,btn,icon,openSheet,closeSheet,speak:(...x)=>speak(...x),stopAudio:()=>stopAudio(),jp:()=>jp(),S,save:()=>save(),track:()=>track(),launch:(...x)=>launch(...x),hangul:v=>hangul(v),esc,shuffle,sheet,toast:x=>toast(x),wrong:id=>{grade(id,false)},role:g=>{nextRole60=g},mark58:t=>mon58?.add(S.lang,t)})
+const talk47=window.talk47?.({syllabus,courseReadings,btn,icon,openSheet,closeSheet,speak:(...x)=>speak(...x),stopAudio:()=>stopAudio(),jp:()=>jp(),S,save:()=>save(),track:()=>track(),launch:(...x)=>launch(...x),hangul:v=>hangul(v),esc,shuffle,sheet,toast:x=>toast(x),wrong:id=>{grade(id,false)},role:g=>{nextRole60=g},mark58:t=>mon58?.add(S.lang,t),score:(v,k)=>sound64?.open(v,k)})
 window.azure60?.setup({state:()=>S,toast:x=>toast(x),changed:()=>{save();if(!sheet.open&&navitems.some(([p])=>p===page))render();else if(sheet.open&&sheet.querySelector('.prefs25'))settings25(false)}})
 const activeLevel18=i=>{let l=paths18[S.age].findIndex(u=>u.includes(i));return l<0?syllabus[i].lv:l}
 const subjectTrack18=(subject,age)=>S.tracks[subjectRegistry18[subject].key(age)]??={lv:null,done:{},cards:{},glyph:{},resume:null}
@@ -1214,7 +1215,7 @@ function newStep(){
  let r=run,id=r.queue[r.idx],t=track()
  if(!r.review&&t.lv===null)t.lv=activeLevel18(r.i)
  if(!r.review)t.resume={i:r.i,m:r.m,idx:r.idx,errors:r.errors}
- r.vary=null;r.id=id
+ r.vary=null;r.id=id;r.pron=null
  let opts=options8(id);if(!r.review&&r.idx>=r.base)r.vary=vary62(id,r.turn)
  page='practice'
  let {parts,end}=pieces62(id),real=parts.length,extra=decoy62(id,parts);parts=[...parts,...extra]
@@ -1227,11 +1228,11 @@ function practice(){
  let show=m===0&&(!r.review||!azure60.ready())||r.shown||fb
  let html=`<div class="stage">${bar(r.review?'맞춤 복습':modes[m],r.review?'book':'road')}<div class="progress"><span style="width:${100*(r.idx+Number(!!fb))/r.queue.length}%"></span></div><div class="line topmeta"><small>${label}</small><small>${r.idx+1} / ${r.queue.length}</small></div><section class="panel phrase"><div class="line">${btn(icon('sound',18)+' 듣기','listenId:'+id,'soft')}${btn('천천히','slowId:'+id,'link')}${btn(icon('save',20,!!track().cards[id]?.star),'starId:'+id,'icon','즐겨찾기')}</div><h2>${m===0?show?written8(word):'소리를 듣고 뜻을 골라요':row[0]}</h2>${m!==0&&show?'<p>'+written8(word)+'</p>':''}${readHint(word)}</section>`
  if(fb){
- html+=`<div class="feedback ${fb.ok?'good':''}"><b>${fb.near?'비슷해요! 통과했어요. 예문과 비교해 보세요.':fb.ok?'잘했어요!':fb.skip?'복습에 담았어요':'다시 연습해 봐요'}</b>${fb.sent?'<p>내 답 · '+esc(fb.sent)+'</p>'+(m===2?'<small>인식 문장 일치도 '+wordFit8(fb.sent,word)+'% · 발음 자체를 채점한 값은 아니에요.</small>':''):''}<p>${written8(word)}<br>${row[0]}</p>${btn('내 발음 녹음하고 비교하기','voiceCompare','link')}</div>${btn(r.idx+1===r.queue.length?'결과 보기':'다음 표현','stepNext','primary wide space')}`
+ html+=`<div class="feedback ${fb.ok?'good':''}"><b>${fb.near?'비슷해요! 통과했어요. 예문과 비교해 보세요.':fb.ok?'잘했어요!':fb.skip?'복습에 담았어요':'다시 연습해 봐요'}</b>${fb.sent?'<p>내 답 · '+esc(fb.sent)+'</p>'+(m===2?r.pron!=null?'<small>발음 점수 '+r.pron+'점</small>':'<small>인식 문장 일치도 '+wordFit8(fb.sent,word)+'% · 발음 자체를 채점한 값은 아니에요.</small>':''):''}<p>${written8(word)}<br>${row[0]}</p>${sound64?btn('발음 점수 보기','score64','link'):''}${btn('내 발음 녹음하고 비교하기','voiceCompare','link')}</div>${btn(r.idx+1===r.queue.length?'결과 보기':'다음 표현','stepNext','primary wide space')}`
  }else{
  if(m===0)html+=`<div class="answers">${r.opts.map(k=>S.age===0?'<div class="ko8">'+btn(expr(k)[0],'meaning:'+k)+btn(icon("sound"),'kListen:'+k,'soft','한국어 듣기')+'</div>':btn(expr(k)[0],'meaning:'+k)).join('')}</div>`
  if(m===1)html+=`<p>순서대로 눌러 문장을 만들어요.${r.parts.length>r.real?' 쓰지 않는 낱말도 있어요.':''}</p><div class="pieces selectedWords">${picked.map((k,j)=>btn(esc(parts[k]),'unpick:'+j,'soft')).join('')||'<small>여기에 문장이 완성돼요</small>'}${r.end&&picked.length?'<b class="end62p">'+esc(r.end)+'</b>':''}</div><div class="pieces">${r.pool.filter(k=>!picked.includes(k)).map(k=>btn(esc(parts[k]),'piece:'+k)).join('')}</div>${btn('확인','buildCheck','primary wide')}`
- if(m===2)html+='<p>예문을 듣고 따라 말하거나 직접 입력해요.</p>'+editor(r.typed)+btn('예문과 비교','sayCheck','primary wide space')
+ if(m===2)html+=(sound64?btn(icon('mic',20)+' 말하고 발음 점수 보기','score64','score64'):'')+'<p>받아쓰기로 확인하려면 마이크를 누르거나 직접 입력해요.</p>'+editor(r.typed)+btn('예문과 비교','sayCheck','primary wide space')
  html+='<div class="line space">'+btn('예문 보기','reveal','link')+btn('어려워요','notYet','link')+'</div>'
  if(m===2&&r.shown)html+=btn('소리 내어 연습했어요 · 복습에 담기','notYet','soft wide')
  }
@@ -4609,6 +4610,8 @@ document.addEventListener('click',e=>{
  if(a.endsWith('47')&&talk47)return talk47.act(a,v)
  if(a.endsWith('46')&&kor46)return kor46.act(a,v)
  if(a.endsWith('54')&&bank54)return bank54.act(a,v)
+ if(a==='score64')return sound64?.open(lineOf(run.id),expr(run.id)[0],run.m===2&&!run.fb?r=>{run.pron=r.total;scored(true,r.heard)}:null)
+ if(a.endsWith('64')&&sound64)return sound64.act(a,v)
  if(a.endsWith('63')&&seek63)return seek63.act(a,v)
  if(a.endsWith('62')&&voc62)return voc62.act(a,v)
  if(a.endsWith('58')&&mon58){stopAudio();return mon58.act(a,v)}

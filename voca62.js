@@ -1,43 +1,49 @@
-/* 초등 영어 낱말장 800 · 버튼 동작은 이름이 62로 끝난다. 자료는 voca62-data.js
-   기록: S.voca62.d = {낱말 번호: [익힌 단계 0~5, 다음 복습 날짜]} · 번호 = 주제*20 + 차례 */
-window.voca62=({btn,icon,esc,shuffle,day,S,save,render,go,openSheet,closeSheet,sheet,say,stop,ready,log,mark=()=>{}})=>{
-const V=window.VOCA62||[],ALL=V.flatMap((t,i)=>t.w.map(([w,k],j)=>({id:i*20+j,t:i,w,k}))),GAP=[0,1,3,7,14,30]
-const db=()=>(S().voca62??={d:{}}).d
+/* 낱말장(초등 영어 800, 일본어 400) · 버튼 동작은 이름이 62로 끝난다. 자료는 voca62-data.js, voca62-ja.js
+   기록: S.voca62.d(영어), .j(일본어) = {낱말 번호: [익힌 단계 0~5, 다음 복습 날짜]} · 번호 = 주제*20 + 차례 */
+window.voca62=({btn,icon,esc,shuffle,day,S,save,render,go,openSheet,closeSheet,sheet,say:speakIt,stop,ready,log,mark=()=>{}})=>{
+const say=(w,rate,done)=>speakIt(w,rate,done,K)
+const BOOK={en:window.VOCA62||[],ja:window.VOCA62J||[]},EACH=Object.fromEntries(Object.entries(BOOK).map(([l,b])=>[l,b.flatMap((t,i)=>t.w.map(([w,k,r],j)=>({id:i*20+j,t:i,w,k,r})))])),GAP=[0,1,3,7,14,30]
+let K='en',V=BOOK.en,ALL=EACH.en
+const use=l=>{K=l;V=BOOK[l];ALL=EACH[l]}
+const db=()=>{const v=S().voca62??={d:{}};return K==='ja'?v.j??={}:v.d??={}}
+/* 일본어는 한자 위에 읽는 법을 단다 */
+const show=x=>x.r?'<ruby>'+esc(x.w)+'<rt>'+x.r+'</rt></ruby>':esc(x.w)
 const lv=id=>db()[id]?.[0]??-1,known=id=>lv(id)>=2,doneT=t=>V[t].w.filter((_,j)=>known(t*20+j)).length
 let T=null,hide='',Q=null
 /* 오늘 공부할 낱말: 복습 날이 된 것을 먼저, 모자라면 새 낱말을 차례로 */
 const today=()=>{const D=db(),n=day(),due=ALL.filter(x=>D[x.id]&&D[x.id][0]<5&&D[x.id][1]<=n).sort((a,b)=>D[a.id][1].localeCompare(D[b.id][1])).slice(0,10);return {due,list:[...due,...ALL.filter(x=>!D[x.id]).slice(0,10-due.length)]}}
+const pick=l=>{if(l!==K)use(l)}
 const count=()=>ALL.filter(x=>known(x.id)).length
-const row=(x,h)=>{const L=lv(x.id);return '<article class="w62'+(L>=2?' ok62':'')+'">'+btn(icon('sound',20),'say62:'+x.id,'ear62',x.w+' 듣기')+'<div><b lang="en">'+(h==='en'?btn('영어 보기','peek62:'+x.id,'peek62'):esc(x.w))+'</b><span>'+(h==='ko'?btn('뜻 보기','peek62:'+x.id,'peek62'):esc(x.k))+'</span></div><i title="익힌 정도" aria-label="익힌 정도 '+Math.max(0,L)+' / 5">'+[1,2,3,4,5].map(n=>'<u class="'+(L>=n?'on62':'')+'"></u>').join('')+'</i></article>'}
+const row=(x,h)=>{const L=lv(x.id);return '<article class="w62'+(L>=2?' ok62':'')+'">'+btn(icon('sound',20),'say62:'+x.id,'ear62',x.w+' 듣기')+'<div><b lang="'+K+'">'+(h==='en'?btn((K==='ja'?'일본어':'영어')+' 보기','peek62:'+x.id,'peek62'):show(x))+'</b><span>'+(h==='ko'?btn('뜻 보기','peek62:'+x.id,'peek62'):esc(x.k))+'</span></div><i title="익힌 정도" aria-label="익힌 정도 '+Math.max(0,L)+' / 5">'+[1,2,3,4,5].map(n=>'<u class="'+(L>=n?'on62':'')+'"></u>').join('')+'</i></article>'}
 function view(){
  const {due,list}=today(),c=count()
- if(T==null)return '<div class="v62"><header><div><h1>초등 영어 낱말장</h1><p>주제 '+V.length+'개, 낱말 '+ALL.length+'개예요. 하루 10개씩 익히고, 맞힌 낱말은 1일, 3일, 7일, 14일 뒤에 다시 나와요.</p></div><div class="sum62"><b>'+c+'</b><span>/ '+ALL.length+' 익힘</span><progress max="'+ALL.length+'" value="'+c+'"></progress></div></header>'
- +'<section class="day62"><div><h2>오늘의 낱말 '+list.length+'개</h2><p>'+(list.length?(due.length?'복습 '+due.length+'개':'')+(due.length&&list.length>due.length?' · ':'')+(list.length>due.length?'새 낱말 '+(list.length-due.length)+'개':''):'800개를 모두 배웠어요. 복습 날이 되면 여기에 나와요.')+'</p></div>'+(list.length?btn('시작하기','today62','go62'):'')+'<div class="chips62">'+list.map(x=>'<span lang="en">'+esc(x.w)+'</span>').join('')+'</div></section>'
+ if(T==null)return '<div class="v62"><header><div><h1>'+(K==='ja'?'일본어 낱말장':'초등 영어 낱말장')+'</h1><p>주제 '+V.length+'개, 낱말 '+ALL.length+'개예요. 하루 10개씩 익히고, 맞힌 낱말은 1일, 3일, 7일, 14일 뒤에 다시 나와요.</p></div><div class="sum62"><b>'+c+'</b><span>/ '+ALL.length+' 익힘</span><progress max="'+ALL.length+'" value="'+c+'"></progress></div></header>'
+ +'<section class="day62"><div><h2>오늘의 낱말 '+list.length+'개</h2><p>'+(list.length?(due.length?'복습 '+due.length+'개':'')+(due.length&&list.length>due.length?' · ':'')+(list.length>due.length?'새 낱말 '+(list.length-due.length)+'개':''):ALL.length+'개를 모두 배웠어요. 복습 날이 되면 여기에 나와요.')+'</p></div>'+(list.length?btn('시작하기','today62','go62'):'')+'<div class="chips62">'+list.map(x=>'<span lang="'+K+'">'+show(x)+'</span>').join('')+'</div></section>'
  +'<h2 class="cap62">주제별로 보기</h2><div class="grid62">'+V.map((t,i)=>{const d=doneT(i);return btn((window.pic61?.pic(t.p,'t62')||'')+'<span><b>'+t.n+'</b><small>'+d+' / 20</small></span><progress max="20" value="'+d+'"></progress>','theme62:'+i,'card62')}).join('')+'</div></div>'
  const t=V[T],l=ALL.slice(T*20,T*20+20)
  return '<div class="v62"><header class="in62">'+(window.pic61?.pic(t.p,'b62')||'')+'<div>'+btn('‹ 모든 주제','theme62:-1','back62')+'<h1>'+t.n+'</h1><p>낱말 20개 · 익힌 낱말 '+doneT(T)+'개</p><div class="btns62">'+btn('문제 풀기','quiz62:'+T,'go62')+btn(icon('sound',18)+' 모두 듣기','all62','soft62')+'</div></div></header>'
- +'<div class="tools62" role="group" aria-label="가리고 외우기">'+[['','모두 보기'],['ko','뜻 가리기'],['en','영어 가리기']].map(([k,n])=>btn(n,'hide62:'+k,hide===k?'on62':'')).join('')+'</div><div class="list62">'+l.map(x=>row(x,hide)).join('')+'</div>'
+ +'<div class="tools62" role="group" aria-label="가리고 외우기">'+[['','모두 보기'],['ko','뜻 가리기'],['en',(K==='ja'?'일본어':'영어')+' 가리기']].map(([k,n])=>btn(n,'hide62:'+k,hide===k?'on62':'')).join('')+'</div><div class="list62">'+l.map(x=>row(x,hide)).join('')+'</div>'
  +'<div class="next62">'+(T?btn('‹ '+V[T-1].n,'theme62:'+(T-1),'soft62'):'<span></span>')+(T<V.length-1?btn(V[T+1].n+' ›','theme62:'+(T+1),'soft62'):'')+'</div></div>'
 }
 /* ---------- 문제 ---------- */
 const far=(x,n)=>{const o=[],seen=new Set([x.k,x.w]);for(const y of shuffle(ALL.slice()))if(y.t!==x.t&&!seen.has(y.k)&&!seen.has(y.w)){seen.add(y.k);o.push(y);if(o.length===n)break}return o}
-const letters=w=>/^[a-z]{3,8}$/.test(w)
-function kinds(x,i){const L=Math.max(0,lv(x.id)),a=['ko','en'];if(ready())a.push('ear');if(letters(x.w)&&L>=1)a.push('spell');return a[(i+L)%a.length]}
+const spell=x=>K==='ja'?x.r||x.w:x.w,letters=x=>K==='ja'?/^[ぁ-ん]{3,7}$/.test(spell(x)):/^[a-z]{3,8}$/.test(x.w)
+function kinds(x,i){const L=Math.max(0,lv(x.id)),a=['ko','en'];if(ready())a.push('ear');if(letters(x)&&L>=1)a.push('spell');return a[(i+L)%a.length]}
 function start(list,title,learn){
  Q={title,list,i:0,hit:0,miss:[],learn:learn?list.filter(x=>lv(x.id)<0):[],items:shuffle(list.slice()).map((x,i)=>({x,k:kinds(x,i)})),pick:null,put:[]}
- Q.items.forEach(q=>{if(q.k==='spell'){q.box=shuffle([...q.x.w].map((c,n)=>({c,n})));if(q.box.map(b=>b.c).join('')===q.x.w)q.box.reverse()}else q.o=shuffle([q.x,...far(q.x,3)])})
+ Q.items.forEach(q=>{if(q.k==='spell'){q.box=shuffle([...spell(q.x)].map((c,n)=>({c,n})));if(q.box.map(b=>b.c).join('')===spell(q.x))q.box.reverse()}else q.o=shuffle([q.x,...far(q.x,3)])})
  draw()
 }
 function draw(){
  let b=''
  const head=(n,m)=>'<div class="top62"><small>'+esc(Q.title)+'</small><b>'+n+' / '+m+'</b><progress max="'+m+'" value="'+n+'"></progress></div>'
- if(Q.learn.length)b=head(0,Q.items.length)+'<h2>먼저 새 낱말 '+Q.learn.length+'개를 듣고 따라 말해요</h2><div class="list62">'+Q.learn.map(x=>row(x,'')).join('')+'</div><footer>'+btn(icon('sound',18)+' 모두 듣기','all62','soft62')+btn('다 봤어요 · 문제 풀기','begin62','go62')+'</footer>'
+ if(Q.learn.length)b=head(0,Q.items.length)+'<h2>먼저 새 낱말 '+Q.learn.length+'개를 듣고 따라 말해요</h2><div class="list62">'+Q.learn.map(x=>row(x,'')).join('')+'</div><footer>'+btn(icon('sound',18)+' 모두 듣기','all62','soft62')+btn('문제 풀기','begin62','go62')+'</footer>'
  else if(Q.i>=Q.items.length){const n=Q.items.length;b='<div class="end62"><h2>'+n+'문제 중 '+Q.hit+'문제를 맞혔어요</h2><p>'+(Q.miss.length?'틀린 낱말은 내일 다시 나와요. 한 번 더 듣고 따라 말해 보세요.':'모두 맞혔어요. 며칠 뒤에 다시 만나요.')+'</p>'+(Q.miss.length?'<div class="list62">'+Q.miss.map(x=>row(x,'')).join('')+'</div>':'')+'<footer>'+(Q.miss.length?btn('틀린 낱말 다시 풀기','again62','soft62'):'')+btn('낱말장으로','close62','go62')+'</footer></div>'}
  else{
   const q=Q.items[Q.i],x=q.x,done=Q.pick!=null,ear=btn(icon('sound',22)+' 듣기','say62:'+x.id,'soft62')
-  const ask=q.k==='ko'?'<small>뜻을 고르세요</small><strong lang="en">'+esc(x.w)+'</strong>'+ear:q.k==='en'?'<small>알맞은 영어 낱말을 고르세요</small><strong>'+esc(x.k)+'</strong>'+(done?ear:''):q.k==='ear'?'<small>소리를 듣고 뜻을 고르세요</small>'+(done?'<strong lang="en">'+esc(x.w)+'</strong>':'')+ear:'<small>글자를 차례로 눌러 낱말을 만드세요</small><strong>'+esc(x.k)+'</strong><p class="put62" lang="en">'+[...x.w].map((_,n)=>'<i>'+(Q.put[n]?Q.put[n].c:'')+'</i>').join('')+'</p>'+(done?ear:'')
-  const opts=q.k==='spell'?(done?'':'<div class="keys62">'+q.box.map(c=>btn(c.c,'key62:'+c.n,Q.put.some(p=>p.n===c.n)?'used62':'')).join('')+btn('지우기','del62','soft62')+'</div>'):'<div class="opts62">'+q.o.map((y,n)=>btn(q.k==='en'?'<span lang="en">'+esc(y.w)+'</span>':esc(y.k),'pick62:'+n,done?(y===x?'yes62':Q.pick===n?'no62':''):'')).join('')+'</div>'
-  b=head(Q.i,Q.items.length)+'<div class="ask62"><section>'+ask+'</section><section>'+opts+(done?'<p class="res62" role="status">'+(Q.ok?'맞았어요!':'정답은 <b lang="en">'+esc(x.w)+'</b>, 뜻은 ‘'+esc(x.k)+'’예요.')+'</p>':'')+'</section></div><footer>'+(done?btn(Q.i+1===Q.items.length?'결과 보기':'다음 문제','next62','go62'):btn('모르겠어요','pick62:-1','soft62'))+'</footer>'
+  const ask=q.k==='ko'?'<small>뜻을 고르세요</small><strong lang="'+K+'">'+show(x)+'</strong>'+ear:q.k==='en'?'<small>알맞은 '+(K==='ja'?'일본어':'영어')+' 낱말을 고르세요</small><strong>'+esc(x.k)+'</strong>'+(done?ear:''):q.k==='ear'?'<small>소리를 듣고 뜻을 고르세요</small>'+(done?'<strong lang="'+K+'">'+show(x)+'</strong>':'')+ear:'<small>글자를 차례로 눌러 낱말을 만드세요</small><strong>'+esc(x.k)+'</strong><p class="put62" lang="'+K+'">'+[...spell(x)].map((_,n)=>'<i>'+(Q.put[n]?Q.put[n].c:'')+'</i>').join('')+'</p>'+(done?ear:'')
+  const opts=q.k==='spell'?(done?'':'<div class="keys62">'+q.box.map(c=>btn(c.c,'key62:'+c.n,Q.put.some(p=>p.n===c.n)?'used62':'')).join('')+btn('지우기','del62','soft62')+'</div>'):'<div class="opts62">'+q.o.map((y,n)=>btn(q.k==='en'?'<span lang="'+K+'">'+show(y)+'</span>':esc(y.k),'pick62:'+n,done?(y===x?'yes62':Q.pick===n?'no62':''):'')).join('')+'</div>'
+  b=head(Q.i,Q.items.length)+'<div class="ask62"><section>'+ask+'</section><section>'+opts+(done?'<p class="res62" role="status">'+(Q.ok?'맞았어요!':'정답은 <b lang="'+K+'">'+show(x)+'</b>, 뜻은 ‘'+esc(x.k)+'’예요.')+'</p>':'')+'</section></div><footer>'+(done?btn(Q.i+1===Q.items.length?'결과 보기':'다음 문제','next62','go62'):btn('모르겠어요','pick62:-1','soft62'))+'</footer>'
  }
  openSheet('<div class="q62">'+b+'</div>')
 }
@@ -46,16 +52,16 @@ function grade(ok){
  Q.ok=ok
  if(ok){Q.hit++;if(!early||L<2)D[x.id]=[Math.min(5,Math.max(1,L+1)),day(GAP[Math.min(5,Math.max(1,L+1))])]}
  else{Q.miss.push(x);D[x.id]=[Math.max(0,Math.min(1,L-1)),day(1)]}
- log(ok);save();draw();say(x.w)
+ log(ok,K);save();draw();say(x.w)
 }
 let run=0
 function all(list){const id=++run,n=[...list];const step=ok=>{if(id!==run||ok===false||!n.length)return;const x=n.shift();say(x.w,1,r=>setTimeout(()=>step(r),450))};step()}
 function act(a,v){
  const n=+v
- if(a==='open62'){T=null;hide='';return go('voca62')}
+ if(a==='open62'){use(v||S().lang||'en');T=null;hide='';return go('voca62')}
  if(a==='theme62'){run++;stop();T=n<0?null:n;hide='';render();return window.scrollTo(0,0)}
  if(a==='hide62'){hide=v||'';return render()}
- if(a==='peek62'){const e=document.querySelector('[data-a="peek62:'+n+'"]'),x=ALL[n];if(e)e.replaceWith(e.closest('b')?x.w:x.k);return say(x.w)}
+ if(a==='peek62'){const e=document.querySelector('[data-a="peek62:'+n+'"]'),x=ALL[n];if(e)e.outerHTML=e.closest('b')?show(x):esc(x.k);return say(x.w)}
  if(a==='say62'){run++;return say(ALL[n].w)}
  if(a==='all62'){stop();return all(Q?.learn.length&&sheet.open?Q.learn:ALL.slice(T*20,T*20+20))}
  if(a==='today62')return start(today().list,'오늘의 낱말',true)
@@ -63,9 +69,9 @@ function act(a,v){
  if(a==='begin62'){run++;stop();Q.learn=[];draw();return hearNow()}
  if(!Q||/^(pick|key|del|next)62$/.test(a)&&!Q.items[Q.i])return
  if(a==='pick62'){if(Q.pick!=null)return;const q=Q.items[Q.i];Q.pick=n;return grade(n>=0&&q.o?.[n]===q.x)}
- if(a==='key62'){const q=Q.items[Q.i];if(Q.pick!=null||Q.put.some(p=>p.n===n))return;Q.put.push(q.box.find(b=>b.n===n));if(Q.put.length===q.x.w.length){Q.pick=0;return grade(Q.put.map(p=>p.c).join('')===q.x.w)}return draw()}
+ if(a==='key62'){const q=Q.items[Q.i];if(Q.pick!=null||Q.put.some(p=>p.n===n))return;Q.put.push(q.box.find(b=>b.n===n));if(Q.put.length===spell(q.x).length){Q.pick=0;return grade(Q.put.map(p=>p.c).join('')===spell(q.x))}return draw()}
  if(a==='del62'){Q.put.pop();return draw()}
- if(a==='next62'){Q.i++;Q.pick=null;Q.put=[];if(Q.i>=Q.items.length)mark('낱말장 · '+Q.title);draw();return hearNow()}
+ if(a==='next62'){Q.i++;Q.pick=null;Q.put=[];if(Q.i>=Q.items.length)mark('낱말장 · '+Q.title,K);draw();return hearNow()}
  if(a==='again62')return start(Q.miss.slice(),Q.title,false)
  if(a==='close62'){Q=null;stop();closeSheet();return render()}
 }
@@ -87,9 +93,9 @@ document.head.insertAdjacentHTML('beforeend',`<style>
 .end62>.list62{margin-bottom:4px}.q62{min-height:100dvh;box-sizing:border-box;display:flex;flex-direction:column;gap:16px;padding:16px 0 max(16px,env(safe-area-inset-bottom));color:#16223a;text-align:left}.top62{display:grid;grid-template-columns:1fr auto;gap:8px;padding-right:56px}.top62 small{font-size:16px;color:#43506a}.top62 b{font-size:17px}.top62 progress{grid-column:1/-1}.q62 h2{margin:0!important;font-size:clamp(21px,2.3vw,28px);line-height:1.45;word-break:keep-all}.q62 p{margin:0;font-size:17px;color:#43506a}
 .ask62{flex:1;display:grid;grid-template-columns:1fr 1fr;gap:18px;align-content:center}.ask62>section{display:flex;flex-direction:column;justify-content:center;gap:12px;min-width:0}.ask62>section:first-child{background:#fff;border-radius:22px;padding:26px;align-items:center;text-align:center;min-height:min(330px,40dvh);box-sizing:border-box}.ask62 small{font-size:17px;color:#43506a}.ask62 strong{font-size:clamp(34px,4.4vw,56px);line-height:1.25;word-break:keep-all;overflow-wrap:anywhere}
 .opts62{display:grid;gap:11px}#sheet .opts62 button{min-height:64px;border:2px solid #c6d3db;border-radius:16px;background:#fff;color:#16223a;font-size:22px;font-weight:600;padding:10px 20px;text-align:left;box-shadow:none;white-space:normal;word-break:keep-all}#sheet .opts62 .yes62{background:#dff3e6;border-color:#2f8757}#sheet .opts62 .no62{background:#fdecea;border-color:#c4564b}.res62{font-size:20px!important;font-weight:600;color:#16223a!important}
-.put62{display:flex;flex-wrap:wrap;justify-content:center;gap:7px}.put62 i{font-style:normal;width:40px;height:50px;border-bottom:4px solid #176b63;font-size:34px;font-weight:700;line-height:48px;text-align:center;color:#16223a}.keys62{display:flex;flex-wrap:wrap;justify-content:center;gap:10px}#sheet .keys62 button:not(.soft62){width:62px;height:62px;border:2px solid #c6d3db;border-radius:15px;background:#fff;color:#16223a;font-size:28px;font-weight:700;padding:0;box-shadow:none}#sheet .keys62 .used62{opacity:.25}
+.put62{display:flex;flex-wrap:wrap;justify-content:center;gap:7px}.v62 rt,.q62 rt{font-size:.5em;font-weight:500;color:#43506a}.v62 ruby,.q62 ruby{ruby-align:center}.put62 i{font-style:normal;width:40px;height:50px;border-bottom:4px solid #176b63;font-size:34px;font-weight:700;line-height:48px;text-align:center;color:#16223a}.keys62{display:flex;flex-wrap:wrap;justify-content:center;gap:10px}#sheet .keys62 button:not(.soft62){width:62px;height:62px;border:2px solid #c6d3db;border-radius:15px;background:#fff;color:#16223a;font-size:28px;font-weight:700;padding:0;box-shadow:none}#sheet .keys62 .used62{opacity:.25}
 .q62 footer{position:sticky;bottom:0;display:flex;justify-content:flex-end;gap:10px;padding:8px 0;background:linear-gradient(#f1f5f700,#f1f5f7 30%)}.end62{display:grid;gap:14px}
 @media(max-width:759px){.v62>header{display:grid;gap:12px}.sum62{text-align:left}.day62{grid-template-columns:1fr;padding:18px}.grid62{grid-template-columns:1fr 1fr;gap:10px}.b62{width:100%;aspect-ratio:2.3/1}.in62>div{padding:14px 18px 18px}#app .tools62{width:100%}#app .tools62 button{flex:1;padding:6px 4px}.list62{grid-template-columns:1fr}.ask62{grid-template-columns:1fr;align-content:start}.ask62>section:first-child{min-height:0;padding:20px 14px}.opts62{gap:9px}#sheet .opts62 button{min-height:56px;font-size:20px}.q62 footer>*{flex:1;justify-content:center}.put62 i{width:32px;font-size:28px}#sheet .keys62 button:not(.soft62){width:54px;height:54px}}
 </style>`)
-return {view,act,count,total:ALL.length,left:()=>today().list.length,reset:()=>{T=null}}
+return {view,act,pick}
 }

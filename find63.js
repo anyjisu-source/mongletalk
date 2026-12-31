@@ -12,6 +12,7 @@ function build(){
  }
  syllabus.forEach((x,i)=>{list.push({k:'talk',i,name:x.name,sub:'회화 수업'});x.rows.forEach(r=>list.push({k:'line',i,name:r[0],en:r[1],ja:r[2],sub:x.name}))})
  ;(window.VOCA62||[]).forEach((t,i)=>t.w.forEach(([w,k])=>list.push({k:'word',i,name:w,ko:k,sub:t.n})))
+ ;(window.VOCA62J||[]).forEach((t,i)=>t.w.forEach(([w,k,r])=>list.push({k:'word',ja:r||'',i,j62:1,name:w,ko:k+(r?' · '+r:''),sub:'일본어 '+t.n})))
  list.forEach(x=>{x.f=flat(x.name+(x.ko||'')+(x.en||'')+(x.ja||''));x.m=x.more?flat(x.more):''})
 }
 const KIND=[['unit','단원'],['lesson','차시'],['talk','회화 수업'],['line','회화 문장'],['word','낱말']]
@@ -29,7 +30,7 @@ function open(){
 function hit(x){
  closeSheet()
  if(x.k==='talk'||x.k==='line')return act('learn47',String(x.i))
- if(x.k==='word')return act('theme62',String(x.i))||0
+ if(x.k==='word')return act(x.j62?'themeJ':'theme62',String(x.i))
  const r=reg();r.g=x.g;r.s=x.s;(r.terms27??={})[x.g+'-'+x.s]=x.t;go('school20')
  if(x.k==='lesson')return act('open46',x.go)
  setTimeout(()=>{const d=document.querySelectorAll('#app .unit46')[x.j]||document.querySelectorAll('#app .path27 .unit27')[x.j];if(d){if(d.tagName==='DETAILS')d.open=true;d.scrollIntoView({block:'start',behavior:'smooth'})}},60)

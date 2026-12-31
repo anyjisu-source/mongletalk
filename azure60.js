@@ -197,5 +197,26 @@ document.head.insertAdjacentHTML('beforeend',`<style>
 #app .mute60{background:#fff0c9;color:#6d4200;border:1px solid #eccf8a;border-radius:99px;font-weight:600;padding:6px 14px;white-space:nowrap;box-shadow:none;font-size:15px;display:inline-flex;align-items:center;gap:6px;min-height:40px}@media(max-width:699px){#app .mute60{padding:0;width:40px;justify-content:center}#app .mute60 span{display:none}}
 @media(max-width:420px){.in60{padding:16px 15px 20px}.cast60{grid-template-columns:repeat(3,1fr)}}
 </style>`)
-return {ready,read,stop,open,chips,voice,playing:()=>busy||!!el&&!el.paused&&!el.ended&&el.src!==QUIET,setup(x){state=x.state;changed=x.changed;toast=x.toast},warm:(lang,parts,rate=1)=>{if(!conn)return;const j=pack(parts)[0];if(j&&sent.length<PER_MINUTE-6)clip(lang,voice(lang),rate,j.text).catch(()=>{})}}
+/* 발음 평가: 마이크 소리를 Azure 로 보내 낱말별 점수를 받는다. 도구(마이크로소프트 Speech SDK)는 처음 쓸 때만 내려받는다 */
+let kit=null,ear=null
+const load=()=>kit??=window.SpeechSDK?Promise.resolve(window.SpeechSDK):new Promise((ok,no)=>{const s=document.createElement('script');s.src='./lib/speech-sdk-1.53.js';s.onload=()=>window.SpeechSDK?ok(window.SpeechSDK):no(Error('kit'));s.onerror=()=>{kit=null;s.remove();no(Error('kit'))};document.head.append(s)})
+const hush=()=>{const r=ear;ear=null;try{r?.close()}catch{}}
+async function assess(lang,text,on=()=>{}){
+ if(!conn)throw Error('off')
+ stop();hush();on('load')
+ const sdk=await load(),cfg=sdk.SpeechConfig.fromSubscription(conn.key,conn.region);cfg.speechRecognitionLanguage={ko:'ko-KR',en:'en-US',ja:'ja-JP'}[lang]
+ cfg.setProperty(sdk.PropertyId.SpeechServiceConnection_InitialSilenceTimeoutMs,'6000')
+ const r=ear=new sdk.SpeechRecognizer(cfg,sdk.AudioConfig.fromDefaultMicrophoneInput()),pa=new sdk.PronunciationAssessmentConfig(text,sdk.PronunciationAssessmentGradingSystem.HundredMark,sdk.PronunciationAssessmentGranularity.Phoneme,true)
+ pa.applyTo(r);r.sessionStarted=()=>on('listen');r.speechEndDetected=()=>on('score')
+ try{
+  const x=await new Promise((ok,no)=>r.recognizeOnceAsync(ok,e=>no(Error(String(e)))))
+  if(x.reason===sdk.ResultReason.NoMatch)throw Error('silent')
+  if(x.reason===sdk.ResultReason.Canceled){const c=sdk.CancellationDetails.fromResult(x),m=String(c.errorDetails||'');throw Error(/401|403|auth/i.test(m)?'key':/1006|connect/i.test(m)?'link':/permission|NotAllowed|microphone/i.test(m)?'mic':/429|quota/i.test(m)?'busy':'net')}
+  const n=JSON.parse(x.properties.getProperty(sdk.PropertyId.SpeechServiceResponse_JsonResult)).NBest?.[0];if(!n)throw Error('silent')
+  const p=n.PronunciationAssessment||{}
+  return {heard:x.text||n.Display||'',total:Math.round(p.PronScore||0),exact:Math.round(p.AccuracyScore||0),smooth:Math.round(p.FluencyScore||0),full:Math.round(p.CompletenessScore||0),words:(n.Words||[]).map(w=>({w:w.Word,s:Math.round(w.PronunciationAssessment?.AccuracyScore||0),e:w.PronunciationAssessment?.ErrorType||'None'}))}
+ }catch(e){const m=String(e.message||e);throw /^(silent|key|link|mic|busy|net|off|kit)$/.test(m)?e:Error(/permission|NotAllowed|microphone|NotFound|device/i.test(m)?'mic':'net')}
+ finally{if(ear===r)hush()}
+}
+return {assess,hush,ready,read,stop,open,chips,voice,playing:()=>busy||!!el&&!el.paused&&!el.ended&&el.src!==QUIET,setup(x){state=x.state;changed=x.changed;toast=x.toast},warm:(lang,parts,rate=1)=>{if(!conn)return;const j=pack(parts)[0];if(j&&sent.length<PER_MINUTE-6)clip(lang,voice(lang),rate,j.text).catch(()=>{})}}
 })()

@@ -13,3 +13,4 @@
 #app .spot12>span{font-size:13px}
 #app .hub25 .primary,#sheet .primary{background-color:var(--a24,#176b63)}
 #app .end62p{align-self:center;font-size:24px;padding:0 4px}
+#app .score64{display:flex;align-items:center;justify-content:center;gap:9px;width:100%;min-height:56px;border:0;border-radius:16px;background:var(--a24,#176b63);color:#fff;font-size:18px;font-weight:700;margin:4px 0 10px;box-shadow:none}
