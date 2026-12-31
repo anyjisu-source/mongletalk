@@ -430,6 +430,8 @@ function narrate(){const s=step(),P=page(),en=live.pick==null?P.ix.flatMap(x=>li
 /* PC와 태블릿에서는 수업 한 화면이 아래 단추에 가리지 않게, 넘치는 만큼만 칠판 내용을 조금 줄인다(최소 78%) */
 function fit46(){
  const b=[...sheet.querySelectorAll('.s46:not(.end46)>:is(.spread46,.cover46),.s46:not(.end46)>.two46')][0],f=sheet.querySelector('.s46 footer')
+ /* 휴대폰: 칸이 넓은 표와 그래프는 칠판 밖으로 나가지 않게 넘치는 만큼만 줄인다 */
+ if(f&&innerWidth<760){const R=f.getBoundingClientRect().right-14;sheet.querySelectorAll('.s46 .board46 :is(.vs46,.chart46,.tb73,.flow46g,.web46)').forEach(e=>{e.style.zoom='';const r=e.getBoundingClientRect();if(r.right>R+2&&r.width)e.style.zoom=Math.max(.72,(R-r.left)/r.width).toFixed(3)})}
  if(!b||innerWidth<760||innerHeight>innerWidth||sheet.querySelector('.s46 canvas,.s46 .full46,.s46 textarea'))return
  b.style.zoom=''
  const box=()=>{let e=b;while(e&&e!==document.body){if(e.scrollHeight>e.clientHeight+3&&/auto|scroll/.test(getComputedStyle(e).overflowY))return e;e=e.parentElement}return null}
