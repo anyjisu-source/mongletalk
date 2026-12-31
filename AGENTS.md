@@ -37,6 +37,7 @@ AI(챗GPT, Claude)와 사람 모두 고치기 전에 이 파일을 먼저 읽습
 | `font71.css`, `font71b.css`, `font71/` | 글꼴(프리텐다드, 고운바탕, 주아). 쓰는 글자 조각만 내려받는다 | |
 | `korean46.js`, `subj57.js` | 학원 수업 화면과 단원 평가 | 46 |
 | `kor46-*.js`, `kor57-*.js` | 초등 국어, 중·고등 국어 수업 내용 | |
+| `tools/work/check-label.py` | 수업 그림 위 이름표가 겹치는지 모든 단원에서 확인 |
 | `eng57-*.js`, `sci57-*.js`, `soc57-*.js` | 영어, 과학, 사회 수업 내용 | |
 | `bank54.js`, `math54-*.js`, `fig61.js` | 수학 문제 은행, 시험, 도형 그림 | 54 |
 | `talk47.js`, `talk47-data.js`, `talk60-data.js` | 회화 수업 | 47 |

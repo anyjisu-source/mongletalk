@@ -22,7 +22,7 @@ const labels=k=>(D.tag[name(k)]||[]).map(([t,x,y])=>{const h=([...t].reduce((a,c
 const scene=(k,alt='',cls='')=>name(k)?'<figure class="scn61 '+cls+'" data-z61="'+name(k)+'"><img src="'+src(k)+'" width="960" height="480" alt="'+esc(alt)+'" decoding="async">'+labels(k)+'</figure>':''
 /* 글을 읽는 화면: 같은 장면을 문단마다 다른 자리로 가까이 보여 준다 */
 const spots=['8%','92%','50%','28%','72%']
-const diagram=k=>plan.has(k)&&have.has(k)&&photo[k]?'<figure class="scn61 plan61" data-z61="'+k+'"><img src="./scene61/t'+k.slice(1)+'.webp" width="960" height="480" alt="" decoding="async">'+(D.tag[k]||[]).map(([t,x,y])=>'<b style="left:'+x+'%;top:'+y+'%">'+esc(t)+'</b>').join('')+'</figure>':''
+const dia=new Set((D.dia||'').split(' ')),diagram=k=>dia.has(k)||plan.has(k)&&have.has(k)&&photo[k]?'<figure class="scn61 plan61" data-z61="'+k+'"><img src="./scene61/t'+k.slice(1)+'.webp" width="960" height="480" alt="" decoding="async">'+(D.tag[k]||[]).map(([t,x,y])=>'<b style="left:'+x+'%;top:'+Math.min(90,y)+'%">'+esc(t)+'</b>').join('')+'</figure>':''
 /* 과학 설명 카드: 단원 사진 대신 카드 내용에 맞는 사진을 쓴다(pic61-data.js 의 card). low 는 볼거리가 아래에 있는 사진 */
 const low={'f3.5':'100%','f3.2':'50%','f2.2':'0%','f1.7':'60%'}
 const crop=(k,i=0,cls='',c=-1)=>{
@@ -48,7 +48,7 @@ celadon:['Korea - Seoul - National Museum - Incense Burner 0252-06a.jpg','12세�
 hunmin:['Hunminjeongeumhaerye.jpg','한글의 원리를 풀이한 훈민정음 해례본 (복제본)'],palace:['Front view of the Imperial Throne Hall Geunjeongjeon at Gyeongbokgung Palace with blue sky in Seoul.jpg','경복궁 근정전'],
 hwaseong:['Hwaseong Fortress, Suwon, Gyeonggi-do, Republic of Korea.jpg','정조 때 쌓은 수원 화성'],ssireum:['Danwon Ssireum.jpg','김홍도가 그린 「씨름」'],seodang:['Danwon Seodang.jpg','김홍도가 그린 「서당」'],nongali:['Danwon Nongali.jpg','김홍도가 그린 「논갈이」'],
 dokdo:['Dokdo in 2018.jpg','독도'],giza:['Giza Pyramid of Cheops.JPG','이집트 기자의 쿠푸왕 피라미드']}
-const U={'s303.0':'earth','s305.1':'earth moon','s306.2':'volcano column','s307.0':'moon saturn','s307.3':'glacier','s308.0':'ammonite trilobite','s309.1':'typhoon','s310.3':'earth moon','s312.0':'onion','s313.2':'saturn jupiter','s314.2':'volcano column','s316.1':'typhoon glacier','s317.1':'mitosis','s317.3':'galaxy nebula','s318.2':'volcano earth','s319.0':'trilobite ammonite','s321.1':'aso volcano','s321.2':'glacier','s323.1':'sun nebula',
+const U={'s303.0':'earth','s305.1':'earth moon','s306.2':'volcano column','s307.0':'moon saturn','s307.3':'glacier','s308.0':'ammonite trilobite','s309.1':'typhoon','s310.3':'earth moon','s310.4':'saturn jupiter','s312.0':'onion','s313.2':'saturn jupiter','s314.2':'volcano column','s316.1':'typhoon glacier','s317.1':'mitosis','s317.3':'galaxy nebula','s318.2':'volcano earth','s319.0':'trilobite ammonite','s321.1':'aso volcano','s321.2':'glacier','s323.1':'sun nebula',
 'h504.4':'seodang ssireum','h506.1':'hwaseong star','h508.0':'dokdo ilchul','h508.1':'ilchul column','h509.0':'dolmen crown','h509.1':'celadon haein','h509.3':'seok dabo','h509.2':'hunmin palace','h510.0':'ssireum seodang','h514.0':'giza','h516.0':'dolmen comb','h516.1':'dabo seok','h516.2':'palace hunmin','h518.0':'nongali hwaseong'}
 const photos=k=>U[k]?'<div class="phs61">'+U[k].split(' ').map(x=>'<photo-61 data-p="'+x+'"></photo-61>').join('')+'</div>':''
 const box='mongle.photo.v1';let memo;const read=()=>{if(!memo)try{memo=JSON.parse(localStorage.getItem(box)||'{}')}catch{memo={}}return memo}
