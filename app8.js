@@ -1060,7 +1060,9 @@ function recommended(){
  for(let l=lv;l<6;l++)for(let i of group(l))for(let m=0;m<3;m++)if(!t.done[i+'-'+m])return [i,m]
  return [group(lv)[0],2]
 }
-const expr=(id)=>syllabus[Math.floor(id/3)].rows[id%3],lineOf=id=>expr(id)[jp()?2:1],totalDone=()=>paths18[S.age].flat().reduce((v,i)=>v+completed(i),0)
+/* 바꿔 말하기 문장: 연습의 뒤쪽 절반은 같은 틀에 낱말만 바꾼 문장이 나온다 */
+const bare62=s=>s.replace(/\{[^}]*\}/g,''),vary62=(id,n)=>{const w=window.TALK47?.[Math.floor(id/3)]?.[1]?.[id%3],x=w?.[1+n];if(!x)return null;const ja=bare62(x[2]);courseReadings[ja]??=Object.fromEntries([...x[2].matchAll(/([一-龯々〇]+)\{([^}]+)\}/g)].map(m=>[m[1],m[2]]));return [x[0],x[1],ja]}
+const expr=(id)=>page==='practice'&&run?.vary&&run.id===id?run.vary:syllabus[Math.floor(id/3)].rows[id%3],lineOf=id=>expr(id)[jp()?2:1],totalDone=()=>paths18[S.age].flat().reduce((v,i)=>v+completed(i),0)
 function listCards(f=0){let t=track();return Object.keys(t.cards).filter(id=>{let c=t.cards[id];return [c.due<=day(),c.miss>0&&c.rank<3,c.star,true][f]}).sort((a,b)=>t.cards[a].due.localeCompare(t.cards[b].due)).map(Number)}
 function cardFor(id){return track().cards[id]??={rank:0,due:day(),miss:0,star:false}}
 function grade(id,ok){
@@ -1083,7 +1085,7 @@ function home30(a){
  let all=!r&&totalDone()===180,first=all?'복습하기':r?'이어 하기':ready?'시작하기':'실력 테스트'
  let title=all?'배운 표현 다시 보기':ready?syllabus[i].name:'나에게 맞는 단계 찾기'
  let tag=['오늘의 말놀이','탐험 수첩','다음 미션','다음 학습','회화 코스','학습 이어가기'][a]
- let sub=all?'전 단계 완료':ready?tiers[lv]+' · '+modes[m]+(r?' · '+(r.idx+1)+' / 3':''):'12문항 · 단계 추천'
+ let sub=all?'전 단계 완료':ready?tiers[lv]+' · '+modes[m]+(r?' · '+(r.idx+1)+'번째 문제':''):'12문항 · 단계 추천'
  return `<div class="today30">${btn('<span class="dial30" style="--pct:'+Math.min(100,log().ms/(S.goal*600))+'%"><b>'+Math.floor(log().ms/60000)+'</b>분</span><span><small>'+tag+' · '+language()+'</small><strong>'+title+'</strong><small>'+sub+'</small></span><em>'+first+icon('chev',14)+'</em>',all?'book':ready?'nextPath':'diagnose','lead30')}${btn(icon('book',19)+'<span>표현 복습<small>'+(n?'오늘 '+n+'개':'카드 보기')+'</small></span>','today30','mini30')}${btn(icon('grid',19)+'<span>전체 코스<small>'+totalDone()+' / 180</small></span>','course30','mini30')}</div>`
 }
 function subjects30(g,s){
@@ -1141,18 +1143,81 @@ function splitPhrase(id){
  if(jp()){let a=typeof Intl.Segmenter==='function'?[...new Intl.Segmenter('ja',{granularity:'word'}).segment(s)].map(x=>x.segment):[...s];return a.flatMap(x=>x.length>5?[...x]:[x])}
  return s.includes(' ')?s.split(' '):[...s]
 }
+/* 문장 조립 조각: 첫 글자를 소문자로, 문장 부호는 떼어 순서가 드러나지 않게 한다 */
+const keep62=/^(I|I'm|I'll|I've|I'd|Mr|Ms|Mrs|Dr|Korea|Korean|Korea's|English|Japan|Japanese|Seoul|Tokyo|Busan|London|America|Monday|Tuesday|Wednesday|Thursday|Friday|Saturday|Sunday|January|February|March|April|May|June|July|August|September|October|November|December|Tom|Mina|Minsu|Jisu|Kim|Lee|Park|TV|OK)$/
+/* 일본어: 한자에 붙은 활용 어미는 한 덩어리로, 조사와 です는 따로 떼어 말 단위로 나눈다 */
+const kid62=/(あたたかく|(?<=^)は(?=を)|かっこいい|いらっしゃいませ|どういたしまして|よくなりました|さんぜんウォン|おたんじょうび|およげるから|かなしかった|おねがいごと|おにんぎょう|よさそうです|みじかいです|きれいだから|むかしむかし|だいじょうぶ|ひゃくウォン|はんたいがわ|はいらないよ|さびしかった|おばあちゃん|ぎゅうにゅう|ゆきがっせん|しゃぼんだま|おかあさん|いっしょに|ひつような|どうやって|おだいじに|おもすぎて|たべてから|ぬいぐるみ|じゅっぷん|もういちど|れいぞうこ|おほしさま|かたつむり|つめたくて|どうですか|なんしょく|つめたいよ|どちらさま|あたたかい|おつきさま|あさだった|こちらこそ|しあわせに|おとうさん|おめでとう|あったかい|できるから|みずたまり|ねむすぎて|おさるさん|でんしゃ|おとうと|こむぎこ|とっても|それでも|ペンギン|くるくる|ちきゅう|おおきい|にんじん|いちばん|ろうそく|くろくて|しっぱい|ぴったり|さらさら|おもちゃ|せっけん|おかわり|おおきな|ぼくたち|しろくて|ちいさな|はブラシ|できるよ|いつでも|ぞうさん|どうして|ゆっくり|ところが|もうすぐ|あかいよ|ぴょんと|おうさま|なにいろ|びっくり|がっこう|ちょっと|それだけ|ひるだよ|いっぽん|ちょうど|それから|しんぱい|くつした|ぐっすり|つめたい|おちたら|いっかい|いっぱい|はなみず|だれでも|いつから|ふくろう|どうぶつ|べたべた|おひさま|しらない|ともだち|いくら|たまご|たかい|てがみ|おばけ|ながい|はっぱ|うしろ|あなた|たべに|うさぎ|あるひ|もっと|あおい|りゅう|どっち|おつり|りんご|はやく|ながく|あそこ|みんな|やすみ|こっち|まいご|しない|きのう|わたし|こちら|さむく|あちら|ぜんぶ|くびわ|しっぽ|おうち|きのみ|きいろ|さかな|おなか|ぶどう|ピンク|あたま|くすり|いくつ|みっつ|かたち|すいか|そちら|におい|ひとつ|なにか|にほん|みずぎ|かばん|あつい|みどり|おやつ|あまい|どんな|くらく|きりん|どちら|やっと|ねむい|あかい|はさみ|かえる|まじょ|ボタン|ふたり|めがね|それで|げんき|なまえ|おはな|あかり|たかく|ぼうし|あひる|ごはん|おみせ|いちご|すこし|はやい|こいぬ|あした|すき|うえ|あめ|あれ|くま|いつ|かさ|ゆめ|より|そと|ぼく|これ|そら|そば|この|さあ|あの|りす|ここ|みず|つぎ|まず|みに|いぬ|せき|どこ|おゆ|くつ|うみ|みみ|きじ|のど|ふく|そこ|へび|きみ|なに|ひざ|(?<=の)した(?=を)|あり(?=がみ)|はこ(?=[をの])|(?<!いた)だけ|くるま(?!え)|(?<![のつ])もう(?!いち)|くし(?=を)|うた(?=を)|ねこ(?!ろ)|はな(?=[がを])|いき(?=を)|なか(?=[をで])|よる(?=[にねそ])|くも(?=[のは])|ひと(?=を)|まえ(?=に)|とき(?=ち|ね|$)|あき(?=が)|みち(?=を)|いい(?!え|よ)|どう(?!ぞ|い)|また(?=[あね])|よく(?=な)|とう(?=[にを])|ほう(?=が)|あわ(?=が)|とり(?=が)|はる(?=[にはだで])|せい(?=じ)|もの(?=だ)|こと(?=を)|もり(?=[でに])|むし(?=が)|あし(?=が)|ねつ(?=は)|いし(?=を)|いえ(?=を)|つち(?=を)|たね(?=を)|かぜ(?=を)|かお(?=を)|くち(?=を)|くさ(?=を)|すな(?=に)|しお(?=を)|なみ(?=が)|にじ(?=が)|まる(?=を)|ゆき(?=が)|なつ(?=[がは])|ふゆ(?=[がはだ])|ほし(?=が)|ほん(?=を)|(?<=^|まず)て(?=[をがで])|(?<=^)(?:き(?=を)|け(?=が)|め(?=[がを]))|(?<=は)ひ(?=が)|おみず|ちいさくて(?=と)|[ァ-ヶー]{2,}|ありがとう|ございます|ゆっくり|いただけますか|もらえますか)/
+const fix62=/(お願いします|お願いできますか|くださいませんか|ください|ありがとうございます|ございます|すみません|いただけますか|もらえますか|[ァ-ヶー]+(?:・[ァ-ヶー]+)*)/,
+ part62=/^(から|まで|より|には|では|とは|でも|への|は|が|を|に|へ|と|も|の|で|や)(.*)$/,verb62=/^(もう(?!い)|もっ(?!と)|とう|と[おり]|が[るりっられろし]|から[なずれ]|で[すしき]|にく|のん|のび|はん|や[しすか])/,
+ word62=/(を|どこ|どうぞ|どうして|どう|いくら|いつも|いつ|なに|これ|それ|あれ|この|その|あの|ここ|そこ|あそこ|もう|もっと|ちょっと|すこし|とても|ありがとう|ですか|ですね|ですよ|です|でした|でしょうか|でしょう|(?<!て)(?:あります|います|ありません|いません)か?|だった(?:ね|よ)?|だよ|だね|ちょうだい|いっしょに|かもしれない|しお|はこ|くま|れいぞうこ|のんで|やんだら|たかく|もとに)/,
+ aux62=/^(ま|ます|まし|ました|ません|ませ|せん|せんか|しま|しま.*|しょう|しょうか|ましょ|ましょう|た|たら|て|てい|ている|てる|てき|たい|たん|たかっ|ない|ないん|なかっ|なきゃ|ば|う|い|ん|んで|ろ|たよ|てね|たね|って|っ.*|ちゃ|ちゃう|じゃ|よ|ね|よね|か|かな|わ|し|した|れ|る|さ|く|け|り|き|み|いてる|く?て.*|だ|ら)$/
+function kana62(h,first){
+ const out=[],seg=typeof Intl.Segmenter==='function'?x=>[...new Intl.Segmenter('ja',{granularity:'word'}).segment(x)].map(y=>y.segment):x=>[x]
+ for(const x of h.split(word62).filter(Boolean)){
+  if(word62.test(x)&&x.match(word62)[0]===x){out.push(x);continue}
+  const from=out.length;for(const y of seg(x)){const b=out.at(-1);if(out.length>from&&aux62.test(y)&&!(part62.test(b)&&b.length<3&&!(first&&out.length===1)))out[out.length-1]=b+y;else if(first&&out.length===1&&/^[はがにでともや]$/.test(b))out[0]=b+y;else out.push(y)}
+ }
+ return out
+}
+/* 가나로만 쓴 문장: 낱말 목록으로 먼저 끊고, 남은 앞머리의 조사를 떼어 낸다 */
+function kanaline62(b){
+ const out=[];let word=false
+ b.split(kid62).forEach((x,i)=>{
+  if(!x)return
+  if(i%2){out.push(x);word=true;return}
+  let h=x;for(let m;word&&(m=h.match(/^(から(?!い)|まで|では|には(?!を)|は(?!なし|いら)|が|を|に|へ|と(?![びけどじ])|も(?![っらて])|の(?![んもぼせ])|で(?![すきし]))/));){out.push(m[1]);h=h.slice(m[1].length);word=/^[はがをも](?!い)/.test(h)&&/^[にとでの]$/.test(m[1])}
+  if(h)out.push(...h.split(/(?<=.)(?=です(?:か|ね)?$|ください$|んだ$)/));word=false
+ })
+ return out
+}
+function ja62(s){
+ if(!/[一-龯]/.test(s)){const l=s.split(/[。、！？!?「」\s…]+/).filter(Boolean).flatMap(kanaline62);if(l.length>1)return l;return s.replace(/[。、！？!?]/g,'').match(s.length>7?/.{1,2}/g:/./g)}
+ const out=[]
+ for(const blk of s.split(/[。、！？!?「」\s…]+/).filter(Boolean)){let first=true
+  for(const x of blk.split(fix62).filter(Boolean)){
+   if(fix62.test(x)&&x.match(fix62)[0]===x){out.push(x);first=false;continue}
+   for(const [c] of x.matchAll(/お?[一-龯々0-9０-９]+[ぁ-ん]*?(?=お?[一-龯々]|$)|[ぁ-ん]+?(?=お?[一-龯々]|$)|./g)){
+    let m=c.match(/^(お?[一-龯々0-9０-９]+)([ぁ-ん]*)$/)
+    if(!m){out.push(...kana62(c,first));first=false;continue}
+    first=false;let [,k,h]=m;if(/[一二三四五六七八九]$/.test(k)&&h[0]==='つ'){out.push(k+'つ',...(h.length>1?kana62(h.slice(1)):[]));continue}
+    const num=k.match(/^([一二三四五六七八九十百千0-9０-９]+[回日人時分本枚杯個階番週月年度歳円台匹冊]間?)([一-龯々]+)$/);if(num&&!/^[中前後目半以]/.test(num[2])){out.push(num[1]);k=num[2]}
+    const q=h.match(part62)
+    if(!h)out.push(k)
+    else if(q&&!verb62.test(h))out.push(k,q[1],...kana62(q[2]))
+    else if(/^(です|でし|だ(?!し)|じゃ|でき)/.test(h))out.push(k,...(/^でき/.test(h)?[h]:kana62(h)))
+    else{const a=(k+h).split(/(?<=.)(?=(?:なんです|なんだ|(?<!な)んです|(?<!ん)です|わかり|でしょう|(?<!な)んだ[よね]?$|かもしれない|けど|ので|のに|てから|ながら)|(?<=て)もいい|(?<=^少し)|(?<=[るいたうくすつぬむぶぐ])(?:と$|のは|のが|の$|から))/);out.push(...a)}
+   }
+  }}
+ return out.length>1?out:s.replace(/[。、！？!?]/g,'').match(s.length>7?/.{1,2}/g:/./g)
+}
+function pieces62(id){
+ const s=lineOf(id),end=(s.match(/[.!?。！？]+$/)||[''])[0],a=splitPhrase(id).map(x=>x.trim()).filter(x=>x&&!/^[.,!?;:。、！？，]+$/.test(x))
+ if(jp())return {parts:ja62(s),end}
+ let first=true;const parts=a.map(x=>{const w=x.replace(/^["“(]+|[.,!?;:"”)]+$/g,''),c=first&&!keep62.test(w)?w[0]?.toLowerCase()+w.slice(1):w;first=/[.!?]$/.test(x);return c}).filter(Boolean)
+ return {parts,end}
+}
+function decoy62(id,parts){
+ if(S.age===0||parts.length<3||parts.every(x=>x.length===1))return []
+ const own=new Set(parts.map(x=>x.toLowerCase())),b=3*Math.floor(id/3),v=run.vary;run.vary=null
+ const l=[...new Set([b,b+1,b+2].filter(k=>k!==id).flatMap(k=>pieces62(k).parts))].filter(x=>x.length>1&&!own.has(x.toLowerCase())&&!/'/.test(x))
+ run.vary=v;return shuffle(l).slice(0,S.age<3||parts.length<5?1:2)
+}
 function launch(i,m,ids=null,idx=0,errors=[]){
  if(!ids&&m===0&&!idx&&talk47?.has(i)&&!track().learn47?.[i])return talk47.open(i)
- let queue=ids||[...lessonKeys8[i]]
- run={i,m,queue,idx,errors,review:!!ids};newStep()
+ let queue=ids||[...lessonKeys8[i]],turn=1+(track().n62?.[i+'-'+m]||0)%2
+ const more=ids||S.age===0?[]:queue.filter(id=>vary62(id,turn))
+ run={i,m,queue:[...queue,...more],base:queue.length,turn,idx,errors,review:!!ids};newStep()
 }
 function newStep(){
  let r=run,id=r.queue[r.idx],t=track()
  if(!r.review&&t.lv===null)t.lv=activeLevel18(r.i)
  if(!r.review)t.resume={i:r.i,m:r.m,idx:r.idx,errors:r.errors}
- let parts=splitPhrase(id),opts=options8(id)
+ r.vary=null;r.id=id
+ let opts=options8(id);if(!r.review&&r.idx>=r.base)r.vary=vary62(id,r.turn)
+ page='practice'
+ let {parts,end}=pieces62(id),real=parts.length,extra=decoy62(id,parts);parts=[...parts,...extra]
  let pool=shuffle(parts.map((_,i)=>i));if(pool.every((k,i)=>k===i))pool.push(pool.shift())
- Object.assign(r,{id,opts,parts,pool,picked:[],fb:null,shown:false,typed:''})
+ Object.assign(r,{id,opts,parts,real,end,pool,picked:[],fb:null,shown:false,typed:''})
  go('practice');if(S.say||S.age===0||r.m===0&&r.review&&azure60.ready())speak(lineOf(id),S.age===0?.72:S.speed)
 }
 function practice(){
@@ -1163,7 +1228,7 @@ function practice(){
  html+=`<div class="feedback ${fb.ok?'good':''}"><b>${fb.near?'비슷해요! 통과했어요. 예문과 비교해 보세요.':fb.ok?'잘했어요!':fb.skip?'복습에 담았어요':'다시 연습해 봐요'}</b>${fb.sent?'<p>내 답 · '+esc(fb.sent)+'</p>'+(m===2?'<small>인식 문장 일치도 '+wordFit8(fb.sent,word)+'% · 발음 자체를 채점한 값은 아니에요.</small>':''):''}<p>${written8(word)}<br>${row[0]}</p>${btn('내 발음 녹음하고 비교하기','voiceCompare','link')}</div>${btn(r.idx+1===r.queue.length?'결과 보기':'다음 표현','stepNext','primary wide space')}`
  }else{
  if(m===0)html+=`<div class="answers">${r.opts.map(k=>S.age===0?'<div class="ko8">'+btn(expr(k)[0],'meaning:'+k)+btn(icon("sound"),'kListen:'+k,'soft','한국어 듣기')+'</div>':btn(expr(k)[0],'meaning:'+k)).join('')}</div>`
- if(m===1)html+=`<p>순서대로 눌러 문장을 만들어요.</p><div class="pieces selectedWords">${picked.map((k,j)=>btn(esc(parts[k]),'unpick:'+j,'soft')).join('')||'<small>여기에 문장이 완성돼요</small>'}</div><div class="pieces">${r.pool.filter(k=>!picked.includes(k)).map(k=>btn(esc(parts[k]),'piece:'+k)).join('')}</div>${btn('확인','buildCheck','primary wide')}`
+ if(m===1)html+=`<p>순서대로 눌러 문장을 만들어요.${r.parts.length>r.real?' 쓰지 않는 낱말도 있어요.':''}</p><div class="pieces selectedWords">${picked.map((k,j)=>btn(esc(parts[k]),'unpick:'+j,'soft')).join('')||'<small>여기에 문장이 완성돼요</small>'}${r.end&&picked.length?'<b class="end62p">'+esc(r.end)+'</b>':''}</div><div class="pieces">${r.pool.filter(k=>!picked.includes(k)).map(k=>btn(esc(parts[k]),'piece:'+k)).join('')}</div>${btn('확인','buildCheck','primary wide')}`
  if(m===2)html+='<p>예문을 듣고 따라 말하거나 직접 입력해요.</p>'+editor(r.typed)+btn('예문과 비교','sayCheck','primary wide space')
  html+='<div class="line space">'+btn('예문 보기','reveal','link')+btn('어려워요','notYet','link')+'</div>'
  if(m===2&&r.shown)html+=btn('소리 내어 연습했어요 · 복습에 담기','notYet','soft wide')
@@ -1182,12 +1247,12 @@ function scored(ok,sent='',skip=false,near=false){
 function stepNext(){
  let r=run,t=track();if(!r.fb)return
  if(++r.idx<r.queue.length)return newStep()
- if(!r.review){t.resume=null;if(!r.errors.length){t.done[r.i+'-'+r.m]=true;mon58?.add(S.lang,syllabus[r.i].name+' · '+modes[r.m]);let l=activeLevel18(r.i);if(group(l).every(i=>completed(i)===3)&&l===t.lv)t.lv=Math.min(5,l+1)}}
+ if(!r.review){t.resume=null;(t.n62??={})[r.i+'-'+r.m]=((t.n62[r.i+'-'+r.m]||0)+1)%100;if(!r.errors.length){t.done[r.i+'-'+r.m]=true;mon58?.add(S.lang,syllabus[r.i].name+' · '+modes[r.m]);let l=activeLevel18(r.i);if(group(l).every(i=>completed(i)===3)&&l===t.lv)t.lv=Math.min(5,l+1)}}
  log().rounds++;go('finishPath')
 }
 function finishPath(){
- let r=run
- return `<div class="stage">${bar('학습 결과')}<section class="panel empty">${badge('check',1)}<h1>${r.errors.length?'한 번 더 연습해요':'모두 해냈어요!'}</h1><p>힌트 없이 맞힌 표현 ${r.queue.length-r.errors.length} / ${r.queue.length}개</p>${r.errors.map(id=>`<div class="line"><p>${expr(id)[0]}</p>${btn(icon('sound'),'listenId:'+id,'sound','듣기')}</div>`).join('')}${r.errors.length?btn('다시 도전','redoStep','primary wide'):btn(r.review?'복습 노트 보기':totalDone()===180?'학습 기록 보기':'다음 연습',r.review?'book':totalDone()===180?'chart':'nextPath','primary wide')}${btn('단계별 학습','road','link wide')}</section></div>`
+ let r=run;r.vary=null
+ return `<div class="stage">${bar('학습 결과')}<section class="panel empty">${badge('check',1)}<h1>${r.errors.length?'한 번 더 연습해요':'모두 해냈어요!'}</h1><p>힌트 없이 맞힌 표현 ${new Set(r.queue).size-r.errors.length} / ${new Set(r.queue).size}개</p>${r.errors.map(id=>`<div class="line"><p>${expr(id)[0]}</p>${btn(icon('sound'),'listenId:'+id,'sound','듣기')}</div>`).join('')}${r.errors.length?btn('다시 도전','redoStep','primary wide'):btn(r.review?'복습 노트 보기':totalDone()===180?'학습 기록 보기':'다음 연습',r.review?'book':totalDone()===180?'chart':'nextPath','primary wide')}${btn('단계별 학습','road','link wide')}</section></div>`
 }
 
 const lettersEN='apple 사과|ball 공|cat 고양이|dog 강아지|egg 달걀|fish 물고기|goat 염소|hat 모자|ink 잉크|jam 잼|kite 연|lion 사자|moon 달|nose 코|orange 오렌지|pig 돼지|queen 여왕|rabbit 토끼|sun 해|tree 나무|umbrella 우산|van 승합차|water 물|box 상자|yellow 노란색|zebra 얼룩말'.split('|')
@@ -1942,8 +2007,8 @@ function academyAction(a,v){
  case 'unpick':run.picked.splice(k,1);render();break
  case 'buildCheck':{
  if(!run.picked.length)return toast('낱말을 순서대로 눌러 주세요.')
- let sent=run.picked.map(i=>run.parts[i]).join('')
- scored(sent===lineOf(run.id).replaceAll(' ','')&&run.picked.length===run.parts.length,run.picked.map(i=>run.parts[i]).join(jp()||!lineOf(run.id).includes(' ')?'':' '));break}
+ const mine=run.picked.map(i=>run.parts[i]),gap=jp()||!lineOf(run.id).includes(' ')?'':' ',said=mine.join(gap)
+ scored(mine.join('')===run.parts.slice(0,run.real).join(''),(gap?said[0].toUpperCase()+said.slice(1):said)+(run.end||''));break}
  case 'sayCheck':{
  let s=$('#words').value.trim()
  if(!s)return toast('말하거나 입력해 주세요.')
@@ -2152,7 +2217,7 @@ function strict51(raw){
  if(t.costume!==undefined)good(num(t.costume,5))
  if(t.stars!==undefined)good(num(t.stars))
  if(t.ph8)good(Array.isArray(t.ph8)&&t.ph8.every(n=>num(n,31)))
- if(t.resume)good(num(t.resume.i,syllabus.length-1)&&num(t.resume.idx,2)&&num(t.resume.m,2)&&Array.isArray(t.resume.errors))
+ if(t.resume)good(num(t.resume.i,syllabus.length-1)&&num(t.resume.idx,5)&&num(t.resume.m,2)&&Array.isArray(t.resume.errors))
  if(t.grammar8)good(dict(t.grammar8)&&Object.values(t.grammar8).every(n=>num(n)))
  if(t.island)good(dict(t.island.days)&&dict(t.island.errors)&&Array.isArray(t.island.wins))
  }
