@@ -83,3 +83,6 @@ body #sheet:has(.keep76){width:min(900px,96vw)}.keep76{color:#2b1608;text-align:
 /* 영어 수업: 칠판의 우리말 뜻을 크게, 휴대폰에서 두 줄이 되는 수업 이름이 틀에 닿지 않게 */
 .s46 :is(.spread46,.page46,.cb73) .pair57 small{font-size:calc(var(--fs)*19px);line-height:1.5}
 @media(max-width:599px){.s46 :is(.spread46,.page46,.cb73) .pair57 small{font-size:calc(var(--fs)*17.5px)}body #sheet .s46 .top46{padding-top:12px;padding-bottom:18px}}
+/* 가운데 주제 그림의 제목이 노란 바탕에 흰 글씨로 묻히던 것 */
+body .s46 .board46 .web46>b{background:#ffe27a!important;border-color:#ffe27a!important;color:#1b2333!important;-webkit-mask-image:none!important;mask-image:none!important}
+@media(max-width:599px){.s46 .talk46 span,.s46 .cap57{text-wrap:balance}}

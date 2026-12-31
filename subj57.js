@@ -4,6 +4,8 @@
          예문의 [답/오답/오답] 은 빈칸 문제가 된다
    과학·사회: {n, s, h, k:[[개념,설명,예]], v:[[용어,뜻]], a:[탐구 질문 또는 자료 제목,[순서],그림(flow|vs|bar|web),알게 된 점], t:글 제목, r:[문단], q:[[질문,답,오답,오답,풀이]] 6개} */
 window.SUBJ57??={}
+/* 구조 그림이 설명하는 개념의 차례(없으면 첫 개념) */
+const DIA57={'s304.1':1,'s306.2':1,'s309.2':1,'s310.2':1,'s312.0':1,'s313.0':1,'s313.1':1,'s316.1':2,'s320.0':2,'s321.2':2,'s322.0':1}
 const PIC57={apple:'🍎',bear:'🐻',cat:'🐱',duck:'🦆',egg:'🥚',fish:'🐟',goat:'🐐',hat:'🎩',ball:'⚽',book:'📖',bag:'🎒',pen:'🖊️',pig:'🐷',sun:'☀️',sock:'🧦',milk:'🥛',red:'🔴',blue:'🔵',yellow:'🟡',green:'🟢',white:'⚪',black:'⚫',color:'🌈',car:'🚗',hello:'👋',friend:'🧑‍🤝‍🧑',morning:'🌅',school:'🏫',one:'1️⃣',two:'2️⃣',three:'3️⃣',four:'4️⃣',five:'5️⃣',six:'6️⃣',candle:'🕯️',cake:'🎂',dog:'🐶',lion:'🦁',monkey:'🐵',rabbit:'🐰',bird:'🐦',big:'🐘',small:'🐜',fast:'🐆',hand:'✋',nose:'👃',eye:'👁️',ear:'👂',mouth:'👄',foot:'🦶',touch:'👆',clap:'👏',happy:'😊',sad:'😢',angry:'😠',tired:'😩',hungry:'🍽️',sleepy:'😴',scared:'😨',excited:'🤩',teacher:'👩‍🏫',pencil:'✏️',ruler:'📏',chair:'🪑',notebook:'📓',scissors:'✂️',pizza:'🍕',carrot:'🥕',grape:'🍇',soccer:'⚽',music:'🎵',sweet:'🍬',swim:'🏊',bike:'🚲',jump:'🤸',sing:'🎤',draw:'🎨',park:'🌳',movie:'🎬',box:'📦',sofa:'🛋️',week:'📅',time:'⏰',breakfast:'🥣',lunch:'🍱',dinner:'🍲',window:'🪟',bathroom:'🚻',beach:'🏖️',sandcastle:'🏰',dollar:'💵',homework:'📝',read:'📖',hospital:'🏥',trip:'✈️',camp:'🏕️',plan:'📅',exercise:'🏃',healthy:'💪',heavy:'🏋️',strong:'💪',temple:'🛕',firefighter:'🧑‍🚒',smoke:'💨',universe:'🌌',award:'🏅',compass:'🧭',treasure:'💎',diary:'📔',insect:'🐞',vegetable:'🥬',vote:'🗳️',letter:'✉️',language:'🗣️',reporter:'🎙️',audience:'👥',stage:'🎭'}
 window.make57=(d,ix,H)=>{
 const {say,act,askq,toq,list,card,vocab,graph,read,quote,glue,paginate,shuffle,esc,last}=H
@@ -79,7 +81,7 @@ const G=graph(pic),V=d.v.map((v,i)=>[()=>['‘'+v[0]+'’의 뜻으로 알맞은
 const K=d.k.map((k,i)=>[()=>['다음은 어떤 내용의 예일까요?',quote(k[2]),[k[0],...other(heads,i)],k[1]],1])
 const L1={name:sci||kor?'개념 배우기':'핵심 내용 배우기',goal:heads.map(mark).join(' '),plan:list(...heads),steps:[
  say(0,scene(d.s)+(P61?.photos(K61)||''),d.h),say(0,vocab(d.v),'오늘 나올 말이에요. 누르면 뜻을 읽어 줘요. 뜻을 가리고 말할 수 있는지 확인해 보세요.'),
- ...d.k.map(([h,x,e],i)=>say(1,(!i&&sci&&P61?.diagram(K61)||'')+card(h,e),x)),...(d.k.length%2?[say(2,'<b class="cap57">'+polite('한 번 더 살펴봐요','한눈에 정리')+'</b><div class="miss57">'+d.k.map(k=>'<p><b>'+glue(k[0])+'</b><span>'+glue(k[2])+'</span></p>').join('')+'</div>',polite('배운 내용과 예를 나란히 놓았어요. 예를 가리고 스스로 다른 예를 하나씩 말해 봐요.','개념과 예를 나란히 놓았습니다. 예를 가리고 다른 예를 하나씩 떠올려 보세요.'))]:[]),askq(d.q[0]),askq(d.q[1]),say(5,list(...heads),'오늘 배운 내용이에요. '+heads.map(mark).join(' '))],
+ ...d.k.map(([h,x,e],i)=>say(1,(sci&&i===(DIA57[K61]||0)&&P61?.diagram(K61)||'')+card(h,e),x)),...(d.k.length%2?[say(2,'<b class="cap57">'+polite('한 번 더 살펴봐요','한눈에 정리')+'</b><div class="miss57">'+d.k.map(k=>'<p><b>'+glue(k[0])+'</b><span>'+glue(k[2])+'</span></p>').join('')+'</div>',polite('배운 내용과 예를 나란히 놓았어요. 예를 가리고 스스로 다른 예를 하나씩 말해 봐요.','개념과 예를 나란히 놓았습니다. 예를 가리고 다른 예를 하나씩 떠올려 보세요.'))]:[]),askq(d.q[0]),askq(d.q[1]),say(5,list(...heads),'오늘 배운 내용이에요. '+heads.map(mark).join(' '))],
  how:['질문에서 무엇을 묻는지 찾아요.','배운 개념과 예를 떠올려요.','보기를 하나씩 견주어 봐요.'],
  set:[[()=>toq(d.q[0]),1],[()=>toq(d.q[1]),1],...K,...V],num:Math.min(8,2+K.length+V.length),hw:'오늘 배운 개념 하나를 골라 가족에게 예를 들어 설명해 보세요.'}
 const L2={name:sci?'탐구하기':kor?'방법 익히기':'자료 읽기',goal:lab,plan:list(...(sci?['탐구할 질문을 정해요','방법과 순서를 알아봐요','결과를 보고 알아낸 점을 써요']:kor?['무엇을 견주거나 따질지 정해요','순서대로 해 봐요','알게 된 점을 글로 써요']:['무엇을 알아볼지 정해요','자료를 순서대로 살펴봐요','알아낸 점을 글로 써요'])),steps:[
