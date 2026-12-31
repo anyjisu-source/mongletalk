@@ -1,4 +1,4 @@
-# 초등 과학 보충 단원(sci57-i.js)의 개념 도표 8장. 글자는 그림에 넣지 않고 pic61-data.js 의 tag 로 얹는다. python3 dia90.py 보기 | 저장
+# 초등 과학 보충 단원(sci57-i.js)의 개념 도표. 글자는 그림에 넣지 않고 pic61-data.js 의 tag 로 얹는다. python3 dia90.py 보기 | 저장
 import sys,re,math
 from playwright.sync_api import sync_playwright
 from PIL import Image
@@ -113,6 +113,25 @@ s+=curve('M470 330Q380 320 330 262L306 226','#ffd9b8',38)+P('M268 214q-6 -40 26 
 s+='<path d="M458 172L486 160" stroke="#ffd400" stroke-width="9" stroke-linecap="round"/><path d="M530 186Q526 250 520 318Q470 340 420 316T330 254" fill="none" stroke="#ffd400" stroke-width="9" stroke-linecap="round" stroke-dasharray="2 17"/>'
 s+=arrow(690,130,610,136,'#ff5a1f',14)+arrow(690,330,540,322,'#ff5a1f',14)
 D['s311.4']=(s,[['자극 · 공',14,60],['눈',41.5,30],['뇌 · 판단',82,27],['신경 · 신호',84,68.5],['반응 · 잡기',24,82]])
+# 토양의 단면
+s=ground('#d9f3ff','#8b8f98',118)
+s+='<rect y="118" width="960" height="82" fill="#4d3218"/><rect y="200" width="960" height="92" fill="#a8743c"/><rect y="292" width="960" height="86" fill="#c9b48e"/>'
+for y in(200,292,378):s+=f'<path d="M0 {y}H960" stroke="#161616" stroke-width="4"/>'
+for i in range(26):s+=P(f'M{(i*173)%940+10} {308+(i*37)%56}l14 -10l16 6l2 14l-18 6Z','#9aa0aa')
+for x in(120,360,610,850):s+=P(f'M{x} 378l30 40l-14 62M{x+30} 418l60 20')
+for x,h in((120,54),(270,38),(700,46),(850,60)):
+    s+=curve(f'M{x} 118v{-h}','#4fae2a',8)+leaf(x,118-h+14,40,1)+leaf(x,118-h+14,40,-1)
+    for q in(-26,0,26):s+=curve(f'M{x} 120l{q} 52','#fff3cf',5)
+s+=curve('M545 176q18 -20 36 0t36 0t36 0','#ff9d8a',11)
+D['s314.4']=(s,[['겉흙',50,33],['속흙',50,51.5],['부서진 암석',50,70],['기반암',50,90]])
+# 직렬과 병렬
+def bulb(x,y,on):
+    return (C(x,y,44,'#fff6b0') if on==2 else '').replace('stroke="#161616"','stroke="none"')+C(x,y,25,'#ffd400' if on==2 else '#ffec9a')+P(f'M{x-9} {y+4}l5 -10l5 10l5 -10l5 10')
+def cell(x,y):return B(x-46,y-17,84,34,'#5b6b82',5)+B(x+38,y-8,10,16,'#cfd6df',2)+f'<rect x="{x+10}" y="{y-15}" width="26" height="30" fill="#ff9f1c"/>'
+s='<rect width="960" height="480" fill="#fff6dd"/><path d="M480 24V456" stroke="#161616" stroke-width="4" stroke-dasharray="12 12"/>'
+s+=B(80,110,320,230,'none',4)+bulb(170,110,1)+bulb(310,110,1)+cell(240,340)+arrow(400,255,400,195,'#ff5a1f',12)
+s+=B(560,190,320,150,'none',4)+P('M610 190V84H830V190')+bulb(720,84,2)+bulb(720,190,2)+cell(720,340)+arrow(880,300,880,225,'#ff5a1f',24)
+D['s315.4']=(s,[['직렬 · 전류 0.15 A',25,90],['병렬 · 전류 0.6 A',75,90],['전지 3 V',25,56],['전지 3 V',75,56]])
 I=[]
 with sync_playwright() as p:
     b=p.chromium.launch(executable_path='/usr/bin/google-chrome',args=['--no-sandbox']);g=b.new_page(viewport={'width':960,'height':480})
@@ -121,7 +140,7 @@ with sync_playwright() as p:
         g.set_content(f'<body style="margin:0;position:relative"><svg xmlns="http://www.w3.org/2000/svg" width="960" height="480" style="display:block">{s}</svg>{tag}');g.screenshot(path='/tmp/d.png')
         im=Image.open('/tmp/d.png').convert('RGB');I.append(im)
         if sys.argv[1]=='저장':im.save(R+'scene61/t'+k[1:]+'.webp',quality=88,method=6)
-W=Image.new('RGB',(2*770,4*390),'gray')
+W=Image.new('RGB',(2*770,-(-len(I)//2)*390),'gray')
 for i,m in enumerate(I):W.paste(m.resize((764,382)),(i%2*770,i//2*390))
 W.save('/tmp/w/dia90.png')
 if sys.argv[1]=='저장':
