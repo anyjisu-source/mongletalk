@@ -388,13 +388,13 @@ document.head.insertAdjacentHTML('beforeend',`<style>
 .kid44 .dots44 i.on{background:#288272}
 #sheet .kid44 button{font-size:16px;background:#e1efe9;color:#245452;border-radius:16px;padding:9px 14px}
 #sheet .kid44 button.primary{color:white;background:#246756;flex:2}
-#sheet .kid44 button.option44{font-size:23px;box-shadow:0 3px #d5bd8a;background:#fff0c7;color:#533a24;min-width:60px}
+#sheet .kid44 button.option44{font-size:24px;box-shadow:0 3px #d5bd8a;background:#fff0c7;color:#533a24;min-width:60px}
 .kid44 .scene44{display:flex;justify-content:center;align-items:center;background:linear-gradient(135deg,#ffe6bc,#fbe6df);padding:24px 6px;gap:16px;border-radius:24px;margin-top:12px;font-size:56px}
 .kid44 .glyph44{font-size:40px;letter-spacing:2px}
 .kid44 em{font-style:normal;color:#126b5a;border-bottom:4px solid #e99342}
 .kid44 .hint44{background:#fff3d8;padding:14px;border-radius:16px;margin:12px 0}
 .kid44 .form44{display:grid;grid-template-columns:1fr 1fr;width:100px;min-height:76px;align-content:center;text-align:center;background:#eef3f2;border-radius:15px;padding:6px;margin:10px auto}
-.kid44 .form44 b{font-size:36px;line-height:1.3}
+.kid44 .form44 b{font-size:34px;line-height:1.3}
 .kid44 .form44.stack44 b,.kid44 .form44 b:nth-child(3){grid-column:1/-1}
 .kid44 .key44{background:#ffdf95;border-radius:10px;color:#75410b}
 .kid44 .menu44{display:grid;grid-template-columns:repeat(4,1fr);gap:4px}
@@ -415,7 +415,7 @@ document.head.insertAdjacentHTML('beforeend',`<style>
 #sheet .t45 .words45{font-size:17px;line-height:1.72;margin:12px 0}
 #sheet .t45 #advance45[hidden]{display:none!important}
 #sheet .t45 .choices45,.split45{display:flex;justify-content:center;text-align:center;gap:8px;flex-wrap:wrap}
-#sheet .t45 .choices45 button{flex:1 1 auto;background:#ffe6ae;color:#5c4226;box-shadow:0 3px #dfb876;font-size:19px}
+#sheet .t45 .choices45 button{flex:1 1 auto;background:#ffe6ae;color:#5c4226;box-shadow:0 3px #dfb876;font-size:20px}
 #sheet .t45 .choices45 button.no45{background:#fbe1d6}
 #sheet .t45 .choices45 button.yes45{background:#ccebd9;opacity:1;color:#135542}
 #hint45{margin:12px 0;padding:12px;border-radius:14px;background:#e0ede7}

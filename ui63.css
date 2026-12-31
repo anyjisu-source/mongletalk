@@ -1,0 +1,14 @@
+/* 누르는 곳 44px, 작은 글자 13px 이상으로 맞추는 공통 규칙. 가장 나중에 이기도록 !important를 쓴다. */
+#app button:not(.spot12):not(.day58),#sheet button{min-height:44px!important}
+#app .tools59 .mute60{height:44px;min-width:44px}
+:is(#app,#sheet) :is(.in60,.box25,.reader,.metrics27,.guide27,.past22,.info20,.paper42,.c46 details:not(.unit46))>summary,:is(#app,#sheet) :is(.guide27,.past22,.info20,.reader,.box25)>summary,#sheet .in60 summary{min-height:44px;padding-block:10px;box-sizing:border-box;line-height:1.5}
+#app .link,#sheet .link{display:inline-flex;align-items:center;gap:5px}
+#app details a,#sheet details a,#app .src21{display:inline-block;padding:11px 0;min-height:22px}
+#app input[type=checkbox],#sheet input[type=checkbox]{width:24px;height:24px;flex:none}
+#app label:has(>input[type=checkbox]),#sheet label:has(>input[type=checkbox]){min-height:44px}
+#app input[type=range],#sheet input[type=range]{min-height:44px}
+#app .tb61{gap:12px}
+#sheet .in60 summary,#app .metrics27>details>summary,#app .paper42>details>summary{min-height:44px;padding-block:10px;box-sizing:border-box}
+#sheet .in60 li a{display:inline-block;padding:11px 0}
+#app .spot12>span{font-size:13px}
+#app .hub25 .primary,#sheet .primary{background-color:var(--a24,#176b63)}

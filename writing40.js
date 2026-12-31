@@ -93,7 +93,7 @@ document.head.insertAdjacentHTML('beforeend',`<style>
 button.entry38.pen40{background:#f9e9d8;color:#613e2d;justify-content:space-between}
 .studio40{color:#293c4c;line-height:1.7;overflow-wrap:anywhere;word-break:keep-all;padding:5px 5px 18px}
 .studio40 h2,.studio40 h3{margin:8px 0 14px;line-height:1.45}
-.studio40 h2{font-size:21px}.studio40 h3{font-size:18px}
+.studio40 h2{font-size:22px}.studio40 h3{font-size:18px}
 .studio40 progress{width:100%;accent-color:#397e72;height:9px}
 .studio40 ol{display:flex;gap:6px;flex-wrap:wrap;padding:0;list-style:none;counter-reset:part}
 .studio40 li{background:#f2edf9;border-radius:12px;padding:6px 10px;font-size:14px;counter-increment:part}

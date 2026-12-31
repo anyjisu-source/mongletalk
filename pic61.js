@@ -74,7 +74,7 @@ document.head.insertAdjacentHTML('beforeend',`<style>
 .phs61{display:grid;grid-template-columns:repeat(auto-fit,minmax(0,1fr));gap:12px;width:100%;margin-top:12px}.phs61:not(:has(photo-61)){display:none}photo-61{display:block;min-width:0}
 .ph61{margin:0;display:flex;flex-direction:column;height:100%;text-align:left}.ph61 span{display:block;aspect-ratio:16/9;border-radius:12px;overflow:hidden;background:#e3e9ee}.ph61[data-z61]{cursor:zoom-in}
 .ph61 img{width:100%!important;height:100%!important;object-fit:cover;object-position:50% 35%;display:block}
-.ph61 figcaption{padding-top:6px;font-size:15px;line-height:1.45;font-weight:600;color:#1b2333;word-break:keep-all;text-wrap:balance}.ph61 small{display:block;font-size:12px;font-weight:400;color:#55606f;overflow-wrap:anywhere}.ph61 a{color:inherit}
+.ph61 figcaption{padding-top:6px;font-size:15px;line-height:1.45;font-weight:600;color:#1b2333;word-break:keep-all;text-wrap:balance}.ph61 small{display:block;font-size:13px;font-weight:400;color:#55606f;overflow-wrap:anywhere}.ph61 a{color:inherit}
 #zoom61{border:0;padding:0;margin:auto;background:none;width:min(96vw,1200px);max-width:none;max-height:96dvh;overflow:auto;cursor:zoom-out}#zoom61::backdrop{background:#0b1220d9}
 #zoom61 .scn61{cursor:zoom-out;border-radius:18px}#zoom61 .ph61 span{aspect-ratio:auto;background:none;text-align:center}#zoom61 .ph61 img{width:auto!important;height:auto!important;max-width:100%;max-height:78dvh;margin:auto;object-fit:contain;border-radius:14px}
 #zoom61 .ph61 figcaption{color:#fff;text-align:center;font-size:18px;padding:12px}#zoom61 .ph61 small{color:#cdd6e4;font-size:13px}#zoom61 button{display:block;margin:14px auto 4px;min-height:48px;padding:8px 34px;border:0;border-radius:12px;background:#fff;color:#14213a;font:700 17px Pretendard,sans-serif;cursor:pointer}
@@ -91,7 +91,7 @@ document.head.insertAdjacentHTML('beforeend',`<style>
 .door59:has(.dimg61){padding:0;flex-direction:column;min-height:0}.dimg61{display:block;width:100%;height:auto;aspect-ratio:2.7/1;object-fit:cover;object-position:50% 62%}.door59:has(.dimg61)>div{flex:1;box-sizing:border-box;padding:20px 28px 26px}
 @media(max-width:759px){.door59:has(.dimg61)>div{padding:14px 18px 18px}.dimg61{aspect-ratio:3/1}}
 /* 회화 과 목록 */
-#app .route30 .tb61{position:relative;flex:none;display:block;line-height:0;margin-right:14px}#app .route30 .tb61 .th61{width:104px;height:56px}#app .route30 article .tb61 i{position:absolute;left:5px;top:5px;margin:0;width:26px;height:20px;border-radius:7px;font-size:12px;line-height:20px;background:#fff;color:#1b3a36;display:grid;place-items:center}#app .route30 article.now30 .tb61 i{background:#176b63;color:#fff}.focus30:has(.fimg61)>div{margin:0 auto 0 22px}
+#app .route30 .tb61{position:relative;flex:none;display:block;line-height:0;margin-right:14px}#app .route30 .tb61 .th61{width:104px;height:56px}#app .route30 article .tb61 i{position:absolute;left:5px;top:5px;margin:0;width:26px;height:20px;border-radius:7px;font-size:13px;line-height:20px;background:#fff;color:#1b3a36;display:grid;place-items:center}#app .route30 article.now30 .tb61 i{background:#176b63;color:#fff}.focus30:has(.fimg61)>div{margin:0 auto 0 22px}
 .focus30 .fimg61{width:200px;height:100px;object-fit:cover;border-radius:14px;flex:none}@media(max-width:759px){.focus30:has(.fimg61)>div{margin:0}#app .route30 .tb61{margin-right:12px}#app .route30 .tb61 .th61{width:80px;height:50px}.focus30 .fimg61{width:100%;height:auto;aspect-ratio:2.6/1}}
 </style>`)
 /* 목록과 배너에 쓰는 작은 그림 */
