@@ -23,7 +23,11 @@ const spots=['8%','92%','50%','28%','72%']
 const diagram=k=>plan.has(k)&&have.has(k)&&photo[k]?'<figure class="scn61 plan61" data-z61="'+k+'"><img src="./scene61/t'+k.slice(1)+'.webp" width="960" height="480" alt="" decoding="async">'+(D.tag[k]||[]).map(([t,x,y])=>'<b style="left:'+x+'%;top:'+y+'%">'+esc(t)+'</b>').join('')+'</figure>':''
 /* 과학 설명 카드: 단원 사진 대신 카드 내용에 맞는 사진을 쓴다(pic61-data.js 의 card). low 는 볼거리가 아래에 있는 사진 */
 const low={'f3.5':'100%','f3.2':'50%','f2.2':'0%','f1.7':'60%'}
-const crop=(k,i=0,cls='',c=-1)=>{const o=D.card?.[k]?.split(' ')[c],n=o&&o!=='-'?o:name(k);return n?'<div class="crp61 '+cls+'" aria-hidden="true" style="background-image:url(./scene61/'+n.replace(/^s/,'t')+'.webp);background-position:'+(o&&o!=='-'?'50%':spots[i%5])+' '+(low[n]||'22%')+'"></div>':''}
+const crop=(k,i=0,cls='',c=-1)=>{
+ const o=D.card?.[k]?.split(' ')[c]
+ /* '배경:스티커,스티커' 로 적힌 카드는 배경 앞 흰 판에 스티커를 놓는다. 배경 이름이 한 글자면 동화 배경(bk), 아니면 만화 배경(bg) */
+ if(o?.includes(':')){const [b,x]=o.split(':');return '<div class="crp61 stk61 '+cls+'" aria-hidden="true" style="background-image:url(./scene61/'+(b.length<2?'bk-':'bg-')+b.toLowerCase()+'.webp)"><span>'+x.split(',').map(n=>'<img src="./pic74/'+n+'.webp" alt="" decoding="async">').join('')+'</span></div>'}
+ const n=o&&o!=='-'?o:name(k);return n?'<div class="crp61 '+cls+'" aria-hidden="true" style="background-image:url(./scene61/'+n.replace(/^s/,'t')+'.webp);background-position:'+(o&&o!=='-'?'50%':spots[i%5])+' '+(low[n]||'22%')+'"></div>':''}
 const thumb=k=>name(k)?'<img class="th61" src="'+src(k)+'" alt="" loading="lazy" decoding="async" width="192" height="96">':''
 /* ---------- 실제 사진 ---------- */
 const P={
@@ -79,7 +83,7 @@ document.head.insertAdjacentHTML('beforeend',`<style>
 .scn61{position:relative;margin:0;width:100%;aspect-ratio:2/1;border-radius:16px;overflow:hidden;container-type:inline-size;background:#dfeaf0;cursor:zoom-in}
 .scn61 img{display:block;width:100%!important;height:100%!important;max-width:none!important;object-fit:cover;margin:0!important}
 #sheet .scn61>b,#zoom61 .scn61>b,.scn61>b{position:absolute;transform:translate(-50%,-50%);margin:0;padding:.12em .5em;border-radius:.45em;background:#fff;color:#14213a;font:700 clamp(12px,3.3cqw,25px)/1.4 Pretendard,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;white-space:nowrap;box-shadow:0 1px 5px #0f1a3340}
-.crp61{width:100%;aspect-ratio:2.5/1;border-radius:14px;background-size:120%;background-repeat:no-repeat;background-color:#dfeaf0}
+.stk61.stk61{background-size:cover;background-position:50% 40%;display:flex;align-items:center;justify-content:center;container-type:size}.stk61>span{display:flex;align-items:center;justify-content:center;gap:3cqw;height:78%;padding:0 5cqw;box-sizing:border-box;background:#fffffff2;border:2px solid #3b2417;border-radius:5cqw}.stk61 img{height:76%;width:auto;aspect-ratio:1;object-fit:contain;border:0!important;box-shadow:none!important;margin:0}.crp61{width:100%;aspect-ratio:2.5/1;border-radius:14px;background-size:120%;background-repeat:no-repeat;background-color:#dfeaf0}
 .th61{display:block;width:112px;height:56px;object-fit:cover;border-radius:10px;background:#dfeaf0;flex:none}
 .phs61{display:grid;grid-template-columns:repeat(auto-fit,minmax(0,1fr));gap:12px;width:100%;margin-top:12px}.phs61:not(:has(photo-61)){display:none}photo-61{display:block;min-width:0}
 .ph61{margin:0;display:flex;flex-direction:column;height:100%;text-align:left}.ph61 span{display:block;aspect-ratio:16/9;border-radius:12px;overflow:hidden;background:#e3e9ee}.ph61[data-z61]{cursor:zoom-in}

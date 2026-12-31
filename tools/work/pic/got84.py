@@ -1,0 +1,316 @@
+# 국어·사회·과학 설명 카드의 그림: 첫 카드는 단원 장면, 둘째와 셋째 카드는 '배경:스티커,스티커'. 배경은 scene61/bg-*.webp(초4~), bk-*.webp(초1~3)
+# python3 got84.py 저장  →  배경 파일과 pic61-data.js 의 card 를 다시 쓴다
+import sys,os,re
+sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
+import got78
+from got78 import toon,story,Image
+A=dict(smile='smiling-face-with-smiling-eyes',mag='magnifying-glass-tilted-left',ask='red-question-mark',say='speech-balloon',heart='growing-heart',puz='puzzle-piece',bulb='light-bulb',scale='balance-scale',talk='speaking-head',bust='bust-in-silhouette',two='busts-in-silhouette',vote='ballot-box-with-ballot',stars='night-with-stars',up='chart-increasing',down='chart-decreasing',mic='microphone',tv='television',phone='mobile-phone',page='page-facing-up',tools='hammer-and-wrench',asia='globe-showing-asia-australia',earth='globe-showing-europe-africa',hall='classical-building',rice='cooked-rice',horse='horse-face',play='performing-arts',film='movie-camera',think='thinking-face',cards='card-index-dividers',stand='person-standing',run='person-running',bow='person-bowing',tree='deciduous-tree',rain='cloud-with-rain',cat='cat-face',dog='dog-face',build='building-construction',bags='shopping-bags',medal='sports-medal',wait='hourglass-not-done',ruler='straight-ruler',cap='graduation-cap',hush='shushing-face',sound='speaker-high-volume',clap='clapping-hands',cal='calendar',flag='chequered-flag',arm='flexed-biceps',hand='raised-hand',cry='crying-face',office='office-building',turbine='wind-turbine',note='musical-note',swirl='spiral-shell',plate='fork-and-knife-with-plate',milk='glass-of-milk',truck='delivery-truck',moon='crescent-moon',shoe='running-shoe',palette='artist-palette',pic='framed-picture',letter='love-letter',cell='plant-cell',tea='teacup-without-handle',pot='pot-of-food',old='old-woman',bin='wastebasket',rabbit='rabbit-face')
+K='''
+1.0 C:smile,cal V:ear,heart
+1.1 C:sun,pencil F:chicken,egg
+1.2 V:cal,sun,umbrella C:crayon,pic
+1.3 B:think,heart W:backpack,camera
+1.4 C:open-book,mag W:foot,fox
+1.5 F:blossom,butterfly C:open-book,eyes
+1.6 V:four-o-clock,house,red-apple C:scissors,memo
+1.7 F:frog,rabbit C:open-book,mic
+2.0 C:talk,dog V:ask,say
+2.1 G:red-apple,banana,train C:say,balloon
+2.2 T:camera,beach-with-umbrella B:pencil,heart
+2.3 W:fox,cry X:play,smile
+2.4 V:talk,eyes B:think,mirror
+2.5 C:bulb,say G:red-apple,milk
+2.6 C:clap,star V:letter,talk
+2.7 W:open-book,lion B:heart,books
+3.0 W:eyes,smile X:castle,stars
+3.1 C:ask,say F:handshake,puz
+3.2 K:pot,stopwatch C:memo,pencil
+3.3 B:letter,heart V:postbox,envelope
+3.4 K:rice,old G:bags,coat
+3.5 C:tv,newspaper,phone B:mag,bust
+3.6 C:bulb,scale V:think,say
+3.7 N:dragon,lightning B:open-book,pencil
+4.0 K:pot,sound F:cloud,snowflake
+4.1 C:loudspeaker,star V:eyes,mic
+4.2 C:open-book,mag B:pencil,puz
+4.3 C:page,pencil B:scissors,memo
+4.4 B:heart,pencil V:think,mirror
+4.5 C:puz,knot B:socks,gloves
+5.0 G:scale,red-apple,tangerine B:open-book,brain
+5.1 C:bar-chart,placard V:stopwatch,mic
+5.2 C:pencil,mag V:run,dog
+5.3 V:cal,say F:handshake,bulb
+5.4 C:blue-book,mag B:books,ask
+5.5 F:sunflower,wind-face C:palette,note
+6.0 lib:brain,puz class:say,scale
+6.1 class:scale,brick yard:handshake,two
+6.2 park:stopwatch,memo field:eyes,think
+6.3 lib:puz,open-book room:blue-book,mag
+6.4 class:bulb,memo yard:hand,bin
+6.5 yard:elephant,snail room:arm,heart
+7.0 class:clipboard,pencil lib:eyes,star
+7.1 class:mouth,talk field:sun,mountain,stand
+7.2 class:clipboard,star hall:hand,heart
+7.3 lib:pencil,memo room:think,say
+7.4 alley:ear,cry class:cal,handshake
+7.5 night:dragon,lightning palace:key,castle
+8.0 class:ask,say park:mirror,heart
+8.1 yard:shoe,stopwatch room:pencil,bulb
+8.2 class:cal,two hallR:hand,ask
+8.3 lab:puz,wrench class:cat,dog
+8.4 class:bulb,memo yard:star,arm
+8.5 lib:cherry-blossom,heart park:mic,talk
+9.0 living:think,two class:ear,pencil
+9.1 class:socks,puz lib:scissors,scroll
+9.2 market:talk,house bus:mic,tv
+9.3 class:key,scale hall:bulb,handshake
+9.4 lib:brain,knot lab:ask,mag
+9.5 park:sunrise,stars room:pencil,heart
+10.0 lib:star,key class:mirror,ask
+10.1 class:think,say room:pencil,mag
+10.2 class:loudspeaker,hand hallR:bar-chart,newspaper
+10.3 class:envelope,memo,mic hall:bow,say
+10.4 lib:scissors,memo room:pencil,page
+10.5 lib:puz,ask lab:mag,knot
+11.0 park:seedling,tree class:scale,say
+11.1 lib:books,memo class:bulb,ask
+11.2 room:alarm-clock,bust class:tv,newspaper
+11.3 class:bulb,say park:rain,rainbow
+11.4 room:phone,mirror living:telephone-receiver,envelope
+11.5 night:run,open-book room:pencil,scroll
+12.0 park:bird,heart hallR:note,drum
+12.1 lib:puz,page class:memo,flag
+12.2 class:wrench,puz lib:cards,books
+12.3 hall:ear,talk class:say,heart
+12.4 yard:camera,eyes room:bulb,pencil
+13.0 alley:angry-face,lightning lib:mountain,flag
+13.1 class:cat,dog lib:cards,puz
+13.2 market:talk,house clinic:stethoscope,two
+13.3 lib:eyes,think class:mag,pencil
+13.4 palace:scroll,seedling class:loudspeaker,handshake
+14.0 hall:eyes,bust park:camera,person-walking
+14.1 class:key,door lab:cell,house
+14.2 class:puz,rice room:puz,crown
+14.3 hallR:bar-chart,film class:clipboard,mic
+14.4 lib:glasses,cat hallR:film,play
+15.0 park:ice,fire hallR:play,top-hat
+15.1 class:hand,say lib:build,memo
+15.2 class:train,knot lib:package,open-book
+15.3 class:sound,mouth hall:mic,ear
+15.4 cafe:ask,mic room:memo,laptop
+16.0 room:pencil,bust cafe:glasses,phone
+16.1 lib:newspaper,scroll room:bulb,pencil
+16.2 class:mouth,sound lab:scissors,puz
+16.3 lib:mag,open-book room:pencil,star
+16.4 hallR:heart,cry class:handshake,medal
+17.0 field:sun,mountain,stand palace:crown,star
+17.1 room:bust,newspaper lib:mag,puz
+17.2 lab:bar-chart,page lib:books,say
+17.3 cafe:memo,pencil room:star,open-book
+17.4 field:tree,seedling campus:asia,talk
+18.0 hanok:scroll,note park:heart,ask
+18.1 lib:build,puz class:think,bulb
+18.2 class:alarm-clock,cal hall:hand-cart,run
+18.3 cafe:bow,tea class:say,stopwatch
+18.4 hanok:scroll,bulb room:mirror,pencil
+19.0 hallR:drum,mic hanok:eyes,say
+19.1 lib:key,blue-book class:scale,say
+19.2 class:blue-book,puz room:ruler,pencil
+19.3 class:scissors,puz lab:test-tube,droplet
+19.4 class:envelope,stand yard:up,star
+20.0 hanok:drum,note palace:scroll,wind-face
+20.1 lab:test-tube,clipboard class:blue-book,key
+20.2 hallR:placard,heart class:bulb,handshake
+20.3 class:door,key hallR:scale,mag
+20.4 class:red-apple,bow lib:wait,scroll
+21.0 park:sunrise,stars lib:mirror,open-book
+21.1 class:knot,books room:ask,bulb
+21.2 palace:scroll,page lib:wait,blue-book
+21.3 hanok:drum,mic market:two,scroll
+21.4 lab:tools,clipboard campus:up,coil
+22.0 hallR:play,film room:pencil,scroll
+22.1 class:money-bag,abacus mart:receipt,bags
+22.2 lab:ice,mag hallR:hand,say
+22.3 class:scale,two lib:glasses,eyes
+22.4 living:tv,newspaper,phone room:laptop,mag
+23.0 class:cell,house lib:books,puz
+23.1 lib:swirl,ask class:scale,puz
+23.2 class:mag,phone room:hush,heart
+23.3 hanok:drum,open-book market:play,crown
+23.4 room:pencil,memo hallR:two,ear
+'''
+H='''
+504.0 F:eyes,world-map V:bin,blossom
+504.1 K:bathtub,soap C:wait,camera
+504.2 V:phone,envelope T:ship,airplane
+505.0 T:fish,ship I:coat,house
+505.1 K:rice,bow C:phone,cal
+505.2 V:house,wait B:heart,handshake
+506.0 alley:school,postbox,station park:ruler,mountain
+506.1 lib:mag,books,camera palace:bust,crown
+506.2 alley:two,bulb hallR:vote,placard
+507.0 wear:office,bus,school market:handshake,carrot,fish
+507.1 mart:bread,bags,money-bag market:receipt,truck
+507.2 room:laptop,asia rest:curry-rice,pizza,scarf
+508.0 air:ship,airplane,world-map beach:rock,bird
+508.1 field:sun,rain,snowflake class:bar-chart,cyclone
+508.2 hallR:scale,blue-book class:scroll,star
+509.0 palace:horse,crown,scroll hanok:handshake,ship
+509.1 field:horse,scroll hanok:amphora,books
+509.2 palace:scroll,sun,rain beach:ship,turtle
+510.0 hanok:potato,books,tools beach:ship,scroll
+510.1 market:placard,loudspeaker rail:train,newspaper
+510.2 wear:two,placard class:vote,hand
+511.0 hallR:scale,hall class:vote,hush
+511.1 wear:tools,automobile,up park:cloud,bin,scale
+511.2 field:camel,house,coat class:handshake,earth,seedling
+512.0 beach:sun,snowflake,thermometer air:four-o-clock,stars,airplane
+512.1 field:umbrella,grapes,snowflake alley:ice,house,camel
+512.2 class:bust,cap,house rest:glasses,asia
+512.3 market:bell,moon,open-book wear:battery,ship,phone
+512.4 hallR:handshake,money-bag,ticket wear:train,build,turbine
+512.5 field:world-map,placard wear:phone,up,two
+513.0 hallR:placard,vote class:loudspeaker,hand,newspaper
+513.1 market:bags,red-apple,scale class:bar-chart,money-bag
+513.2 field:droplet,scale,ship park:cyclone,sos-button,backpack
+513.3 field:tomato,truck,laptop market:guitar,drum,party-popper
+513.4 beach:water-wave,house,fish night:snowflake,ice,bear
+513.5 living:chopsticks,plate class:glasses,heart
+514.0 hallR:hall,vote,medal field:horse,scroll,brick
+514.1 market:moon,camel,abacus hallR:castle,bell,open-book
+514.2 palace:crown,ship,amphora beach:ship,compass,world-map
+514.3 hallR:scale,two,stand class:clipboard,hand,stopwatch
+514.4 hallR:clipboard,handshake,bust campus:scale,scroll
+515.0 wear:locomotive,tools,coat beach:ship,placard,earth
+515.1 wear:down,money-bag,loudspeaker field:airplane,ship,cry
+515.2 wear:asia,tools,brick class:handshake,seedling,cloud
+515.3 mart:receipt,up,briefcase air:airplane,ship,money-bag
+515.4 park:baby,old,bar-chart class:bulb,handshake
+516.0 field:horse,amphora,rock palace:crown,scroll,horse
+516.1 palace:horse,scroll,crown field:horse,crown,flag
+516.2 hanok:books,two market:scroll,rice,placard
+516.3 field:water-wave,rain beach:crab,rock,ship
+517.0 hanok:scroll,bulb,scissors rail:newspaper,envelope,placard
+517.1 hallR:scale,blue-book class:loudspeaker,scroll,hand
+517.2 hallR:two,asia beach:ship,world-map
+517.3 wear:automobile,cloud,house field:laptop,potted-plant,camera
+518.0 market:rice,money-bag,scroll beach:ship,open-book,handshake
+518.1 hanok:scissors,loudspeaker,scroll palace:newspaper,placard,crown
+518.2 class:puz,mag park:house,heart,medal
+518.3 wear:office,automobile,cloud bus:train,phone,laptop
+519.0 market:newspaper,loudspeaker,books field:horse,envelope,train
+519.1 wear:automobile,tools,motorway class:placard,vote
+519.2 class:scale,bread,medal hallR:two,scale,bust
+519.3 air:ship,money-bag,asia park:seedling,earth,solar-panel
+520.0 lib:world-map,eyes,compass campus:laptop,world-map,phone
+520.1 alley:coat,house,steaming-bowl beach:camera,mountain,ship
+520.2 hanok:bell,moon,hall class:handshake,heart
+520.3 field:scale,cyclone,water-wave park:turbine,umbrella,seedling
+520.4 market:hall,ship,scroll palace:brick,horse,crown
+520.5 beach:ship,compass,abacus field:horse,envelope,camel
+521.0 field:potato,tomato,ship market:money-bag,ship,earth
+521.1 wear:tools,alarm-clock,cloud lib:books,bulb,ship
+521.2 field:airplane,ship,cry hallR:asia,handshake
+522.0 class:bar-chart,clipboard,mic lab:hush,hand,memo
+522.1 wear:puz,angry-face,scale campus:up,heart,cap
+522.2 rest:pizza,rice,puz market:handshake,scarf,two
+522.3 hallR:bar-chart,two,scale hanok:scroll,heart,mirror
+522.4 clinic:wait,heart,ask lab:dna,microscope,hand
+522.5 campus:scale,laptop,bust class:say,mag,handshake
+523.0 field:dog,cow,heart park:tree,earth,butterfly
+523.1 lib:scale,books,two campus:placard,hand
+523.2 field:bird,mountain,handshake air:package,milk,heart
+'''
+S='''
+300.0 F:ear,nose,hand C:package,two
+300.1 F:blossom,seedling L:frog,snail
+300.2 N:house,tree B:bulb,rabbit
+300.3 G:nose,mouth I:hand,ice
+300.4 V:sound,hush C:bell,drum
+301.0 G:red-apple,watermelon W:wind-face,seedling
+301.2 V:sun,cloud,rain C:bar-chart,cal
+301.3 C:seat,package F:run,rock
+301.4 V:sun,droplet I:shoe,ice
+302.1 F:honeybee,butterfly V:sun,droplet
+302.2 F:seedling,rock V:sun,herb
+302.3 L:rock,key T:ship,duck
+302.4 W:leg,spider L:cicada,tree
+303.3 V:sun,wind-face W:earthworm,seedling
+303.4 F:pinwheel,umbrella V:kite,turbine
+304.0 G:scale,red-apple V:hand-cart,scissors
+305.0 K:tea,pot,window G:umbrella,gloves,chair
+305.2 C:drum,bell,note T:ear,water-wave,fish
+305.3 V:sneezing-face,hand,door B:soap,syringe,toothbrush
+306.0 lab:magnet,compass field:compass,mountain
+306.3 lab:mag,mushroom rest:bread,cheese-wedge,pill
+307.2 lab:test-tube,bubbles park:balloon,thermometer
+308.0 park:rock,mag field:swirl,bone
+308.1 beach:water-wave,glasses,eye room:rainbow,mag
+308.2 rest:salt,tea,scale lab:thermometer,droplet,test-tube
+308.3 rest:rice,wind-face,mouth clinic:heart,droplet
+309.0 lab:magnet,salt,scale beach:salt,sun,water-wave
+309.2 living:pot,fire,plate room:hot-beverage,wind-face,window
+310.0 lab:test-tube,cherry-blossom rest:lemon,soap
+310.1 field:stopwatch,ruler,run alley:children-crossing,automobile,bicycle
+311.0 field:sun,sunflower,snowflake class:asia,sun
+311.1 lab:fire,wind-face hall:fire,run,door
+311.2 lab:battery,bulb,coil lab:magnet,coil,battery
+312.3 campus:turbine,phone,solar-panel park:bin,seedling,earth
+312.4 rest:hot-beverage,ice,thermometer rail:motorway,thermometer,sun
+313.1 lab:balloon,syringe park:balloon,thermometer,sun
+314.3 beach:water-wave,thermometer,salt air:ship,fish,compass
+315.0 park:sun,thermometer,herb night:stars,herb,wind-face
+315.2 clinic:heart,wind-face,droplet yard:shoe,droplet,fire
+315.3 lab:scale,rock,ice lab:thermometer,salt,test-tube
+316.0 lab:scale,test-tube class:cards,scale,water-molecule
+316.2 clinic:brain,hand,run yard:thermometer,droplet,hot-beverage
+317.0 park:red-apple,stopwatch yard:arm,package,up
+317.1 park:blossom,cards,seedling living:baby,two,dna
+317.3 night:star,thermometer,sun lab:stars,balloon,wait
+317.4 room:lightning,house,laptop beach:sos-button,backpack,run
+318.0 class:mag,ruler,abacus campus:laptop,phone,thermometer
+318.3 lab:dna,egg campus:laptop,bulb,battery
+318.4 park:cloud,tree,automobile field:volcano,mountain,water-wave
+319.2 campus:laptop,bar-chart,cloud class:say,scale,two
+319.3 lab:lemon,soap,test-tube clinic:pill,thermometer,droplet
+319.4 rail:lightning,motorway,thermometer beach:turbine,solar-panel,wait
+320.0 lab:hand-cart,arm,stopwatch beach:ship,water-wave,arm
+320.1 lab:balloon,thermometer lab:salt,droplet,test-tube
+320.2 class:scale,abacus,page rest:bread,cheese-wedge,receipt
+320.3 lab:compass,lightning campus:coil,magnet,bulb
+320.4 lab:sun,lightning,atom market:atom,bulb,rainbow
+320.5 lab:atom,salt,water-molecule beach:water-molecule,droplet,ice
+321.2 beach:salt,scale,droplet air:ice,ship,earth
+321.3 yard:leg,run,lightning clinic:syringe,brain,hand
+321.4 living:baby,dna,two field:rock,herb,tree
+321.5 beach:cyclone,umbrella,wind-face beach:thermometer,fish,rain
+322.0 yard:baseball,hand,scale hall:basketball,egg,rock
+322.1 lab:droplet,test-tube,water-molecule lab:scale,thermometer,up
+322.2 yard:up,bicycle,mountain park:wind-face,fire,shoe
+322.3 lab:mag,ask,atom night:door,laptop,cat-in-box
+322.4 park:mountain,scale,fire clinic:ice,wait,up
+322.5 class:battery,scale,abacus lab:lightning,water-molecule,droplet
+323.0 lab:seedling,pill,scale campus:mag,bulb,clipboard
+323.1 class:stars,bar-chart,star night:sun,star,wait
+323.3 park:sun,plant-cell,droplet lab:key,thermometer,puz
+323.4 lab:cell,egg,milk clinic:scissors,dna,mag
+323.5 beach:wind-face,compass,ship beach:water-wave,house,run
+'''
+C={}
+for L,T in(('k',K),('h',H),('s',S)):
+    for l in T.strip().splitlines():
+        k,*c=l.split();o=[]
+        for x in c:
+            b,s=x.split(':');n=[A.get(y,y) for y in s.split(',')]
+            for y in n:
+                if not os.path.exists(toon.R+'pic74/'+y+'.webp'):print('그림 없음',k,y)
+            if len(b)>1 and b not in toon.BG:print('배경 없음',k,b)
+            o.append(b+':'+','.join(n))
+        if len(o)!=2:print('카드 수',k)
+        C[L+k]='- '+' '.join(o)
+if __name__=='__main__' and sys.argv[1:]==['저장']:
+    U={x.split(':')[0] for v in C.values() for x in v.split()[1:]}
+    for b in sorted(U):
+        im=(story.scene(b,[],[],[]) if len(b)==1 else toon.bg(b)).convert('RGB').resize((720,360),Image.LANCZOS);im.save(toon.R+'scene61/'+('bk-' if len(b)==1 else 'bg-')+b.lower()+'.webp',quality=76,method=6)
+    p=toon.R+'pic61-data.js';s=open(p).read();m=re.search(r'card:\{([^}]*)\}',s) or re.search(r'"card":\{([^}]*)\}',s)
+    keep=[x for x in re.findall(r'"s[0-9.]+":"[^"]*"',m.group(1)) if x.split('"')[1] not in C];s=s[:m.start(1)]+','.join(keep+['"%s":"%s"'%x for x in C.items()])+s[m.end(1):];open(p,'w').write(s);print(len(C),'단원',len(U),'배경')

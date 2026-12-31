@@ -301,7 +301,7 @@ function makeUnit(ix,u,row,d){
  const old=[3,6,9].map(i=>[row[i]+(/[?.!]$/.test(row[i])?'':'?'),row[i+1],row[i+2],'',lesson,i<9?sample:'']),[q0,q1,q2,q3,q4]=d.q,[task,weak,better,why,checks]=d.w
  const soft=g<4,open=soft?'먼저 이 글을 읽어 봐요. 뜻은 알겠는데 조금 아쉬워요. 무엇을 더하면 좋을지 생각해 봐요.':'먼저 이 글을 읽어 봅시다. 뜻은 통하지만 아쉬운 점이 있습니다. 어디를 어떻게 고칠지 스스로 찾아보세요.'
  const L1={name:heads[0],goal:d.goal,plan:list(...heads),steps:[
- say(0,scene(d.s,K61,d.t),d.h),...d.k.map(([h,x,e])=>say(1,card(h,e),x)),say(2,(soft?P61?.crop(K61,1)||scene(d.s):'')+quote(sample),(soft?'선생님과 예문을 함께 살펴봐요. ':'예문을 보며 방법을 익혀 봅시다. ')+lesson),
+ say(0,scene(d.s,K61,d.t),d.h),...d.k.map(([h,x,e],i)=>say(1,'<!--k'+i+'-->'+card(h,e),x)),say(2,(soft?P61?.crop(K61,1)||scene(d.s):'')+quote(sample),(soft?'선생님과 예문을 함께 살펴봐요. ':'예문을 보며 방법을 익혀 봅시다. ')+lesson),
  askq(old[0]),askq(old[1]),askq(q3),say(5,list(...heads),(soft?'오늘 배운 것을 정리해요. ':'배운 내용을 정리합시다. ')+heads.map(x=>x+'.').join(' '))],
  how:['예문을 처음부터 다시 읽어요.','배운 내용에 해당하는 말을 찾아요.','보기를 하나씩 견주어 보고 골라요.'],
  set:[...old.map(q=>[()=>toq(q),1]),[()=>toq(q3),1],...d.k.map((k,i)=>[()=>['다음 보기는 어떤 내용과 가장 관계있을까요?',quote(k[2]),[k[0],...d.k.filter((_,j)=>j!==i).map(x=>x[0])],k[1]],1])],num:7,

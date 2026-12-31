@@ -136,3 +136,5 @@
 .tp76{background-size:contain!important;background-position:center bottom!important;background-repeat:no-repeat!important}
 #app .cards72 button:not(.open72),#app .treas76 .down76{border:0;background:none!important;box-shadow:none;overflow:visible}.cards72 .back72,.treas76 .down76 img{object-fit:fill!important;border-radius:0}
 .hole72>.mnd76{width:min(128%,310px);max-width:none}.hole72>.fr76{margin-bottom:-22%}.life75 img{width:62px;height:52px}
+
+@media(orientation:portrait){.k751{background-position:14% 100%!important}}
