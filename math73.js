@@ -6,7 +6,7 @@
 window.SUBJ57??={}
 window.math73=(()=>{
 /* 칠판에 그리는 분필 색 */
-const I='#f7f4e8',P='#dccbff',O='#ffc46b',G='#a9efbc',B='#a6d8ff',D='#17352a',FILL={p:'#b9a2f59c',o:'#f7a457e0',g:'#6fcf8c99',b:'#6db7ef99',y:'#f5cf4fb8',w:'#ffffff14',n:'none'},INK={p:P,o:O,g:G,b:B,i:I,s:'#c4d3c8'}
+const I='#f7f4e8',P='#dccbff',O='#ffc46b',G='#a9efbc',B='#a6d8ff',D='#123a2c',FILL={p:'#b9a2f57a',o:'#f7a457c2',g:'#6fcf8c80',b:'#6db7ef85',y:'#f5cf4f85',w:'#ffffff14',n:'none'},INK={p:P,o:O,g:G,b:B,i:I,s:'#c4d3c8'}
 /* 식 표기를 화면 글자로 */
 const view=s=>String(s).replace(/\{([^{}/]+)\/([^{}]+)\}/g,'<span class="fr54"><i>$1</i><i>$2</i></span>').replace(/\^\{([^{}]*)\}/g,'<sup>$1</sup>').replace(/_\{([^{}]*)\}/g,'<sub>$1</sub>')
 const has=(s,...a)=>a.some(x=>s.includes(x))
@@ -54,7 +54,7 @@ const F={
  /* 수직선: line|처음|끝|눈금 간격|점(3:이름,5)|뛰기(3>5:+2) */
  line:([a,b,s,p='',j='',lab=''])=>{const A=+a,Z=+b,S=+s,W=360,X=v=>24+(v-A)/(Z-A)*(W-48),y=j?72:44,N=Math.round((Z-A)/S),long=Math.max(...[A,Z,A+S].map(v=>String(+v.toFixed(4)).length)),every=lab?+lab:Math.max(1,...[1,2,5,10,20,25,50].filter(k=>k<=N).slice(0,1).concat([1,2,5,10,20,25,50].find(k=>(W-48)/N*k>long*9+8)||1));let o=ph('M10 '+y+'H'+(W-10),I,2.2)+ph('M'+(W-16)+' '+(y-5)+'l7 5-7 5',I,2.2);for(let i=0;i<=N;i++){const v=+(A+i*S).toFixed(4),big=i%every===0;o+=ph('M'+f(X(v))+' '+(y-(big?7:4))+'v'+(big?14:8),I,big?2:1.2);if(big)o+=tx(X(v),y+26,String(v).replace('-','−'),15)}
   j.split(',').filter(Boolean).forEach(q=>{const [r,n='']=q.split(':'),[u,v]=r.split('>').map(Number),x=X(u),e=X(v),h=Math.min(34,12+Math.abs(e-x)*.3);o+=ph('M'+f(x)+' '+(y-9)+'Q'+f((x+e)/2)+' '+f(y-9-h*1.6)+' '+f(e)+' '+(y-9),P,2.4)+ph('M'+f(e)+' '+(y-9)+'l'+(e>x?'-8':'8')+' -5M'+f(e)+' '+(y-9)+'l'+(e>x?'-1':'1')+' -9',P,2.2)+tx((x+e)/2,y-16-h*.8,n.replace('-','−'),15,P)})
-  p.split(',').filter(Boolean).forEach(q=>{const [v,n]=q.split(':'),hole=v.endsWith('o'),x=X(parseFloat(v));o+=ci(x,y,6,hole?D:O,O,2.4);if(n)o+=tx(x,j?y+44:y-14,n,15,O)});return svg(W,y+(j&&p.includes(':')?52:34),o,'수직선')},
+  p.split(',').filter(Boolean).forEach(q=>{const [v,n]=q.split(':'),hole=v.endsWith('o'),x=X(parseFloat(v));o+=ci(x,y,6,hole?D:O,O,2.4);if(n)o+=tx(x,j?y+44:y-14,n.replace(/_/g,' '),15,O)});return svg(W,y+(j&&p.includes(':')?52:34),o,'수직선')},
  /* 수직선 위의 범위: range|처음|끝|눈금|왼쪽값|포함(1/0)|오른쪽값|포함 (값이 없으면 끝까지) */
  range:([a,b,s,l,li,r,ri])=>{const A=+a,Z=+b,W=360,X=v=>24+(v-A)/(Z-A)*(W-48),y=56,N=Math.round((Z-A)/+s);let o=ph('M10 '+y+'H'+(W-10),I,2.2);const x=l===''?10:X(+l),e=r===''||r==null?W-10:X(+r);o+=re(x,y-24,e-x,24,FILL.o,'none',0,0)+ph('M'+f(x)+' '+(y-24)+'H'+f(e),O,2.6)+(l===''?'':ph('M'+f(x)+' '+(y-24)+'V'+y,O,2.4))+(r===''||r==null?'':ph('M'+f(e)+' '+(y-24)+'V'+y,O,2.4));for(let i=0;i<=N;i++){const v=+(A+i*+s).toFixed(4);o+=ph('M'+f(X(v))+' '+(y-5)+'v10',I,1.8)+tx(X(v),y+25,String(v).replace('-','−'),15)}if(l!=='')o+=ci(x,y,6,+li?O:D,O,2.6);if(r!==''&&r!=null)o+=ci(e,y,6,+ri?O:D,O,2.6);return svg(W,y+34,o,'수의 범위')},
  /* 시계: clock|3:00;이름|... */
@@ -125,7 +125,7 @@ function make(d,ix,u,H){
  const cd=([h,,e,s])=>FG(s)+'<div class="card46"><b>'+V(h)+'</b><p>'+(e.includes('{')?V(e):glue(e))+'</p></div>'
  const L=(...a)=>'<ol class="list46">'+a.map(x=>'<li>'+(x.includes('{')?V(x):glue(x))+'</li>').join('')+'</ol>'
  /* 문제 은행에서 뽑아 수업 문제로: 처음은 함께, 나중은 혼자 */
- const memo='<b class="cap57">배운 내용</b><div class="miss57">'+d.k.map(x=>'<p><b>'+V(x[0])+'</b><span>'+V(x[2])+'</span></p>').join('')+'</div>'
+ const memo='<b class="cap57 memo73">배운 내용</b><div class="miss57">'+d.k.map(x=>'<p><b>'+V(x[0])+'</b><span>'+V(x[2])+'</span></p>').join('')+'</div>'
  const Q=(i,z)=>{let q=null;const o={z,lazy:true},get=()=>q??=item(k,i,g)||['문제를 불러오고 있어요. 잠시 뒤에 다시 열어 주세요.','',['알겠어요'],'']
   for(const [n,f] of [['board',q=>q[1]||(q[0]?memo:'')],['words',q=>q[0]],['options',q=>q[2]],['yes',q=>'맞아요. '+q[3]],['no',q=>q[2].slice(1).map(()=>'다시 생각해 봐요. '+q[3])]])Object.defineProperty(o,n,{get:()=>f(get()),enumerable:true})
   return o}

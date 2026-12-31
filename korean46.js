@@ -407,6 +407,8 @@ function fill([w,read,tip]=[]){
  return (ws.length?'<div class="ex46"><b>낱말</b><div class="cards46">'+ws.map(x=>'<figure role="button" tabindex="0" data-say="'+x+'">'+art(things[x])+'<figcaption>'+x+'</figcaption></figure>').join('')+'</div></div>':'')+(read?'<div class="ex46"><b>눌러 읽기</b><div class="tap46">'+read.split(' ').map(x=>'<span role="button" tabindex="0" data-say="'+x+'">'+x+'</span>').join('')+'</div></div>':'')+(tip?'<p class="tip46"><b>꼭 기억</b>'+glue(tip)+'</p>':'')
 }
 const notes=L=>{const s=L.steps.at(-1).board;return '<details class="note46"><summary>오늘의 필기</summary>'+s+'</details>'}
+/* 아래 버튼 그림 */
+const ic46=d=>'<svg class="ic46" viewBox="0 0 24 24" aria-hidden="true"><path d="'+d+'"/></svg>',IC46={back:'M15 5l-7 7 7 7',next:'M9 5l7 7-7 7',again:'M4 9v6h4l5 4V5L8 9zM16.5 9a4 4 0 0 1 0 6M19 6.5a8 8 0 0 1 0 11',play:'M7 5l12 7-12 7z',stop:'M8 5v14M16 5v14',mic:'M12 3a3 3 0 0 0-3 3v5a3 3 0 0 0 6 0V6a3 3 0 0 0-3-3zM6 11a6 6 0 0 0 12 0M12 17v4'}
 const top=(a,b)=>'<div class="top46"><b>'+a+'</b><small>'+b+'</small></div>'
 const no2=n=>String(n).padStart(2,'0')
 /* 저장된 판서를 다시 그리며 획이 써지는 시간을 처음부터 잡는다 */
@@ -432,7 +434,7 @@ function draw(){
  if(s.write)task='<div class="pad46" style="--n:'+s.char.length+'"><div aria-hidden="true">'+[...s.char].map(x=>pen(x,-1,{num:true})).join('')+'</div><canvas aria-label="'+s.char+' 따라 쓰기"></canvas></div><div class="line46">'+btn('획순 다시 보기','order46','soft')+btn('지우기','wipe46','soft')+'</div>'
  if(s.essay)task='<div class="essay46"><p><b>할 일</b>'+glue(s.task)+'</p><textarea id="essay46" maxlength="3000" placeholder="여기에 써 보세요. 쓴 글은 이 기기에 저장돼요.">'+esc(db().text[live.k]||'')+'</textarea></div>'
  const text=words(),P=page();clock=.2
- const foot='<footer><div class="bar46"><i style="width:'+100*(live.i+1)/n+'%"></i></div>'+(live.i?btn('이전','back46','soft'):'')+btn('다시 듣기','say46','soft')+btn(live.auto?'자동 켜짐':'자동 꺼짐','auto46','soft')+'<button type="button" class="soft" data-az="open:ko">'+(hasVoice()?'목소리':'소리 연결')+'</button>'+'<small>'+(live.i+1)+' / '+n+'</small>'+(go?btn(live.i===n-1?'수업 마치기':s.act?'했어요':s.write||s.essay?'다 썼어요':'다음','next46','primary'):'<span>답을 골라 보세요</span>')+'</footer>'
+ const foot='<footer><div class="bar46"><i style="width:'+100*(live.i+1)/n+'%"></i></div>'+(live.i?btn(ic46(IC46.back)+'이전','back46','soft'):'')+btn(ic46(IC46.again)+'다시 듣기','say46','soft')+btn(ic46(live.auto?IC46.play:IC46.stop)+(live.auto?'자동 켜짐':'자동 꺼짐'),'auto46','soft'+(live.auto?' on46a':''))+'<button type="button" class="soft" data-az="open:ko">'+ic46(IC46.mic)+(hasVoice()?'목소리':'소리 연결')+'</button>'+'<small>'+(live.i+1)+' / '+n+'</small>'+(go?btn(live.i===n-1?'수업 마치기':s.act?'했어요':s.write||s.essay?'다 썼어요':'다음'+ic46(IC46.next),'next46','primary'):'<span>답을 골라 보세요</span>')+'</footer>'
  const head=top((live.u+1)+'단원 '+(live.l+1)+'차시','<b>'+live.L.name+'</b>')
  if(P.plain)openSheet('<section class="s46">'+head+'<div class="spread46 keep41 '+(P.ix.length<2?'one46':'')+'">'+P.ix.map((x,j)=>{const q=live.L.steps[x];return '<section class="blk46 '+(j?'sleep46':'')+'"><p class="tab46s"><b>'+(j+1)+'</b>'+stages[q.z]+'</p><div class="board46">'+art(dress(redraw(q.board),x))+'</div><div class="talk46"><p>'+lines(q.words,true)+'</p></div><div class="fill46">'+fill(q.more)+'</div></section>'}).join('')+'</div>'+foot+'</section>')
  else{
