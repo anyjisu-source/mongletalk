@@ -188,7 +188,7 @@ function left(){return Math.max(0,S.goal*60000-log().ms)}
 const duration=ms=>pad(Math.floor(ms/60000))+':'+pad(Math.floor(ms/1000)%60)
 const due=(all=false)=>Object.keys(course().deck).filter(id=>all||course().deck[id].due<=day()).sort((a,b)=>course().deck[a].due.localeCompare(course().deck[b].due))
 /* 위쪽 메뉴가 보이는 화면 */
-const navitems=['home','school20','exam59','wrong59','month58','lang59','road','talk','lobby','book','chart','voca62'].map(p=>[p])
+const navitems=['home','school20','exam59','wrong59','month58','lang59','road','talk','lobby','book','chart','voca62','more65'].map(p=>[p])
 /* 학원 화면은 학습자 모드가 아니라 보고 있는 학년의 그림과 말투를 따른다 */
 const look52=()=>{if(!hm52||!S.school20)return S.age;const t=hm52.side(page)||(S.tab59||(hm52.chosen()?'school':'lang'));return t==='school'?hm52.ageOf(S.school20.g):S.age}
 
@@ -1033,6 +1033,7 @@ var sync50=window.sync53&&window.save51?window.sync53({btn,openSheet:x=>openShee
 }}):null
 const seek63=window.find63?.({btn,icon,esc,openSheet:x=>openSheet(x),closeSheet:()=>closeSheet(),sheet,shuffle:a=>shuffle(a),reg:()=>reg20(),kor:()=>kor46,bank:()=>bank54,grade:g=>grade20(g),subjects:()=>subjects20,plan:(g,s)=>plan22(g,s),go:p=>go(p),syllabus,S,act:(a,v)=>a==='learn47'?talk47.open(+v):a==='theme62'?(voc62.pick('en'),go('voca62'),voc62.act(a,v)):a==='themeJ'?(voc62.pick('ja'),go('voca62'),voc62.act('theme62',v)):kor46.act(a,v)})
 const sound64=window.say64?.({btn,icon,esc,lang:()=>S.lang,stop:()=>stopAudio(),log:()=>{log()[S.lang]=(log()[S.lang]||0)+1;save()}})
+const gr65=window.more65?.({btn,icon,esc,shuffle:a=>shuffle(a),S:()=>S,save:()=>save(),render:()=>render(),go:p=>go(p),sheet,openSheet:x=>openSheet(x),closeSheet:()=>closeSheet(),syllabus,course:()=>paths18[Math.max(1,S.age)].flat(),speak:(w,done)=>speak(w,S.speed,done),stop:()=>stopAudio(),ready:()=>!!window.azure60?.ready(),open47:i=>talk47.open(i),log:n=>{log()[S.lang]=(log()[S.lang]||0)+n;log().completed=(log().completed||0)+n},mark:n=>mon58?.add(S.lang,n)})
 const voc62=window.voca62?.({btn,icon,esc,shuffle:a=>shuffle(a),day:n=>day(n),S:()=>S,save:()=>save(),render:()=>render(),go:p=>go(p),openSheet:x=>openSheet(x),closeSheet:()=>closeSheet(),sheet,stop:()=>stopAudio(),ready:()=>!!window.azure60?.ready(),say:(w,r=1,done,l='en')=>{stopAudio();azure60.read(l,[w],{rate:(S.speed||1)*r*.92,done:ok=>done?.(ok)})},log:(ok,l='en')=>{log()[l]=(log()[l]||0)+1;log().completed=(log().completed||0)+1},mark:(n,l='en')=>mon58?.add(l,n)})
 const mon58=window.month58?.({btn,icon,esc,day,log:d=>log(d),save:()=>save(),render:()=>render(),go:p=>go(p),S:()=>S,reg:()=>reg20(),kor:()=>kor46,subjects:()=>subjects20,plan:()=>hm52.plan(),unit:(g,s,t,j)=>plan22(g,s).find(c=>c.t===t&&c.j===j)?.name,old:id=>{for(const s of [0,1,2,3])for(let g=0;g<12;g++)if(ids20(g,s).includes(id))return [s,units20[id]?.[0]||'연습']}})
 const hm52=window.home52?.({btn,icon,openSheet,closeSheet,esc,day,save:()=>save(),render:()=>render(),go:p=>go(p),toast:x=>toast(x),S:()=>S,reg:()=>reg20(),ages:['유아','초등','중등','고등','대학생','일반'],subjects:()=>subjects20,open:s=>open57(reg20().g,s),page:()=>page,sound:()=>azure60.ready(),long:g=>grade20(g),month:()=>mon58.mini(),did:c=>mon58.did(c),words:()=>listCards().length+due().length,wrongs:g=>wrongs52(g),lang:()=>language(),intro:a=>intro24(a),village:()=>village10(),island:()=>island52(),next:(g,s)=>nextLesson52(g,s),start:v=>startLesson52(v),talk:()=>talk52(),review:()=>review52(),reset:()=>{picture8=-1;part8=0;filterLv=-1;deckFilter=sceneFilter=0;glyphPage=0}})
@@ -4567,7 +4568,7 @@ function read25(value,speed=S.koSpeed25||1,_name,_net,repeat=false,complete32=nu
  readParts25(repeat?String(value).split(/[,，]\s*/):[value],{rate:speed*(repeat?.85:S.age<2?.95:1),onstart:complete32?signal33:null,done:ok=>{if(ok)complete32?.();else end32()}})
 }
 
-const views={room22,quiz22,parent21,exam21,review21,class20,school20,story19,lab19,coach19:dashboard19,result19,mini17,townPage10,valleyGame,playroom9,phonics8,dictate,isle,abc,zero,chat,lobby:lobby25,home:dash,lang59:()=>hm52.lang(),exam59:()=>hm52.exams(),wrong59:()=>hm52.wrongs(),month58:()=>mon58.view(),voca62:()=>voc62.view(),road:stageList,talk:talk25,book:review25,chart:chart25,learn,summary,glyphs:glyphBook,trace,safari,quest,practice,finishPath,puzzleView}
+const views={room22,quiz22,parent21,exam21,review21,class20,school20,story19,lab19,coach19:dashboard19,result19,mini17,townPage10,valleyGame,playroom9,phonics8,dictate,isle,abc,zero,chat,lobby:lobby25,home:dash,lang59:()=>hm52.lang(),exam59:()=>hm52.exams(),wrong59:()=>hm52.wrongs(),month58:()=>mon58.view(),voca62:()=>voc62.view(),more65:()=>gr65.view(),road:stageList,talk:talk25,book:review25,chart:chart25,learn,summary,glyphs:glyphBook,trace,safari,quest,practice,finishPath,puzzleView}
 function render(){if(auto32)stopAudio();clearTimeout(move12);if(capture)stopCapture();if(mic)stopAudio();
  let style24=document.documentElement.style; const k52=look52();style24.setProperty('--a24',hue24[k52]);style24.setProperty('--bg24',paper24[k52]);style24.setProperty('--t24',tint24[k52]);
  window.month58&&mon58?.keep();let tabs=navitems.some(([p])=>p===page),head52=tabs?headerNew():'',body52,own52=S.age
@@ -4622,6 +4623,7 @@ document.addEventListener('click',e=>{
  if(a.endsWith('54')&&bank54)return bank54.act(a,v)
  if(a==='weak63'){const [g,s,t,...x]=v.split('|'),r=reg20();r.g=+g;r.s=+s;(r.terms27??={})[g+'-'+s]=+t;go('school20');kor46?.on(+g,+s,+t);return x[0]==='unit54'?bank54.act(x[0],x[1]):kor46.act(x[0],x[1])}
  if(a==='score64')return sound64?.open(lineOf(run.id),expr(run.id)[0],run.m===2&&!run.fb?r=>{run.pron=r.total;scored(true,r.heard)}:null)
+ if(a.endsWith('65')&&gr65)return gr65.act(a,v)
  if(a.endsWith('64')&&sound64)return sound64.act(a,v)
  if(a.endsWith('63')&&seek63)return seek63.act(a,v)
  if(a.endsWith('62')&&voc62)return voc62.act(a,v)
