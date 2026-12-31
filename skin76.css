@@ -105,3 +105,5 @@ body .hero12 .hat16{width:44%;top:-22%;left:28%;rotate:0deg}body .hero12 .hat16.
 :root[data-bg] #app main :is(.v65,.v70)>header,:root[data-bg] #app main .v62>:has(>.sum62),:root[data-bg] #app main .v62>:has(>*>h1){background:#fffffff0;border:2.5px solid var(--ink75);border-radius:18px;padding:12px 18px!important;box-shadow:0 3px 0 #4b2b1633}
 :root[data-bg] #app main :is(.v65 section>h2,.cap62,.stage>p,.studio25>.line:first-child>h2,.v62>h2){background:#fffffff0;border-radius:14px;padding:6px 14px;width:fit-content;max-width:100%;box-sizing:border-box}
 :root[data-bg] #app main :is(.heading25,.topmeta,.v70 section>.line,.stage>.line:has(>.link),.courseHub>.line){background:#fffffff0;border-radius:14px;padding:6px 14px;box-sizing:border-box}
+/* 나무 단추 그림 뒤로 과목 색이 비치지 않게 한다 */
+html body #sheet#sheet .s46 footer .primary{background-color:transparent!important}

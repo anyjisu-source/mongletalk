@@ -77,7 +77,7 @@ document.head.insertAdjacentHTML('beforeend',`<style>
 .scn61{position:relative;margin:0;width:100%;aspect-ratio:2/1;border-radius:16px;overflow:hidden;container-type:inline-size;background:#dfeaf0;cursor:zoom-in}
 .scn61 img{display:block;width:100%!important;height:100%!important;max-width:none!important;object-fit:cover;margin:0!important}
 #sheet .scn61>b,#zoom61 .scn61>b,.scn61>b{position:absolute;transform:translate(-50%,-50%);margin:0;padding:.12em .5em;border-radius:.45em;background:#fff;color:#14213a;font:700 clamp(12px,3.3cqw,25px)/1.4 Pretendard,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;white-space:nowrap;box-shadow:0 1px 5px #0f1a3340}
-.crp61{width:100%;aspect-ratio:2.5/1;border-radius:14px;background-size:150%;background-repeat:no-repeat;background-color:#dfeaf0}
+.crp61{width:100%;aspect-ratio:2.5/1;border-radius:14px;background-size:120%;background-repeat:no-repeat;background-color:#dfeaf0}
 .th61{display:block;width:112px;height:56px;object-fit:cover;border-radius:10px;background:#dfeaf0;flex:none}
 .phs61{display:grid;grid-template-columns:repeat(auto-fit,minmax(0,1fr));gap:12px;width:100%;margin-top:12px}.phs61:not(:has(photo-61)){display:none}photo-61{display:block;min-width:0}
 .ph61{margin:0;display:flex;flex-direction:column;height:100%;text-align:left}.ph61 span{display:block;aspect-ratio:16/9;border-radius:12px;overflow:hidden;background:#e3e9ee}.ph61[data-z61]{cursor:zoom-in}
