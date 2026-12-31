@@ -29,10 +29,12 @@ function unit(k){
 function start(o){L={i:0,hit:0,pick:null,typed:'',ans:[],...o};L.items.forEach(q=>{q.opts=q.x[3]?.w?mix([q.x[1],...q.x[3].w]):null});draw()}
 /* 1, 2학년은 숫자만, 3학년부터 분수와 소수, 중학교부터 음수 */
 const keys=g=>g<2?['7','8','9','4','5','6','1','2','3','지움','0','확인']:['7','8','9','/','4','5','6','.','1','2','3',g<6?'띄기':'-','0','지움','확인']
+/* 수학 문제에만 풀이판을 붙인다 */
+const math=()=>d.pad&&(L?.s==null||L.s===2),plain=t=>String(t).replace(/\{(\d+)\/(\d+)\}/g,' $1/$2').replace(/[{}]/g,'')
 function draw(){
  const q=L.items[L.i];if(!q)return done()
  const [t,a,why,o={}]=q.x,p=L.pick!=null,ok=q.ok
- box='<div class="b54 play54" data-done="'+p+'"><div class="top54"><small>'+esc(L.title)+'</small><b>'+(L.i+1)+' / '+L.items.length+'</b><progress max="'+L.items.length+'" value="'+(L.i+(p?1:0))+'"></progress></div><div class="two54"><section><h3>'+view(t)+'</h3>'+(o.f?'<div class="board54">'+o.f+'</div>':'')+(q.name?'<small class="from54">'+esc(q.name)+'</small>':'')+btn(icon('sound',17)+' 문제 듣기','say54','say54')+'</section><section>'
+ box='<div class="b54 play54" data-done="'+p+'"><div class="top54"><small>'+esc(L.title)+'</small><b>'+(L.i+1)+' / '+L.items.length+'</b><progress max="'+L.items.length+'" value="'+(L.i+(p?1:0))+'"></progress></div><div class="two54"><section><h3>'+view(t)+'</h3>'+(o.f?'<div class="board54">'+o.f+'</div>':'')+(q.name?'<small class="from54">'+esc(q.name)+'</small>':'')+btn(icon('sound',17)+' 문제 듣기','say54','say54')+(math()?d.pad.html('Q'+t+'='+a,plain(t)):'')+'</section><section>'
  +(q.opts?'<div class="opt54">'+q.opts.map((x,n)=>btn('<i>'+(n+1)+'</i><span>'+view(x)+'</span>','pick54:'+n,p&&!L.exam?(x===a?'yes54':n===L.pick?'no54':''):n===L.pick?'on54':'')).join('')+'</div>'
  :'<div class="in54"><output aria-live="polite">'+(L.typed?view(L.typed.replace(/(\d+)\/(\d+)/,'{$1/$2}').replace('-','−')):'<span>답을 눌러 쓰세요</span>')+'</output>'+(o.u?'<em>'+o.u+'</em>':'')+'</div>'+(p&&!L.exam?'':'<div class="pad54'+(L.g<2?' three54':'')+'">'+keys(L.g).map(k=>btn(k==='지움'?'⌫':k==='-'?'−':k==='/'?'분수':k,'key54:'+k,k==='확인'?'ok54':/\d/.test(k)?'':'sub54',{지움:'지우기','띄기':'대분수 띄어 쓰기','/':'분수 선','-':'음수 기호','.':'소수점'}[k]||k)).join('')+'</div>'+(L.g>1&&(need(t)||/\{/.test(a))?'<small class="tip54">4분의 3은 3, 분수, 4를 차례로 눌러요.'+(L.g<6?' 대분수는 자연수 다음에 띄기를 눌러요.':'')+'</small>':'')))
  +(p&&!L.exam?'<div class="why54 '+(ok?'good54':'')+'" role="status"><b>'+(ok?'맞았어요':'정답은 '+view(a)+(o.u||''))+'</b><p>'+view(why)+'</p></div>'+btn(L.i+1===L.items.length?'결과 보기':'다음 문제','next54','main54'):'')
@@ -78,7 +80,7 @@ function done(){
  const p=L.hit/n,bad=L.items.filter(q=>!q.ok),by={};L.items.forEach(q=>{const k=q.name||'';if(k){(by[k]??=[0,0])[1]++;if(q.ok)by[k][0]++}})
  const sec=L.exam?Math.round((Date.now()-L.at)/1000):0
  openSheet('<div class="b54 end54"><small>'+esc(L.title)+'</small><div class="ring54" style="--p:'+Math.round(p*100)+'%"><b>'+L.hit+' / '+n+'</b></div><h2>'+(p===1?'모두 맞았어요!':p>=.8?'아주 잘했어요':p>=.5?'조금만 더 하면 돼요':'풀이를 읽고 다시 해 봐요')+'</h2>'+(sec?'<p>걸린 시간 '+Math.floor(sec/60)+'분 '+sec%60+'초</p>':'')+(Object.keys(by).length>1?'<div class="by54"><h3>단원별 결과</h3>'+Object.entries(by).sort((a,b)=>a[1][0]/a[1][1]-b[1][0]/b[1][1]).map(([k,[a,c]])=>'<p><span>'+esc(k)+'</span><progress max="'+c+'" value="'+a+'"></progress><b>'+a+'/'+c+'</b></p>').join('')+'</div>':'')
- +(bad.length?'<div class="bad54"><h3>틀린 문제 풀이</h3>'+bad.map(q=>'<details><summary>'+view(q.x[0])+'</summary>'+(q.x[3]?.f?'<div class="board54">'+q.x[3].f+'</div>':'')+'<p><b>정답 '+view(q.x[1])+(q.x[3]?.u||'')+'</b> '+view(q.x[2])+'</p></details>').join('')+'</div>':'')
+ +(bad.length?'<div class="bad54"><h3>틀린 문제 풀이</h3>'+bad.map(q=>'<details><summary>'+view(q.x[0])+'</summary>'+(q.x[3]?.f?'<div class="board54">'+q.x[3].f+'</div>':'')+'<p><b>정답 '+view(q.x[1])+(q.x[3]?.u||'')+'</b> '+view(q.x[2])+'</p>'+(d.pad?.has('Q'+q.x[0]+'='+q.x[1])?'<div class="all67"><figure>'+d.pad.art(d.pad.get('Q'+q.x[0]+'='+q.x[1]))+'<figcaption><b>내가 쓴 풀이</b></figcaption></figure></div>':'')+'</details>').join('')+'</div>':'')
  +(L.again54?btn('새 문제로 한 번 더','go54:'+L.again54,'main54'):L.exam?btn('다른 시험 보기','exam54','main54'):'')+btn('닫기','close54','soft54')+'</div>')
  L=null
 }

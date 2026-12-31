@@ -38,6 +38,7 @@ AI(챗GPT, Claude)와 사람 모두 고치기 전에 이 파일을 먼저 읽습
 | `voca62.js`, `voca62-data.js`, `voca62-ja.js` | 영어, 일본어 낱말장 | 62 |
 | `say64.js`, `lib/speech-sdk-1.53.js` | 발음 점수(마이크로소프트 도구 그대로) | 64 |
 | `talk66-data.js` | 나이별 상황 회화 18주제(`app8.js`의 `more66`가 읽는다) | 66 |
+| `pad67.js` | 수학 풀이판(기기 저장 `mongle.pad.v1`, 백업에는 들어가지 않음) | 67 |
 | `more65.js`, `gram65-data.js` | 문법 지도, 짧은 글 읽기 | 65 |
 | `find63.js` | 찾기, 학습지 인쇄 | 63 |
 | `month58.js` | 월간 수업 체크 | 58 |
