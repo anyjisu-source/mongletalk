@@ -64,7 +64,7 @@ const F={
   if(c==='P'){const col=/^[a-z]/.test(r)?r[0]:'w',m=(/^[a-z]/.test(r)?r.slice(1):r).trim().split(/\s+/).map(pt);return ph('M'+m.map(x=>x.join(' ')).join('L')+'Z',I,2.4,FILL[col])}
   if(c==='L'||c==='D'){const col=/^[a-z]/.test(r)?r[0]:c==='D'?'p':'i',m=(/^[a-z]/.test(r)?r.slice(1):r).trim().split(/\s+/).map(pt);return ph('M'+m.map(x=>x.join(' ')).join('L'),INK[col],2.4,'none',c==='D'?'stroke-dasharray="6 6"':'')}
   if(c==='C'){const [p,z]=s,k=z.match(/[a-z]$/)?.[0],R=parseFloat(z),[x,y]=pt(p);mx=Math.max(mx,x/10+R);my=Math.max(my,y/10+R);return ci(x,y,R*10,FILL[k]||'none')}
-  if(c==='E'){const [p,z]=s,k=z.match(/[a-z]$/)?.[0],[u,v]=z.replace(/[a-z]$/,'').split(',').map(Number),[x,y]=pt(p);return '<ellipse cx="'+x+'" cy="'+y+'" rx="'+u*10+'" ry="'+v*10+'" fill="'+(FILL[k]||'none')+'" stroke="'+I+'" stroke-width="2.4"/>'}
+  if(c==='E'){const [p,z]=s,k=z.match(/[a-z]$/)?.[0],[u,v]=z.replace(/[a-z]$/,'').split(',').map(Number),[x,y]=pt(p);mx=Math.max(mx,x/10+u);my=Math.max(my,y/10+v);return '<ellipse cx="'+x+'" cy="'+y+'" rx="'+u*10+'" ry="'+v*10+'" fill="'+(FILL[k]||'none')+'" stroke="'+I+'" stroke-width="2.4"/>'}
   if(c==='T'){const m=r.trim().match(/^(\S+) (.*)$/),[x,y]=pt(m[1]),col=m[2].match(/^([opgb])!/);return tx(x,y+6,col?m[2].slice(2):m[2],17,col?INK[col[1]]:I)}
   if(c==='O'){const [x,y]=pt(s[0]);return ci(x,y,4.5,O,O,0)}
   if(c==='R'){const [x,y]=pt(s[0]),t=(+s[1]||0)*Math.PI/180,u=[Math.cos(t)*11,-Math.sin(t)*11],v=[Math.cos(t+Math.PI/2)*11,-Math.sin(t+Math.PI/2)*11];return ph('M'+f(x+u[0])+' '+f(y+u[1])+'L'+f(x+u[0]+v[0])+' '+f(y+u[1]+v[1])+'L'+f(x+v[0])+' '+f(y+v[1]),O,2)}
