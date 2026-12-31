@@ -1,7 +1,7 @@
 (()=>{
 const key='mongle-display-41',root=document.documentElement
-let value=82
-const choices=[['야간',57],['편안하게',82],['기존 밝기',100]]
+let value=100
+const choices=[['야간',57],['편안하게',82],['원래 밝기',100]]
 const css=document.createElement('style')
 css.textContent=`
 html[data-dim41] {--bg24:#dde6e4!important;background:#dde6e4}
@@ -42,5 +42,5 @@ apply(value)
 window.light41=()=>'<div class="light41"><label for="range41">앱 화면 밝기 <output id="amount41">'+value+'%</output></label><input id="range41" type="range" min="45" max="100" value="'+value+'"><div>'+choices.map(([s,n])=>'<button type="button" data-tone41="'+n+'" aria-pressed="'+(n===value)+'">'+s+'</button>').join('')+'</div><small>이 기기의 모든 학습자에게 바로 적용돼요.</small></div>'
 document.addEventListener('input',e=>{if(e.target.id==='range41')apply(+e.target.value,true)})
 document.addEventListener('click',e=>{const b=e.target.closest('[data-tone41]');if(b)apply(+b.dataset.tone41,true)})
-window.addEventListener('storage',e=>{if(e.key===key)apply(e.newValue===null?82:+e.newValue)})
+window.addEventListener('storage',e=>{if(e.key===key)apply(e.newValue===null?100:+e.newValue)})
 })()

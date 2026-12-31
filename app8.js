@@ -1,6 +1,7 @@
 
 (()=>{'use strict';
 const paths={
+school:'M2 9 12 4l10 5-10 5zM6 11.2V17q6 4 12 0v-5.8M22 9v6',
 home:'M3 10 12 3l9 7v9q0 2-2 2h-4v-7H9v7H5q-2 0-2-2z',
 talk:'M5 18a8 8 0 0 1-2-6c0-5.5 4.4-9 9.5-9S22 6.5 22 12s-4.4 9-9.5 9q-2.5 0-4.5-1L3 21z M8 12h.1m4 0h.1m4 0h.1',
 book:'M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14',
@@ -199,7 +200,9 @@ function streak(){let i=studied(day())?0:1,k=0;while(studied(day(-i))){k++;i++}r
 function left(){return Math.max(0,S.goal*60000-log().ms)}
 const duration=ms=>pad(Math.floor(ms/60000))+':'+pad(Math.floor(ms/1000)%60)
 const due=(all=false)=>Object.keys(course().deck).filter(id=>all||course().deck[id].due<=day()).sort((a,b)=>course().deck[a].due.localeCompare(course().deck[b].due))
-const navitems=[['home','홈'],['road','학습 코스'],['talk','회화'],['book','복습'],['chart','기록']]
+const navitems=[['home','홈'],['school20','학원'],['road','회화'],['book','복습'],['chart','기록']]
+/* 학원 화면은 학습자 모드가 아니라 보고 있는 학년의 그림과 말투를 따른다 */
+const look52=()=>hm52&&S.school20&&['school20','room22','quiz22','class20','exam21','review21','parent21'].includes(page)?hm52.ageOf(S.school20.g):S.age
 
 function week(){
  let start=-(new Date().getDay()+6)%7
@@ -1205,6 +1208,7 @@ for(let [idx,[name,...r]] of newRows18.entries()){
  syllabus.push({i,name,lv:idx%6,rows:r.map(x=>x.split('~'))})
 }
 /* 수업(talk47)은 여기서 연결해 고친 일본어 표기와 새 과가 모든 화면에 반영되게 한다 */
+const hm52=window.home52?.({btn,icon,openSheet,closeSheet,esc,day,save:()=>save(),render:()=>render(),go:p=>go(p),toast:x=>toast(x),S:()=>S,reg:()=>reg20(),ages:['유아','초등','중등','고등','대학생','일반'],subjects:()=>subjects20,lang:()=>language(),intro:a=>intro24(a),village:()=>village10(),island:()=>island52(),next:(g,s)=>nextLesson52(g,s),start:v=>startLesson52(v),talk:()=>talk52(),review:()=>review52(),reset:()=>{picture8=-1;part8=0;filterLv=-1;deckFilter=sceneFilter=0;glyphPage=0}})
 const talk47=window.talk47?.({syllabus,courseReadings,btn,icon,openSheet,closeSheet,speak:(...x)=>speak(...x),stopAudio:()=>stopAudio(),jp:()=>jp(),S,save:()=>save(),track:()=>track(),launch:(...x)=>launch(...x),hangul:v=>hangul(v),esc,shuffle,sheet,toast:x=>toast(x),eRead:()=>eRead,wrong:id=>{grade(id,false)}})
 const activeLevel18=i=>{let l=paths18[S.age].findIndex(u=>u.includes(i));return l<0?syllabus[i].lv:l}
 const subjectTrack18=(subject,age)=>S.tracks[subjectRegistry18[subject].key(age)]??={lv:null,done:{},cards:{},glyph:{},resume:null}
@@ -1271,7 +1275,7 @@ function subjects30(g,s){
 function stageList(){
  const t=track(),lv=filterLv<0?(t.lv??0):filterLv,ids=group(lv),next=next30(lv),count=ids.reduce((n,i)=>n+completed(i),0)
  const start=next?btn((next.resume?'이어 하기':'다음 학습')+icon('chev',16),next.act,'prime24'):btn('복습하기','today30','prime24')
- return `<section class="courseHub map30">${banner25(['말놀이 길','단계별 모험','레벨별 미션','단계별 학습','학습 로드맵','단계별 코스'],goals18[S.age],btn(ages[S.age]+icon('down',15),'ages','soft'))}
+ return `${hm52?hm52.tabs('road'):''}<section class="courseHub map30">${banner25(['말놀이 길','단계별 모험','레벨별 미션','단계별 학습','학습 로드맵','단계별 코스'],goals18[S.age],btn(ages[S.age]+icon('down',15),'ages','soft'))}
  <div class="levelDock">${tiers.map((n,i)=>btn('<small>Lv. '+(i+1)+'</small>'+n,'showLv:'+i,lv===i?'on':'')).join('')}</div>
  <section class="focus30"><div><small>${tiers[lv]} · ${count} / 30 완료</small><h2>${next?syllabus[next.i].name:'이 단계 학습 완료'}</h2><p>${next?modes[next.m]+(next.resume?' · '+(next.idx+1)+'번째 문제':'')+'　·　':''}${aims[lv]}</p></div>${start}</section>
  <div class="line"><b>${S.age<2?'모험 순서':'단원별 학습'}</b>${t.lv===lv?'<small>✓ 내 단계</small>':btn('이 단계로 설정','manualLv:'+lv,'link')}</div>
@@ -1505,8 +1509,8 @@ function scenic(){return `<svg class="meadow" viewBox="0 0 430 310" aria-hidden=
 <g fill="#196e64"><path d="M65 157v-43l38-9v33c0 16-24 18-22 5q1-8 15-8v-17l-24 6v32q-1 15-21 10-7-10 14-13Z"/><path d="M355 144v-34q17 4 17 18l-10-6v24q-5 15-18 8-6-9 11-10Z"/></g>
 ${[[55,282],[83,259],[359,279],[405,261],[20,304]].map(([x,y],i)=>`<g transform="translate(${x} ${y}) scale(${i%2?.64:1})"><path d="M0 0v34" stroke="#388252" stroke-width="4"/><path fill="${i%2?'#ffe163':'ivory'}" d="M0-7C8-24 18-6 8-2 25 1 14 18 4 8 6 26-13 19-8 6-25 10-19-9-8-5-15-19 1-22 0-7"/><circle r="5" fill="#fa973b"/></g>`).join('')}</svg>`}
 function headerNew(){
- return `<header class="headNew"><div class="top">${btn((S.age<2?charm9(0):icon('book',20))+'몽글엠스쿨','home','brand')}<nav>${btn((S.age<2?charm9(0):icon('book',24))+'<span>몽글엠스쿨</span>','home','railBrand','몽글엠스쿨 홈')}${navitems.map(([p,n])=>btn(icon(p,22)+'<span>'+n+'</span>',p,page===p?'active':'',n)).join('')}<div class="railEnd">${btn(icon('gear')+'<span>학습 설정</span>','settings','','학습 설정')}</div></nav>
- <div class="tools">${btn(icon("book",17)+"학원","school20","schoolBtn20","학원")}${btn(ages[S.age]+icon('down',14),'ages','who')}${btn(flag(S.lang)+language()+icon('down',14),'language','lang')}${btn(icon('bell',21),'alarm','icon '+(S.alarm?'on':''),'학습 알림')}${btn(icon('gear',21),'settings','icon mobgear','설정')}</div></div></header>`
+ return `<header class="headNew"><div class="top">${btn((S.age<2?charm9(0):icon('book',20))+'몽글엠스쿨','home','brand')}<nav>${btn((S.age<2?charm9(0):icon('book',24))+'<span>몽글엠스쿨</span>','home','railBrand','몽글엠스쿨 홈')}${navitems.map(([p,n])=>btn(icon({school20:'school',road:'talk'}[p]||p,22)+'<span>'+n+'</span>',p,page===p||p==='road'&&page==='talk'?'active':'',n)).join('')}<div class="railEnd">${btn(icon('gear')+'<span>학습 설정</span>','settings','','학습 설정')}</div></nav>
+ <div class="tools">${btn((hm52?hm52.label():ages[S.age])+icon('down',14),'ages','who','학년 바꾸기')}${btn(flag(S.lang)+language()+icon('down',14),'language','lang')}${btn(icon('bell',21),'alarm','icon '+(S.alarm?'on':''),'학습 알림')}${btn(icon('gear',21),'settings','icon mobgear','설정')}</div></div></header>`
 }
 
 // Cloud valley
@@ -1661,7 +1665,35 @@ function home17(a,me,lesson,meter,task,games,lab){
  }
  return '<div class="kid24 h17 h17a'+a+'">'+intro24(a)+'<div class="layout17"><section>'+hero+'</section><section>'+side+'</section></div>'+home30(a)+home28(a)+'<section class="more17">'+strip19()+overview18()+routes17()+(a!==5?chat+review:'')+menu('목소리 스튜디오','voices','sound')+meter+rest+'</section></div>'
 }
+/* ---------- 새 홈(home52.js)에 넘기는 값 ---------- */
+function wrongs52(g){const n=missed27(g).length+wrong20(g).length+koWrong50(g);return n?'<section class="wrong52">'+notebook27(g,wrong20(g))+'</section>':''}
+function island52(){
+ const t=track(),v=town10(),word=Object.values(t.glyph).some(Boolean)||wins9(),bridge=path17().done.bridge,cave=v.played[5]
+ return '<div class="kid24 h17 h17a1"><div class="map17"><div class="line"><h1>별빛섬 탐험대</h1><div class="counter18">'+btn('★ '+[word,bridge,cave].filter(Boolean).length+' / 3','islands17','isle24')+'</div></div>'+btn('1 단어 숲'+(word?' ✓':''),'play9:1','port17')+btn('2 문장 다리'+(bridge?' ✓':''),'sort17','port17')+btn('3 보물 동굴'+(cave?' ✓':''),'fun10:5','port17')+'</div></div>'
+}
+function nextLesson52(g,s){
+ const act='next52:'+g+'-'+s,k=kor46?.todo?.(g,s)
+ if(k)return {title:k.name,sub:grade20(g)+' '+(k.t+1)+'학기',act,done:kor46.active(g,day(),s),go:k.go}
+ const {now:c}=term27(g,s),today=Object.entries(reg20().read22||{}).some(([x,d])=>x.startsWith(g+'-'+s+'-')&&d===day())
+ return {title:c.name,sub:grade20(g)+' '+(c.t+1)+'학기',act,done:today,go:c.done[0]?'이어서':'시작'}
+}
+function startLesson52(v){
+ const [g,s]=v.split('-').map(Number),r=reg20();r.g=g;r.s=s
+ const k=kor46?.todo?.(g,s)
+ if(k){(r.terms27??={})[g+'-'+s]=k.t;go('school20');return kor46.act(...k.act)}
+ const c=term27(g,s).now;go('school20')
+ return c.score!=null&&deep23[c.k]?act23('read23',s+'-0'):act22('study22',c.k+'-'+Number(c.done[0]))
+}
+function talk52(){
+ const t=track(),x=next30(t.lv??0)||{i:group(t.lv??0)[0],m:2},fresh=x.m===0&&!t.learn47?.[x.i]&&!x.resume
+ return {title:syllabus[x.i].name,sub:tiers[t.lv??0]+' · '+(fresh?'수업':modes[x.m]),act:x.resume?x.act:fresh?'learn47:'+x.i:'unitGo:'+x.i+'-'+x.m,done:log()[S.lang]>0,go:x.resume?'이어서':'시작'}
+}
+function review52(){
+ const g=hm52?.grade(),a=listCards().length+due().length,b=g==null?0:missed27(g).reduce((n,c)=>n+reg20().errors27[c.k].length,wrong20(g).length+koWrong50(g))
+ return {total:a+b,act:'book',text:[b?'틀린 문제 '+b+'개':'',a?'오늘 볼 표현 '+a+'개':''].filter(Boolean).join(' · ')}
+}
 function dash(){
+ if(hm52)return hm52.home()
  let t=track(),v=town10(),a=S.age,[i,m]=recommended(),r=paths18[a].flat().includes(t.resume?.i)?t.resume:null,ready=t.lv!==null,l=syllabus[r?.i??i],n=listCards().length+due().length,[d,w]=goals10(),p=Math.min(100,Math.round(log().ms/(S.goal*600)))
  let title=['몽글이와 놀자!','별빛섬 탐험대','오늘의 미션','오늘의 학습 계획','나의 회화 여권','오늘의 대화'][a]
  let start=r?'nextPath':!ready?'diagnose':totalDone()===180?'book':'nextPath',next=r?'이어 하기':!ready?'레벨 테스트':totalDone()===180?'복습하기':'학습 시작'
@@ -3027,7 +3059,7 @@ function stash20(){
 document.addEventListener('input',e=>{if(e.target.id==='essay20'){if(waiting21)stopTutor21();if($('#reply21'))$('#reply21').textContent='';if($('#scan21'))$('#scan21').textContent='';stash20();for(let j of [0,1])$('#proof20'+j).checked=false}if(e.target.id==='said19'&&pending19)pending19.text=e.target.value})
 function act20(a,v){
  let r=reg20(),n=+v,w=work20
- if(a==='school20'){enter24();go('school20');return}
+ if(a==='school20'){enter24();go('school20');if(hm52&&S.age>3&&!r.grade24?.[S.age]&&!r.last27&&!r.kor46)grade24();return}
  if(a==='who20')return people()
  if(a==='schoolTier20'&&n!==(r.g<6?0:r.g<9?1:2))r.g=[0,6,9][n]
  if(a==='grade20')r.g=n
@@ -4245,6 +4277,7 @@ function teaching24(c){
 }
 
 function agePicker24(){
+ if(hm52)return hm52.picker()
  let hints=['그림과 소리로 놀기','별빛섬 퀘스트','스피킹 미션','주간 학습 계획','캠퍼스와 면접','생활과 업무 회화']
  openSheet('<h2>학습 모드 선택</h2><p>연령에 맞춰 홈과 수업 화면이 바뀌어요.</p><div class="choose24">'+ages.map((x,a)=>btn(art24(a)+'<span>'+x+(a===S.age?' ✓':'')+'<small>'+hints[a]+'</small></span>','age:'+a,'pick24 age24'+a+(a===S.age?' picked24':''))).join('')+'</div><p>언어 진도와 복습은 연령별로 보관해요. 오늘의 학습 시간과 기존 회화 연습 기록은 함께 사용해요. 어린이는 보호자와 함께 이용해 주세요.</p>')
 }
@@ -4257,7 +4290,7 @@ function talk25(){
  let ids=[[[0,6,9],[0,5,6,9],[5,3,9,11],[5,7,10,11],[1,4,5,7],[2,8,0,11]][a],[0,3,5,6,9,11],[1,4,7,10],[2,8],topics.map((_,i)=>i)][sceneFilter]
  let top=banner25(['친구와 말해요','오늘의 회화 모험','스피킹 미션','회화 연습실','상황별 회화','회화 연습'],['그림을 보고 함께 이야기해요.','주제를 고르고 내 목소리로 도전해요.','친구와 나눌 표현부터 익혀요.','배운 표현을 대화에서 써 보세요.','캠퍼스부터 여행까지 직접 말해 보세요.','상대의 목소리와 대화 주제를 선택하세요.'][a],btn(icon('mic',19)+' 프리토킹','lobby','prime24'))
  let special=a===4?'<div class="trip25">'+['캠퍼스','여행','면접'].map((x,i)=>tile24(x,'role17:'+(i+1),['book','talk','mic'][i],dialogs17[i+1][0][0],i)).join('')+'</div>':''
- return `<div class="hub25">${top}${course().round?btn('진행 중인 4턴 대화 이어서 하기 '+icon('chev',16),'resume','soft wide space'):''}${sceneFilter===0?special:''}
+ return `${hm52?hm52.tabs('talk'):''}<div class="hub25">${top}${course().round?btn('진행 중인 4턴 대화 이어서 하기 '+icon('chev',16),'resume','soft wide space'):''}${sceneFilter===0?special:''}
  ${heading25(a<2?'어디에서 이야기할까요?':'상황별 4턴 대화',btn('난이도 설정','settings','link'))}
  <div class="filters25">${['맞춤','일상','여행','업무','전체'].map((x,i)=>btn(x,'sceneTab:'+i,sceneFilter===i?'sel25':'')).join('')}</div>
  <div class="topics25">${ids.map(i=>a<2?tile(i):tile24(topics[i],'topic:'+i,'talk','4턴 대화',i%4)).join('')}</div>
@@ -4266,7 +4299,7 @@ function talk25(){
 function review25(){
  let ids=listCards(deckFilter),n=listCards().length,m=due().length
  let hero=banner25(['다시 만난 말','나의 복습 수첩','복습 미션','복습 노트','표현 보관함','맞춤 복습'],`오늘의 표현 ${n}개　·　4턴 회화 복습 ${m}개`,m?btn('회화 복습 시작','review','prime24'):!listCards(3).length?btn('학습 코스 열기','road','prime24'):'')
- return `<div class="hub25">${hero}
+ return `<div class="hub25">${hero}${hm52&&hm52.grade()!=null?wrongs52(hm52.grade()):''}
  ${heading25('표현 카드',btn('저장한 표현 '+icon('chev',14),'saved17','link'))}
  <div class="filters25">${['오늘','어려운 표현','즐겨찾기','전체'].map((x,i)=>btn(x+' '+listCards(i).length,'deckFilter:'+i,deckFilter===i?'sel25':'')).join('')}</div>
  ${ids.length?'<div class="box25 pack30">'+btn(icon('book',22)+'<span>한 장씩 보기<small>'+ids.length+'개 · 뜻을 가리고 듣기</small></span>'+icon('chev',19),'cards30','open30')+'<div class="practice25">'+['듣기','문장 조립','말하기'].map((x,i)=>btn(icon(['sound','edit','mic'][i],19)+x,'drill:'+i,'prime24')).join('')+'</div><small>듣기·조립·말하기는 첫 8개까지 연습해요.</small></div>':`<section class="box25 empty25">${icon('book',32)}<h2>${['오늘 복습할 표현이 없어요','어려운 표현이 없어요','즐겨찾기가 비어 있어요','아직 모은 표현이 없어요'][deckFilter]}</h2><p>${deckFilter===2?'표현 카드의 책갈피를 누르면 여기에 모여요.':'단계별 학습에서 틀리거나 힌트를 본 표현을 모아요.'}</p>${btn(listCards(3).length&&deckFilter!==3?'전체 표현 보기':'학습 코스 열기',listCards(3).length&&deckFilter!==3?'deckFilter:3':'road','soft')}</section>`}
@@ -4778,10 +4811,11 @@ function read25(value,speed=S.koSpeed25||1,name=S.koName25,net=koNet25,repeat=fa
 
 const views={room22,quiz22,parent21,exam21,review21,class20,school20,story19,lab19,coach19:dashboard19,result19,mini17,townPage10,valleyGame,playroom9,phonics8,dictate,isle,abc,zero,chat,lobby:lobby25,home:dash,road:stageList,talk:talk25,book:review25,chart:chart25,test,learn,result,summary,glyphs:glyphBook,trace,safari,quest,practice,placement,finishPath,puzzleView}
 function render(){if(auto32)stopAudio();clearTimeout(move12);if(capture)stopCapture();if(mic)stopAudio();
- let style24=document.documentElement.style; style24.setProperty('--a24',hue24[S.age]);style24.setProperty('--bg24',paper24[S.age]);style24.setProperty('--t24',tint24[S.age]);
- let tabs=navitems.some(([p])=>p===page)
- app.innerHTML=(tabs?headerNew():'')+'<main class="'+(tabs?'':'session')+'">'+views[page]()+'</main>'
- app.className='skin'+S.age; if(page==='trace'||page==='glyphs')initTrace()
+ let style24=document.documentElement.style; const k52=look52();style24.setProperty('--a24',hue24[k52]);style24.setProperty('--bg24',paper24[k52]);style24.setProperty('--t24',tint24[k52]);
+ let tabs=navitems.some(([p])=>p===page)||page==='talk',head52=tabs?headerNew():'',body52,own52=S.age
+ S.age=k52;try{body52=views[page]()}finally{S.age=own52}
+ app.innerHTML=head52+'<main class="'+(tabs?'':'session')+'">'+body52+'</main>'
+ app.className='skin'+k52+(tabs?' tabbed52':''); if(page==='trace'||page==='glyphs')initTrace()
  save()
 }
 function exit(){if(page==='chat')stopAI();if(page==='learn'&&$('#words'))course().round.draft=$('#words').value;go('home')}
@@ -4817,6 +4851,7 @@ sheet.addEventListener('click',e=>{if(e.target===sheet){paused=false;closeSheet(
 document.addEventListener('click',e=>{
  let b=e.target.closest('button[data-a]');if(!b)return
  let [a,v]=b.dataset.a.split(':'),c=course(),r=c.round
+ if(a.endsWith('52')&&hm52){stopAudio();return hm52.act(a,v)}
  if(a.endsWith('47')&&talk47)return talk47.act(a,v)
  if(a.endsWith('46')&&kor46)return kor46.act(a,v)
  if(a.endsWith('43')&&examPanel)return examPanel.act(a,v)
@@ -4835,7 +4870,7 @@ document.addEventListener('click',e=>{
  if(calling||speaking){hang();if(!['lobby','exit'].includes(a))drawChat()}}
  if(a==='reason18'){read18(+v===9?-1:+v);return}if(a==='islands17'){openSheet('<h2>별빛섬 원정 지도</h2>'+islandMap10());return}if(act17(a,+v))return;if(do16(a,+v))return;if(schoolAction14(a,+v,b))return;if(touch12(a,+v,b))return;if(act10(a,+v,b))return; if(action9(a,+v))return; if(upAction(a,v,b))return
  if(academyAction(a,v))return
- if(navitems.some(([p])=>p===a)){if(a==='book')reviewAll=true;go(a);return}
+ if(a==='talk'||navitems.some(([p])=>p===a)){if(a==='book')reviewAll=true;go(a);return}
  switch(a){
 case 'compare':stopAudio();compareText=page==='zero'?zeroData[zi][0]:current().ex[r.lv===0?0:1];compareView();break
 case 'recordMe':recordMe(b);break
