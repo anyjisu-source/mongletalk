@@ -522,8 +522,11 @@ const steps=g=>{const d=db();let n=0,all=0;for(const [ix,us] of grade(g))us.forE
 const wrong=g=>[g*2,g*2+1].map(ix=>[ix,(ix?db().more?.[ix]||[]:db().miss).filter(valid).length])
 /* 학년에서 다음에 할 차시(또는 연습 문제, 단원 평가)를 찾는다 */
 const todo=(g,s=0)=>{for(const t of [0,1]){if(!on(g,s,t))return null;const n=next();if(!n)continue;const name=n.test?'':units[n.u].lessons[n.l].name;return {t,name:n.test?units[n.u].name+' 평가':n.quiz?name+' 연습 문제':name,go:n.test||n.quiz?'풀기':db().pos[n.k]?'이어서':'시작',act:n.test?['test46',String(n.u)]:n.quiz?['quiz46',n.k]:['open46',n.k]}}return null}
+/* 시험에 쓸 단원 이름과 문제 */
+const book=g=>grade(g).flatMap(([ix,us])=>us.map((u,j)=>({t:ix%2,j,name:u.name})))
+const pool=(g,t,j)=>{const u=(shelf[g*2+t]??=build(g*2+t))[j];return u?u.lessons.flatMap(l=>l.set.flatMap(([f,n,...a])=>Array.from({length:Math.min(2,n)},()=>f(...a)))).filter(q=>!q[4]).map(([q,board,o,why])=>[q,o[0],why,{w:o.slice(1),f:board?art(board).replace(/ go46s/g,''):''}]):[]}
 const active=(g,date,s=0)=>{if(s)return false;const d=db();return grade(g).some(([ix,us])=>us.some((u,i)=>u.lessons.some((_,j)=>d.done[(ix?ix+'.':'')+i+'-'+j]===date)))}
-return {todo,steps,wrong,active,tally,theme,extra,things,files,on,hero,panel,act:act46,check:{units:first,build,makeUnit,cutUp,glue,gen,open,closed,draws,split,comp}}
+return {book,pool,todo,steps,wrong,active,tally,theme,extra,things,files,on,hero,panel,act:act46,check:{units:first,build,makeUnit,cutUp,glue,gen,open,closed,draws,split,comp}}
 }
 document.head.insertAdjacentHTML('beforeend',`<style>
 #app .c46,.s46{line-height:1.7;color:#22393f;word-break:keep-all;overflow-wrap:anywhere;text-align:left}

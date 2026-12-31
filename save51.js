@@ -8,7 +8,7 @@ const html=s=>{
  t.content.querySelectorAll('*').forEach(x=>{for(const a of [...x.attributes])if(/^on|^srcdoc$|^formaction$|^xlink/i.test(a.name)||/^\s*(javascript|data:text)/i.test(a.value)||a.name==='src'&&!/^\.\/img46\/[a-z0-9_-]+\.webp$/.test(a.value))x.removeAttribute(a.name)})
  return t.innerHTML
 }
-const board=/^school20\/kor46\/(miss|more)\//,raw=/^school20\/(writing|kor46\/text|notes29)\//
+const board=/^school20\/(kor46\/(miss|more)|bank54\/miss)\//,raw=/^school20\/(writing|kor46\/text|notes29)\//
 function clean(o,path=''){
  for(const k of Object.keys(o)){
   const v=o[k],p=path+k
