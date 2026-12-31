@@ -16,6 +16,10 @@ sound:'M3 9h4l5-5v16l-5-5H3zM16 9q3 3 0 6m3-9q6 6 0 12',save:'M5 3h14v18l-7-5-7 
 pause:'M6 4v16h3V4zM15 4v16h3V4z',star:'M12 2l3 6 7 1-5 5 1 7-6-3-6 3 1-7-5-5 7-1z',cal:'M3 6h18v15H3zM8 3v5m8-5v5M3 11h18',
 refresh:'M20 10a8 8 0 1 0 0 5M20 4v6h-6',target:'M20 12a8 8 0 1 1-8-8m4 8a4 4 0 1 1-4-4m0 4 9-9m-4 0v4h4',
 flask:'M9 3h6M10 3v6l-5.5 9.5Q3.5 21 6 21h12q2.5 0 1.5-2.5L14 9V3M7.5 15h9',globe:'M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0M3 12h18M12 3Q7 7 7 12t5 9q5-4 5-9t-5-9',print:'M7 8V3h10v5M7 17H4v-7q0-2 2-2h12q2 0 2 2v7h-3M7 14h10v7H7z',calc:'M5 3h14v18H5zM8 7h8M8.5 12h.1M12 12h.1M15.5 12h.1M8.5 16.5h.1M12 16.5h.1M15.5 16.5h.1',game:'M7 8h10q4 0 4.5 6t-2.5 5q-1.500 0-3-3H8q-1.500 3-3 3-3 1-2.500-5T7 8M8 10.500v4M6 12.500h4M15.500 11.500h.1M17.500 13.500h.1'}
+/* 만화 그림 아이콘(pic75). 단추가 하는 일(data-a)로 그림을 고르고, 없으면 선 아이콘을 쓴다 */
+window.ci75=(n,c='')=>'<img class="ci75 '+c+'" src="./pic75/'+n+'.webp" alt="" draggable="false">'
+const A75={home:'m-home',school20:'m-school',lang59:'m-talk',exam59:'m-exam',wrong59:'m-wrong',month58:'m-month',all63:'m-print',parent21:'m-report',road:'t-globe',talk:'m-talk',lobby:'m-mic',book:'t-books',open62:'m-cards','open65:g':'m-puzzle','open65:r':'t-books',games10:'m-game',chart:'m-report',voices:'m-sound',find63:'m-find',settings:'m-gear',glyphs:'m-kor','fun10:0':'a-balloon',safari:'a-box1',album9:'t-star',townPage10:'m-home',cards17:'m-mark',saved17:'t-heart',kanji70:'m-essay',start72:'m-game',dictStart:'m-ear',learn47:'m-talk',miss46:'m-wrong',plan52:'t-clock','go52:0':'m-kor','go52:1':'m-eng','go52:2':'m-math','go52:3':'m-sci','go52:4':'m-essay','go52:5':'m-soc'}
+window.act75=(a,f='')=>{a=String(a||'');const n=A75[a]||A75[a.split(':')[0]];return n?window.ci75(n):f}
 const icon=(i,size=21,fill=false)=>`<svg aria-hidden="true" width="${size}" height="${size}" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="${fill?'currentColor':'none'}"><path d="${paths[i]}"/></svg>`
 function flag(l){return '<svg class="flag" aria-hidden="true" viewBox="0 0 36 24">'+(l==='en'?'<path fill="#fff" d="M0 0h36v24H0z"/><path stroke="#ea5265" stroke-width="2" d="M0 1H36M0 4.7H36M0 8.4H36M0 12.1H36M0 15.8H36M0 19.5H36M0 23H36"/><path fill="#3454a8" d="M0 0h16v13H0z"/><path stroke="white" stroke-width="1.3" stroke-dasharray="1.5 2" d="M1 2h14M2 4.2h13M1 6.5h14M2 8.8h13M1 11h14"/>':'<path fill="white" d="M0 0h36v24H0z"/><circle cx="18" cy="12" r="7" fill="#de2149"/>')+'</svg>'}
 const flame='<svg width="21" height="24" viewBox="0 0 22 26"><path fill="#ff8633" d="M10 0Q17 4 16 11l3-4C29 28 2 32 1 17 0 12 3 7 6 6q-1 4 1 5Q12 7 10 0"/><path fill="#ffdb59" d="M11 12q10 11 0 12-8-1 0-12"/></svg>'
@@ -1430,7 +1434,7 @@ function goals10(){
  return [v.days[d]||0,Object.keys(v.days).filter(k=>k>=w&&k<=d&&v.days[k]>=3).length,w]
 }
 /* 학원 수업과 시험을 마치면 회화와 같은 코인을 준다. 초등까지만 화면에 보인다 */
-window.earn62=(n=2)=>{if(reg20().g>5)return '';for(let i=0;i<n;i++)earn10();save();return reg20().g<6?'<p class="coin62">코인 '+n*2+'개를 받았어요. 모은 코인은 '+town10().gold+'개예요.</p>':''}
+window.earn62=(n=2)=>{if(reg20().g>5)return '';for(let i=0;i<n;i++)earn10();save();return reg20().g<6?'<p class="coin62">'+window.ci75('a-coin')+'코인 '+n*2+'개를 받았어요. 모은 코인은 '+town10().gold+'개예요.</p>':''}
 function earn10(){
  let v=town10(),d=day()
  v.days[d]=(v.days[d]||0)+1;v.xp++;v.gold+=2
@@ -2378,11 +2382,11 @@ function buddy8(){
 }
 function journey8(){
  let t=track(),n=t.stars||0,l=Math.min(5,Math.floor(n/4))
- return `<section class="panel pack journey8"><div class="line">${buddy8()}<div><small>Lv.${l+1} · ${n>=24?'탐험 완료':4-n%4+'별 뒤 다음 보상'}</small><h2>${chapters8[l][0]}</h2></div>${btn('꾸미기','closet8','soft')}</div><p>${n>=24?'여섯 지역을 모두 여행했어! 어느 곳이 가장 좋았어?':chapters8[l][1]}</p><div class="route8">${chapters8.map(([name,story,i,em])=>btn(`${i<=l?em:'🔒'}<small>${i<=l?name:i*4+'★'}</small>`,'trip8:'+i,i===l?'master':'')).join('')}</div></section>`
+ return `<section class="panel pack journey8"><div class="line">${buddy8()}<div><small>Lv.${l+1} · ${n>=24?'탐험 완료':4-n%4+'별 뒤 다음 보상'}</small><h2>${chapters8[l][0]}</h2></div>${btn('꾸미기','closet8','soft')}</div><p>${n>=24?'여섯 지역을 모두 여행했어! 어느 곳이 가장 좋았어?':chapters8[l][1]}</p><div class="route8">${chapters8.map(([name,story,i])=>btn(`${window.ci75('a-seed'+(i+1),i<=l?'':'lock75')}<small>${i<=l?name:i*4+'★'}</small>`,'trip8:'+i,i===l?'master':'')).join('')}</div></section>`
 }
 function wardrobe8(){
  let t=track(),n=t.stars||0
- openSheet(`<h2>내 탐험 친구</h2>${buddy8()}<p>별 4개마다 새로운 옷과 친구가 열려요.</p><div class="closet8">${friendsList.map((x,i)=>i*4<=n?btn(pet(i)+x,'buddy8:'+i,(t.buddy||0)===i?'master':'soft'):'').join('')}</div><h3>옷과 장식</h3><div class="moreGames">${gear8.map((x,i)=>btn(n>=4*i?x:'🔒 '+4*i+'★','wear8:'+i,(t.costume||0)===i?'master':'soft')).join('')}</div>${btn('탐험 계속하기','dismiss','primary wide space')}`)
+ openSheet(`<h2>내 탐험 친구</h2>${buddy8()}<p>별 4개마다 새로운 옷과 친구가 열려요.</p><div class="closet8">${friendsList.map((x,i)=>i*4<=n?btn(pet(i)+x,'buddy8:'+i,(t.buddy||0)===i?'master':'soft'):'').join('')}</div><h3>옷과 장식</h3><div class="moreGames">${gear8.map((x,i)=>btn(n>=4*i?x:'별 '+4*i+'개','wear8:'+i,(t.costume||0)===i?'master':'soft')).join('')}</div>${btn('탐험 계속하기','dismiss','primary wide space')}`)
 }
 const pictures8=[
  ['공항',1,'🛫','🧳','🎫','gate 7, suitcase and boarding pass','Where are you flying today?','今日はどちらまでですか。','오늘 어디까지 가세요?','Do you have a bag to check?','預ける荷物はありますか。','부치실 짐이 있나요?','Here is your boarding pass. Please go to gate seven.','搭乗券です。七番ゲートへどうぞ。','탑승권이에요. 7번 게이트로 가세요.'],
@@ -4989,3 +4993,26 @@ document.head?.insertAdjacentHTML("beforeend","<style>body:has(.class14){backgro
 addEventListener('DOMContentLoaded',()=>{if(['home','school20','parent21','book'].includes(page)&&!sheet.open)render()})
 
 })();
+
+/* 새 버전이 올라오면 스스로 바꾼다. 수업 중이거나 글을 쓰는 중에는 건드리지 않고, 창이 닫힌 목록 화면에서만 한 번 새로 연다 */
+;(()=>{
+ const ver=t=>(String(t).match(/app8\.js\?v=(\w+)/)||[])[1],mine=ver([...document.scripts].map(x=>x.src).join(' '));let busy=false,at=0
+ async function look(){
+  if(busy||!mine||document.hidden||!navigator.onLine||Date.now()-at<60000)return
+  busy=true;at=Date.now()
+  try{
+   const r=await fetch('./index.html',{cache:'no-store'}),now=r.ok&&ver(await r.text())
+   if(now&&now!==mine)wait(now)
+  }catch{}
+  busy=false
+ }
+ function wait(now){
+  const t=setInterval(()=>{
+   if(document.querySelector('dialog[open]')||document.querySelector('#app main.session')||/^(INPUT|TEXTAREA)$/.test(document.activeElement?.tagName||''))return
+   clearInterval(t)
+   try{if(sessionStorage.getItem('mongle.ver')===now)return;sessionStorage.setItem('mongle.ver',now)}catch{return}
+   location.reload()
+  },1500)
+ }
+ document.addEventListener('visibilitychange',look);addEventListener('focus',look);setInterval(look,300000);setTimeout(look,8000)
+})()

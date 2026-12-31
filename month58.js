@@ -1,6 +1,7 @@
 /* 월간 수업 체크 · 날짜마다 들은 수업을 과목별로 보여 준다 · 버튼 동작은 이름이 58로 끝난다
    날짜별 수업 이름은 S.log[날짜].v58 에 '과목|수업 이름' 으로 쌓고, 직접 체크한 과목은 S.check58[날짜] 에 둔다 */
 window.month58=d=>{
+const ci75=(n,c)=>window.ci75(n,c)
 const {btn,icon,esc,day,save,render,go}=d
 const CODES=['0','1','2','3','4','5','en','ja'],WEEK='월화수목금토일'
 const name=c=>c==='en'?'영어 회화':c==='ja'?'일본어 회화':d.subjects()[c]||'',short=c=>c==='en'?'영어':c==='ja'?'일어':['국','영','수','과','논','사'][c]
@@ -43,7 +44,7 @@ function grid(x,map,big){
  return '<div class="grid58 '+(big?'big58':'')+'" role="grid" aria-label="'+x.slice(0,4)+'년 '+(+x.slice(5))+'월">'+[...WEEK].map(w=>'<i>'+w+'</i>').join('')+cells(x).map(date=>{
   if(!date)return '<span></span>'
   const has=CODES.filter(c=>mine(c)&&map[date]?.[c]),need=big&&date<=now?planned(date)?.filter(mine):null,full=need?.length&&need.every(c=>map[date]?.[c])
-  return '<button type="button" data-a="'+(big?'pick58:':'see58:')+date+'" class="'+(date===now?'now58 ':'')+(big&&date===focus?'on58 ':'')+(has.length?'did58 ':'')+(date>now?'late58':'')+'" aria-label="'+label(date)+' '+(has.length?has.map(name).join(', ')+' 공부함':'기록 없음')+'"><b>'+(+date.slice(8))+'</b>'+(full?'<em title="시간표를 모두 지킨 날">'+icon('check',12)+'</em>':'')+'<span>'+(big?has.map(c=>'<u class="c58'+c+'">'+short(c)+'</u>').join(''):has.slice(0,4).map(c=>'<u class="c58'+c+'"></u>').join(''))+'</span></button>'
+  return '<button type="button" data-a="'+(big?'pick58:':'see58:')+date+'" class="'+(date===now?'now58 ':'')+(big&&date===focus?'on58 ':'')+(has.length?'did58 ':'')+(date>now?'late58':'')+'" aria-label="'+label(date)+' '+(has.length?has.map(name).join(', ')+' 공부함':'기록 없음')+'"><b>'+(+date.slice(8))+'</b>'+(full?'<em title="시간표를 모두 지킨 날">'+ci75('t-star')+'</em>':'')+'<span>'+(big?has.map(c=>'<u class="c58'+c+'">'+short(c)+'</u>').join(''):has.slice(0,4).map(c=>'<u class="c58'+c+'"></u>').join(''))+'</span></button>'
  }).join('')+'</div>'
 }
 function sums(x,map){

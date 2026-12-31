@@ -1,5 +1,6 @@
 /* 홈 화면, 학년 고르기, 시간표 · 버튼 동작은 이름이 52로 끝난다 */
 window.home52=d=>{
+const ci75=(n,c)=>window.ci75(n,c),act75=(a,f)=>window.act75(a,f)
 const {btn,icon,openSheet,closeSheet,esc,day,save,render,go,toast}=d
 const names=()=>d.subjects(),short=g=>(g<6?'초':g<9?'중':'고')+(g<6?g+1:g<9?g-5:g-8)
 const ageOf=g=>g<6?1:g<9?2:3
@@ -13,12 +14,12 @@ const SUBS={school:[['school20','과목 수업','book'],['exam59','시험','edit
 function header(){
  const S=d.S(),p=d.page(),t=side(p),tabs=[['home','홈','home',''],['school20','학원','school','school'],['lang59','언어공부','talk','lang']]
  /* PC 옆 메뉴에는 고른 탭의 하위 메뉴까지 펼쳐 둔다. 태블릿과 휴대폰에서는 위쪽 줄(subs59)을 쓴다 */
- const row=(a,n,i,on,c='')=>'<button type="button" class="'+c+'" data-a="'+a+'" '+(on?'aria-current="true"':'')+'>'+icon(i,20)+'<span>'+n+'</span></button>'
+ const row=(a,n,i,on,c='')=>'<button type="button" class="'+c+'" data-a="'+a+'" '+(on?'aria-current="true"':'')+'>'+(a==='lang59'?ci75('a-s1'):act75(a,icon(i,20)))+'<span>'+n+'</span></button>'
  const side71=t==='school'?names().map((n,i)=>d.open(i)?row('go52:'+i,n,['book','talk','calc','flask','edit','globe'][i],p==='school20'&&d.reg().s===i,'sj71 sj71'+i):'').join('')+'<hr>'+SUBS.school.slice(1).map(([a,n,i])=>row(a,n,i,a===p)).join('')+row('all63','학습지 인쇄','print')+row('parent21',S.age>=4?'학습 리포트':'학부모 리포트','chart')
   :t==='lang'?SUBS.lang.map(([a,n,i])=>row(a,n,i,a===p)).join('')+'<hr>'+row('open62',S.lang==='ja'?'일본어 낱말장':'영어 낱말장','edit',p==='voca62')+row('open65:g','문법과 읽기','grid',p==='more65')+(S.age<4?row('games10','놀이 광장','game'):'')+row('chart','학습 기록','chart',p==='chart'):''
- const nav='<nav aria-label="큰 메뉴">'+tabs.map(([a,n,i,k])=>'<div class="tab71"><button type="button" class="big71" data-a="'+a+'" '+(k===t?'aria-current="page"':'')+'>'+icon(i,24)+'<span>'+n+'</span></button>'+(k===t&&side71?'<div class="sub71">'+side71+'</div>':'')+'</div>').join('')+'</nav>'
- const tools=(d.sound()?'':btn(icon('sound',18)+'<span>소리 연결</span>','voices','mute60','소리 연결'))+(t==='school'?btn(d.long(grade())+icon('down',14),'grade24','chip59','학년 바꾸기'):t==='lang'?btn(d.age()+icon('down',14),'level59','chip59','단계 바꾸기')+btn(d.lang()+icon('down',14),'language','chip59','언어 바꾸기'):btn(esc(S.learner||'나')+icon('down',14),'people','chip59','학습자 바꾸기'))+btn(icon('search',21),'find63','gear59 seek59'+(d.sound()?'':' wide59'),'찾기')+btn(icon('gear',22),'settings','gear59','설정')
- return '<header class="head59"><div>'+btn('<b>몽글엠스쿨</b>','home','logo59','첫 페이지')+nav+'<div class="tools59">'+tools+'</div></div></header>'+(t?'<div class="subs59" role="tablist" aria-label="'+(t==='school'?'학원':'언어공부')+' 메뉴"><div>'+SUBS[t].map(([a,n,i])=>'<button type="button" role="tab" data-a="'+a+'" aria-selected="'+(a===p)+'">'+icon(i,18)+n+'</button>').join('')+'</div></div>':'')
+ const nav='<nav aria-label="큰 메뉴">'+tabs.map(([a,n,i,k])=>'<div class="tab71"><button type="button" class="big71" data-a="'+a+'" '+(k===t?'aria-current="page"':'')+'>'+act75(a,icon(i,24))+'<span>'+n+'</span></button>'+(k===t&&side71?'<div class="sub71">'+side71+'</div>':'')+'</div>').join('')+'</nav>'
+ const tools=(d.sound()?'':btn(icon('sound',18)+'<span>소리 연결</span>','voices','mute60','소리 연결'))+(t==='school'?btn(d.long(grade())+icon('down',14),'grade24','chip59','학년 바꾸기'):t==='lang'?btn(d.age()+icon('down',14),'level59','chip59','단계 바꾸기')+btn(d.lang()+icon('down',14),'language','chip59','언어 바꾸기'):btn(esc(S.learner||'나')+icon('down',14),'people','chip59','학습자 바꾸기'))+btn(act75('find63'),'find63','gear59 seek59'+(d.sound()?'':' wide59'),'찾기')+btn(act75('settings'),'settings','gear59','설정')
+ return '<header class="head59"><div>'+btn('<b>몽글엠스쿨</b>','home','logo59','첫 페이지')+nav+'<div class="tools59">'+tools+'</div></div></header>'+(t?'<div class="subs59" role="tablist" aria-label="'+(t==='school'?'학원':'언어공부')+' 메뉴"><div>'+SUBS[t].map(([a,n,i])=>'<button type="button" role="tab" data-a="'+a+'" aria-selected="'+(a===p)+'">'+(a==='lang59'?ci75('a-s1'):act75(a,icon(i,18)))+n+'</button>').join('')+'</div></div>':'')
 }
 /* 언어공부 단계 고르기 */
 function level(){
@@ -48,10 +49,10 @@ function today(){
 }
 function card(){
  const {rows,rest}=today(),done=rows.filter(x=>x.done).length,S=d.S(),off=(new Date().getDay()+6)%7
- const dots=Array.from('월화수목금토일',(x,i)=>'<span class="'+(i===off?'now52':'')+'">'+x+'<i>'+(i<=off&&S.log[day(i-off)]?.ms>0?icon('check',13):'')+'</i></span>').join('')
+ const dots=Array.from('월화수목금토일',(x,i)=>'<span class="'+(i===off?'now52':'')+'">'+x+'<i>'+(i<=off&&S.log[day(i-off)]?.ms>0?ci75('t-star'):'')+'</i></span>').join('')
  return '<section class="today52"><div class="head52"><h2>오늘 할 공부</h2>'+(rows.length?'<b>'+done+' / '+rows.length+'</b>':'')+btn(plan()?'시간표':'시간표 만들기','plan52','link52')+'</div>'
  +(rest?'<p>오늘은 시간표에 공부가 없는 날이에요. 하고 싶은 것을 골라 보세요.</p>':'')
- +rows.map(x=>btn('<i class="k52 k52'+x.k+'">'+(x.done?icon('check',20):icon(x.ico,20))+'</i><span><small>'+esc(x.name)+(x.sub?' · '+esc(x.sub):'')+'</small><strong>'+esc(x.title)+'</strong></span><em>'+(x.done?'오늘 함':x.go||'시작')+'</em>',x.act,'job52'+(x.done?' did52':''))).join('')
+ +rows.map(x=>btn('<i class="k52 k52'+x.k+'">'+(x.done?ci75('t-star'):names()[x.k]?ci75(['m-kor','m-eng','m-math','m-sci','m-essay','m-soc'][x.k]):ci75(x.k==='talk'?'m-talk':'t-books'))+'</i><span><small>'+esc(x.name)+(x.sub?' · '+esc(x.sub):'')+'</small><strong>'+esc(x.title)+'</strong></span><em>'+(x.done?'오늘 함':x.go||'시작')+'</em>',x.act,'job52'+(x.done?' did52':''))).join('')
  +'<div class="days52" aria-label="이번 주 공부한 날">'+dots+'</div></section>'
 }
 const links=L=>'<div class="links52">'+L.map(([n,a,i])=>btn(icon(i,18)+n,a)).join('')+'</div>'
@@ -59,9 +60,9 @@ const pics=l=>'<span class="pics59" aria-hidden="true">'+l.map(x=>'<img src="./p
 /* ---------- 첫 페이지 ---------- */
 function home(){
  const S=d.S(),t=new Date(),g=grade(),r=d.reg(),s=d.open(r.s)?r.s:0,a=d.next(g,s),b=d.talk(),who=S.learner&&S.learner!=='나'?esc(S.learner)+'님, ':''
- const door=(k,name,sub,list,now,pic,go,set)=>'<section class="door59 '+k+'59">'+(window.pic61?.pic(pic,'dimg61')||'')+'<div><small>'+sub+'</small><h2>'+name+'</h2><p>'+list+'</p>'+(now?'<p class="now59"><span>이어서</span><b>'+esc(now)+'</b></p>':'')+'<div class="go59">'+btn(name+' 들어가기'+icon('chev',18),go,'in59')+btn(set[0],set[1],'set59')+'</div></div></section>'
+ const door=(k,name,sub,list,now,pic,go,set)=>'<section class="door59 '+k+'59">'+(pic==='kid'?'<img class="dimg61" src="./scene61/y7.webp" alt="" width="960" height="480">':window.pic61?.pic(pic,'dimg61')||'')+'<div><small>'+sub+'</small><h2>'+name+'</h2><p>'+list+'</p>'+(now?'<p class="now59"><span>이어서</span><b>'+esc(now)+'</b></p>':'')+'<div class="go59">'+btn(name+' 들어가기'+icon('chev',18),go,'in59')+btn(set[0],set[1],'set59')+'</div></div></section>'
  return '<div class="first59"><header><p>'+(t.getMonth()+1)+'월 '+t.getDate()+'일 '+week[t.getDay()]+'요일</p><h1>'+who+'오늘은 무엇을 공부할까요?</h1></header>'
- +'<div class="doors59">'+door('school','학원',d.long(g),names().filter((n,i)=>d.open(i)).join(' · '),chosen()&&a?names()[s]+' · '+a.title:'',['yhome','a1.5','a2.1','a3.0'][g<3?0:g<6?1:g<9?2:3],'school20',['학년 바꾸기','grade24'])
+ +'<div class="doors59">'+door('school','학원',d.long(g),names().filter((n,i)=>d.open(i)).join(' · '),chosen()&&a?names()[s]+' · '+a.title:'',['kid','home','a2.1','a3.0'][g<3?0:g<6?1:g<9?2:3],'school20',['학년 바꾸기','grade24'])
  +door('lang','언어공부',d.lang()+' · '+d.age(),S.age?'단계별 코스 · 상황 회화 · 자유 대화':'그림 놀이 · 말놀이 · 글자 놀이',b?.title,S.age===1&&S.up71?'a1.4':['a0.0','a1.0','a2.0','a3.1','a4.1','a5.0'][S.age],'lang59',['단계와 언어','level59'])+'</div>'
  +btn(icon('search',21)+'<span>단원, 회화 표현, 낱말 찾기</span>','find63','seekbar59')
  +'<div class="under59">'+card()+d.month()+'</div></div>'
@@ -82,7 +83,7 @@ const doneFlow=()=>{const S=d.S(),f=S.flow52;return f?.d===day()&&f.l===S.lang&&
 const how=a=>['소리와 몸짓으로 먼저 익혀요','듣고 말한 다음 놀이로 다져요','듣고 따라 말한 다음 규칙을 찾아요','읽고 들은 내용으로 내 생각을 말해요','배운 표현을 실제 상황에 옮겨요','하루 표현 하나를 내 이야기로 만들어요'][a]
 function steps(x){
  const a=d.S().age,F=flow(x),D=doneFlow(),n=F.findIndex((_,i)=>!D.includes(i))
- return '<section class="flow52"><div class="head52"><h2>오늘의 순서</h2><b>'+D.length+' / '+F.length+'</b><small>'+how(a)+'</small></div><ol>'+F.map(([t,s,k,i],j)=>'<li class="'+(D.includes(j)?'did52 ':'')+(j===n?'now52':'')+'"><button type="button" data-a="step52:'+j+'"><i>'+(D.includes(j)?icon('check',20):icon(i,22))+'</i><span><small>'+(j+1)+'단계</small><b>'+t+'</b><em>'+esc(s)+'</em></span></button></li>').join('')+'</ol></section>'
+ return '<section class="flow52"><div class="head52"><h2>오늘의 순서</h2><b>'+D.length+' / '+F.length+'</b><small>'+how(a)+'</small></div><ol>'+F.map(([t,s,k,i],j)=>'<li class="'+(D.includes(j)?'did52 ':'')+(j===n?'now52':'')+'"><button type="button" data-a="step52:'+j+'"><i>'+(D.includes(j)?ci75('t-star'):act75(k,icon(i,22)))+'</i><span><small>'+(j+1)+'단계</small><b>'+t+'</b><em>'+esc(s)+'</em></span></button></li>').join('')+'</ol></section>'
 }
 const THEME=[
  [['동물 친구',90,53,129,130],['내 몸과 옷',91,50,51,56],['먹고 놀기',1,52,138,135],['바깥 놀이',0,126,134,137],['꿈과 상상',5,54,139,145]],
@@ -100,8 +101,8 @@ function themes(){
 /* ---------- 언어공부 첫 화면 · 유아 놀이와 회화 ---------- */
 function lang(){
  const S=d.S(),a=S.age,top=d.intro(a),x=d.talk(),n=d.words()
- const now='<section class="today52"><div class="head52"><h2>오늘의 '+d.lang()+' 회화</h2></div>'+(window.pic61?.pic('t'+(String(x.act).match(/:(\d+)/)||[])[1],'limg61')||'')+btn('<i class="k52 k52talk">'+icon(x.done?'check':'mic',20)+'</i><span><small>'+esc(x.sub)+'</small><strong>'+esc(x.title)+'</strong></span><em>'+(x.done?'한 번 더':x.go||'시작')+'</em>',x.act,'job52')+(n?btn('<i class="k52 k52read">'+icon('book',20)+'</i><span><small>복습</small><strong>오늘 볼 표현 '+n+'개</strong></span><em>복습</em>','book','job52'):'')+'</section>'
- const play=(t,l)=>'<section class="pick52"><h2>'+t+'</h2><div>'+l.map(([n,k,i])=>btn('<i class="k52 k52'+i+'">'+icon(i,22)+'</i>'+n,k)).join('')+'</div></section>'
+ const now='<section class="today52"><div class="head52"><h2>오늘의 '+d.lang()+' 회화</h2></div>'+(window.pic61?.pic('t'+(String(x.act).match(/:(\d+)/)||[])[1],'limg61')||'')+btn('<i class="k52 k52talk">'+ci75(x.done?'t-star':'m-talk')+'</i><span><small>'+esc(x.sub)+'</small><strong>'+esc(x.title)+'</strong></span><em>'+(x.done?'한 번 더':x.go||'시작')+'</em>',x.act,'job52')+(n?btn('<i class="k52 k52read">'+ci75('t-books')+'</i><span><small>복습</small><strong>오늘 볼 표현 '+n+'개</strong></span><em>복습</em>','book','job52'):'')+'</section>'
+ const play=(t,l)=>'<section class="pick52"><h2>'+t+'</h2><div>'+l.map(([n,k,i])=>btn('<i class="k52 k52'+i+'">'+act75(k,icon(i,22))+'</i>'+n,k)).join('')+'</div></section>'
  const sc='<section class="scn52"><div class="head52"><h2>상황별로 말하기</h2>'+btn('모두 보기','talk','link52')+'</div><div class="topics25">'+d.scenes()+'</div></section>'
  if(a===0)return '<div class="home52 kid52">'+top+steps(x)+d.village()+now+play('놀이',[['글자 쓰기','glyphs','edit'],['풍선 톡톡','fun10:0','star'],['소리섬','safari','sound'],['놀이 광장','games10','grid'],['스티커북','album9','book'],['내 마을','townPage10','home']])+themes()+sc+'</div>'
  if(a===1)return '<div class="home52">'+top+steps(x)+now+play('바로 가기',[d.S().lang==='ja'?['일본어 한자','kanji70','edit']:['단계별 코스','road','grid'],['상황 회화','talk','talk'],[(d.S().lang==='ja'?'일본어':'영어')+' 낱말장','open62','edit'],['문법 지도','open65:g','grid'],['짧은 글 읽기','open65:r','book'],['단어 도감','cards17','book'],['글자 놀이','glyphs','edit'],['내 마을','townPage10','home'],['찾기','find63','search']])+themes()+sc+(S.up71?'':'<section class="play52"><div class="head52"><h2>쉬는 시간 놀이</h2>'+btn('모두 보기','games10','link52')+'</div>'+d.island()+'</section>')+'</div>'
@@ -110,7 +111,7 @@ function lang(){
 /* ---------- 학원 시험, 오답 화면 ---------- */
 function exams(){
  const g=grade(),r=d.reg(),his=(r.bank54?.exam||[]).filter(x=>x.g===g)
- return '<div class="page59"><header><h1>시험</h1><p>'+d.long(g)+' · 단원을 골라 문제 수를 정하면 바로 풀고 채점해요.</p></header><div class="tests59">'+names().map((n,i)=>{if(i===4||!d.open(i))return '';const l=his.filter(x=>x.s===i),z=l.at(-1);return '<section><i class="k52 k52'+i+'">'+icon(['book','talk','grid','target','edit','home'][i],22)+'</i><div><h2>'+n+'</h2><p>'+(z?'최근 '+z.hit+' / '+z.n+' · '+l.length+'번 봄':'아직 본 시험이 없어요')+'</p></div>'+btn('시험 보기','exam54:'+i,'in59')+'</section>'}).join('')+'</div>'
+ return '<div class="page59"><header><h1>시험</h1><p>'+d.long(g)+' · 단원을 골라 문제 수를 정하면 바로 풀고 채점해요.</p></header><div class="tests59">'+names().map((n,i)=>{if(i===4||!d.open(i))return '';const l=his.filter(x=>x.s===i),z=l.at(-1);return '<section><i class="k52 k52'+i+'">'+ci75(['m-kor','m-eng','m-math','m-sci','m-essay','m-soc'][i])+'</i><div><h2>'+n+'</h2><p>'+(z?'최근 '+z.hit+' / '+z.n+' · '+l.length+'번 봄':'아직 본 시험이 없어요')+'</p></div>'+btn('시험 보기','exam54:'+i,'in59')+'</section>'}).join('')+'</div>'
  +(his.length?'<section class="box58"><h2>지난 시험</h2><div class="past59">'+his.slice(-8).reverse().map(x=>'<p><span>'+(+x.d.slice(5,7))+'월 '+(+x.d.slice(8))+'일</span><b>'+(names()[x.s]||'')+'</b><i><u style="width:'+Math.round(x.hit/x.n*100)+'%"></u></i><em>'+x.hit+' / '+x.n+'</em></p>').join('')+'</div></section>':'')+'</div>'
 }
 function wrongs(){const g=grade(),w=d.wrongs(g);return '<div class="page59"><header><h1>오답</h1><p>'+d.long(g)+'에서 틀린 문제를 모았어요. 다시 맞히면 사라져요.</p></header>'+(w||'<section class="box58 empty59">'+pics(['clapping-hands'])+'<h2>남은 오답이 없어요</h2><p>연습 문제나 시험에서 틀린 문제가 여기에 모여요.</p>'+btn('과목 수업으로 가기','school20','in59')+'</section>')+'</div>'}

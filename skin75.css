@@ -1,0 +1,64 @@
+/* 사용자가 만든 2차 그림(pic75): 교실 배경, 제목 띠, 버튼, 메뉴 아이콘, 상. 다른 규칙보다 뒤에 읽는다 */
+.ci75{display:block;flex:none;width:26px;height:26px;object-fit:contain;-webkit-user-drag:none}
+button .ci75,button :is(.k52,i) .ci75{pointer-events:none}
+
+/* ---------- 메뉴와 아이콘 ---------- */
+.head59 nav .big71 .ci75{width:32px;height:32px}.head59 nav .sub71 .ci75{width:26px;height:26px}
+.head59 .tools59 .gear59 .ci75{width:28px;height:28px}.subs59 .ci75{width:24px;height:24px}
+.k52:has(.ci75){background:none!important}.k52 .ci75{width:100%;height:100%}
+.subj71 .k52 .ci75{width:40px;height:40px}
+.tools71 .t71 .ci75{width:38px;height:38px}.tools71 .off71 .ci75{filter:grayscale(1);opacity:.5}
+.flow52 li i:has(.ci75){background:none!important}.flow52 li i .ci75{width:40px;height:40px}
+.les71 li>i:has(.ci75){background:none!important;border:0!important;box-shadow:none!important}.les71 li>i .ci75{width:30px;height:30px}
+.days52 i .ci75{width:20px;height:20px}.days52 i:has(.ci75){background:none!important;border-color:transparent!important}
+.month58 em .ci75,button em .ci75{width:20px;height:20px}button em:has(>.ci75){background:none!important;padding:0!important}
+.miss71 .ci75{display:inline-block;width:30px;height:30px;margin-right:8px;vertical-align:middle}
+.coin62 .ci75{display:inline-block;width:30px;height:30px;margin-right:8px;vertical-align:-8px}
+.route8 .ci75{width:54px;height:54px;margin:0 auto 4px}.lock75{filter:grayscale(1);opacity:.45}
+
+/* ---------- 상 받는 화면 ---------- */
+.win75{display:flex;justify-content:center;align-items:flex-end;gap:clamp(8px,2.4vw,34px);margin:14px auto 0}
+.win75 .ci75{width:clamp(76px,14vmin,132px);height:clamp(76px,14vmin,132px)}.s46 .win75 .end74{margin:0}
+
+/* ---------- 교실 배경: 옆이 넉넉한 화면에서만 보인다 ---------- */
+:root{--room75:url(./pic75/rooma.webp)}:root[data-band=b]{--room75:url(./pic75/roomb.webp)}:root[data-band=c]{--room75:url(./pic75/roomc.webp)}
+@media(min-width:760px){body #sheet[open]:has(.s46,.play54,.q62){background:linear-gradient(#fffaf052,#fffaf052) fixed,var(--room75) center bottom/cover no-repeat fixed!important}
+ body #sheet[open]:has(.t47){background:linear-gradient(#fffaf052,#fffaf052) fixed,url(./pic75/roomb.webp) center bottom/cover no-repeat fixed!important}body #sheet[open]:has(.kid47){background-image:linear-gradient(#fffaf052,#fffaf052),url(./pic75/rooma.webp)!important}
+ body #sheet[open]:has(.s46,.play54,.q62,.t47) :is(.shwrap,.s46,.t47,.b54.play54,.q62){background:none!important}
+ body #sheet .s46 footer{background:#fffaf0f5!important;border-radius:16px 16px 0 0;padding-left:14px!important;padding-right:14px!important;box-shadow:0 -2px 10px #0002}
+ body #sheet .s46 .side46>:is(.notes46,details,.how46,p){background:#fffdf6;border-radius:14px}}
+
+@media(min-width:760px){body #sheet .t47 .foot47{background:none!important;box-shadow:none!important}}
+
+/* ---------- 제목 띠 ---------- */
+body #sheet .s46 .top46,#sheet .t47 .top47,#sheet .b54.play54 .top54,#sheet .q62 .top62,#sheet .ws42>h2{--cap:78px;background:none!important;border:0 solid;border-radius:0;border-image-source:url(./pic75/h-wood.webp);border-image-slice:0 215 fill;border-image-width:0 var(--cap);border-image-repeat:stretch;color:#3a1c06;min-height:62px;padding:10px 88px 10px 62px;box-sizing:border-box}
+body #sheet .s46 .top46 :is(small,small b),#sheet .t47 .top47>b,#sheet .b54.play54 .top54 b,#sheet .q62 .top62 b,#sheet .ws42>h2{color:#3a1c06!important}
+body #sheet .s46 .top46>b,#sheet .t47 .top47>small,#sheet .b54.play54 .top54 small,#sheet .q62 .top62 small{background:#7a2e17;color:#fff}
+/* 초4~6: 청록 띠, 중학부터: 남색 칠판 띠 */
+:root[data-band=b] #sheet :is(.s46 .top46,.b54.play54 .top54,.q62 .top62,.ws42>h2){--cap:34px;border-image-source:url(./pic75/h-teal.webp)!important;border-image-slice:0 74 fill!important;padding-left:30px!important}
+:root[data-band=b] body #sheet :is(.s46 .top46 :is(small,small b),.b54.play54 .top54 b,.q62 .top62 b,.ws42>h2){color:#0b3a3d!important}:root[data-band=b] body #sheet :is(.s46 .top46>b,.b54.play54 .top54 small,.q62 .top62 small){background:#0b6a6e;color:#fff}
+:root[data-band=c] #sheet :is(.s46 .top46,.b54.play54 .top54,.q62 .top62,.ws42>h2),#sheet .t47:not(.kid47) .top47{--cap:26px;border-image-source:url(./pic75/h-board2.webp)!important;border-image-slice:0 60 fill!important;padding-left:34px!important}
+:root[data-band=c] body #sheet :is(.s46 .top46 :is(small,small b),.b54.play54 .top54 b,.q62 .top62 b,.ws42>h2),body #sheet .t47:not(.kid47) .top47>b{color:#fff!important}:root[data-band=c] body #sheet :is(.s46 .top46>b,.b54.play54 .top54 small,.q62 .top62 small),body #sheet .t47:not(.kid47) .top47>small{background:#ffe27a;color:#2b2208}
+#sheet :is(.top54,.top62) progress{background:#00000024!important}:root[data-band=c] #sheet :is(.top54,.top62) progress{background:#ffffff40!important}#sheet .top54 progress::-webkit-progress-bar,#sheet .top62 progress::-webkit-progress-bar{background:transparent}
+
+/* ---------- 아래 버튼 ---------- */
+body #sheet .s46 footer .primary,#sheet .t47 .foot47 .main47,#sheet .q62 footer button:not(.soft62){background:none!important;border:0 solid!important;border-radius:0!important;box-shadow:none!important;border-image:url(./pic75/b-red.webp) 40 34 28 112 fill/20px 17px 14px 56px stretch!important;border-image-outset:7px 0 0 0!important;padding-left:40px!important;padding-right:30px!important;color:#fff!important;text-shadow:0 1px 2px #7e0f0f,0 0 4px #8d1414}
+:root[data-band=b] body #sheet .s46 footer .primary,:root[data-band=b] #sheet .q62 footer button:not(.soft62){background:none!important;box-shadow:none!important;border-image:url(./pic75/b-teal.webp) 34 fill/22px stretch!important;color:#05302c!important;text-shadow:none}
+:root[data-band=c] body #sheet .s46 footer .primary,:root[data-band=c] #sheet .q62 footer button:not(.soft62),#sheet .t47:not(.kid47) .foot47 .main47{background:none!important;box-shadow:none!important;border-image:url(./pic75/b-navy.webp) 34 fill/22px stretch!important;color:#fff!important;text-shadow:none}
+body #sheet .s46 footer .soft,#sheet .t47 .foot47 .soft47,#sheet .q62 footer .soft62{background:none!important;border:0 solid!important;border-radius:0!important;box-shadow:none!important;border-image:url(./pic75/b-white.webp) 34 fill/19px stretch!important;color:#2b1608!important}
+body #sheet .s46 footer .on46a{border-image:url(./pic75/b-yellow.webp) 40 34 28 112 fill/20px 17px 14px 56px stretch!important;border-image-outset:6px 0 0 0!important;color:#3a1c06!important}
+:root:not([data-band=a]) body #sheet .s46 footer .on46a{border-image:url(./pic75/b-teal.webp) 34 fill/19px stretch!important;border-image-outset:0!important;color:#05302c!important}
+body #sheet .s46 footer button:active,#sheet .foot47 button:active{transform:translateY(2px)}
+/* 닫기 단추: 흰 동그라미 그림 */
+body #sheet:has(.s46,.t47,.play54,.q62) .shclose{background:url(./pic75/r-white.webp) center/100% no-repeat!important;box-shadow:none!important;width:52px!important;height:52px!important;margin:-3px -3px 0 0}body #sheet:has(.s46,.t47,.play54,.q62) .shclose button{background:none!important;border:0!important;box-shadow:none!important}
+@media(max-width:599px){body #sheet .s46 .top46,#sheet .t47 .top47,#sheet .b54.play54 .top54,#sheet .q62 .top62,#sheet .ws42>h2{--cap:50px;padding:10px 60px 10px 52px}:root[data-band=b] #sheet :is(.s46 .top46,.b54.play54 .top54,.q62 .top62,.ws42>h2){--cap:26px;padding-left:22px!important}:root[data-band=c] #sheet :is(.s46 .top46,.b54.play54 .top54,.q62 .top62,.ws42>h2){--cap:18px;padding-left:22px!important}
+ body #sheet:has(.s46,.t47,.play54,.q62) .shclose{width:46px!important;height:46px!important;margin:0}}
+/* 회화 제목 띠는 두 줄(제목 + 순서)이라 위아래를 더 넉넉히 준다 */
+#sheet .t47.kid47 .top47{padding:20px 88px 20px 64px!important;border-image-slice:22 215 26 fill!important;border-image-width:9px var(--cap) 11px!important}#sheet .t47:not(.kid47) .top47{padding:16px 66px 22px 34px!important;border-image-slice:26 60 34 fill!important;border-image-width:11px 26px 14px!important}
+@media(max-width:599px){#sheet .t47.kid47 .top47{--cap:44px;padding:16px 58px 16px 40px!important}#sheet .t47 .top47 .nav47{margin-right:-40px!important}}
+@media(min-width:1110px){body #sheet:has(.play54) .shclose{right:calc(50vw - 531px)!important}}
+body #sheet:has(.play54,.q62) .shclose{display:grid!important;place-items:center!important;padding:0!important}body #sheet:has(.play54,.q62) .shclose button{margin:0!important;padding:0!important;width:100%;height:100%;display:grid;place-items:center}
+/* 요약 수업(논술, 고등 수학)도 교실에서 */
+@media(min-width:760px){body:has(#app main.session .stage32){background:linear-gradient(#fffaf052,#fffaf052) fixed,var(--room75) center bottom/cover no-repeat fixed!important}body:has(#app main.session .stage32) #app{background:none!important}body:has(#app:is(.skin2,.up71) .stage32){--room75:url(./pic75/roomb.webp)}body:has(#app.skin3 .stage32){--room75:url(./pic75/roomc.webp)}}
+body #app .stage32 .deckbar32 button{background:none!important;border:0 solid!important;border-radius:0!important;box-shadow:none!important;border-image:url(./pic75/b-white.webp) 34 fill/19px stretch!important;color:#2b1608!important;min-height:58px}
+body #app .stage32 .deckbar32 button.listen32{border-image:url(./pic75/b-yellow.webp) 40 34 28 112 fill/20px 17px 14px 56px stretch!important;border-image-outset:6px 0 0!important;color:#3a1c06!important;padding:0 34px 0 48px!important}

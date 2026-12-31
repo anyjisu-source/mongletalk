@@ -2,6 +2,7 @@
    단원 순서와 성취기준은 2022 개정 교육과정을 따르고, 설명·예문·문제는 모두 새로 만들었습니다.
    수업을 늘릴 때는 units 배열의 lessons에 같은 모양으로 추가하면 됩니다. */
 window.korean46=({reg20,btn,openSheet,closeSheet,read25,stopAudio,save,sheet,shuffle,render,day,esc,sayEn=()=>{},readParts=()=>false,hasVoice=()=>false,grade20=g=>'',subjects20=[]})=>{
+const ci75=(n,c)=>window.ci75(n,c)
 /* 수학 식은 읽기 전에 말로 바꾼다 */
 const V73=t=>typeof t==='string'&&SU()===2&&window.math73?window.math73.voice(t):t,raw25=read25,rawParts=readParts
 read25=(t,...a)=>raw25(V73(t),...a);readParts=(a,...b)=>rawParts(a.map(V73),...b)
@@ -485,7 +486,7 @@ function pad(){
 }
 function finish(){
  const d=db(),keep=[cur,units];const fresh=!d.done[live.k];d.done[live.k]=day();delete d.pos[live.k];save();const coin=fresh&&window.earn62?.()||'';render();[cur,units]=keep
- openSheet('<section class="s46 end46">'+top(live.L.name,'수업 끝')+tc74(3,'end74')+'<h2>오늘 배운 내용</h2><div class="cb73 keep41">'+live.L.steps.at(-1).board+'</div>'+'<p>설명을 끝까지 들었어요. 연습 문제 '+num(live.L)+'개로 확인해 봐요.</p>'+coin+btn('연습 문제 풀기','quiz46:'+live.k,'primary wide46')+'<div class="talk46"><p><b>숙제</b>'+live.L.hw+'</p></div>'+btn('목록으로','close46','soft wide46')+'</section>')
+ openSheet('<section class="s46 end46">'+top(live.L.name,'수업 끝')+'<div class="win75">'+ci75('a-pop')+tc74(3,'end74')+ci75('a-balloon')+'</div>'+'<h2>오늘 배운 내용</h2><div class="cb73 keep41">'+live.L.steps.at(-1).board+'</div>'+'<p>설명을 끝까지 들었어요. 연습 문제 '+num(live.L)+'개로 확인해 봐요.</p>'+coin+btn('연습 문제 풀기','quiz46:'+live.k,'primary wide46')+'<div class="talk46"><p><b>숙제</b>'+live.L.hw+'</p></div>'+btn('목록으로','close46','soft wide46')+'</section>')
 }
 /* ---------- 문제 풀기 ---------- */
 function draws(set,n){
@@ -520,7 +521,7 @@ function result(){
  const keep=[cur,units];save();render();[cur,units]=keep
  const rate=score/first,msg=k==='miss'?'다시 맞힌 문제는 오답 목록에서 빠졌어요.':rate>=.9?'아주 잘 알고 있어요. 다음 수업으로 가도 좋아요.':rate>=.7?'잘했어요. 틀린 문제를 한 번 더 풀면 더 튼튼해져요.':'설명을 한 번 더 듣고 다시 풀어 봐요. 천천히 해도 괜찮아요.'
  const u=k[0]==='t'?live.unit:null
- openSheet('<section class="s46 end46">'+top(live.title,'결과')+tc74(score/first>=.7?3:6,'end74')+'<div class="board46"><b class="big46">'+score+' / '+first+'</b></div><p>'+msg+'</p>'+coin+(miss.length?btn('틀린 문제 다시 풀기 · '+miss.length+'개','miss46','primary wide46'):'')+(k!=='miss'?btn('새 문제로 다시 풀기',u!=null?'test46:'+u:'quiz46:'+k,'soft wide46')+(u==null?btn('수업 다시 듣기','open46:'+k,'soft wide46'):''):'')+btn('목록으로','close46','soft wide46')+'</section>')
+ openSheet('<section class="s46 end46">'+top(live.title,'결과')+'<div class="win75">'+ci75(rate>=.9?'a-gold':rate>=.7?'a-silver':rate>=.5?'a-bronze':'a-seed2')+tc74(rate>=.7?3:6,'end74')+ci75(rate>=.9?'a-s3':rate>=.7?'a-s2':rate>=.5?'a-s1':'t-heart')+'</div>'+'<div class="board46"><b class="big46">'+score+' / '+first+'</b></div><p>'+msg+'</p>'+coin+(miss.length?btn('틀린 문제 다시 풀기 · '+miss.length+'개','miss46','primary wide46'):'')+(k!=='miss'?btn('새 문제로 다시 풀기',u!=null?'test46:'+u:'quiz46:'+k,'soft wide46')+(u==null?btn('수업 다시 듣기','open46:'+k,'soft wide46'):''):'')+btn('목록으로','close46','soft wide46')+'</section>')
 }
 /* ---------- 버튼 처리 ---------- */
 function act46(a,v){
