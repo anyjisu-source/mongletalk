@@ -4,8 +4,13 @@
 window.pic61=(()=>{
 const D=window.PIC61||{have:'',tag:{}},have=new Set(D.have.split(' '))
 /* 회화 장면과 상황이 같은 영어 단원은 그 그림을 함께 쓴다 */
-const same={'e100.1':'t97','e101.1':'t6','e102.0':'t135','e102.1':'t130','e103.0':'t50','e103.1':'k1.0','e104.0':'k2.0','e104.1':'t7','e105.0':'t8','e106.0':'t98','e106.1':'t129','e107.0':'t19','e107.1':'t51','e108.0':'t146','e108.1':'t134','e109.0':'t37','e109.1':'t40','e110.0':'t64','e111.0':'t144','e112.0':'t104','e112.1':'t20','e113.0':'t109','e113.1':'k11.2','e115.0':'t69','e116.1':'t149','e117.0':'t32','e117.1':'t17','e118.1':'t159','e121.1':'t151','e122.0':'t21'}
-const name=k=>have.has(k)?k:have.has(same[k])?same[k]:''
+const same={'e102.0':'t135','e102.1':'t130','e103.0':'t50','e103.1':'t36','e104.0':'k2.0','e104.1':'t7','e105.0':'t8','e105.1':'t126','e106.0':'t98','e106.1':'t129','e107.0':'t19','e107.1':'t51','e108.0':'t146','e108.1':'t134','e109.0':'t37','e109.1':'t40','e110.0':'t64','e111.0':'t144','e112.0':'t104','e112.1':'t20','e113.0':'t109','e113.1':'k11.2','e115.0':'t69','e116.1':'t149','e117.0':'t32','e117.1':'t17','e118.1':'t159','e121.1':'t151','e122.0':'t21'}
+/* 유아와 초등 1~3학년은 동물 친구 동화 그림(y로 시작)을 쓴다. 화면을 그리기 전에 kid(true/false) 로 정한다 */
+const story=new Set((D.story||'').split(' '));let kidOn=false
+/* 과학 단원은 실제 모습 사진(f로 시작)을 앞세우고, 만든 그림은 구조를 설명할 때만 쓴다 */
+const photo=D.photo||{},plan=new Set((D.plan||'').split(' '))
+const toon=new Set((D.toon||'').split(' '))
+const name=k=>{if(photo[k])return photo[k];const n=have.has(k)?k:same[k]||'',q=String(n||k).replace(/^t/,'');return kidOn&&story.has('y'+q)?'y'+q:toon.has('c'+q)?'c'+q:have.has(n)||story.has(n)?n:''}
 const src=k=>'./scene61/'+name(k)+'.webp'
 const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))
 /* 이름표가 그림 밖으로 나가지 않게 글자 수만큼 안쪽에 둔다 */
@@ -13,6 +18,7 @@ const labels=k=>(D.tag[name(k)]||[]).map(([t,x,y])=>{const h=([...t].reduce((a,c
 const scene=(k,alt='',cls='')=>name(k)?'<figure class="scn61 '+cls+'" data-z61="'+name(k)+'"><img src="'+src(k)+'" width="960" height="480" alt="'+esc(alt)+'" decoding="async">'+labels(k)+'</figure>':''
 /* 글을 읽는 화면: 같은 장면을 문단마다 다른 자리로 가까이 보여 준다 */
 const spots=['8%','92%','50%','28%','72%']
+const diagram=k=>plan.has(k)&&have.has(k)&&photo[k]?'<figure class="scn61 plan61" data-z61="'+k+'"><img src="./scene61/'+k+'.webp" width="960" height="480" alt="" decoding="async">'+(D.tag[k]||[]).map(([t,x,y])=>'<b style="left:'+x+'%;top:'+y+'%">'+esc(t)+'</b>').join('')+'</figure>':''
 const crop=(k,i=0,cls='')=>name(k)?'<div class="crp61 '+cls+'" aria-hidden="true" style="background-image:url('+src(k)+');background-position:'+spots[i%5]+' 60%"></div>':''
 const thumb=k=>name(k)?'<img class="th61" src="'+src(k)+'" alt="" loading="lazy" decoding="async" width="192" height="96">':''
 /* ---------- 실제 사진 ---------- */
@@ -96,5 +102,5 @@ document.head.insertAdjacentHTML('beforeend',`<style>
 </style>`)
 /* 목록과 배너에 쓰는 작은 그림 */
 const pic=(k,cls)=>name(k)?'<img class="'+cls+'" src="'+src(k)+'" alt="" loading="lazy" decoding="async" width="960" height="480">':''
-return {scene,crop,thumb,photos,pic,has:k=>!!name(k)}
+return {diagram,kid:v=>{kidOn=!!v},scene,crop,thumb,photos,pic,has:k=>!!name(k)}
 })()

@@ -17,13 +17,13 @@ function header(){
  const side71=t==='school'?names().map((n,i)=>d.open(i)?row('go52:'+i,n,['book','talk','calc','flask','edit','globe'][i],p==='school20'&&d.reg().s===i,'sj71 sj71'+i):'').join('')+'<hr>'+SUBS.school.slice(1).map(([a,n,i])=>row(a,n,i,a===p)).join('')+row('all63','학습지 인쇄','print')+row('parent21',S.age>=4?'학습 리포트':'학부모 리포트','chart')
   :t==='lang'?SUBS.lang.map(([a,n,i])=>row(a,n,i,a===p)).join('')+'<hr>'+row('open62',S.lang==='ja'?'일본어 낱말장':'영어 낱말장','edit',p==='voca62')+row('open65:g','문법과 읽기','grid',p==='more65')+(S.age<4?row('games10','놀이 광장','game'):'')+row('chart','학습 기록','chart',p==='chart'):''
  const nav='<nav aria-label="큰 메뉴">'+tabs.map(([a,n,i,k])=>'<div class="tab71"><button type="button" class="big71" data-a="'+a+'" '+(k===t?'aria-current="page"':'')+'>'+icon(i,24)+'<span>'+n+'</span></button>'+(k===t&&side71?'<div class="sub71">'+side71+'</div>':'')+'</div>').join('')+'</nav>'
- const tools=(d.sound()?'':btn(icon('sound',18)+'<span>소리 연결</span>','voices','mute60','소리 연결'))+(t==='school'?btn(d.long(grade())+icon('down',14),'grade24','chip59','학년 바꾸기'):t==='lang'?btn(d.ages[S.age]+icon('down',14),'level59','chip59','단계 바꾸기')+btn(d.lang()+icon('down',14),'language','chip59','언어 바꾸기'):btn(esc(S.learner||'나')+icon('down',14),'people','chip59','학습자 바꾸기'))+btn(icon('search',21),'find63','gear59 seek59'+(d.sound()?'':' wide59'),'찾기')+btn(icon('gear',22),'settings','gear59','설정')
+ const tools=(d.sound()?'':btn(icon('sound',18)+'<span>소리 연결</span>','voices','mute60','소리 연결'))+(t==='school'?btn(d.long(grade())+icon('down',14),'grade24','chip59','학년 바꾸기'):t==='lang'?btn(d.age()+icon('down',14),'level59','chip59','단계 바꾸기')+btn(d.lang()+icon('down',14),'language','chip59','언어 바꾸기'):btn(esc(S.learner||'나')+icon('down',14),'people','chip59','학습자 바꾸기'))+btn(icon('search',21),'find63','gear59 seek59'+(d.sound()?'':' wide59'),'찾기')+btn(icon('gear',22),'settings','gear59','설정')
  return '<header class="head59"><div>'+btn('<b>몽글엠스쿨</b>','home','logo59','첫 페이지')+nav+'<div class="tools59">'+tools+'</div></div></header>'+(t?'<div class="subs59" role="tablist" aria-label="'+(t==='school'?'학원':'언어공부')+' 메뉴"><div>'+SUBS[t].map(([a,n,i])=>'<button type="button" role="tab" data-a="'+a+'" aria-selected="'+(a===p)+'">'+icon(i,18)+n+'</button>').join('')+'</div></div>':'')
 }
 /* 언어공부 단계 고르기 */
 function level(){
- const S=d.S(),L=[['유아','그림과 소리 놀이'],['초등','짧은 문장과 이야기'],['중등','학교와 친구 이야기'],['고등','생각 말하기'],['대학생','캠퍼스와 여행'],['일반','생활 회화']]
- openSheet('<div class="who52"><h2>언어공부 단계</h2><p>단계마다 회화 진도를 따로 보관해요. 학원 학년과는 따로 고를 수 있어요.</p><h3>단계</h3><div class="two52">'+L.map(([n,sub],a)=>btn(n+'<small>'+sub+'</small>','me52:a'+a,S.age===a?'on52':'')).join('')+'</div><h3>언어</h3><div>'+[['en','영어'],['ja','일본어']].map(([k,n])=>btn(n,'lang52:'+k,S.lang===k?'on52':'')).join('')+'</div></div>')
+ const S=d.S(),L=[['a0','유아','동물 친구와 놀이'],['a1','초등 1~3','동화와 짧은 문장'],['a1u','초등 4~6','모험과 생각 말하기'],['a2','중등','학교와 친구 이야기'],['a3','고등','생각 말하기'],['a4','대학생','캠퍼스와 여행'],['a5','일반','생활 회화']],now='a'+S.age+(S.age===1&&S.up71?'u':'')
+ openSheet('<div class="who52"><h2>언어공부 단계</h2><p>단계마다 회화 진도를 따로 보관해요. 학원 학년과는 따로 고를 수 있어요.</p><h3>단계</h3><div class="two52">'+L.map(([k,n,sub])=>btn(n+'<small>'+sub+'</small>','me52:'+k,now===k?'on52':'')).join('')+'</div><h3>언어</h3><div>'+[['en','영어'],['ja','일본어']].map(([k,n])=>btn(n,'lang52:'+k,S.lang===k?'on52':'')).join('')+'</div></div>')
 }
 /* ---------- 시간표 ---------- */
 const week='일월화수목금토',list=()=>[...names().map((n,i)=>[String(i),n]).filter(x=>d.open(+x[0])),['talk',d.lang()+' 회화'],['read','복습']]
@@ -59,10 +59,10 @@ const pics=l=>'<span class="pics59" aria-hidden="true">'+l.map(x=>'<img src="./i
 /* ---------- 첫 페이지 ---------- */
 function home(){
  const S=d.S(),t=new Date(),g=grade(),r=d.reg(),s=d.open(r.s)?r.s:0,a=d.next(g,s),b=d.talk(),who=S.learner&&S.learner!=='나'?esc(S.learner)+'님, ':''
- const door=(k,name,sub,list,now,pic,go,set)=>'<section class="door59 '+k+'59">'+(typeof pic==='string'?window.pic61?.pic(pic,'dimg61')||window.pic61?.pic('t11','dimg61')||'':pics(pic))+'<div><small>'+sub+'</small><h2>'+name+'</h2><p>'+list+'</p>'+(now?'<p class="now59"><span>이어서</span><b>'+esc(now)+'</b></p>':'')+'<div class="go59">'+btn(name+' 들어가기'+icon('chev',18),go,'in59')+btn(set[0],set[1],'set59')+'</div></div></section>'
+ const door=(k,name,sub,list,now,pic,go,set)=>'<section class="door59 '+k+'59">'+(window.pic61?.pic(pic,'dimg61')||'')+'<div><small>'+sub+'</small><h2>'+name+'</h2><p>'+list+'</p>'+(now?'<p class="now59"><span>이어서</span><b>'+esc(now)+'</b></p>':'')+'<div class="go59">'+btn(name+' 들어가기'+icon('chev',18),go,'in59')+btn(set[0],set[1],'set59')+'</div></div></section>'
  return '<div class="first59"><header><p>'+(t.getMonth()+1)+'월 '+t.getDate()+'일 '+week[t.getDay()]+'요일</p><h1>'+who+'오늘은 무엇을 공부할까요?</h1></header>'
- +'<div class="doors59">'+door('school','학원',d.long(g),names().filter((n,i)=>d.open(i)).join(' · '),chosen()&&a?names()[s]+' · '+a.title:'',g<6?'k2.0':'k10.1','school20',['학년 바꾸기','grade24'])
- +door('lang','언어공부',d.lang()+' · '+d.ages[S.age],S.age?'단계별 코스 · 상황 회화 · 자유 대화':'그림 놀이 · 말놀이 · 글자 놀이',b?.title,S.age?'t151':'t126','lang59',['단계와 언어','level59'])+'</div>'
+ +'<div class="doors59">'+door('school','학원',d.long(g),names().filter((n,i)=>d.open(i)).join(' · '),chosen()&&a?names()[s]+' · '+a.title:'',['yhome','a1.5','a2.1','a3.0'][g<3?0:g<6?1:g<9?2:3],'school20',['학년 바꾸기','grade24'])
+ +door('lang','언어공부',d.lang()+' · '+d.age(),S.age?'단계별 코스 · 상황 회화 · 자유 대화':'그림 놀이 · 말놀이 · 글자 놀이',b?.title,S.age===1&&S.up71?'a1.4':['a0.0','a1.0','a2.0','a3.1','a4.1','a5.0'][S.age],'lang59',['단계와 언어','level59'])+'</div>'
  +btn(icon('search',21)+'<span>단원, 회화 표현, 낱말 찾기</span>','find63','seekbar59')
  +'<div class="under59">'+card()+d.month()+'</div></div>'
 }
@@ -89,7 +89,7 @@ function act(a,v){
   /* 학년을 처음 고를 때만 언어 단계도 같은 나이대로 맞춘다 */
   const g=v[0]==='g'?+v.slice(1):null,first=!chosen()
   if(g!=null){d.reg().g=g;S.grade52=g}
-  if(g==null||first){S.age=g==null?+v.slice(1):ageOf(g);d.reset()}
+  if(g==null||first){S.age=g==null?+v[1]:ageOf(g);S.up71=g==null?v[2]==='u':g>2&&g<6;d.reset()}
   closeSheet();return go(g==null?'lang59':'school20')
  }
  if(a==='lang52'){if(S.lang!==v){S.lang=v;d.reset();save()}render();return level()}

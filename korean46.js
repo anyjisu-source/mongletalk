@@ -408,9 +408,13 @@ const top=(a,b)=>'<div class="top46"><b>'+a+'</b><small>'+b+'</small></div>'
 const no2=n=>String(n).padStart(2,'0')
 /* 저장된 판서를 다시 그리며 획이 써지는 시간을 처음부터 잡는다 */
 const redraw=(h,done)=>{let shift=null;return done?String(h).replace(/ go46s| style="animation-delay:[\d.]+s"/g,''):String(h).replace(/animation-delay:([\d.]+)s/g,(_,x)=>{shift??=+x-.25;return 'animation-delay:'+Math.max(0,+x-shift).toFixed(2)+'s'})}
+/* 단원 그림 이름. 그림 없는 쪽에는 같은 단원 그림의 다른 부분을 붙이고, 빈 문제 쪽에는 배운 내용을 다시 보여 준다 */
+const pkey=u=>({0:'k',1:'e',3:'s',5:'h'})[SU()]+cur+'.'+u
+const dress=(h,i)=>/card46/.test(h)&&!/<svg|<img|crp61|scn61|scene46|mini46/.test(h)?(P61?.crop(pkey(live.u),i)||'')+h:h
+const recall=()=>'<div class="recall71">'+(P61?.pic(pkey(live.u),'')||'')+(live.L.plan?'<b>배운 내용을 떠올려요</b>'+live.L.plan:'')+'</div>'
 function intro(){
  const L=live.L
- openSheet('<section class="s46 intro46">'+top(school()+' '+term(),(live.u+1)+'단원 '+units[live.u].name)+'<div class="cover46"><div><p class="big1">'+no2(live.l+1)+'</p><h2>'+L.name+'</h2><p class="aim46">'+L.goal+'</p></div><div><h3>이번 시간에 배울 내용</h3>'+(L.plan||L.steps.at(-1).board)+'<h3>수업 순서</h3><p class="flow46">'+stages.map(x=>'<span>'+x+'</span>').join('')+'<span>연습 문제 '+num(L)+'</span></p><p>준비물　공책, 연필'+(!L.how&&/거울/.test(JSON.stringify(L.steps))?', 작은 거울':'')+'</p></div></div><footer>'+btn('수업 시작','begin46','primary')+'</footer></section>')
+ openSheet('<section class="s46 intro46">'+top(school()+' '+term(),(live.u+1)+'단원 '+units[live.u].name)+'<div class="cover46"><div>'+(P61?.pic(pkey(live.u),'cov71')||'')+'<p class="big1">'+no2(live.l+1)+'</p><h2>'+L.name+'</h2><p class="aim46">'+L.goal+'</p></div><div><h3>이번 시간에 배울 내용</h3>'+(L.plan||L.steps.at(-1).board)+'<h3>수업 순서</h3><p class="flow46">'+stages.map(x=>'<span>'+x+'</span>').join('')+'<span>연습 문제 '+num(L)+'</span></p><p>준비물　공책, 연필'+(!L.how&&/거울/.test(JSON.stringify(L.steps))?', 작은 거울':'')+'</p></div></div><footer>'+btn('수업 시작','begin46','primary')+'</footer></section>')
  read25('안녕하세요. 오늘은 '+L.name+' 시간이에요. '+L.goal+' 공책과 연필을 준비하고 시작해요.')
 }
 const words=()=>{const s=step();return live.ok?s.yes:live.pick!=null?s.no[live.pick-1]:s.words}
@@ -426,11 +430,11 @@ function draw(){
  const text=words(),P=page();clock=.2
  const foot='<footer><div class="bar46"><i style="width:'+100*(live.i+1)/n+'%"></i></div>'+(live.i?btn('이전','back46','soft'):'')+btn('다시 듣기','say46','soft')+btn(live.auto?'자동 켜짐':'자동 꺼짐','auto46','soft')+'<button type="button" class="soft" data-az="open:ko">'+(hasVoice()?'목소리':'소리 연결')+'</button>'+'<small>'+(live.i+1)+' / '+n+'</small>'+(go?btn(live.i===n-1?'수업 마치기':s.act?'했어요':s.write||s.essay?'다 썼어요':'다음','next46','primary'):'<span>답을 골라 보세요</span>')+'</footer>'
  const head=top((live.u+1)+'단원 '+(live.l+1)+'차시','<b>'+live.L.name+'</b>')
- if(P.plain)openSheet('<section class="s46">'+head+'<div class="spread46 '+(P.ix.length<2?'one46':'')+'">'+P.ix.map((x,j)=>{const q=live.L.steps[x];return '<section class="blk46 '+(j?'sleep46':'')+'"><p class="tab46s"><b>'+(j+1)+'</b>'+stages[q.z]+'</p><div class="board46">'+art(redraw(q.board))+'</div><div class="talk46"><p>'+lines(q.words,true)+'</p></div><div class="fill46">'+fill(q.more)+'</div></section>'}).join('')+'</div>'+foot+'</section>')
+ if(P.plain)openSheet('<section class="s46">'+head+'<div class="spread46 '+(P.ix.length<2?'one46':'')+'">'+P.ix.map((x,j)=>{const q=live.L.steps[x];return '<section class="blk46 '+(j?'sleep46':'')+'"><p class="tab46s"><b>'+(j+1)+'</b>'+stages[q.z]+'</p><div class="board46">'+art(dress(redraw(q.board),x))+'</div><div class="talk46"><p>'+lines(q.words,true)+'</p></div><div class="fill46">'+fill(q.more)+'</div></section>'}).join('')+'</div>'+foot+'</section>')
  else{
  const k=key(live.u,live.l),reads=[...String(live.L.steps.find(x=>x.act)?.board||'').matchAll(/<b>([가-힣]+)<\/b>/g)].map(x=>x[1]).join(' ')
  const aid=s.options?'<div class="how46"><b>답을 찾는 순서</b><ol>'+(live.L.how||how[k]).map(x=>'<li>'+glue(x)+'</li>').join('')+'</ol></div>':s.write?fill([family[s.char]||'','','획 번호 순서대로 한 번, 공책에 세 번 써요.']):s.essay?'<div class="ex46"><b>확인</b><div class="tap46 chk46">'+s.checks.map(x=>'<span role="button" tabindex="0" data-count>'+glue(x)+'</span>').join('')+'</div></div><details class="note46"><summary>예시 글 보기</summary>'+quote(s.better)+'</details>':s.act?'<div class="ex46"><b>읽은 횟수</b><div class="tap46">'+[1,2,3].map(x=>'<span role="button" tabindex="0" data-count>'+x+'번</span>').join('')+'</div></div><p class="tip46"><b>꼭 기억</b>'+(live.L.how?'소리 내어 읽으면 어색한 곳이 잘 보여요.':'막히는 글자는 눌러서 듣고 다시 읽어요.')+'</p>':live.L.how?'':fill(['',reads,'기억나지 않는 글자는 눌러서 다시 들어요.'])
- openSheet('<section class="s46">'+head+'<div class="two46"><div class="left46"><div class="page46"><p class="tab46s"><b>'+(live.i+1)+'</b>'+stages[s.z]+'</p>'+(s.write||s.essay?task:'<div class="board46">'+art(redraw(s.board,live.pick!=null))+'</div>')+'<div class="fill46">'+aid+'</div></div></div><div class="side46"><div class="talk46 '+(live.ok?'good46':live.pick!=null?'hint46':'')+'" role="status"><p>'+lines(text,true)+'</p></div>'+(s.write||s.essay?'':task)+(s.z>1&&s.z<5&&!live.L.how?notes(live.L):'')+'</div></div>'+foot+'</section>')
+ openSheet('<section class="s46">'+head+'<div class="two46"><div class="left46"><div class="page46"><p class="tab46s"><b>'+(live.i+1)+'</b>'+stages[s.z]+'</p>'+(s.write||s.essay?task:'<div class="board46">'+art(s.board?redraw(s.board,live.pick!=null):recall())+'</div>')+'<div class="fill46">'+aid+'</div></div></div><div class="side46"><div class="talk46 '+(live.ok?'good46':live.pick!=null?'hint46':'')+'" role="status"><p>'+lines(text,true)+'</p></div>'+(s.write||s.essay?'':task)+(s.z>1&&s.z<5&&!live.L.how?notes(live.L):'')+'</div></div>'+foot+'</section>')
  }
  if(s.write)pad()
  fitPas()

@@ -121,3 +121,27 @@ h1{letter-spacing:-.025em}h2,h3{letter-spacing:-.02em}
 #app .sc71 .week71,#app .sc71 .week71>*{margin-bottom:0}
 /* 태블릿 세로: 첫 화면의 할 일 칸을 넓힌다 */
 @media(min-width:760px) and (max-width:959px){#app .under59{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr)}#app .door59{padding:22px}#app .go59 .in59,#app .go59 .set59{padding:8px 14px;font-size:16px}}
+
+/* ===== 언어공부 위쪽 띠: 그림을 어둡게 덮지 않고 옆에 둔다 ===== */
+.ban71{display:grid;overflow:hidden;border-radius:24px;background:#fff;border:1px solid var(--line71);margin:0 0 18px;word-break:keep-all}
+.ban71 .bimg71{display:block;width:100%;height:clamp(116px,34vw,170px);object-fit:cover;object-position:50% 60%}
+.ban71>div{padding:15px 18px 18px;text-align:left}#app .ban71 small{display:block;font-size:14.5px;font-weight:650;color:var(--a24)}#app .ban71 h1{margin:2px 0 4px;font-size:24px;line-height:1.35;color:var(--ink71)}#app .ban71 p{margin:0;font-size:16px;line-height:1.55;color:var(--sub71);max-width:none}
+#app .ban71 button{margin-top:13px;min-height:50px;padding:9px 20px;border-radius:15px;font-size:16.5px;font-weight:700;background:var(--a24);color:#fff;border:0;box-shadow:none;width:auto;display:inline-flex}#app .ban71 .soft{background:var(--t24);color:var(--a24)}
+@media(min-width:760px){.ban71{grid-template-columns:minmax(0,1fr) minmax(0,42%);align-items:center;min-height:176px}.ban71 .bimg71{order:1;height:100%;min-height:176px}.ban71>div{padding:20px 28px}#app .ban71 h1{font-size:28px}}
+
+/* ===== 창(수업 말고 설정, 고르기 같은 작은 창): 태블릿과 PC에서 넓게 ===== */
+@media(min-width:760px){
+#sheet:has(>.shwrap>.prefs25),#sheet:has(.prefs25){width:min(760px,92vw)}
+#sheet:has(.game10,.games10){width:min(860px,92vw)}
+}
+
+/* ===== 수업 화면 ===== */
+:root body{--face17:Pretendard,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR","Noto Sans CJK KR",system-ui,sans-serif}
+body .s46 .read46:not(.full57) :is(p,span,b),body .s46 .quo46,body .s46 .quo46 :is(span,b),body .s46 .essay46 textarea{font-family:var(--serif71)!important;letter-spacing:-.01em;color:#141c2c}.s46 .read46:not(.full57){line-height:1.95}
+.s46 .cover46 .cov71{display:block;width:100%;height:auto;aspect-ratio:2/1;object-fit:cover;border-radius:calc(var(--rad)*.8);margin:0 0 14px}.s46 .cover46:has(.cov71) .big1{display:none}
+.recall71{width:100%;display:grid;gap:12px;text-align:left}.recall71 img{display:block;width:100%;height:auto;max-height:34dvh;object-fit:cover;border-radius:calc(var(--rad)*.8)}.recall71 b{font-size:17px;color:var(--pri)}.s46 .recall71 .list46{font-size:clamp(17px,1.5vw,20px);margin:0}.s46 .recall71 .list46 li{padding:6px 0 6px 34px}
+
+:root[data-band=c]{--rad:12px}#sheet .s46 .opt46 button,#sheet .s46 footer button{border-radius:12px}
+#sheet .s46 .opt46 button{font-size:clamp(18px,1.7vw,24px);min-height:58px}
+@media(max-width:599px){.s46 footer span{display:none}.s46 .recall71 .list46,.s46 .recall71 b{display:none}.recall71 img{max-height:24dvh}#sheet .s46 footer .soft{white-space:nowrap}.s46 .flow46{display:none}.s46 h3:has(+.flow46){display:none}}
+:root body :lang(ja),:root body [lang=ja] *{font-family:"Hiragino Sans","Yu Gothic UI","Yu Gothic",Meiryo,"Noto Sans JP","Noto Sans CJK JP",sans-serif!important;letter-spacing:0}

@@ -85,7 +85,7 @@ let told=0
 function tell(code){
  problem=WHY[code]||'Azure 음성에서 오류가 났어요. ('+code+')';paint()
  const box=panel()
- if(!box?.open&&(code!=='off'||Date.now()-told>30000)){told=Date.now();toast(problem)}
+ if(!box?.open&&(code!=='off'||!told)){told=Date.now();toast(problem)}
 }
 /* 여러 문장을 한 번에 받아 요청 수를 줄인다. 문장이 바뀌는 때는 글자 수로 셈해 알려 준다 */
 function pack(parts){
