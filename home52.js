@@ -67,9 +67,10 @@ function lang(){
  const S=d.S(),a=S.age,top=d.intro(a),x=d.talk(),n=d.words()
  const now='<section class="today52"><div class="head52"><h2>오늘의 '+d.lang()+' 회화</h2></div>'+(window.pic61?.pic('t'+(String(x.act).match(/:(\d+)/)||[])[1],'limg61')||'')+btn('<i class="k52 k52talk">'+icon(x.done?'check':'mic',20)+'</i><span><small>'+esc(x.sub)+'</small><strong>'+esc(x.title)+'</strong></span><em>'+(x.done?'한 번 더':x.go||'시작')+'</em>',x.act,'job52')+(n?btn('<i class="k52 k52read">'+icon('book',20)+'</i><span><small>복습</small><strong>오늘 볼 표현 '+n+'개</strong></span><em>복습</em>','book','job52'):'')+'</section>'
  const play=(t,l)=>'<section class="pick52"><h2>'+t+'</h2><div>'+l.map(([n,k,i])=>btn('<i class="k52 k52'+i+'">'+icon(i,22)+'</i>'+n,k)).join('')+'</div></section>'
- if(a===0)return '<div class="home52 kid52">'+top+d.village()+now+play('놀이',[['글자 쓰기','glyphs','edit'],['풍선 톡톡','fun10:0','star'],['소리섬','safari','sound'],['놀이 광장','games10','grid'],['스티커북','album9','book'],['내 마을','townPage10','home']])+'</div>'
- if(a===1)return '<div class="home52">'+top+now+play('바로 가기',[['단계별 코스','road','grid'],['상황 회화','talk','talk'],[(d.S().lang==='ja'?'일본어':'영어')+' 낱말장','open62','edit'],['문법 지도','open65:g','grid'],['짧은 글 읽기','open65:r','book'],['단어 도감','cards17','book'],['글자 놀이','glyphs','edit'],['내 마을','townPage10','home'],['찾기','find63','search']])+'<section class="play52"><div class="head52"><h2>쉬는 시간 놀이</h2>'+btn('모두 보기','games10','link52')+'</div>'+d.island()+'</section></div>'
- return '<div class="home52">'+top+now+play('바로 가기',[['상황 회화','talk','talk'],['자유 대화','lobby','sound'],[(d.S().lang==='ja'?'일본어':'영어')+' 낱말장','open62','edit'],['문법 지도','open65:g','grid'],['짧은 글 읽기','open65:r','book'],['저장한 표현','saved17','star'],['글자 쓰기','glyphs','edit'],['학습 기록','chart','chart'],['찾기','find63','search']])+'</div>'
+ const sc='<section class="scn52"><div class="head52"><h2>상황별로 말하기</h2>'+btn('모두 보기','talk','link52')+'</div><div class="topics25">'+d.scenes()+'</div></section>'
+ if(a===0)return '<div class="home52 kid52">'+top+d.village()+now+play('놀이',[['글자 쓰기','glyphs','edit'],['풍선 톡톡','fun10:0','star'],['소리섬','safari','sound'],['놀이 광장','games10','grid'],['스티커북','album9','book'],['내 마을','townPage10','home']])+sc+'</div>'
+ if(a===1)return '<div class="home52">'+top+now+play('바로 가기',[['단계별 코스','road','grid'],['상황 회화','talk','talk'],[(d.S().lang==='ja'?'일본어':'영어')+' 낱말장','open62','edit'],['문법 지도','open65:g','grid'],['짧은 글 읽기','open65:r','book'],['단어 도감','cards17','book'],['글자 놀이','glyphs','edit'],['내 마을','townPage10','home'],['찾기','find63','search']])+sc+'<section class="play52"><div class="head52"><h2>쉬는 시간 놀이</h2>'+btn('모두 보기','games10','link52')+'</div>'+d.island()+'</section></div>'
+ return '<div class="home52">'+top+now+play('바로 가기',[['상황 회화','talk','talk'],['자유 대화','lobby','sound'],[(d.S().lang==='ja'?'일본어':'영어')+' 낱말장','open62','edit'],['문법 지도','open65:g','grid'],['짧은 글 읽기','open65:r','book'],['저장한 표현','saved17','star'],['글자 쓰기','glyphs','edit'],['학습 기록','chart','chart'],['찾기','find63','search']])+sc+'</div>'
 }
 /* ---------- 학원 시험, 오답 화면 ---------- */
 function exams(){
@@ -97,7 +98,7 @@ function act(a,v){
  if(a==='next52')return d.start(v)
 }
 document.head.insertAdjacentHTML('beforeend',`<style>
-.home52{display:grid;gap:18px;max-width:1080px;margin:0 auto;word-break:keep-all}
+.home52>.scn52{grid-column:1/-1}.scn52 .head52{margin-bottom:12px}.home52{display:grid;gap:18px;max-width:1080px;margin:0 auto;word-break:keep-all}
 #app .home52 h2{font-size:20px;margin:0}
 #app .home52 section{min-width:0}
 .today52{background:#fff;border-radius:24px;padding:20px;box-shadow:0 2px 14px #1d3a4412}

@@ -81,6 +81,13 @@ const units=`무엇을 드릴까요?|What can I get for you?|ご注文は何に�
 어떻게 갈까?|How should we get there?|どうやって行こうか。|걸어가자고 하기|Let's walk.^Why don't we walk there?|歩こう。^歩いて行こうよ。|walk,foot|歩,ある
 식사 후에 뭘 할까?|What should we do after lunch?|食べた後はどうする？|커피 마시자고 하기|Let's get coffee.^How about grabbing some coffee?|コーヒーを飲もう。^一緒にコーヒーを飲まない？|coffee,cafe|コーヒー,カフェ`.split('\n').map(row=>row.split('|'))
 const endings=['주문하신 음료를 곧 준비해 드릴게요.|Your drink will be ready shortly.|もうすぐお飲み物ができます。','좋은 여행 되세요!|Have a great flight!|よい旅を！','그때 뵐게요.|See you then.|では、その時に。','피팅룸은 이쪽입니다.|The fitting rooms are over here.|試着室はこちらです。','조식은 7시부터예요.|Breakfast starts at seven.|朝食は七時からです。','좋아, 그때 봐!|Great, see you then!|じゃあ、またね！','바로 가져다드릴게요.|I’ll bring it right over.|すぐにお持ちします。','3번 승강장입니다.|It’s platform three.|三番線です。','확인 메일을 보내겠습니다.|I’ll send a confirmation email.|確認メールをお送りします。','네, 포장해 드릴게요.|Of course, I’ll wrap it.|はい、お包みします。','바로 보내 드릴게요.|We’ll send them right up.|すぐにお届けします。','좋아!|Sounds good!|いいね！']
+// 나이에 맞춘 주제(talk66-data.js)를 뒤에 잇는다. 앞의 12개 번호는 기록에 남아 있으므로 바꾸지 않는다
+const more66=window.TALK66||[],pics66=[120,69,150,71,70,32,62,63,123,82,115,41]
+for(const x of more66){topics.push(x.n);roles.push(x.r);endings.push(x.e);pics66.push(x.p);units.push(...x.t.split('\n').map(r=>r.split('|')))}
+const base66=[[0,6,9],[0,5,6,9],[5,3,9,11],[5,7,10,11],[1,4,5,7],[2,8,0,11]]
+const own66=()=>more66.flatMap((x,i)=>x.a===S.age?[12+i]:[])
+const mix66=()=>[...own66(),...base66[S.age]||base66[5]]
+const next66=t=>{const l=mix66();return l[(l.indexOf(t)+1)%l.length]}
 // Extra answers with a contextual reaction from the partner
 const extra={
 0:"아메리카노 주문하기|An Americano, please.^Could I get an Americano, please?|アメリカーノをください。^アメリカーノを一つお願いします。|americano|アメリカーノ,アメリカン|아메리카노 한 잔이요.|One Americano.|アメリカーノですね。",
@@ -95,7 +102,7 @@ const extra={
 20:"일요일 제안하기|Sunday.^I'm free on Sunday.|日曜日だよ。^日曜日なら空いてるよ。|sunday|日曜,にちよう|일요일 좋아!|Sunday works!|日曜日、いいね！",
 25:"피자 주문하기|Pizza, please.^I'd like the pizza, please.|ピザをください。^ピザを一つお願いします。|pizza|ピザ|피자 하나요.|One pizza.|ピザですね。",
 29:"왕복 선택하기|Round trip.^I'd like a round-trip ticket.|往復です。^往復でお願いします。|round trip,return|往復,おうふく|왕복표군요.|Round trip, got it.|往復ですね。",
-34:"월요일까지 요청하기|By Monday.^Could you deliver them by Monday?|月曜日までです。^月曜日までに納品できますか。|monday|月曜,げつよう|월요일로 확인할게요.|I'll check for Monday.|月曜日で確認します。",
+34:"조금 어둡다고 말하기|It's a little dark.^I like it, but it's a little dark.|少し暗いです。^いいですが、少し暗いですね。|dark|暗,くら|더 밝은 집도 보여 드릴게요.|I'll show you a brighter one, too.|もっと明るい部屋もご案内します。",
 36:"어머니께 드릴 선물이라고 하기|For my mother.^It's a gift for my mother.|母です。^母へのプレゼントです。|mother,mom,mum|母,はは|어머니 선물이군요.|For your mother, I see.|お母様にですね。",
 41:"세 장 요청하기|Three, please.^Could I have three, please?|三枚です。^三枚お願いします。|three,3|三枚,3枚|세 장이군요.|Three towels, got it.|三枚ですね。",
 45:"피자 제안하기|Pizza.^Let's get some pizza.|ピザだよ。^ピザが食べたいな。|pizza|ピザ|피자 좋아!|Pizza sounds great!|ピザ、いいね！"
@@ -268,7 +275,7 @@ function start(topic=null,ids=null,replace=false){
  if(c.requested!=null)topic=c.requested
  else if(due().length)ids=due().slice(0,4)
  }
- c.requested=null;topic=topic??c.next
+ c.requested=null;topic=topic??(c.total?c.next:mix66()[0])
  let flip=c.total>=topics.length&&Math.floor(c.total/topics.length)%2===1
  c.round={topic,review:!!ids,queue:ids||Array.from({length:4},(_,j)=>{let k=4*topic+j;return String(k)+(flip&&extra[k]?'b':'')}),i:0,history:[],hit:0,tried:0,lv:c.level,marked:[],draft:''}
  go('learn');autoPlay()
@@ -282,7 +289,7 @@ function learn(){
  let keyAnswer=u.ex[lv===0?0:1]
  let question=prompt(r,u)
  return frame(r.review?'맞춤 복습':topics[r.topic],r.i,r.queue.length,`
- ${!r.review&&prior?'<div class="prior">'+esc(prior.text)+'</div>':''}
+ ${r.review?'':window.pic61?.pic('t'+pics66[r.topic],'top66')||''}${!r.review&&prior?'<div class="prior">'+esc(prior.text)+'</div>':''}
  <div class="row partner"><img alt="" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+PHBhdGggZmlsbD0iIzMxNmRmZiIgZD0iTTEzIDQ5Qy01IDQ0IDAgMjAgMTQgMjAgMjEtMiA1MSA0IDUyIDIyIDcwIDI2IDY0IDUzIDQ4IDUzSDI5TDE1IDYxeiIvPjxnIGZpbGw9IiNmZmYiPjxlbGxpcHNlIGN4PSIyMyIgY3k9IjMxIiByeD0iMy4xIiByeT0iNC4yIi8+PGVsbGlwc2UgY3g9IjQyIiBjeT0iMzEiIHJ4PSIzLjEiIHJ5PSI0LjIiLz48cGF0aCBkPSJNMjcgMzdRMzIgNDUgMzggMzciIHN0cm9rZT0iI2ZmZiIgZmlsbD0ibm9uZSIgc3Ryb2tlLXdpZHRoPSIzLjUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjwvZz48L3N2Zz4NCg==" width="35"><b>몽글 · ${roles[u.i>>2]}</b>${btn(icon('sound',21),'sound','sound','대사 듣기')}</div>
  <div class="bubble"><strong lang="${S.lang}">${question}</strong>${readHint(question)}${lv===0||tip||r.translate||fb?'<p>'+(!r.review&&prior?.rk?prior.rk+' ':'')+u.k+'</p>':btn('뜻 보기','translation','link space')}</div>
  <div class="line mission"><small>나의 미션</small>${btn('내 발음 비교','compare','link')}${btn(icon('save',20,!!c.deck[id]),'bookmark','icon link',c.deck[id]?'저장 취소':'노트에 저장')}</div>
@@ -332,7 +339,7 @@ function advance(){
  }
  let before=c.level
  if(!r.review){
- c.next=(r.topic+1)%topics.length;c.total++;log().rounds++
+ c.next=next66(r.topic);(c.done66??={})[r.topic]=1;c.total++;log().rounds++
  if(!c.manual){c.wins=r.hit===4?c.wins+1:0;if(r.hit<=1)c.level=Math.max(0,c.level-1);if(c.wins>=2){c.level=Math.min(2,c.level+1);c.wins=0}}
  }
  c.summary={...r,before};c.round=null;go('summary');if(S.say&&!r.review)speak(endings[r.topic].split('|')[S.lang==='en'?1:2])
@@ -1036,7 +1043,7 @@ const sound64=window.say64?.({btn,icon,esc,lang:()=>S.lang,stop:()=>stopAudio(),
 const gr65=window.more65?.({btn,icon,esc,shuffle:a=>shuffle(a),S:()=>S,save:()=>save(),render:()=>render(),go:p=>go(p),sheet,openSheet:x=>openSheet(x),closeSheet:()=>closeSheet(),syllabus,course:()=>paths18[Math.max(1,S.age)].flat(),speak:(w,done)=>speak(w,S.speed,done),stop:()=>stopAudio(),ready:()=>!!window.azure60?.ready(),open47:i=>talk47.open(i),log:n=>{log()[S.lang]=(log()[S.lang]||0)+n;log().completed=(log().completed||0)+n},mark:n=>mon58?.add(S.lang,n)})
 const voc62=window.voca62?.({btn,icon,esc,shuffle:a=>shuffle(a),day:n=>day(n),S:()=>S,save:()=>save(),render:()=>render(),go:p=>go(p),openSheet:x=>openSheet(x),closeSheet:()=>closeSheet(),sheet,stop:()=>stopAudio(),ready:()=>!!window.azure60?.ready(),say:(w,r=1,done,l='en')=>{stopAudio();azure60.read(l,[w],{rate:(S.speed||1)*r*.92,done:ok=>done?.(ok)})},log:(ok,l='en')=>{log()[l]=(log()[l]||0)+1;log().completed=(log().completed||0)+1},mark:(n,l='en')=>mon58?.add(l,n)})
 const mon58=window.month58?.({btn,icon,esc,day,log:d=>log(d),save:()=>save(),render:()=>render(),go:p=>go(p),S:()=>S,reg:()=>reg20(),kor:()=>kor46,subjects:()=>subjects20,plan:()=>hm52.plan(),unit:(g,s,t,j)=>plan22(g,s).find(c=>c.t===t&&c.j===j)?.name,old:id=>{for(const s of [0,1,2,3])for(let g=0;g<12;g++)if(ids20(g,s).includes(id))return [s,units20[id]?.[0]||'연습']}})
-const hm52=window.home52?.({btn,icon,openSheet,closeSheet,esc,day,save:()=>save(),render:()=>render(),go:p=>go(p),toast:x=>toast(x),S:()=>S,reg:()=>reg20(),ages:['유아','초등','중등','고등','대학생','일반'],subjects:()=>subjects20,open:s=>open57(reg20().g,s),page:()=>page,sound:()=>azure60.ready(),long:g=>grade20(g),month:()=>mon58.mini(),did:c=>mon58.did(c),words:()=>listCards().length+due().length,wrongs:g=>wrongs52(g),lang:()=>language(),intro:a=>intro24(a),village:()=>village10(),island:()=>island52(),next:(g,s)=>nextLesson52(g,s),start:v=>startLesson52(v),talk:()=>talk52(),review:()=>review52(),reset:()=>{picture8=-1;part8=0;filterLv=-1;deckFilter=sceneFilter=0;glyphPage=0}})
+const hm52=window.home52?.({btn,icon,openSheet,closeSheet,esc,day,save:()=>save(),render:()=>render(),go:p=>go(p),toast:x=>toast(x),S:()=>S,reg:()=>reg20(),ages:['유아','초등','중등','고등','대학생','일반'],subjects:()=>subjects20,open:s=>open57(reg20().g,s),page:()=>page,sound:()=>azure60.ready(),long:g=>grade20(g),month:()=>mon58.mini(),did:c=>mon58.did(c),words:()=>listCards().length+due().length,wrongs:g=>wrongs52(g),lang:()=>language(),intro:a=>intro24(a),village:()=>village10(),island:()=>island52(),next:(g,s)=>nextLesson52(g,s),start:v=>startLesson52(v),talk:()=>talk52(),scenes:()=>mix66().slice(0,3).map(card66).join(''),review:()=>review52(),reset:()=>{picture8=-1;part8=0;filterLv=-1;deckFilter=sceneFilter=0;glyphPage=0}})
 const talk47=window.talk47?.({syllabus,courseReadings,btn,icon,openSheet,closeSheet,speak:(...x)=>speak(...x),stopAudio:()=>stopAudio(),jp:()=>jp(),S,save:()=>save(),track:()=>track(),launch:(...x)=>launch(...x),hangul:v=>hangul(v),esc,shuffle,sheet,toast:x=>toast(x),wrong:id=>{grade(id,false)},role:g=>{nextRole60=g},mark58:t=>mon58?.add(S.lang,t),score:(v,k)=>sound64?.open(v,k)})
 window.azure60?.setup({state:()=>S,toast:x=>toast(x),changed:()=>{save();if(!sheet.open&&navitems.some(([p])=>p===page))render();else if(sheet.open&&sheet.querySelector('.prefs25'))settings25(false)}})
 const activeLevel18=i=>{let l=paths18[S.age].findIndex(u=>u.includes(i));return l<0?syllabus[i].lv:l}
@@ -2051,7 +2058,11 @@ const kanaMap={}
 const duoMap={'きゃ':'캬','きゅ':'큐','きょ':'쿄','しゃ':'샤','しゅ':'슈','しょ':'쇼','ちゃ':'차','ちゅ':'추','ちょ':'초','にゃ':'냐','にゅ':'뉴','にょ':'뇨','ひゃ':'햐','ひゅ':'휴','ひょ':'효','みゃ':'먀','みゅ':'뮤','みょ':'묘','ぎゃ':'갸','ぎゅ':'규','ぎょ':'교','りゃ':'랴','りゅ':'류','りょ':'료','じゃ':'자','じゅ':'주','じょ':'조','びゃ':'뱌','びゅ':'뷰','びょ':'뵤','ぴゃ':'퍄','ぴゅ':'퓨','ぴょ':'표','てぃ':'티','でぃ':'디','ふぃ':'피','ふぇ':'페','ふぁ':'파','ふぉ':'포','しぇ':'셰','ちぇ':'체','じぇ':'제','うぃ':'위','うぇ':'웨','うぉ':'워','つぁ':'차'}
 Object.assign(jRead,{"喉":"노도","痛":"이타","熱":"네츠","薬":"쿠스리","土曜日":"도요오비","引っ越":"힛코","来た":"키타","明る":"아카루","家賃":"야칭","友人":"유우진","宇宙":"우추우","練習":"렌슈우","発表":"핫표오","部分":"부분","送る":"오쿠루","紹介":"쇼오카이","手続き":"테츠즈키","室内":"시츠나이","体育館":"타이이쿠칸","延期":"엔키","学校":"각코오","加え":"쿠와에","説得力":"셋토쿠료쿠","機材":"키자이","借りられ":"카리라레","代わり":"카와리","レンタル代":"렌타루다이","節約":"세츠야쿠","放送部":"호오소오부","印刷":"인사츠","宣伝":"센덴","投稿":"토오코오","画像":"가조오","論文":"론분","困っ":"코맛","研究":"켄큐우","範囲":"한이","絞れ":"시보레","絞っ":"시봇","資料":"시료오","方法":"호오호오","入寮":"뉴우료오","確保":"카쿠호","夜間":"야칸","担当者":"탄토오샤","時間外":"지칸가이","伝え":"츠타에","引換券":"히키카에켄","階":"카이","火曜日":"카요오비","親切":"신세츠","部活":"부카츠","大学":"다이가쿠","選ん":"에란","交換留学":"코오칸류우가쿠","専攻":"센코오","自己紹介":"지코쇼오카이","韓国":"칸코쿠","学生":"가쿠세이","働き":"하타라키","働く":"하타라쿠","得意":"토쿠이","志望動機":"시보오도오키","海外":"카이가이","近く":"치카쿠","パン屋":"팡야","お店":"오미세","夕食":"유우쇼쿠","冷たい":"츠메타이","窓側":"마도가와","番線":"반센"})
 let kanRx=new RegExp(Object.keys(jRead).sort((a,b)=>b.length-a.length).join('|'),'gu')
-function hangul(v){if(talk47&&jp())v=talk47.kana(v)
+// 나이별 상황 회화 문장은 따로 둔 읽는 법을 쓴다
+const kana66=(()=>{const m=window.KANA66||[],rx=new RegExp(m.map(x=>x[0]).join('|')||'$^','g'),t=Object.fromEntries(m.map(([k,v])=>[k,v.replace(/([おこそとのほもよろごぞどぼぽょ])う/g,'$1お')])),read=v=>v.replace(/([一-龯ァ-ヶー])は/g,'$1わ').replace(rx,k=>t[k])
+const all=[...new Set(more66.flatMap(x=>[x.e.split('|')[2],...x.t.split('\n').flatMap(r=>{r=r.split('|');return [r[2],...r[5].split('^'),r[10]]})]))].filter(v=>/[一-龯]/.test(v)).sort((a,b)=>b.length-a.length)
+return v=>{for(const x of all)if(v.includes(x))v=v.replaceAll(x,read(x));return v}})()
+function hangul(v){if(jp())v=kana66(v);if(talk47&&jp())v=talk47.kana(v)
 
  if(!jp())return ''
  let src=v.replace(/これは|それは|あれは|ここは|そこは|では|には|ては|のは|つもりは|きみは|ぼくは|わたしは|ときは|ことは|ものは/g,w=>w.slice(0,-1)+'わ').replace(/は(?=[何空大暇雨難])/g,'わ').replace(kanRx,k=>jRead[k]).replace(/([가-힣ァ-ヶー])は/g,'$1わ').replace(/[ァ-ヶ]/g,c=>String.fromCharCode(c.charCodeAt(0)-96))
@@ -2193,9 +2204,9 @@ function strict51(raw){
  good([undefined,7,30].includes(p.reportDays))
  for(let [d,h] of Object.entries(p.log))good(/^\d{4}-\d\d-\d\d$/.test(d)&&dict(h)&&num(h.ms)&&num(h.rounds)&&num(h.en)&&num(h.ja))
  for(let c of [p.en,p.ja]){
- good(dict(c)&&dict(c.deck)&&(c.level===null||num(c.level,2))&&num(c.next,12))
- for(let [id,x] of Object.entries(c.deck))good(/^\d{1,2}b?$/.test(id)&&parseInt(id)<units.length&&dict(x)&&typeof x.due==='string')
- if(c.round)good(Array.isArray(c.round.queue)&&c.round.queue.every(k=>/^\d{1,2}b?$/.test(k)&&parseInt(k)<units.length)&&num(c.round.i,c.round.queue.length-1)&&Array.isArray(c.round.history)&&Array.isArray(c.round.marked))
+ good(dict(c)&&dict(c.deck)&&(c.level===null||num(c.level,2))&&num(c.next,topics.length-1))
+ for(let [id,x] of Object.entries(c.deck))good(/^\d{1,3}b?$/.test(id)&&parseInt(id)<units.length&&dict(x)&&typeof x.due==='string')
+ if(c.round)good(Array.isArray(c.round.queue)&&c.round.queue.every(k=>/^\d{1,3}b?$/.test(k)&&parseInt(k)<units.length)&&num(c.round.i,c.round.queue.length-1)&&Array.isArray(c.round.history)&&Array.isArray(c.round.marked))
  }
  for(let [id,t] of Object.entries(p.tracks)){
  good(/^(ja|en)[0-5]$/.test(id)&&dict(t)&&dict(t.done)&&dict(t.cards)&&dict(t.glyph)&&(t.lv===null||num(t.lv,5)))
@@ -4001,7 +4012,7 @@ function front24(a,lesson,meter,rest){
  rail='<h2>오늘의 회화</h2>'+(row?`<div class="listen24">${say(m)}<details><summary>해석 보기</summary>${esc(row[3])}</details></div>${btn(icon('mic',20)+'내 목소리로 대답하기','answer17:'+m,'prime24')}`:'<p>대화 상대와 상황을 직접 골라 보세요.</p>')+review
  bottom=chat+saved+tile24('목소리 설정','voices','sound','속도와 음성 선택',2)
  }
- return `<div class="front24 a${a}">${intro24(a)}${mode}<div class="pair24">${main}<section class="rail24">${rail}</section></div>${home30(a)}${home28(a)}<div class="quick24">${bottom}</div>${a===5?'<h2>생활 회화</h2><div class="topics24">'+[2,8,0,11].map(k=>btn(topics[k]+icon('chev',15),'topic:'+k)).join('')+'</div>':''}<div class="more24">${strip19()}${routes17()}${a===5?'':tile24('목소리 설정','voices','sound','속도와 음성 선택',2)}${overview18()}${meter}</div></div>`
+ return `<div class="front24 a${a}">${intro24(a)}${mode}<div class="pair24">${main}<section class="rail24">${rail}</section></div>${home30(a)}${home28(a)}<div class="quick24">${bottom}</div><div class="line"><h2>상황별로 말하기</h2>${btn('모두 보기','talk','link')}</div><div class="topics25">${mix66().slice(0,3).map(card66).join('')}</div><div class="more24">${strip19()}${routes17()}${a===5?'':tile24('목소리 설정','voices','sound','속도와 음성 선택',2)}${overview18()}${meter}</div></div>`
 }
 function term27(g,s){
  let r=reg20(),p=plan22(g,s),key=g+'-'+s,t=r.terms27?.[key]??(p.find(c=>!c.ready||c.score==null)?.t??0)
@@ -4126,15 +4137,16 @@ function banner25(titles,caption,extra=''){
  return `<section class="banner25 ban-${page}">${art24(S.age)}<div><small>${ages[S.age]}　·　${language()}</small><h1>${titles[S.age]}</h1><p>${caption}</p>${extra}</div></section>`
 }
 function heading25(name,extra=''){return `<div class="line heading25"><h2>${name}</h2>${extra}</div>`}
+function card66(i){return btn((window.pic61?.pic('t'+pics66[i],'cimg66')||'')+'<b>'+topics[i]+'</b><small>상대는 '+roles[i]+(course().done66?.[i]?' · 해 봤어요':'')+'</small>','topic:'+i,'card66')}
 function talk25(){
  let a=S.age,lv=track().lv??0
- let ids=[[[0,6,9],[0,5,6,9],[5,3,9,11],[5,7,10,11],[1,4,5,7],[2,8,0,11]][a],[0,3,5,6,9,11],[1,4,7,10],[2,8],topics.map((_,i)=>i)][sceneFilter]
+ let ids=[mix66().slice(0,6),[...own66(),0,3,5,6,9,11],[1,4,7,10,0,6],[2,8,3,9,11,5],[...own66(),...Array(12).keys()]][sceneFilter]
  let top=banner25(['친구와 말해요','오늘의 회화 모험','스피킹 미션','회화 연습실','상황별 회화','회화 연습'],['그림을 보고 함께 이야기해요.','주제를 고르고 내 목소리로 도전해요.','친구와 나눌 표현부터 익혀요.','배운 표현을 대화에서 써 보세요.','캠퍼스부터 여행까지 직접 말해 보세요.','상대의 목소리와 대화 주제를 선택하세요.'][a],btn(icon('mic',19)+' 프리토킹','lobby','prime24'))
  let special=a===4?'<div class="trip25">'+['캠퍼스','여행','면접'].map((x,i)=>tile24(x,'role17:'+(i+1),['book','talk','mic'][i],dialogs17[i+1][0][0],i)).join('')+'</div>':''
  return `<div class="hub25">${top}${course().round?btn('진행 중인 4턴 대화 이어서 하기 '+icon('chev',16),'resume','soft wide space'):''}${sceneFilter===0?special:''}
  ${heading25(a<2?'어디에서 이야기할까요?':'상황별 4턴 대화',btn('난이도 설정','settings','link'))}
  <div class="filters25">${['맞춤','일상','여행','생활','전체'].map((x,i)=>btn(x,'sceneTab:'+i,sceneFilter===i?'sel25':'')).join('')}</div>
- <div class="topics25">${ids.map(i=>a<2?tile(i):tile24(topics[i],'topic:'+i,'talk','4턴 대화',i%4)).join('')}</div>
+ <div class="topics25">${ids.map(card66).join('')}</div>
  ${sceneFilter===0?heading25(tiers[lv]+' · 말하기 연습',btn('단계 바꾸기','levelSheet','link'))+'<div class="tiles25">'+group(lv).map((i,j)=>tile24(syllabus[i].name,'unitGo:'+i+'-2','mic',track().done[i+'-2']?'연습 완료':'핵심 표현 3개',j%4)).join('')+'</div>':''}</div>`
 }
 function review25(){
