@@ -167,3 +167,6 @@ body #sheet .t47 .foot47{background:#fffaf0f5!important;border-radius:20px 20px 
 #sheet .admin77 ul.day78{padding:0;list-style:none}#sheet .day78 li button{flex:1 1 auto}
 #sheet .day78 li>div{flex:1 1 100%}
 .page77 button:has(#clock),.gate77 #clock{visibility:hidden}
+
+/* 영어 낱말 카드 네 장은 두 줄로 */
+.s46 .spread46 .word57:not(:has(>:nth-child(5))){grid-template-columns:repeat(2,1fr)}
