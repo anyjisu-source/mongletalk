@@ -2982,17 +2982,17 @@ function source21(g,s){
 }
 function deck21(){
  let r=reg20(),test=r.test21
- return '<div class="deck21">'+btn('시험 대비',bank54?'exam54':'prep21','','시험 대비')+btn(S.age>=4?'학습 리포트':'학부모 리포트','parent21')+btn('기기 동기화','connect21')+'</div>'+(test?btn('진행 중인 '+examNames21[test.mode]+' 이어 풀기 · '+test.ans.filter(x=>x>=0).length+'/'+test.ids.length,'resume21','pale20'):'')
+ return '<div class="deck21">'+btn('시험 대비',bank54?'exam54':'prep21','','시험 대비')+btn(S.age>=4?'학습 리포트':'학부모 리포트','parent21')+btn('기기 동기화','connect21')+'</div>'+(test?btn('진행 중인 '+name68(test)+' 이어 풀기 · '+test.ans.filter(x=>x>=0).length+'/'+test.ids.length,'resume21','pale20'):'')
 }
 const examNames21=['중간 대비','기말 대비','수능 미니 모의고사','시험 오답 연습']
 let config21=null, report21=null
 function setup21(){
  let r=reg20(),c=config21
- openSheet('<div class="box21"><h2>'+grade20(r.g)+' 시험 대비</h2><p>중간은 각 과목의 앞 두 수업, 기말은 네 수업 전체를 기본으로 골라요. 학교 진도에 맞춰 바꾸세요.</p><div class="deck21">'+[0,1].map(i=>btn(examNames21[i],'kind21:'+i,c.mode===i?'chosen21':'')).join('')+'</div>'+subjects20.slice(0,4).map((n,s)=>'<details '+(s===r.s?'open':'')+'><summary>'+n+' · '+c.ids.filter(i=>Math.floor(i/48)===s).length+'개</summary>'+ids20(r.g,s).map(i=>btn((c.ids.includes(i)?'☑ ':'□ ')+tag21(i)+units20[i][0],'scope21:'+i,'wide '+(c.ids.includes(i)?'chosen21':''))).join('')+'</details>').join('')+'<p>교과 수업을 활용한 자가 평가예요. 시간은 소요 시간으로 기록하고 제출한 뒤 정답을 보여 줘요.</p>'+btn(c.ids.length+'문제 시작','launch21','primary wide')+(r.g>=9?'<h3>2028학년도 수능 대비</h3><p>국어·수학·영어·통합과학 각 4문항으로 구성한 자체 연습용 문제예요. 기출·등급 예측·전 영역 모의평가는 제공하지 않아요.</p>'+btn('수능 미니 모의고사 · 16문항','mock21','soft wide'):'')+history21(r.g)+'</div>')
+ openSheet('<div class="box21"><h2>'+grade20(r.g)+' 시험 대비</h2><p>중간은 각 과목의 앞 두 수업, 기말은 네 수업 전체를 기본으로 골라요. 학교 진도에 맞춰 바꾸세요.</p><div class="deck21">'+[0,1].map(i=>btn(examNames21[i],'kind21:'+i,c.mode===i?'chosen21':'')).join('')+'</div>'+subjects20.slice(0,4).map((n,s)=>'<details '+(s===r.s?'open':'')+'><summary>'+n+' · '+c.ids.filter(i=>Math.floor(i/48)===s).length+'개</summary>'+ids20(r.g,s).map(i=>btn((c.ids.includes(i)?'☑ ':'□ ')+tag21(i)+units20[i][0],'scope21:'+i,'wide '+(c.ids.includes(i)?'chosen21':''))).join('')+'</details>').join('')+'<p>교과 수업을 활용한 자가 평가예요. 시간은 소요 시간으로 기록하고 제출한 뒤 정답을 보여 줘요.</p>'+btn(c.ids.length+'문제 시작','launch21','primary wide')+(r.g>=9?'<h3>2028학년도 수능 대비</h3><p>국어, 수학, 영어, 통합사회, 통합과학을 4문항씩 묶은 연습 문제예요. 기출문제나 등급 예측은 없어요.</p>'+btn('수능 미니 모의고사 고르기','mock21','soft wide'):'')+history21(r.g)+'</div>')
 }
 function history21(g){
  let list=reg20().results21||[]
- return '<h3>최근 시험</h3>'+list.map((x,j)=>x.g!==g?'':btn(x.d+' · '+examNames21[x.mode]+' '+x.score+'/'+x.ids.length+' ›','result21:'+j,'soft wide')).reverse().slice(0,6).join('')+(list.some(x=>x.g===g)?'':'<p>아직 제출한 시험이 없어요.</p>')
+ return '<h3>최근 시험</h3>'+list.map((x,j)=>x.g!==g?'':btn(x.d+' · '+name68(x)+' '+x.score+'/'+x.ids.length+' ›','result21:'+j,'soft wide')).reverse().slice(0,6).join('')+(list.some(x=>x.g===g)?'':'<p>아직 제출한 시험이 없어요.</p>')
 }
 function start21(mode,ids,seeds){
  let r=reg20()
@@ -3002,11 +3002,25 @@ function start21(mode,ids,seeds){
  go('exam21')
 }
 function task21(t,j){let id=t.ids[j];return id>=240?mockBank21[id-240]:variant20(id,t.seeds[j])}
-function field21(id){return id>=240?Math.floor((id-240)/4):Math.floor(id/48)}
+/* 모의고사 번호: 240~255 1회(국어, 수학, 영어, 과학), 256~315 2~4회(국어, 수학, 영어, 사회, 과학), 316~319 1회 사회 */
+mockBank21.push(...window.MOCK68||[])
+function field21(id){return id<240?Math.floor(id/48):id<256?[0,2,1,3][Math.floor((id-240)/4)]:id<316?[0,2,1,5,3][Math.floor((id-256)%20/4)]:5}
+const seq68=(a,n)=>Array.from({length:n},(_,i)=>a+i),all68=()=>seq68(240,mockBank21.length)
+const rounds68=()=>mockBank21.length<80?[seq68(240,16)]:[[...seq68(240,12),...seq68(316,4),...seq68(252,4)],seq68(256,20),seq68(276,20),seq68(296,20)]
+function name68(t){
+ if(t.mode!==2)return examNames21[t.mode]
+ const i=rounds68().findIndex(x=>x[0]===t.ids[0]&&x.length===t.ids.length),f=new Set(t.ids.map(field21))
+ return i>=0?'수능 미니 모의고사 '+(i+1)+'회':f.size===1?'수능형 '+subjects20[[...f][0]]+' 모음':examNames21[2]
+}
+function mock68(){
+ const r=reg20(),done=x=>{const h=(r.results21||[]).filter(t=>t.mode===2&&t.ids.length===x.length&&t.ids[0]===x[0]);return h.length?'최고 '+Math.max(...h.map(t=>t.score))+' / '+x.length:x.length+'문항'}
+ const row=(n,x,k)=>btn('<span><strong>'+n+'</strong><small>'+done(x)+'</small></span>'+icon('chev',17),'mock21:'+k,'lv54')
+ openSheet('<div class="b54 menu54"><small>'+grade20(r.g)+'</small><h2>수능형 미니 모의고사</h2><p>국어, 수학, 영어, 통합사회, 통합과학을 4문항씩 풀어요. 이 사이트에서 새로 만든 연습 문제이고 기출문제는 아니에요.</p>'+rounds68().map((x,i)=>row((i+1)+'회',x,i)).join('')+'<h3>과목별로 모아 풀기</h3>'+[0,2,1,5,3].map(f=>{const x=all68().filter(i=>field21(i)===f);return x.length>4?row(({5:'통합사회',3:'통합과학'})[f]||subjects20[f],x,10+f):''}).join('')+'</div>')
+}
 function exam21(){
  let t=reg20().test21;if(!t)return school20()
  let j=t.pos,q=task21(t,j),s=field21(t.ids[j])
- return '<div class="school20 work20"'+theme20(s)+'><div class="mast20">'+btn('‹ 나가기','school20','back20')+'<b>'+examNames21[t.mode]+'</b>'+btn('시험 종료','quit21','user20')+'</div><article class="card20"><small>'+grade20(t.g)+' · '+subjects20[s]+'  '+(j+1)+' / '+t.ids.length+'　·　답안 자동 저장</small><h2>'+esc(q[2])+'</h2>'+t.seq[j].map((k,i)=>btn('<b>'+(i+1)+'</b>'+esc(q[3+k]),'choice21:'+k,'opt20 '+(t.ans[j]===k?'chosen21':''))).join('')+'<div class="deck21">'+(j?btn('이전','move21:'+(j-1)):'')+btn(t.marks.includes(j)?'★ 표시 해제':'☆ 검토 표시','mark21')+(j+1<t.ids.length?btn('다음','move21:'+(j+1)):'')+'</div><div class="map21">'+t.ids.map((_,i)=>btn((t.marks.includes(i)?'★':'')+(i+1),'move21:'+i,(i===j?'here21 ':'')+(t.ans[i]>=0?'chosen21':''))).join('')+'</div>'+btn('답안 제출 · '+t.ans.filter(x=>x>=0).length+'/'+t.ids.length,'submit21','cta20')+'</article></div>'
+ return '<div class="school20 work20"'+theme20(s)+'><div class="mast20">'+btn('‹ 나가기','school20','back20')+'<b>'+name68(t)+'</b>'+btn('시험 종료','quit21','user20')+'</div><article class="card20"><small>'+grade20(t.g)+' · '+subjects20[s]+'  '+(j+1)+' / '+t.ids.length+'　·　답안 자동 저장</small><h2>'+esc(q[2])+'</h2>'+t.seq[j].map((k,i)=>btn('<b>'+(i+1)+'</b>'+esc(q[3+k]),'choice21:'+k,'opt20 '+(t.ans[j]===k?'chosen21':''))).join('')+(s===2&&wpad67?wpad67.html('Q'+q[2]+'='+q[3],q[2]):'')+'<div class="deck21">'+(j?btn('이전','move21:'+(j-1)):'')+btn(t.marks.includes(j)?'★ 표시 해제':'☆ 검토 표시','mark21')+(j+1<t.ids.length?btn('다음','move21:'+(j+1)):'')+'</div><div class="map21">'+t.ids.map((_,i)=>btn((t.marks.includes(i)?'★':'')+(i+1),'move21:'+i,(i===j?'here21 ':'')+(t.ans[i]>=0?'chosen21':''))).join('')+'</div>'+btn('답안 제출 · '+t.ans.filter(x=>x>=0).length+'/'+t.ids.length,'submit21','cta20')+'</article></div>'
 }
 function finish21(){
  let r=reg20(),t=r.test21
@@ -3021,7 +3035,7 @@ function finish21(){
 }
 function review21(){
  let t=report21;if(!t)return school20()
- return '<div class="school20 work20"'+theme20(1)+'>'+btn('‹ 학원','school20','back20')+'<article class="card20"><small>'+t.d+' · '+grade20(t.g)+' · '+examNames21[t.mode]+'</small><h1>'+t.score+' / '+t.ids.length+' 정답</h1><p>시작부터 제출까지 '+Math.floor(t.sec/60)+'분 '+t.sec%60+'초 · 자리 비운 시간 포함</p>'+subjects20.slice(0,4).map((s,i)=>{let a=t.ans.filter((_,k)=>field21(t.ids[k])===i);return a.length?'<p>'+s+'　'+a.filter(x=>x===0).length+' / '+a.length+'</p>':''}).join('')+(t.score<t.ids.length?btn('이번 시험 오답 다시 풀기','redo21','cta20'):'')+t.ids.map((id,j)=>{let q=task21(t,j);return '<details '+(t.ans[j]?'open':'')+'><summary>'+(t.ans[j]?'다시 보기':'정답')+' · '+(j+1)+'. '+q[0]+'</summary><b>'+q[2]+'</b><p>내 답　'+q[t.ans[j]+3]+'<br>정답　'+q[3]+'</p><p>'+q[1]+'</p></details>'}).join('')+'</article></div>'
+ return '<div class="school20 work20"'+theme20(1)+'>'+btn('‹ 학원','school20','back20')+'<article class="card20"><small>'+t.d+' · '+grade20(t.g)+' · '+name68(t)+'</small><h1>'+t.score+' / '+t.ids.length+' 정답</h1><p>시작부터 제출까지 '+Math.floor(t.sec/60)+'분 '+t.sec%60+'초 · 자리 비운 시간 포함</p>'+[0,2,1,5,3].map(i=>{let s=subjects20[i],a=t.ans.filter((_,k)=>field21(t.ids[k])===i);return a.length?'<p>'+s+'　'+a.filter(x=>x===0).length+' / '+a.length+'</p>':''}).join('')+(t.score<t.ids.length?btn('이번 시험 오답 다시 풀기','redo21','cta20'):'')+t.ids.map((id,j)=>{let q=task21(t,j);return '<details '+(t.ans[j]?'open':'')+'><summary>'+(t.ans[j]?'다시 보기':'정답')+' · '+(j+1)+'. '+q[0]+'</summary><b>'+q[2]+'</b><p>내 답　'+q[t.ans[j]+3]+'<br>정답　'+q[3]+'</p><p>'+q[1]+'</p></details>'}).join('')+'</article></div>'
 }
 function wave29(){
  return '<span class="wave29" aria-hidden="true">'+[8,16,11,25,34,21,15,28,19,9,15,7].map(n=>'<i style="height:'+n+'px"></i>').join('')+'</span>'
@@ -3656,11 +3670,11 @@ function send21(){
 }
 function validExam21(t,finished){
  let int=(x,n)=>Number.isInteger(x)&&x>=0&&x<=n,arr=(x,n)=>Array.isArray(x)&&x.length===n
- if(!t||!int(t.g,11)||!int(t.mode,3)||!Array.isArray(t.ids)||!int(t.ids.length,16)||!t.ids.length)return false
+ if(!t||!int(t.g,11)||!int(t.mode,3)||!Array.isArray(t.ids)||!int(t.ids.length,20)||!t.ids.length)return false
  let n=t.ids.length
  return int(t.start,1e14)&&int(t.pos,n-1)&&arr(t.ans,n)&&arr(t.seq,n)&&arr(t.seeds,n)&&Array.isArray(t.marks)&&t.marks.every(i=>int(i,n-1))&&t.ids.every((id,i)=>{
  let m=id>=240?5:3
- return int(id,255)&&(id<192&&Math.floor(id%48/4)===t.g||id>=240&&t.g>=9)&&int(t.seeds[i],4)&&arr(t.seq[i],m)&&new Set(t.seq[i]).size===m&&t.seq[i].every(k=>int(k,m-1))&&(int(t.ans[i],m-1)||!finished&&t.ans[i]===-1)
+ return int(id,239+mockBank21.length)&&(id<192&&Math.floor(id%48/4)===t.g||id>=240&&t.g>=9)&&int(t.seeds[i],4)&&arr(t.seq[i],m)&&new Set(t.seq[i]).size===m&&t.seq[i].every(k=>int(k,m-1))&&(int(t.ans[i],m-1)||!finished&&t.ans[i]===-1)
  })&&(!finished||typeof t.uid==='string'&&/^\d{4}-\d\d-\d\d$/.test(t.d)&&int(t.sec,1e10)&&t.score===t.ans.filter(x=>x===0).length)
 }
 
@@ -3676,7 +3690,7 @@ function act21(a,v){
  setup21();sheet.querySelectorAll?.('details').forEach((el,i)=>el.open=opened[i]);sheet.scrollTop=keep;return
  }
  if(a==='launch21')return start21(config21.mode,config21.ids)
- if(a==='mock21'&&r.g>=9)return start21(2,Array.from({length:16},(_,i)=>240+i))
+ if(a==='mock21'&&r.g>=9){if(v==null||v==='')return mock68();return start21(2,+v<10?rounds68()[+v]||rounds68()[0]:all68().filter(i=>field21(i)===+v-10))}
  if(a==='resume21'&&t)return go('exam21')
  if(a==='parent21')return go('parent21')
  if(a==='result21'){report21=r.results21[n];return go('review21')}

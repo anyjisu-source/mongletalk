@@ -21,7 +21,7 @@ if(play&&!bad.length){
  const server=createServer((q,r)=>{const p=normalize(decodeURIComponent(new URL(q.url,'http://x').pathname)),f=join(root,p==='/'?'index.html':p);if(!f.startsWith(root)||!existsSync(f)||statSync(f).isDirectory()){r.writeHead(404);return r.end()}r.writeHead(200,{'content-type':type[extname(f)]||'application/octet-stream'});r.end(read(f))}).listen(0)
  await new Promise(r=>server.once('listening',r));const url='http://localhost:'+server.address().port+'/'
  const browser=await play.chromium.launch(process.env.CHROME?{executablePath:process.env.CHROME,args:['--no-sandbox']}:{})
- const lang=['lang59','road','talk','lobby','book','month58','chart','cards17','saved17','glyphs','open62','today62','open65:g','gram65:0','open65:r','read65:0','talk','topic:12','settings','voices','map17','diagnose','find63','topic:0']
+ const lang=['lang59','road','talk','lobby','book','month58','chart','cards17','saved17','glyphs','open62','today62','open65:g','gram65:0','open65:r','read65:0','talk','topic:12','mock21','settings','voices','map17','diagnose','find63','topic:0']
  const school=['school20','exam59','wrong59','month58','plan52','parent21',...[0,1,2,3,4,5].map(s=>'subject20:'+s)]
  for(const [w,h] of [[360,640],[820,1180],[1440,900]])for(const who of ['a0','a1','a2','a3','a4','a5','g0','g2','g5','g7','g10']){
   const page=await (await browser.newContext({viewport:{width:w,height:h},serviceWorkers:'block'})).newPage(),where={now:''}

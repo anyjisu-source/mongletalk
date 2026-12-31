@@ -133,7 +133,7 @@ const missed=g=>db().miss.filter(x=>+x.k.split('-')[0]===g).length
 document.head.insertAdjacentHTML('beforeend',`<style>
 #sheet:has(.play54),#sheet:has(.end54){position:fixed;inset:0;width:100%;height:100dvh;max-width:none;max-height:none;margin:0;border:0;border-radius:0;background:#f3f7fb;overflow:auto;transform:none;padding:0 clamp(14px,3vw,40px);box-sizing:border-box}
 #sheet:has(.play54) .shwrap,#sheet:has(.end54) .shwrap{max-width:1080px;margin:0 auto;padding:0}
-#sheet:has(.b54) .shclose{position:fixed;top:12px;right:clamp(10px,3vw,36px);z-index:5}
+#sheet:has(.b54) .shclose{position:fixed;top:12px;right:clamp(10px,3vw,36px);z-index:5}#sheet:has(.menu54) .shclose{position:absolute;top:10px;right:10px}#sheet .menu54>small{display:block;padding-right:56px}
 .b54{color:#1b2b3c;word-break:keep-all;line-height:1.6;--a:#5a4596}#sheet .b54 h2{font-size:24px;margin:4px 0 8px}#sheet .b54 small{color:#4b5a6b;font-size:14px}
 .top54{display:grid;grid-template-columns:1fr auto;gap:6px 12px;padding:16px 60px 12px 0;align-items:center}.top54 progress{grid-column:1/-1;width:100%;height:9px;accent-color:var(--a)}
 .two54{display:grid;gap:16px;padding-bottom:30px}.two54>section{min-width:0}.two54>section:first-child{background:#fff;border-radius:22px;padding:clamp(18px,3vw,30px);box-shadow:0 2px 12px #1b2b3c10}
