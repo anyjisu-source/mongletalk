@@ -13,11 +13,11 @@ if 'art' in sys.argv:
     for f in glob.glob('/tmp/par/out/*.webp'):save(Image.open(f).convert('RGB'),os.path.basename(f)[:-5])
 if 'toon' in sys.argv:
     from toon import C,draw
-    for k,v in C.items():save(draw(*v),'c'+str(k))
+    for k,v in C.items():save(draw(*v),'d'+str(k))
 s=open(D).read();ls=lambda p:sorted(os.path.basename(f)[:-5] for f in glob.glob(S+p+'*.webp'))
 have=[x for x in re.search(r'have:"([^"]*)"',s)[1].split() if x[0] not in 'af'];have=[x for x in have if os.path.exists(S+x+'.webp')]+ls('a')+ls('f')
 s=re.sub(r'have:"[^"]*"','have:"'+' '.join(have)+'"',s,count=1)
 s=re.sub(r'story:"[^"]*"','story:"'+' '.join(ls('y'))+'"',s,count=1)
 if 'toon:"' not in s:s=s.replace('story:"','toon:"",story:"',1)
-s=re.sub(r'toon:"[^"]*"','toon:"'+' '.join(ls('c'))+'"',s,count=1)
-open(D,'w').write(s);print(len(have),len(ls('y')),len(ls('c')))
+s=re.sub(r'toon:"[^"]*"','toon:"'+' '.join(ls('d'))+'"',s,count=1)
+open(D,'w').write(s);print(len(have),len(ls('y')),len(ls('d')))

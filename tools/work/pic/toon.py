@@ -1,12 +1,13 @@
 # 만화 장면: 사용자가 준 인물(3x3)과 배경(2x2) 그림을 잘라 조합한다 → scene61/c번호.webp
 # 한 줄 = 번호 배경 인물들 : 말풍선 물건들 + 바닥 물건들
 import sys;sys.path.insert(0,'/tmp/up')
-import os,numpy as np
+import os,re,numpy as np
 from scipy import ndimage
 from PIL import Image,ImageDraw,ImageFilter
 Q='/tmp/par/src/';R='/home/claude/mongletalk/';W,H=960,480
 BG={k:(f,i) for f,l in {'bgSchool':'class lib hall yard','bgHome':'living kitchen room alley','bgShop':'mart rest clinic bus','bgPark':'park beach field night','bgTrip':'air hotel cafe rail','bgCity':'wear campus hallR lab','bgOld':'palace hanok market dugout'}.items() for i,k in enumerate(l.split())}
-WHO={**{'b'+str(i+1):('boy',i) for i in range(9)},**{'g'+str(i+1):('girl',i) for i in range(9)},**{k:('adult',i) for i,k in enumerate('tw tm mo fa gm gp dr cl ch'.split())}}
+WHO={**{'b'+str(i+1):('boy',i) for i in range(9)},**{'g'+str(i+1):('girl',i) for i in range(9)},**{k:('adult',i) for i,k in enumerate('tw tm mo fa gm gp dr cl ch'.split())},**{'m'+str(i+1):('sboy',i) for i in range(9)},**{'f'+str(i+1):('sgirl',i) for i in range(9)},**{'o'+str(i+1):('old',i) for i in range(9)},**{k:('young',i) for i,k in enumerate('y1 y2 y3 y4 z1 z2 z3 z4 z5'.split())}}
+TH={k:i for i,l in enumerate('soccer-ball|backpack|umbrella closed-umbrella|bicycle|bus|mobile-phone|world-map|wrapped-gift|birthday-cake shortcake|steaming-bowl|microscope|test-tube|microphone|luggage|potted-plant|magnifying-glass-tilted-left magnifying-glass-tilted-right'.split('|')) for k in l.split()}
 memo={}
 def src(f):
     for e in('.png','.webp'):
@@ -22,6 +23,8 @@ def who(k):
         a[(lab!=best[1])|(a[...,3]<60),3]=0;im=Image.fromarray(a);memo[k]=im.crop(im.getbbox())
     return memo[k]
 def thing(n):
+    if n in TH and n not in memo:
+        i=TH[n];im=src('things').convert('RGBA');w=im.width/4;im=im.crop((round(i%4*w),round(i//4*w),round((i%4+1)*w),round((i//4+1)*w)));a=np.array(im);lab,c=ndimage.label(ndimage.binary_dilation(a[...,3]>60,iterations=2));z=ndimage.sum(np.ones(lab.shape),lab,range(1,c+1));a[lab!=int(np.argmax(z))+1,3]=0;im=Image.fromarray(a);memo[n]=im.crop(im.getbbox())
     if n not in memo:
         im=Image.open(R+'img46/'+n+'.webp').convert('RGBA');im=im.resize((im.width*2,im.height*2),Image.LANCZOS);p=Image.new('RGBA',(im.width+24,im.height+24));p.paste(im,(12,12));a=p.split()[3]
         o=a.filter(ImageFilter.MaxFilter(9)).filter(ImageFilter.GaussianBlur(1));q=Image.new('RGBA',p.size,(28,26,34,0));q.putalpha(o);q.alpha_composite(p);memo[n]=q.crop(q.getbbox())
@@ -37,9 +40,11 @@ def draw(b,people,bub=(),floor=()):
         im=thing(t);c=480 if n!=1 else 660;put(cv,im,c+(i-(len(floor)-1)/2)*130,458,min(125,125*im.height/im.width))
     for p,x in zip(people,X):
         im=who(p);kid=p[0] in'bg' and p[1:].isdigit();h=(352 if kid else 410)*(.86 if n>3 or n==3 and bub else 1)
+        if p[0] in 'mf' and p[1:].isdigit():h=(392 if p[1]!='5' else 330)*(.86 if n>3 or n==3 and bub else 1)
+        if p=='y4':h=400
         if kid and p[1]=='5':h=300
         if kid and p[1]=='8':h=320
-        if x>W/2:im=im.transpose(Image.FLIP_LEFT_RIGHT)
+        if x>W/2 and p!='o9':im=im.transpose(Image.FLIP_LEFT_RIGHT)
         put(cv,im,x,468,h)
     if bub:
         m=len(bub);w,h=70+96*m,104 if n>2 else 128;x=480 if n!=1 else 640;y=62 if n>2 else 84;k=2;L=Image.new('RGBA',(W*k,H*k));d=ImageDraw.Draw(L);s=-1 if n<3 else 0
@@ -371,11 +376,135 @@ p2 rest mo ch : pot-of-food
 p3 park b1 g1 +soccer-ball
 p4 mart mo cl : t-shirt
 '''
+
+# 나이와 내용에 맞춘 줄: 위 표를 덮는다
+T2='''
+k12.0 field f4 : house-with-garden leaf-fluttering-in-wind
+k16.0 palace o5 m4 : scroll
+k17.0 palace o4 f4 : scroll
+k18.0 hanok o5 : crescent-moon scroll
+k20.0 hanok o7 : leaf-fluttering-in-wind scroll
+k21.2 palace o4 m7 : scroll input-latin-letters
+k17.2 lab f5 : microscope
+k20.1 lab tm f3 : globe-showing-asia-australia chart-increasing
+k7.1 palace o4 g4 : scroll
+h506.1 palace tm g6 : classical-building
+h509.0 dugout o1 b7 : amphora
+h509.1 market o3 g4 : amphora
+h509.2 palace o4 o2 : turtle
+h510.0 market o6 o8 : scroll
+h510.1 hanok o9 g4 : scroll
+h508.2 hanok o5 b1 : balance-scale
+h514.0 dugout o1 : amphora scroll
+h514.1 lib f4 tm : world-map classical-building
+h514.2 market o8 m7 : hot-pepper world-map
+h516.0 dugout o1 o2 : amphora rock
+h516.1 market o3 o2 : amphora
+h516.2 palace o4 o5 : scroll
+h517.0 hanok o9 o5 : newspaper loudspeaker
+h518.0 market o6 o5 : cooked-rice scroll
+h518.1 palace o5 o9 : envelope
+h519.0 hanok o9 m1 : train loudspeaker
+h519.1 rail gm gp : television growing-heart
+e110.0 alley g3 gp : classical-building world-map
+e111.0 air b2 g1 : luggage
+e115.0 air f8 : airplane
+e123.0 lab dr f7 : test-tube light-bulb
+12 class m1 f1 : sun
+13 hall m2 f2 : guitar
+14 hall f2 tm : camera
+15 lib m9 f2 : memo red-question-mark
+16 yard m9 f2 : handshake
+17 class f2 m2 : mobile-phone
+18 class m1 tw : door
+19 hall m3 f6 : calendar
+20 class f2 m1 : circus-tent paintbrush
+21 class f2 tw : light-bulb artist-palette
+22 hallR m6 f1 : raised-hand
+23 class f2 m3 : wastebasket money-bag
+24 campus y1 z1 : world-map
+25 hallR z1 y2 : seat
+26 campus y1 z2 : clipboard
+27 lib z1 y1 : handshake memo
+28 hallR y1 tw : globe-showing-asia-australia
+29 lab z1 y2 : bar-chart
+30 alley z1 fa : sunrise
+31 cafe y1 cl : hot-beverage
+32 living z3 : calendar
+33 alley y4 gm : hotel
+34 alley y1 gp : musical-note zzz
+35 wear z1 cl : hiking-boot
+37 wear g2 cl : t-shirt
+45 rail y3 z2 : station bus
+46 cafe y1 z1 : beach-with-umbrella mountain
+47 lib y2 z1 : red-question-mark bar-chart
+59 wear g3 cl : purse
+61 cafe z3 : speech-balloon
+62 rest y1 z1 ch
+63 rail y4 cl : train ticket
+64 alley z1 y1 : bank
+65 park y1 gp z5
+66 living z1 gm : shortcake
+67 rail y2 cl : purse red-question-mark
+68 alley z1 y1 : house-with-garden
+69 air y4 z1 : airplane
+70 hotel y4 z1 : key
+71 wear z1 cl : t-shirt
+72 beach y1 z1 : person-swimming
+73 rest z1 ch : pot-of-food hot-pepper
+74 bus y3 : bus alarm-clock
+75 lib g2 tw : book
+76 cafe z3 : calendar
+77 lib y2 z1 : laptop red-question-mark
+78 living z1 y1 : balloon birthday-cake
+79 mart z2 y1 : balance-scale
+80 field y4 : world-map backpack
+81 park y1 z1 : closed-umbrella
+82 mart z2 y1 : wrapped-gift
+83 room z2 : clipboard hourglass-not-done
+84 cafe y1 z2 : balance-scale
+85 park y1 z1 : bicycle money-bag
+86 living y2 : hammer-and-wrench light-bulb
+87 lib z1 y2 : light-bulb
+88 campus y1 z1 : memo
+89 hallR z1 tm : bar-chart
+114 campus z1 y1 : door
+115 hallR y1 tw : page-facing-up
+116 campus z1 tm : calendar
+117 hallR z1 y1 z2 : bar-chart
+118 hallR y1 tw : briefcase
+119 lab z2 y1 : chart-increasing red-question-mark
+120 cafe cl z1 : hot-beverage
+121 living y3 : speech-balloon
+122 room y3 : snowflake
+123 living z1 tm : key sun
+124 alley y2 : package red-question-mark
+125 park y1 z2 : growing-heart
+148 kitchen z1 y1 : pot-of-food
+149 cafe y1 z4 : movie-camera
+150 clinic y2 dr : sneezing-face
+151 cafe z4 y2
+152 alley y1 gp : musical-note
+153 living z1 y1 : running-shoe
+154 cafe y1 z1 : beach-with-umbrella mountain
+155 lib z1 y1 : detective book
+156 cafe z4 y1 : seedling
+157 living z2 y1 : money-bag airplane
+158 park y1 z1 : party-popper
+159 living gm z1 : musical-keyboard
+p0 air y4 cl : airplane
+p1 hotel y4 cl : key
+p2 rest z1 ch : pot-of-food
+p4 wear z1 cl : t-shirt
+10 lab b7 g2 +test-tube
+'''
 C={}
-for l in T.strip().splitlines():
+for l in T.strip().splitlines()+T2.strip().splitlines():
     a,_,o=l.partition(' : ');fl=[]
     if '+' in a:a,_,f=a.partition('+');fl=f.split()
-    k,b,*p=a.split();o=[x for x in o.split() if os.path.exists(R+'img46/'+x+'.webp')];C[k]=(b,p,o,fl)
+    k,b,*p=a.split()
+    if re.match(r'(k1[2-9]|k2\d|h51[2-9]|e11[2-9]|e12\d|10[2-9]$|11[0-3]$)',k):p=[('m' if x[0]=='b' else 'f')+x[1:] if x[0] in 'bg' and x[1:].isdigit() else x for x in p]
+    o=[x for x in o.split() if os.path.exists(R+'img46/'+x+'.webp')];C[k]=(b,p,o,fl)
 if __name__=='__main__':
     keys=sys.argv[2:] or list(C);c=int(sys.argv[1]);w,h=2400//c,1200//c;S=Image.new('RGB',(c*w,-(-len(keys)//c)*(h+14)),'white');d=ImageDraw.Draw(S)
     for i,k in enumerate(keys):S.paste(draw(*C[k]).resize((w-4,h-2)),(i%c*w,i//c*(h+14)));d.text((i%c*w+3,i//c*(h+14)+h-1),k,fill='black')

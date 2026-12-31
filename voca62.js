@@ -97,5 +97,7 @@ document.head.insertAdjacentHTML('beforeend',`<style>
 .q62 footer{position:sticky;bottom:0;display:flex;justify-content:flex-end;gap:10px;padding:8px 0;background:linear-gradient(#f1f5f700,#f1f5f7 30%)}.end62{display:grid;gap:14px}
 @media(max-width:759px){.v62>header{display:grid;gap:12px}.sum62{text-align:left}.day62{grid-template-columns:1fr;padding:18px}.grid62{grid-template-columns:1fr 1fr;gap:10px}.b62{width:100%;aspect-ratio:2.3/1}.in62>div{padding:14px 18px 18px}#app .tools62{width:100%}#app .tools62 button{flex:1;padding:6px 4px}.list62{grid-template-columns:1fr}.ask62{grid-template-columns:1fr;align-content:start}.ask62>section:first-child{min-height:0;padding:20px 14px}.opts62{gap:9px}#sheet .opts62 button{min-height:56px;font-size:20px}.q62 footer>*{flex:1;justify-content:center}.put62 i{width:32px;font-size:28px}#sheet .keys62 button:not(.soft62){width:54px;height:54px}}
 </style>`)
-return {view,act,pick}
+/* 놀이에서 틀린 낱말을 오늘 복습으로 보낸다 */
+const miss=(en,ja)=>{const l=S().lang==='ja'?'ja':'en',w=l==='ja'?ja:en,x=EACH[l].find(y=>y.w===w||y.r===w);if(!x)return;const old=K;use(l);const D=db();D[x.id]=[0,day()];use(old);save()}
+return {miss,view,act,pick}
 }

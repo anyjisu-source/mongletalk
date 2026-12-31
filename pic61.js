@@ -1,6 +1,6 @@
 /* 수업 장면 그림, 이름표, 실제 사진
    그림 파일은 scene61/ 에 있다. 번호 = 회화 과, k = 국어, e = 영어, s = 과학, h = 사회 (뒤는 묶음 번호.단원)
-   앞 글자: y 동화 그림(유아, 초등 1~3), c 만화 그림(초등 4~6부터), f 실제 사진(과학), a 나이별 배너, s 구조 설명 그림. 만드는 법은 tools/work/pic
+   앞 글자: y 동화 그림(유아, 초등 1~3), d 만화 그림(초등 4~6부터), f 실제 사진(과학), a 나이별 배너, s 구조 설명 그림. 만드는 법은 tools/work/pic
    사진은 위키미디어 공용에 있는 자유 이용 사진을 주소로 불러오고, 만든 사람과 이용 조건을 사진 아래에 적는다 */
 window.pic61=(()=>{
 const D=window.PIC61||{have:'',tag:{}},have=new Set(D.have.split(' '))
@@ -11,7 +11,7 @@ const story=new Set((D.story||'').split(' '));let kidOn=false
 /* 과학 단원은 실제 모습 사진(f로 시작)을 앞세우고, 만든 그림은 구조를 설명할 때만 쓴다 */
 const photo=D.photo||{},plan=new Set((D.plan||'').split(' '))
 const toon=new Set((D.toon||'').split(' '))
-const name=k=>{if(photo[k])return photo[k];const n=have.has(k)?k:same[k]||'',q=String(n||k).replace(/^t/,'');return kidOn&&story.has('y'+q)?'y'+q:toon.has('c'+q)?'c'+q:story.has('y'+q)?'y'+q:have.has(n)||story.has(n)?n:''}
+const name=k=>{if(photo[k])return photo[k];const n=have.has(k)?k:same[k]||'',q=String(n||k).replace(/^t/,'');return kidOn&&story.has('y'+q)?'y'+q:toon.has('d'+q)?'d'+q:story.has('y'+q)?'y'+q:have.has(n)||story.has(n)?n:''}
 const src=k=>'./scene61/'+name(k)+'.webp'
 const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))
 /* 이름표가 그림 밖으로 나가지 않게 글자 수만큼 안쪽에 둔다 */
