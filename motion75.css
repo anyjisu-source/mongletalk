@@ -26,3 +26,5 @@
 }
 /* 전환 효과를 지원하지 않는 브라우저나 움직임 줄이기에서는 바로 보인다 */
 @media(prefers-reduced-motion:reduce){dialog[open]{opacity:1;transform:none}}
+/* 미끄러지는 동안 화면이 옆으로 넘치지 않게 한다 */
+#app,#sheet .shwrap{overflow-x:clip}
