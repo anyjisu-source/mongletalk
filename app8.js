@@ -1514,7 +1514,7 @@ function route17(k){
 }
 function routes17(){
  let stages=Array.from({length:8},(_,i)=>route17(i))
- return '<details class="path17"><summary>'+language()+' 8단계 학습 코스　'+totalDone()+' / 180</summary>'+stages.map((p,i)=>btn(p.label+'　'+p.score+' / '+p.ids.length*3,'route17:'+i,'entry17 space')).join('')+'</details>'
+ return '<details class="path17"><summary>'+language()+' 학습 코스　'+totalDone()+' / 180</summary>'+stages.map((p,i)=>btn(p.label+'　'+p.score+' / '+p.ids.length*3,'route17:'+i,'entry17 space')).join('')+'</details>'
 }
 function home17(a,me,lesson,meter,task,games,lab){
  let t=track(),v=town10(),d=path17(),j=+jp(),m=select17(),row=dialogs17[m]?.[0],idx=recommended()[0],goal=S.goal,mins=Math.floor(log().ms/60000),pc=Math.min(100,100*mins/goal)
@@ -2258,6 +2258,13 @@ function profileAction(a,k){
  default:return false
  }
  return true
+}
+/* 리포트: 점수가 낮은 곳과 다음에 할 수업을 한 장으로 */
+function advice63(g){
+ const weak=[...(kor46?.weak?.(g)||[]),...(bank54?.weak?.(g)||[])].sort((a,b)=>a.rate-b.rate).slice(0,5),cut=(track().grammar8&&Object.entries(track().grammar8).sort((a,b)=>b[1]-a[1]).slice(0,2))||[]
+ const next=[0,1,2,3,5].filter(s=>open57(g,s)).map(s=>[s,nextLesson52(g,s)]).filter(([,x])=>x&&!/마쳤|불러오/.test(x.title)).slice(0,5)
+ return '<section class="paper28 advice63"><h2>먼저 다시 볼 곳</h2>'+(weak.length?'<p>정답률이 70%보다 낮은 수업이에요. 위에서부터 다시 해 보세요.</p>'+weak.map(x=>btn('<b class="tag63 s63'+x.s+'">'+subjects20[x.s]+'</b><span>'+x.name+'</span><em>'+Math.round(x.rate*100)+'%</em>','weak63:'+[g,x.s,x.t,...x.act].join('|'))).join(''):'<p>연습 문제나 단원 평가에서 70%를 못 넘긴 수업이 생기면 여기에 모여요. 지금은 없어요.</p>')+(cut.length?'<p>회화에서 자주 틀리는 것은 '+cut.map(x=>esc(x[0])).join(', ')+'이에요.</p>':'')
+ +'<h2>다음에 할 수업</h2>'+next.map(([s,x])=>btn('<b class="tag63 s63'+s+'">'+subjects20[s]+'</b><span>'+x.title+'</span>'+icon('chev',16),x.act)).join('')+'</section>'
 }
 function report8(){
  let p=S.reportDays||7,days=Array.from({length:p},(_,i)=>day(-i)),sum=k=>days.reduce((v,d)=>v+(S.log[d]?.[k]||0),0)
@@ -3513,6 +3520,7 @@ function parent21(){
  let heading=S.age<2?'우리 아이 학습 기록':S.age<4?'학습 리포트':'나의 학습 리포트'
  let week=days.map((d,i)=>`<div class="${active[i]?'did28':''}"><small>${'일월화수목금토'[new Date(d+'T12:00:00').getDay()]}</small><b>${+d.slice(-2)}</b><span>${active[i]?'✓':'·'}</span></div>`).join('')
  return `<div class="report28">${bar(heading,'school20')}<div class="summary28"><div class="ring28" style="--pct:${100*done/all.length}%"><b>${done} / ${all.length}</b></div><div><small>${esc(S.learner||'나')} · ${grade20(g)} · 두 학기 합계</small><h1>수업을 마친 단원 ${done}개</h1><p>최근 7일 활동 ${active.filter(Boolean).length}일　·　남은 오답 ${count}개</p></div></div>
+ ${advice63(g)}
  <div class="split28"><div><section class="paper28"><h2>과목별 진도</h2><small>과목을 누르면 수업 목록이 열려요.</small>
  ${plans.map((list,i)=>{
  if(!open57(g,i))return ''
@@ -4039,7 +4047,7 @@ function missed27(g){
 function koWrong50(g){return (kor46?.wrong?.(g)||[]).reduce((n,x)=>n+x[1],0)+(bank54?.missed(g)||0)}
 function notebook27(g,miss){
  let units=missed27(g),r=reg20(),num=c=>r.errors27[c.k].length,ko=kor46?.wrong?.(g)||[],total=miss.length+koWrong50(g)+units.reduce((n,c)=>n+num(c),0)
- return `<section class="card20 mistakes27"><div class="line"><h2>${S.age<2?'다시 도전':'오답 노트'}</h2><b>${total}문제</b></div>
+ return `<section class="card20 mistakes27"><div class="line"><h2>${S.age<2?'오답 노트':'오답 노트'}</h2><b>${total}문제</b></div>
  ${ko.filter(x=>x[1]).map(([ix,n])=>btn('<span><small>'+subjects20[Math.floor(ix/100)]+' · '+(ix%2+1)+'학기</small>'+subjects20[Math.floor(ix/100)]+' 수업 문제</span><b>'+n+'개</b>'+icon('chev',16),'note46:'+ix,'retry27')).join('')}
  ${bank54?.missed(g)?btn('<span><small>수학</small>수학 문제 은행</span><b>'+bank54.missed(g)+'개</b>'+icon('chev',16),'miss54:'+g,'retry27'):''}
  ${units.map(c=>btn('<span><small>'+subjects20[c.s]+' · '+(c.t+1)+'학기</small>'+esc(c.name)+'</span><b>'+num(c)+'개</b>'+icon('chev',16),'retry27:'+c.k,'retry27')).join('')}
@@ -4566,6 +4574,8 @@ function render(){if(auto32)stopAudio();clearTimeout(move12);if(capture)stopCapt
  /* 학원 화면만 학년에 맞춘 말투로 그린다. 첫 페이지는 언어 단계를 그대로 보여 준다 */
  if(hm52?.side(page)==='school')S.age=k52;try{body52=views[page]()}finally{S.age=own52}
  app.innerHTML=head52+'<main class="'+(tabs?'':'session')+'">'+body52+'</main>'
+ /* 화면을 읽어 주는 기능이 제목을 찾을 수 있게, 큰 제목이 없는 화면에는 보이지 않는 제목을 넣는다 */
+ {const m=$('#app main');if(m&&!m.querySelector('h1'))m.insertAdjacentHTML('afterbegin','<h1 class="sr63">'+esc((m.querySelector('h2,.bar b,b')?.textContent||'몽글엠스쿨').slice(0,40))+'</h1>')}
  app.className='skin'+k52+(tabs?' tabbed52':'');const on59=$('.subs59 [aria-selected=true]');if(on59)on59.parentNode.parentNode.scrollLeft=Math.max(0,on59.offsetLeft-90); if(page==='trace'||page==='glyphs')initTrace()
  save()
 }
@@ -4610,6 +4620,7 @@ document.addEventListener('click',e=>{
  if(a.endsWith('47')&&talk47)return talk47.act(a,v)
  if(a.endsWith('46')&&kor46)return kor46.act(a,v)
  if(a.endsWith('54')&&bank54)return bank54.act(a,v)
+ if(a==='weak63'){const [g,s,t,...x]=v.split('|'),r=reg20();r.g=+g;r.s=+s;(r.terms27??={})[g+'-'+s]=+t;go('school20');kor46?.on(+g,+s,+t);return x[0]==='unit54'?bank54.act(x[0],x[1]):kor46.act(x[0],x[1])}
  if(a==='score64')return sound64?.open(lineOf(run.id),expr(run.id)[0],run.m===2&&!run.fb?r=>{run.pron=r.total;scored(true,r.heard)}:null)
  if(a.endsWith('64')&&sound64)return sound64.act(a,v)
  if(a.endsWith('63')&&seek63)return seek63.act(a,v)

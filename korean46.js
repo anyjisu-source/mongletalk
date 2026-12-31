@@ -554,7 +554,9 @@ const outline=(g,s)=>{if(!has57(g,s))return null;const keep=[cur,units],out=[];f
 const paper=k=>{const [ix,u]=k.split('.').map(Number),g=(ix%100)>>1,s=Math.floor(ix/100),keep=[cur,units];if(!on(g,s,ix%2))return null;const x=units[u];let items=[]
  if(x){const seen=new Set();for(const L of x.lessons)draws(L.set,40).filter(q=>valid(q)&&!q[4]&&!/듣|소리/.test(q[0])&&!seen.has(q[0]+q[2][0])&&seen.add(q[0]+q[2][0])).slice(0,Math.max(5,Math.ceil(16/x.lessons.length))).forEach(q=>items.push({q:glue(q[0]),art:q[1]?art(redraw(q[1],true)):'',a:q[2][0],w:q[2].slice(1),why:q[3]}))}
  [cur,units]=keep;return x&&{title:(u+1)+'단원 '+x.name,sub:grade20(g)+' '+(subjects20[s]||'국어')+' '+(ix%2+1)+'학기',items:items.slice(0,24)}}
-return {outline,paper,title,has:has57,term:term1,book,pool,todo,steps,wrong,active,tally,theme,extra,things,files,on,hero,panel,act:act46,check:{units:first,build,makeUnit,cutUp,glue,gen,open,closed,draws,split,comp}}
+/* 약한 곳: 연습이나 평가에서 70%를 못 넘긴 차시. 점수가 낮은 것부터 */
+const weak=g=>{const d=db(),out=[];for(const s of [0,1,3,5])for(const [ix,us] of grade(g,s)){const pre=ix?ix+'.':'';us.forEach((u,i)=>{u.lessons.forEach((l,j)=>{const k=pre+i+'-'+j,b=d.best[k];if(b!=null&&b/num(l)<.7)out.push({s,t:ix%2,rate:b/num(l),name:u.name+' · '+l.name,act:['open46',k]})});const b=d.best['t'+pre+i],all=u.lessons.length*5;if(b!=null&&b/all<.7)out.push({s,t:ix%2,rate:b/all,name:u.name+' 단원 평가',act:['test46',String(i)]})})}return out}
+return {weak,outline,paper,title,has:has57,term:term1,book,pool,todo,steps,wrong,active,tally,theme,extra,things,files,on,hero,panel,act:act46,check:{units:first,build,makeUnit,cutUp,glue,gen,open,closed,draws,split,comp}}
 }
 document.head.insertAdjacentHTML('beforeend',`<style>
 #app .c46,.s46{line-height:1.7;color:#22393f;word-break:keep-all;overflow-wrap:anywhere;text-align:left}

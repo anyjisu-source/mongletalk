@@ -157,5 +157,6 @@ document.head.insertAdjacentHTML('beforeend',`<style>
 </style>`)
 const history=g=>{const l=db().exam.filter(x=>x.g===g).slice(-6).reverse(),all=Object.entries(db().best).filter(([k])=>+k.split('-')[0]===g);return (all.length?'<h2>수학 문제 은행</h2><p>'+all.filter(([,v])=>v>=.8).length+'단계 통과 · 정답률 80% 이상을 통과로 세요.</p>':'')+(l.length?'<h3>최근 단원 시험</h3>'+l.map(x=>'<p class="his54"><span>'+x.d.slice(5).replace('-','월 ')+'일 · '+d.subjects()[x.s]+'</span><b>'+x.hit+' / '+x.n+'</b></p>').join(''):'')}
 const paper=k=>{if(!has(k))return null;const [g,t,j]=k.split('-').map(Number),name=d.units(g,2).find(u=>u.t===t&&u.j===j)?.name||'',seen=new Set();return {title:esc(name),sub:d.grade(g)+' 수학 '+(t+1)+'학기',items:[0,0,1,1,0,1,2,2,3,3,2,3,2,3,4,4].map(i=>make(k,i,seen)).map(({x})=>({q:view(x[0]),art:x[3]?.f||'',u:x[3]?.w?'':x[3]?.u||'',a:view(x[1]),w:x[3]?.w?.map(view),why:view(x[2])}))}}
-return {paper,act,button,menu,unit,missed,has,view,history}
+const weak=g=>Object.entries(db().best).filter(([k,v])=>k.startsWith(g+'-')&&v<.7&&has(k.split('-').slice(0,3).join('-'))).map(([k,v])=>{const [,t,j,l]=k.split('-').map(Number);return {s:2,t,rate:v,name:(d.units(g,2).find(u=>u.t===t&&u.j===j)?.name||'')+' · '+LV[l]?.[0],act:['unit54',k.split('-').slice(0,3).join('-')]}})
+return {weak,paper,act,button,menu,unit,missed,has,view,history}
 }
