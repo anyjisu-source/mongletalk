@@ -360,7 +360,7 @@ function hero(){
 }
 function panel(){
  const d=db(),n=next(),m=missed()
- return '<div class="c46"><h3>차시별 수업</h3><p>'+['선생님 설명 → 시범 → 함께 하기 → 혼자 하기 → 연습 문제 순서로 배워요.','낱말 → 표현 → 읽기 → 말하고 쓰기 순서로 배워요.','','개념 → 탐구 → 생활 속 과학 순서로 배워요.','','핵심 내용 → 자료 읽기 → 이야기로 정리하기 순서로 배워요.'][SU()]+'</p>'+(SU()===1&&GR()<9?btn('<b>초등 영어 낱말장 800</b><small>하루 10개, 듣고 쓰고 고르기</small>','open62','voc62'):'')+units.map((u,i)=>{const fin=u.lessons.filter((_,j)=>d.done[key(i,j)]).length,best=d.best[tkey(i)];return '<details class="unit46" '+((n?n.u:0)===i?'open':'')+'><summary>'+(P61?.thumb(({0:'k',1:'e',3:'s',5:'h'})[SU()]+cur+'.'+i)||'')+'<span><small>'+(i+1)+'단원 · '+fin+' / '+u.lessons.length+'차시</small><b>'+u.name+'</b></span></summary><p>'+u.goal+'</p>'+u.lessons.map((l,j)=>{const k=key(i,j),b=d.best[k];return '<article class="'+(n?.k===k?'now46':'')+'"><b>'+(d.done[k]?'✓ ':'')+(j+1)+'차시　'+l.name+'</b><small>'+l.goal+'</small><div>'+btn(d.done[k]?'다시 배우기':d.pos[k]?'이어서 배우기':'수업 시작','open46:'+k,'go46')+(d.done[k]?btn('연습 문제'+(b!=null?' · 최고 '+b+'/'+num(l):''),'quiz46:'+k,'q46'):'<span>수업을 마치면 문제가 열려요</span>')+'</div></article>'}).join('')+(canTest(i)?btn((i+1)+'단원 평가 '+total(i)+'문제'+(best!=null?' · 최고 '+best+'/'+total(i):''),'test46:'+i,'q46 wide46'):'<span class="lock46">'+(i+1)+'단원 평가 · 모든 차시를 마치면 열려요</span>')+'</details>'}).join('')+(m.length?btn('틀린 문제 다시 풀기 · '+m.length+'개','miss46','q46 wide46'):'')+'<details><summary>수업 기준</summary><p>'+(SU()?'2022 개정 교육과정의 내용을 바탕으로 이 사이트에서 정한 단원 순서예요. 학교 교과서와 순서나 지문이 다를 수 있어요.':'2022 개정 교육과정 국어의 학기별 단원 순서를 따라 만들었어요. 설명과 글, 문제는 직접 만든 것이라 학교 교과서의 지문과는 달라요.')+'</p></details></div>'
+ return '<div class="c46"><h3>차시별 수업</h3><p>'+['선생님 설명 → 시범 → 함께 하기 → 혼자 하기 → 연습 문제 순서로 배워요.','낱말 → 표현 → 읽기 → 말하고 쓰기 순서로 배워요.','','개념 → 탐구 → 생활 속 과학 순서로 배워요.','','핵심 내용 → 자료 읽기 → 이야기로 정리하기 순서로 배워요.'][SU()]+'</p>'+(SU()===1&&GR()<9?btn('<b>초등 영어 낱말장 800</b><small>하루 10개, 듣고 쓰고 고르기</small>','open62','voc62'):'')+units.map((u,i)=>{const fin=u.lessons.filter((_,j)=>d.done[key(i,j)]).length,best=d.best[tkey(i)];return '<details class="unit46" '+((n?n.u:0)===i?'open':'')+'><summary>'+(P61?.thumb(({0:'k',1:'e',3:'s',5:'h'})[SU()]+cur+'.'+i)||'')+'<span><small>'+(i+1)+'단원 · '+fin+' / '+u.lessons.length+'차시</small><b>'+u.name+'</b></span></summary><p>'+u.goal+'</p>'+u.lessons.map((l,j)=>{const k=key(i,j),b=d.best[k];return '<article class="'+(n?.k===k?'now46':'')+'"><b>'+(d.done[k]?'✓ ':'')+(j+1)+'차시　'+l.name+'</b><small>'+l.goal+'</small><div>'+btn(d.done[k]?'다시 배우기':d.pos[k]?'이어서 배우기':'수업 시작','open46:'+k,'go46')+(d.done[k]?btn('연습 문제'+(b!=null?' · 최고 '+b+'/'+num(l):''),'quiz46:'+k,'q46'):'<span>수업을 마치면 문제가 열려요</span>')+'</div></article>'}).join('')+(canTest(i)?btn((i+1)+'단원 평가 '+total(i)+'문제'+(best!=null?' · 최고 '+best+'/'+total(i):''),'test46:'+i,'q46 wide46'):'<span class="lock46">'+(i+1)+'단원 평가 · 모든 차시를 마치면 열려요</span>')+btn('학습지 인쇄','paper63:k|'+cur+'.'+i,'print46')+'</details>'}).join('')+(m.length?btn('틀린 문제 다시 풀기 · '+m.length+'개','miss46','q46 wide46'):'')+'<details><summary>수업 기준</summary><p>'+(SU()?'2022 개정 교육과정의 내용을 바탕으로 이 사이트에서 정한 단원 순서예요. 학교 교과서와 순서나 지문이 다를 수 있어요.':'2022 개정 교육과정 국어의 학기별 단원 순서를 따라 만들었어요. 설명과 글, 문제는 직접 만든 것이라 학교 교과서의 지문과는 달라요.')+'</p></details></div>'
 }
 /* ---------- 수업 진행 ---------- */
 let live=null,seq=0
@@ -450,8 +450,8 @@ function pad(){
  el.onpointerup=el.onpointercancel=e=>{if(e.pointerId===id)id=null}
 }
 function finish(){
- const d=db(),keep=[cur,units];d.done[live.k]=day();delete d.pos[live.k];save();render();[cur,units]=keep
- openSheet('<section class="s46 end46">'+top(live.L.name,'수업 끝')+'<h2>오늘 배운 내용</h2>'+live.L.steps.at(-1).board+'<p>설명을 끝까지 들었어요. 연습 문제 '+num(live.L)+'개로 확인해 봐요.</p>'+btn('연습 문제 풀기','quiz46:'+live.k,'primary wide46')+'<div class="talk46"><p><b>숙제</b>'+live.L.hw+'</p></div>'+btn('목록으로','close46','soft wide46')+'</section>')
+ const d=db(),keep=[cur,units];const fresh=!d.done[live.k];d.done[live.k]=day();delete d.pos[live.k];save();const coin=fresh&&window.earn62?.()||'';render();[cur,units]=keep
+ openSheet('<section class="s46 end46">'+top(live.L.name,'수업 끝')+'<h2>오늘 배운 내용</h2>'+live.L.steps.at(-1).board+'<p>설명을 끝까지 들었어요. 연습 문제 '+num(live.L)+'개로 확인해 봐요.</p>'+coin+btn('연습 문제 풀기','quiz46:'+live.k,'primary wide46')+'<div class="talk46"><p><b>숙제</b>'+live.L.hw+'</p></div>'+btn('목록으로','close46','soft wide46')+'</section>')
 }
 /* ---------- 문제 풀기 ---------- */
 function draws(set,n){
@@ -480,12 +480,12 @@ function answer(x){
  save();question()
 }
 function result(){
- const d=db(),miss=missed(),{k,score,first}=live
+ const d=db(),miss=missed(),{k,score,first}=live,coin=k!=='miss'&&d.best[k]==null&&window.earn62?.()||''
  if(k!=='miss')d.best[k]=Math.max(d.best[k]??0,score)
  const keep=[cur,units];save();render();[cur,units]=keep
  const rate=score/first,msg=k==='miss'?'다시 맞힌 문제는 오답 목록에서 빠졌어요.':rate>=.9?'아주 잘 알고 있어요. 다음 수업으로 가도 좋아요.':rate>=.7?'잘했어요. 틀린 문제를 한 번 더 풀면 더 튼튼해져요.':'설명을 한 번 더 듣고 다시 풀어 봐요. 천천히 해도 괜찮아요.'
  const u=k[0]==='t'?live.unit:null
- openSheet('<section class="s46 end46">'+top(live.title,'결과')+'<div class="board46"><b class="big46">'+score+' / '+first+'</b></div><p>'+msg+'</p>'+(miss.length?btn('틀린 문제 다시 풀기 · '+miss.length+'개','miss46','primary wide46'):'')+(k!=='miss'?btn('새 문제로 다시 풀기',u!=null?'test46:'+u:'quiz46:'+k,'soft wide46')+(u==null?btn('수업 다시 듣기','open46:'+k,'soft wide46'):''):'')+btn('목록으로','close46','soft wide46')+'</section>')
+ openSheet('<section class="s46 end46">'+top(live.title,'결과')+'<div class="board46"><b class="big46">'+score+' / '+first+'</b></div><p>'+msg+'</p>'+coin+(miss.length?btn('틀린 문제 다시 풀기 · '+miss.length+'개','miss46','primary wide46'):'')+(k!=='miss'?btn('새 문제로 다시 풀기',u!=null?'test46:'+u:'quiz46:'+k,'soft wide46')+(u==null?btn('수업 다시 듣기','open46:'+k,'soft wide46'):''):'')+btn('목록으로','close46','soft wide46')+'</section>')
 }
 /* ---------- 버튼 처리 ---------- */
 function act46(a,v){
@@ -549,7 +549,12 @@ const pool=(g,t,j,s=0)=>{const ix=s*100+g*2+t,u=(shelf[ix]??=build(ix))[j];retur
 const active=(g,date,s=0)=>{const d=db();return grade(g,s).some(([ix,us])=>us.some((u,i)=>u.lessons.some((_,j)=>d.done[(ix?ix+'.':'')+i+'-'+j]===date)))}
 /* 기록 열쇠로 과목과 수업 이름을 찾는다 */
 const title=k=>{const [a,b]=k.includes('.')?k.split('.'):['0',k],ix=+a,[u,l]=b.split('-').map(Number),g=(ix%100)>>1,s=Math.floor(ix/100);if(!has57(g,s))return null;const y=(shelf[ix]??=build(ix))[u],x=y?.lessons[l];return x&&{s,g,name:s?y.name+' · '+x.name:x.name}}
-return {title,has:has57,term:term1,book,pool,todo,steps,wrong,active,tally,theme,extra,things,files,on,hero,panel,act:act46,check:{units:first,build,makeUnit,cutUp,glue,gen,open,closed,draws,split,comp}}
+/* 찾기: 학년과 과목의 단원, 차시 이름 / 학습지: 차시마다 문제 다섯 개씩 */
+const outline=(g,s)=>{if(!has57(g,s))return null;const keep=[cur,units],out=[];for(const t of [0,1])if(on(g,s,t))units.forEach((u,j)=>out.push({t,j,name:u.name,more:String(u.goal||'')+' '+u.lessons.map(l=>l.goal||'').join(' ')+' '+(s?JSON.stringify(window.SUBJ57?.[cur]?.[j]?.w||''):''),lessons:u.lessons.map((l,x)=>({k:key(j,x),name:l.name}))}));[cur,units]=keep;return out}
+const paper=k=>{const [ix,u]=k.split('.').map(Number),g=(ix%100)>>1,s=Math.floor(ix/100),keep=[cur,units];if(!on(g,s,ix%2))return null;const x=units[u];let items=[]
+ if(x){const seen=new Set();for(const L of x.lessons)draws(L.set,40).filter(q=>valid(q)&&!q[4]&&!/듣|소리/.test(q[0])&&!seen.has(q[0]+q[2][0])&&seen.add(q[0]+q[2][0])).slice(0,Math.max(5,Math.ceil(16/x.lessons.length))).forEach(q=>items.push({q:glue(q[0]),art:q[1]?art(redraw(q[1],true)):'',a:q[2][0],w:q[2].slice(1),why:q[3]}))}
+ [cur,units]=keep;return x&&{title:(u+1)+'단원 '+x.name,sub:grade20(g)+' '+(subjects20[s]||'국어')+' '+(ix%2+1)+'학기',items:items.slice(0,24)}}
+return {outline,paper,title,has:has57,term:term1,book,pool,todo,steps,wrong,active,tally,theme,extra,things,files,on,hero,panel,act:act46,check:{units:first,build,makeUnit,cutUp,glue,gen,open,closed,draws,split,comp}}
 }
 document.head.insertAdjacentHTML('beforeend',`<style>
 #app .c46,.s46{line-height:1.7;color:#22393f;word-break:keep-all;overflow-wrap:anywhere;text-align:left}
@@ -646,6 +651,7 @@ document.head.insertAdjacentHTML('beforeend',`<style>
 @media(min-width:860px) and (max-height:840px){.s46 .blk46{gap:9px;padding:12px 18px}.s46 .blk46 .board46{min-height:130px}.s46 .blk46 .talk46{padding:10px 14px}.s46 .talk46 p{font-size:20px}.s46 .talk46 span{margin-bottom:5px}.s46 .fill46{gap:7px}.s46 .tap46 span{font-size:20px;padding:4px 8px}.s46 .tip46{padding:5px 12px;font-size:17px}.s46 .cards46 .img46,.s46 .blk46 .cards46 .img46{width:34px}.s46 .pad46{width:min(100%,calc(var(--n)*40dvh))}.s46 .top46{padding-bottom:6px}.s46 .spread46,.s46 .two46{padding-top:10px}}
 @media(max-width:859px){.s46 .how46{display:none}.s46 .left46 .board46{min-height:20dvh}}
 /* 글 중심 단원 */
+#app .c46 .print46{background:none;border:1px solid #b8c7d1;border-radius:13px;min-height:46px;padding:8px 18px;font-size:16px;color:#2c4152;box-shadow:none;margin-top:8px}
 #app .c46 .voc62{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px;width:100%;text-align:left;background:#e8f2fb;border:1px solid #b9d3ec;border-radius:16px;min-height:60px;padding:12px 18px;margin:4px 0 12px;box-shadow:none;color:#173a5e}#app .c46 .voc62 b{font-size:18px}#app .c46 .voc62 small{font-size:15px;color:#35557a}
 .s46 .scn61{max-width:calc(52dvh*2);margin:0 auto}.s46 .crp61{flex:none}@media(min-width:860px){.s46 .board46:has(photo-61) .scn61{max-width:calc(31dvh*2)}.s46 .crp61{max-width:calc(26dvh*2.5)}}
 #app :is(p,li,h1,h2,h3,small,summary,figcaption,blockquote),#sheet :is(p,li,h1,h2,h3,small,summary,figcaption,blockquote,button,dd,td),.s46 .talk46 span{word-break:keep-all;text-wrap:pretty}

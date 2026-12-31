@@ -23,7 +23,7 @@ const button=c=>has(c.k54)?btn('<span>문제 은행</span><b aria-label="마친 
 /* ---------- 수학 단원 화면 ---------- */
 function unit(k){
  const b=db(),[g,t,j]=k.split('-').map(Number),name=d.units(g,2).find(u=>u.t===t&&u.j===j)?.name||'',m=b.miss.filter(x=>x.k===k).length
- openSheet('<div class="b54 menu54"><small>'+d.grade(g)+' '+(t+1)+'학기 · 수학</small><h2>'+esc(name)+'</h2><p>숫자가 풀 때마다 바뀌어요. 열 번 풀어도 새 문제가 나와요.</p>'+LV.map(([n,,c],l)=>{const s=b.best[k+'-'+l];return btn('<span><strong>'+n+'</strong><small>'+['개념을 그대로 써요','글로 된 문제를 풀어요','한 번 더 생각해요','시험처럼 골고루 나와요'][l]+' · '+c+'문제</small></span><em>'+(s==null?'시작':'최고 '+Math.round(s*100)+'%')+'</em>','go54:'+k+'-'+l,'lv54')}).join('')+(m?btn('틀린 문제 다시 풀기 · '+m+'개','miss54:'+k,'soft54'):'')+'</div>')
+ openSheet('<div class="b54 menu54"><small>'+d.grade(g)+' '+(t+1)+'학기 · 수학</small><h2>'+esc(name)+'</h2><p>숫자가 풀 때마다 바뀌어요. 열 번 풀어도 새 문제가 나와요.</p>'+LV.map(([n,,c],l)=>{const s=b.best[k+'-'+l];return btn('<span><strong>'+n+'</strong><small>'+['개념을 그대로 써요','글로 된 문제를 풀어요','한 번 더 생각해요','시험처럼 골고루 나와요'][l]+' · '+c+'문제</small></span><em>'+(s==null?'시작':'최고 '+Math.round(s*100)+'%')+'</em>','go54:'+k+'-'+l,'lv54')}).join('')+(m?btn('틀린 문제 다시 풀기 · '+m+'개','miss54:'+k,'soft54'):'')+btn('학습지 인쇄','paper63:m|'+k,'soft54')+'</div>')
 }
 /* ---------- 풀기 ---------- */
 function start(o){L={i:0,hit:0,pick:null,typed:'',ans:[],...o};L.items.forEach(q=>{q.opts=q.x[3]?.w?mix([q.x[1],...q.x[3].w]):null});draw()}
@@ -156,5 +156,6 @@ document.head.insertAdjacentHTML('beforeend',`<style>
 @media(max-width:859px){#sheet .pad54 button{min-height:50px}.two54>section:first-child .fig54{max-height:min(220px,27dvh)}}
 </style>`)
 const history=g=>{const l=db().exam.filter(x=>x.g===g).slice(-6).reverse(),all=Object.entries(db().best).filter(([k])=>+k.split('-')[0]===g);return (all.length?'<h2>수학 문제 은행</h2><p>'+all.filter(([,v])=>v>=.8).length+'단계 통과 · 정답률 80% 이상을 통과로 세요.</p>':'')+(l.length?'<h3>최근 단원 시험</h3>'+l.map(x=>'<p class="his54"><span>'+x.d.slice(5).replace('-','월 ')+'일 · '+d.subjects()[x.s]+'</span><b>'+x.hit+' / '+x.n+'</b></p>').join(''):'')}
-return {act,button,menu,unit,missed,has,view,history}
+const paper=k=>{if(!has(k))return null;const [g,t,j]=k.split('-').map(Number),name=d.units(g,2).find(u=>u.t===t&&u.j===j)?.name||'',seen=new Set();return {title:esc(name),sub:d.grade(g)+' 수학 '+(t+1)+'학기',items:[0,0,1,1,0,1,2,2,3,3,2,3,2,3,4,4].map(i=>make(k,i,seen)).map(({x})=>({q:view(x[0]),art:x[3]?.f||'',u:x[3]?.w?'':x[3]?.u||'',a:view(x[1]),w:x[3]?.w?.map(view),why:view(x[2])}))}}
+return {paper,act,button,menu,unit,missed,has,view,history}
 }

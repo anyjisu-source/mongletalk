@@ -13,7 +13,7 @@ const SUBS={school:[['school20','과목 수업','book'],['exam59','시험','edit
 function header(){
  const S=d.S(),p=d.page(),t=side(p),tabs=[['home','홈','home',''],['school20','학원','school','school'],['lang59','언어공부','talk','lang']]
  const nav='<nav aria-label="큰 메뉴">'+tabs.map(([a,n,i,k])=>'<button type="button" data-a="'+a+'" '+(k===t?'aria-current="page"':'')+'>'+icon(i,24)+'<span>'+n+'</span></button>').join('')+'</nav>'
- const tools=(d.sound()?'':btn(icon('sound',18)+'<span>소리 연결</span>','voices','mute60','소리 연결'))+(t==='school'?btn(d.long(grade())+icon('down',14),'grade24','chip59','학년 바꾸기'):t==='lang'?btn(d.ages[S.age]+icon('down',14),'level59','chip59','단계 바꾸기')+btn(d.lang()+icon('down',14),'language','chip59','언어 바꾸기'):btn(esc(S.learner||'나')+icon('down',14),'people','chip59','학습자 바꾸기'))+btn(icon('gear',22),'settings','gear59','설정')
+ const tools=(d.sound()?'':btn(icon('sound',18)+'<span>소리 연결</span>','voices','mute60','소리 연결'))+(t==='school'?btn(d.long(grade())+icon('down',14),'grade24','chip59','학년 바꾸기'):t==='lang'?btn(d.ages[S.age]+icon('down',14),'level59','chip59','단계 바꾸기')+btn(d.lang()+icon('down',14),'language','chip59','언어 바꾸기'):btn(esc(S.learner||'나')+icon('down',14),'people','chip59','학습자 바꾸기'))+btn(icon('search',21),'find63','gear59 seek59'+(d.sound()?'':' wide59'),'찾기')+btn(icon('gear',22),'settings','gear59','설정')
  return '<header class="head59"><div>'+btn('<b>몽글엠스쿨</b>','home','logo59','첫 페이지')+nav+'<div class="tools59">'+tools+'</div></div></header>'+(t?'<div class="subs59" role="tablist" aria-label="'+(t==='school'?'학원':'언어공부')+' 메뉴"><div>'+SUBS[t].map(([a,n,i])=>'<button type="button" role="tab" data-a="'+a+'" aria-selected="'+(a===p)+'">'+icon(i,18)+n+'</button>').join('')+'</div></div>':'')
 }
 /* 언어공부 단계 고르기 */
@@ -59,6 +59,7 @@ function home(){
  return '<div class="first59"><header><p>'+(t.getMonth()+1)+'월 '+t.getDate()+'일 '+week[t.getDay()]+'요일</p><h1>'+who+'오늘은 무엇을 공부할까요?</h1></header>'
  +'<div class="doors59">'+door('school','학원',d.long(g),names().filter((n,i)=>d.open(i)).join(' · '),chosen()&&a?names()[s]+' · '+a.title:'',g<6?'k2.0':'k10.1','school20',['학년 바꾸기','grade24'])
  +door('lang','언어공부',d.lang()+' · '+d.ages[S.age],S.age?'단계별 코스 · 상황 회화 · 자유 대화':'그림 놀이 · 말놀이 · 글자 놀이',b?.title,S.age?'t151':'t126','lang59',['단계와 언어','level59'])+'</div>'
+ +btn(icon('search',21)+'<span>단원, 회화 표현, 낱말 찾기</span>','find63','seekbar59')
  +'<div class="under59">'+card()+d.month()+'</div></div>'
 }
 /* ---------- 언어공부 첫 화면 · 유아 놀이와 회화 ---------- */
@@ -154,6 +155,7 @@ document.head.insertAdjacentHTML('beforeend',`<style>
 @media(max-width:380px){#app .logo59{font-size:18px}#app .chip59{padding:6px 10px;font-size:14px}.door59 .pics59 img:nth-child(3){display:none}#app .subs59 button{padding:6px 7px;font-size:15px}}
 @media(min-width:760px) and (max-width:959px){#app .head59 nav button{padding:6px 12px;gap:7px;font-size:17px;white-space:nowrap}.head59 .tools59{flex:none}#app .head59 .mute60{font-size:0;gap:0;width:44px;padding:0;justify-content:center}}
 @media(max-width:345px){.head59 .tools59{gap:3px}#app .head59 .chip59{padding:6px 7px;font-size:13px}#app .head59 .mute60,#app .head59 .gear59{width:36px;min-width:36px}}
+#app .seekbar59{display:flex;align-items:center;gap:11px;width:100%;min-height:54px;padding:8px 20px;border:1px solid #cfd9e0;border-radius:18px;background:#fff;color:#43506a;font-size:17px;font-weight:500;box-shadow:none;text-align:left}@media(max-width:959px){#app .wide59{display:none}}@media(max-width:379px){#app .head59 .seek59{display:none}}
 </style>`)
 return {home,lang,exams,wrongs,header,level,side,front,act,grade,ageOf,planner,plan,chosen}
 }

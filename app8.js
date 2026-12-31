@@ -1,6 +1,7 @@
 
 (()=>{'use strict';
 const paths={
+search:'M10.5 4a6.5 6.5 0 1 0 0 13a6.5 6.5 0 0 0 0-13M15.4 15.4 21 21',
 school:'M2 9 12 4l10 5-10 5zM6 11.2V17q6 4 12 0v-5.8M22 9v6',
 home:'M3 10 12 3l9 7v9q0 2-2 2h-4v-7H9v7H5q-2 0-2-2z',
 talk:'M5 18a8 8 0 0 1-2-6c0-5.5 4.4-9 9.5-9S22 6.5 22 12s-4.4 9-9.5 9q-2.5 0-4.5-1L3 21z M8 12h.1m4 0h.1m4 0h.1',
@@ -1030,6 +1031,7 @@ var sync50=window.sync53&&window.save51?window.sync53({btn,openSheet:x=>openShee
  const me=list.find(x=>x.learner===S.learner)||list[0];for(const k of Object.keys(S))delete S[k];Object.assign(S,me,{family:list.filter(x=>x!==me)})
  save();const open=sheet.open;if(!open)render();return true
 }}):null
+const seek63=window.find63?.({btn,icon,esc,openSheet:x=>openSheet(x),closeSheet:()=>closeSheet(),sheet,shuffle:a=>shuffle(a),reg:()=>reg20(),kor:()=>kor46,bank:()=>bank54,grade:g=>grade20(g),subjects:()=>subjects20,plan:(g,s)=>plan22(g,s),go:p=>go(p),syllabus,S,act:(a,v)=>a==='learn47'?talk47.open(+v):a==='theme62'?(go('voca62'),voc62.act(a,v)):kor46.act(a,v)})
 const voc62=window.voca62?.({btn,icon,esc,shuffle:a=>shuffle(a),day:n=>day(n),S:()=>S,save:()=>save(),render:()=>render(),go:p=>go(p),openSheet:x=>openSheet(x),closeSheet:()=>closeSheet(),sheet,stop:()=>stopAudio(),ready:()=>!!window.azure60?.ready(),say:(w,r=1,done)=>{stopAudio();azure60.read('en',[w],{rate:(S.speed||1)*r*.92,done:ok=>done?.(ok)})},log:ok=>{log().en=(log().en||0)+1;log().completed=(log().completed||0)+1},mark:n=>mon58?.add('en',n)})
 const mon58=window.month58?.({btn,icon,esc,day,log:d=>log(d),save:()=>save(),render:()=>render(),go:p=>go(p),S:()=>S,reg:()=>reg20(),kor:()=>kor46,subjects:()=>subjects20,plan:()=>hm52.plan(),unit:(g,s,t,j)=>plan22(g,s).find(c=>c.t===t&&c.j===j)?.name,old:id=>{for(const s of [0,1,2,3])for(let g=0;g<12;g++)if(ids20(g,s).includes(id))return [s,units20[id]?.[0]||'연습']}})
 const hm52=window.home52?.({btn,icon,openSheet,closeSheet,esc,day,save:()=>save(),render:()=>render(),go:p=>go(p),toast:x=>toast(x),S:()=>S,reg:()=>reg20(),ages:['유아','초등','중등','고등','대학생','일반'],subjects:()=>subjects20,open:s=>open57(reg20().g,s),page:()=>page,sound:()=>azure60.ready(),long:g=>grade20(g),month:()=>mon58.mini(),did:c=>mon58.did(c),words:()=>listCards().length+due().length,wrongs:g=>wrongs52(g),lang:()=>language(),intro:a=>intro24(a),village:()=>village10(),island:()=>island52(),next:(g,s)=>nextLesson52(g,s),start:v=>startLesson52(v),talk:()=>talk52(),review:()=>review52(),reset:()=>{picture8=-1;part8=0;filterLv=-1;deckFilter=sceneFilter=0;glyphPage=0}})
@@ -1408,6 +1410,8 @@ function goals10(){
  let v=town10(),n=new Date().getDay(),w=day(-((n+6)%7)),d=day()
  return [v.days[d]||0,Object.keys(v.days).filter(k=>k>=w&&k<=d&&v.days[k]>=3).length,w]
 }
+/* 학원 수업과 시험을 마치면 회화와 같은 코인을 준다. 초등까지만 화면에 보인다 */
+window.earn62=(n=2)=>{for(let i=0;i<n;i++)earn10();save();return reg20().g<6?'<p class="coin62">코인 '+n*2+'개를 받았어요. 모은 코인은 '+town10().gold+'개예요.</p>':''}
 function earn10(){
  let v=town10(),d=day()
  v.days[d]=(v.days[d]||0)+1;v.xp++;v.gold+=2
@@ -2169,10 +2173,10 @@ function strict51(raw){
  return v})
  if(window.save51&&dict(data.profile))save51.clean(data.profile)
  let p=data.profile
- good(data.app==='MongleTalk'&&data.v===2&&dict(p)&&typeof p.learner==='string'&&p.learner.trim()&&p.learner.length<=32&&num(p.age,5)&&['ja','en'].includes(p.lang)&&[10,15,20].includes(p.goal)&&num(p.voice,2)&&typeof p.speed==='number'&&p.speed>0&&p.speed<=2&&/^\d\d:\d\d$/.test(p.time)&&dict(p.log)&&dict(p.tracks)&&dict(p.z)&&Array.isArray(p.z.done)&&dict(p.z.cards))
+ good(data.app==='MongleTalk'&&data.v===2&&dict(p)&&typeof p.learner==='string'&&p.learner.trim()&&p.learner.length<=32&&num(p.age,5)&&['ja','en'].includes(p.lang)&&[10,15,20,30,40,60].includes(p.goal)&&num(p.voice,2)&&typeof p.speed==='number'&&p.speed>0&&p.speed<=2&&/^\d\d:\d\d$/.test(p.time)&&dict(p.log)&&dict(p.tracks)&&dict(p.z)&&Array.isArray(p.z.done)&&dict(p.z.cards))
  if(p.school20!==undefined){
  let r=p.school20,key20=k=>/^(0|[1-9][0-9]{0,2})$/.test(k)&&+k<240
- good(dict(r)&&num(r.g,11)&&num(r.s,4)&&[3,5,7,10].includes(r.goal))
+ good(dict(r)&&num(r.g,11)&&num(r.s,5)&&[3,5,7,10].includes(r.goal))
  if(r.seeds!=null)good(dict(r.seeds)&&Object.entries(r.seeds).every(([k,v])=>key20(k)&&num(v,4)))
  good((r.v21==null||[1,2].includes(r.v21))&&(!r.test21||validExam21(r.test21,false))&&(r.results21==null||Array.isArray(r.results21)&&r.results21.length<=50&&r.results21.every(x=>validExam21(x,true))))
  good(Object.keys(r.miss).every(k=>+k<192))
@@ -2198,7 +2202,7 @@ function strict51(raw){
  if(t.confirm19!=null)good(num(t.confirm19,2))
  if(t.savedFix19!=null)good(Array.isArray(t.savedFix19)&&t.savedFix19.length<=60&&t.savedFix19.every(x=>typeof x.text==='string'&&typeof x.why==='string'))
  if(t.coach19!=null){
- const c=t.coach19,five=a=>Array.isArray(a)&&a.length===5,valid=x=>dict(x)&&num(x.k,4)&&num(x.id,147)&&num(x.row,2)&&num(x.l,5)
+ const c=t.coach19,five=a=>Array.isArray(a)&&a.length===5,valid=x=>dict(x)&&num(x.k,4)&&num(x.id,syllabus.length-1)&&num(x.row,2)&&num(x.l,5)
  const result=r=>dict(r)&&num(r.kind,2)&&num(r.n,15)&&num(r.ok,r.n)&&typeof r.date==='string'&&(r.level==null||num(r.level,5))&&five(r.results)&&r.results.every(x=>x===null||dict(x)&&num(x.n,15)&&num(x.ok,x.n)&&(x.l==null||num(x.l,5)))
  good(dict(c)&&five(c.skill)&&c.skill.every(s=>dict(s)&&num(s.trials)&&num(s.hits,s.trials)&&(s.lvl==null||num(s.lvl,5)))&&Array.isArray(c.history)&&c.history.every(result)&&(!c.lastTest||result(c.lastTest))&&Array.isArray(c.badges)&&dict(c.days)&&dict(c.queue)&&Object.values(c.queue).every(x=>valid(x)&&num(x.rank,4)&&num(x.miss)&&typeof x.date==='string'))
  if(c.live){
@@ -4157,9 +4161,9 @@ function settings25(init=true){
  let tab=settingsTab25
  openSheet(`<div class="prefs25"><h2>학습 설정</h2><p>${esc(S.learner||'나')} · ${ages[S.age]} · ${language()}</p>
  <div class="filters25">${['학습','목소리','기록 관리'].map((x,i)=>btn(x,'pref25:'+i,i===tab?'sel25':'')).join('')}</div>
- <section ${tab===0?'':'hidden'}>${window.light41?.()||''}<h3>하루 목표</h3>${choice([10,15,20].map(n=>[n,n+'분']),draft.goal,'setgoal')}<small>영어와 일본어를 합친 하루 학습 시간이에요.</small>
+ <section ${tab===0?'':'hidden'}>${window.light41?.()||''}<h3>하루 목표</h3>${choice([10,15,20,30,40,60].map(n=>[n,n+'분']),draft.goal,'setgoal')}<small>학원 수업과 언어공부를 모두 합친 하루 학습 시간이에요.</small>
  ${tile24('학습 알림','alarm','bell',S.alarm?S.time:'알림 시간 설정',1)}
- <h3>${language()} 4턴 회화 난이도</h3>${c.level===null?'<p>레벨 테스트 후 자동으로 설정돼요.</p>':choice([['auto','자동'],...levels.map((n,i)=>[i,n])],draft.level,'setlevel')+'<small>자동 모드에서는 대화 결과에 따라 단계가 바뀌어요.</small>'}
+ <h3>${language()} 4턴 회화 난이도</h3>${c.level===null?'<p>실력 테스트를 마치면 자동으로 정해져요.</p>':choice([['auto','자동'],...levels.map((n,i)=>[i,n])],draft.level,'setlevel')+'<small>자동 모드에서는 대화 결과에 따라 단계가 바뀌어요.</small>'}
  ${btn('실력 테스트','retest','link')}${tile24('학습 모드','ages','home',ages[S.age])}${tile24('코스 단계 선택','levelSheet','book',track().lv==null?'단계 고르기 전':tiers[track().lv],2)}</section>
  <section ${tab===1?'':'hidden'}><h3>목소리</h3><p>${azure60.ready()?'Azure 목소리로 읽어요. 한국어 '+azure60.voice('ko')[1]+' · 영어 '+azure60.voice('en')[1]+' · 일본어 '+azure60.voice('ja')[1]:'Azure 목소리를 연결하면 수업과 회화를 읽어 줘요.'}</p>
  ${btn(icon('sound',18)+(azure60.ready()?' 목소리와 속도 바꾸기':' Azure 목소리 연결하기'),'voices','prime24 wide')}
@@ -4605,6 +4609,7 @@ document.addEventListener('click',e=>{
  if(a.endsWith('47')&&talk47)return talk47.act(a,v)
  if(a.endsWith('46')&&kor46)return kor46.act(a,v)
  if(a.endsWith('54')&&bank54)return bank54.act(a,v)
+ if(a.endsWith('63')&&seek63)return seek63.act(a,v)
  if(a.endsWith('62')&&voc62)return voc62.act(a,v)
  if(a.endsWith('58')&&mon58){stopAudio();return mon58.act(a,v)}
  if(a==='level59')return hm52.level()

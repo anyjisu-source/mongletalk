@@ -61,7 +61,7 @@ function act(a,v){
  if(a==='today62')return start(today().list,'오늘의 낱말',true)
  if(a==='quiz62')return start(ALL.slice(n*20,n*20+20),V[n].n,false)
  if(a==='begin62'){run++;stop();Q.learn=[];draw();return hearNow()}
- if(!Q)return
+ if(!Q||/^(pick|key|del|next)62$/.test(a)&&!Q.items[Q.i])return
  if(a==='pick62'){if(Q.pick!=null)return;const q=Q.items[Q.i];Q.pick=n;return grade(n>=0&&q.o?.[n]===q.x)}
  if(a==='key62'){const q=Q.items[Q.i];if(Q.pick!=null||Q.put.some(p=>p.n===n))return;Q.put.push(q.box.find(b=>b.n===n));if(Q.put.length===q.x.w.length){Q.pick=0;return grade(Q.put.map(p=>p.c).join('')===q.x.w)}return draw()}
  if(a==='del62'){Q.put.pop();return draw()}
