@@ -1,5 +1,5 @@
 /* 영어·일본어 코스 수업 화면 · 원고는 talk47-data.js · 버튼 동작은 이름이 47로 끝난다 */
-window.talk47=({syllabus,courseReadings,btn,icon,openSheet,closeSheet,speak,stopAudio,jp,S,save,track,launch,hangul,esc,shuffle,sheet,toast,eRead,wrong,role=()=>{},mark58})=>{
+window.talk47=({syllabus,courseReadings,btn,icon,openSheet,closeSheet,speak,stopAudio,jp,S,save,track,launch,hangul,esc,shuffle,sheet,toast,wrong,role=()=>{},mark58})=>{
 const T=window.TALK47||{},RUN=/(?:[一-龯々〆ヶ〇]+\{[^}]+\})+/g
 const plain=s=>String(s).replace(/\{[^}]*\}/g,'')
 const kanaText=s=>String(s).replace(/[一-龯々〆ヶ〇]+\{([^}]+)\}/g,'$1')
@@ -31,14 +31,12 @@ const NB='\u00a0'
 const glue=x=>{const w=String(x).replace(/(?<!\S)([가-힣]) (?=\S)/g,'$1'+NB).split(' ');let t=w.pop();while(w.length&&t.length<7&&t.length+w.at(-1).length<12)t=w.pop()+NB+t;return esc([...w,t].join(' '))}
 const notes=x=>String(x).split(/(?<=[.!?])\s+/).reduce((a,s)=>{if(a.length&&s.length<9)a[a.length-1]+=' '+s;else a.push(s);return a},[]).map(s=>'<span>'+(s.includes('{')?ruby(s):glue(s))+'</span>').join('')
 let L=null
-/* 새 낱말 발음은 처음 수업을 열 때 합친다 (발음표가 나중에 만들어진다) */
-let merged=false
-const mergeRead=()=>{if(merged)return;merged=true;const r=eRead();for(const [k,v] of Object.entries(window.TALK47READ||{}))if(!Object.hasOwn(r,k))r[k]=v}
 const steps=['장면','표현 1','표현 2','표현 3','대화','확인 문제','정리']
 const lang=()=>jp()?2:1
 const line=(i,j)=>syllabus[i].rows[j][lang()]
 const show=w=>jp()?ruby(w[2]):esc(w[1])
-const hint=v=>{mergeRead();const h=hangul(v);return /[가-힣]/.test(h)&&!/[A-Za-zぁ-ヶ一-龯]/.test(h)?'<small class="hint47">'+esc(h)+'</small>':''}
+/* 한글로 적은 발음은 일본어에만 붙인다 */
+const hint=v=>{if(!jp())return '';const h=hangul(v);return /[가-힣]/.test(h)&&!/[ぁ-ヶ一-龯]/.test(h)?'<small class="hint47">'+esc(h)+'</small>':''}
 const talkRows=()=>T[L.i][2].map(x=>{const who=x[0],b=x.slice(1);if(/^[123]$/.test(b)){const j=+b-1;return {who,ref:j,ko:syllabus[L.i].rows[j][0],text:line(L.i,j),html:jp()?rowRuby(L.i,j):esc(line(L.i,j))}}
  const w=b.split('~');return {who,ko:w[0],text:plain(w[lang()]),html:show(w)}})
 /* 이 표현이 대화에서 어떻게 오가는지 앞뒤 한 줄씩 보여 준다 */
@@ -158,5 +156,5 @@ document.head.insertAdjacentHTML('beforeend',`<style>
 @media(max-width:859px){.t47 .two47{grid-template-columns:1fr;flex:none;gap:12px}.t47 .body47{justify-content:flex-start}.t47 .quiz47{min-height:150px}}
 @media(max-width:599px){.t47 .tiny47{display:none}.t47 .pic47{padding:14px}.t47 .pic47 img{width:84px}.t47 .nav47 button{flex:none;padding:6px 10px;font-size:13px}.t47 .nav47 button:not(.on47) span{display:none}.t47 .nav47{gap:5px}.t47 .nav47 button:not(.on47){flex:1;min-width:0}.t47 .say47{max-width:100%}.t47 .say47>b{width:28px;height:28px;font-size:13px;align-self:flex-start;margin-top:8px}.t47 .main47{flex:1;padding:10px 16px}.t47 .foot47 .soft47{padding:9px 18px}.t47 .card47{border-radius:16px}.t47 .btns47 .soft47,.t47 .btns47 .pick47{padding:8px 12px;font-size:15px}#app .tasks30{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
 </style>`)
-return {open,act,kana,mergeRead,has:i=>!!T[i],plain,questions,talkRows,set:i=>{L={i,open:{},role:'',seen:0}}}
+return {open,act,kana,has:i=>!!T[i],plain,questions,talkRows,set:i=>{L={i,open:{},role:'',seen:0}}}
 }
