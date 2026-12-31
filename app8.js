@@ -2472,7 +2472,7 @@ function variant20(id,t){
 }
 const subjects20=['국어','영어','수학','과학','논술','사회'],tones20=['#b04a3b','#2a6b79','#6851a6','#37714a','#8a5426','#2f6690'],washes20=['#ffe9e2','#def3f5','#ede8fc','#e3f2dc','#fff0cf','#dfeaf7']
 /* 사회는 초등 3학년부터 고등 1학년까지 있다. 초등 1~2학년은 통합교과로 배운다 */
-const open57=(g,s)=>s!==5||g>1&&g<10
+const open57=(g,s)=>s!==5||g>1
 function reg20(){if(S.school20)return migrate21(S.school20);return S.school20={v21:2,g:S.age===2?6:S.age===3?9:0,s:0,done:{},miss:{},writing:{},days:{},goal:5,best:{}}}
 function grade20(g){return (g<6?'초등':g<9?'중등':'고등')+' '+(g<6?g+1:g<9?g-5:g-8)+'학년'}
 function code20(g,s){return s*48+g*4}

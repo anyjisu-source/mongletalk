@@ -79,3 +79,4 @@ body #sheet:has(.keep76){width:min(900px,96vw)}.keep76{color:#2b1608;text-align:
 :root[data-bg] #app main .sc71 .term71{background:#fffffff0;border-radius:16px;padding:6px 6px 6px 14px}
 #sheet .shelf76 em{color:#2b1608!important;background:none!important}
 @media(max-width:599px){.row76p{grid-template-columns:repeat(3,1fr)}.row76p li:nth-child(n){grid-column:auto!important}.yard76{aspect-ratio:auto;background:linear-gradient(#8fd8ff,#c9efa2);padding:12px 6px 14px}.row76p{position:static;border-bottom:10px solid #d98a45;box-shadow:0 3px 0 var(--ink75);margin-bottom:16px}.row76p:last-child{margin:0}.row76p img{max-width:62%}}
+:root[data-bg] #app main .row71 h2{background:#fffffff0;border-radius:14px;padding:6px 14px;width:fit-content}
