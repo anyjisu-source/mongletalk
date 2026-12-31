@@ -78,8 +78,8 @@ function flow(x){
 const doneFlow=()=>{const S=d.S(),f=S.flow52;return f?.d===day()&&f.l===S.lang&&f.a===S.age?f.i:[]}
 const how=a=>['소리와 그림으로 먼저 익혀요','듣고 말한 다음 낱말과 글로 다져요','듣고 따라 말한 다음 규칙을 찾아요','읽고 들은 내용으로 내 생각을 말해요','배운 표현을 실제 상황에 옮겨요','하루 표현 하나를 내 이야기로 만들어요'][a]
 function steps(x){
- const a=d.S().age,F=flow(x),D=doneFlow().filter(i=>i<F.length),n=F.findIndex((_,i)=>!D.includes(i)),u=(String(x.act).match(/:(\d+)/)||[])[1]
- return '<section class="day75"><div class="day75p">'+(window.pic61?.pic('t'+u,'limg61')||'')+'<div><small>'+esc(x.sub)+'</small><h2>'+esc(x.title)+'</h2>'+btn(n<0?'오늘 순서를 마쳤어요 · 한 번 더':n===0?'오늘 공부 시작':'이어서 하기 · '+F[n][0],'step52:'+(n<0?0:n),'go75')+'</div></div><div class="day75l"><div class="head52"><h2>오늘의 순서</h2><b>'+D.length+' / '+F.length+'</b></div><p>'+how(a)+'</p><ol>'+F.map(([t,s,k],j)=>'<li class="'+(D.includes(j)?'did52 ':'')+(j===n?'now52':'')+'"><button type="button" data-a="step52:'+j+'"><i>'+(D.includes(j)?ci75('t-star'):act75(k,j+1))+'</i><span><small>'+(j+1)+'단계</small><b>'+t+'</b><em>'+esc(s)+'</em></span></button></li>').join('')+'</ol></div></section>'
+ const a=d.S().age,F=flow(x),D=doneFlow().filter(i=>i<F.length),n=F.findIndex((_,i)=>!D.includes(i))
+ return '<section class="day75"><div class="day75p">'+(window.pic61?.pic('t'+x.unit,'limg61')||'')+'<div><small>'+esc(x.sub)+'</small><h2>'+esc(x.title)+'</h2>'+btn(n<0?'<span class="w52">오늘 순서를 마쳤어요</span> <span class="w52">한 번 더</span>':n===0?'오늘 공부 시작':'이어서 하기 · '+F[n][0],'step52:'+(n<0?0:n),'go75')+'</div></div><div class="day75l"><div class="head52"><h2>오늘의 순서</h2><b>'+D.length+' / '+F.length+'</b></div><p>'+how(a)+'</p><ol>'+F.map(([t,s,k],j)=>'<li class="'+(D.includes(j)?'did52 ':'')+(j===n?'now52':'')+'"><button type="button" data-a="step52:'+j+'"><i>'+(D.includes(j)?ci75('t-star'):act75(j?k:'learn47:'+x.unit,j+1))+'</i><span><small>'+(j+1)+'단계</small><b>'+t+'</b><em>'+esc(s)+'</em></span></button></li>').join('')+'</ol></div></section>'
 }
 const THEME=[
  [['동물 친구',90,53,129,130],['내 몸과 옷',91,50,51,56],['먹고 놀기',1,52,138,135],['바깥 놀이',0,126,134,137],['꿈과 상상',5,54,139,145]],
@@ -141,7 +141,7 @@ document.head.insertAdjacentHTML('beforeend',`<style>
 #app .job52{display:flex;align-items:center;gap:14px;width:100%;text-align:left;background:#f6f8fa;border:0;border-radius:18px;padding:13px 14px;margin:8px 0;min-height:68px;color:#1f2d3a;box-shadow:none}
 #app .job52>span{flex:1;min-width:0;display:block}#app .job52 small{display:block;color:#4d5c6b;font-size:14px;line-height:1.4}#app .job52 strong{display:block;font-size:17px;line-height:1.4;overflow-wrap:anywhere;font-weight:650}
 #app .job52 em{font-style:normal;background:var(--a24);color:#fff;border-radius:12px;padding:10px 14px;font-size:15px;font-weight:600;white-space:nowrap}
-#app .did52{opacity:1;background:#eef5f1}#app .did52 em{background:#d9eae2;color:#1f5b46}
+#app .did52{opacity:1;background:#eef5f1}#app .job52.did52 em{background:#d9eae2;color:#1f5b46}
 .k52{flex:none;width:44px;height:44px;border-radius:14px;display:grid;place-items:center;background:#e4eefb;color:#2c5ea8}
 .k520,.k52edit{background:#ffe9e2;color:#a5452f}.k521,.k52sound{background:#dff2f4;color:#236773}.k522,.k52grid{background:#ebe6fc;color:#5a4596}.k523,.k52star{background:#e3f2dc;color:#37693f}.k524,.k52home{background:#fdf0d3;color:#85550f}.k525{background:#e2ecfb;color:#2b569b}.k52talk{background:#e0f3ea;color:#1f6a50}.k52read{background:#f1e8f7;color:#73408c}
 .days52{display:flex;justify-content:space-between;margin-top:14px;padding-top:14px;border-top:1px solid #e6ebf0}.days52 span{display:grid;gap:5px;justify-items:center;font-size:14px;color:#4d5c6b}.days52 i{width:26px;height:26px;border-radius:50%;background:#edf1f5;color:#fff;display:grid;place-items:center}.days52 i:has(svg){background:var(--a24)}.days52 .now52{color:var(--a24);font-weight:700}.days52 .now52 i{outline:2px solid var(--a24);outline-offset:2px}

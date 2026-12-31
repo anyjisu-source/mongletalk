@@ -1469,7 +1469,7 @@ function startLesson52(v){
 }
 function talk52(){
  const t=track(),x=next30(t.lv??0)||{i:group(t.lv??0)[0],m:2},fresh=x.m===0&&!t.learn47?.[x.i]&&!x.resume
- return {title:syllabus[x.i].name,sub:tiers[t.lv??0]+' · '+(fresh?'수업':modes[x.m]),act:x.resume?x.act:fresh?'learn47:'+x.i:'unitGo:'+x.i+'-'+x.m,done:log()[S.lang]>0,go:x.resume?'이어서':'시작'}
+ return {unit:x.i,title:syllabus[x.i].name,sub:tiers[t.lv??0]+' · '+(fresh?'수업':modes[x.m]),act:x.resume?x.act:fresh?'learn47:'+x.i:'unitGo:'+x.i+'-'+x.m,done:log()[S.lang]>0,go:x.resume?'이어서':'시작'}
 }
 function review52(){
  const g=hm52?.grade(),a=listCards().length+due().length,b=g==null?0:missed27(g).reduce((n,c)=>n+reg20().errors27[c.k].length,wrong20(g).length+koWrong50(g))
@@ -4135,7 +4135,7 @@ let shown75=''
 /* 화면마다 다른 배경 그림과, 나이마다 다른 창 틀. 배경은 skin76.css 가 --bg76(가로), --bp76(세로)로 그린다 */
 function look76(){
  const el=document.documentElement,sc=hm52?.side(page)==='school',g=reg20().g,w=sc?g<3?'a':g<6?'b':'c':S.age<1||S.age===1&&!S.up71?'a':S.age<2?'b':S.age<4?'c':'d'
- const P={home:'home',exam59:'exam',exam21:'exam',quiz22:'exam',wrong59:'wrong',review21:'wrong',month58:'month',chart:'report',parent21:'report',talk:'talk',lobby:'talk',book:'words',voca62:'words',more65:'words',kanji70:'words',glyphs:'words',play72:'play',townPage10:'play',school20:'s'+w,lang59:'l'+(S.age?w:'a'),road:'l'+(S.age?w:'a')}
+ const P={home:'home',exam59:'exam',exam21:'exam',quiz22:'exam',wrong59:'wrong',review21:'wrong',month58:'month',chart:'report',parent21:'report',talk:'talk',lobby:'talk',book:'words',voca62:'words',more65:'words',kanji70:'words',glyphs:'words',practice:'words',learn:'words',summary:'words',finishPath:'words',trace:'words',play72:'play',townPage10:'play',school20:'s'+w,lang59:'l'+(S.age?w:'a'),road:'l'+(S.age?w:'a')}
  if(S.age===1&&!S.up71&&P[page]==='la')P[page]='lb'
  el.dataset.win=w;el.dataset.side=sc?'school':page==='home'?'home':'lang'
  const b=P[page];if(!b){delete el.dataset.bg;return}

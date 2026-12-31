@@ -4,8 +4,9 @@ let value=100
 const choices=[['많이 낮게',57],['조금 낮게',82],['원래 밝기',100]]
 const css=document.createElement('style')
 css.textContent=`
-html[data-dim41] {--bg24:#dde6e4!important;background:#dde6e4}
-html[data-dim41] body,html[data-dim41] #app:is(.skin4,.skin5) {background-color:#dde6e4}
+/* 배경 그림이 있는 화면(data-bg)은 덮지 않는다. 위에 얹는 검은 막이 그림까지 함께 어둡게 한다 */
+html[data-dim41]:not([data-bg]) {--bg24:#dde6e4!important;background:#dde6e4}
+html[data-dim41]:not([data-bg]) body,html[data-dim41]:not([data-bg]) #app:is(.skin4,.skin5) {background-color:#dde6e4}
 html[data-dim41]::after{content:'';position:fixed;inset:0;background:black;opacity:var(--dim41);pointer-events:none;z-index:2147483647}
 html[data-dim41] #sheet[open]{filter:brightness(var(--lit41))}
 html[data-dim41] #app:is(.skin4,.skin5) :is(.headNew nav,.rail24,.tile24,.topics24 button,.who,.lang,.school20 .card20,.study24 article){background-color:#f0f5f2;border-color:#c9d8d5}
@@ -20,7 +21,10 @@ html[data-dim41] #app:is(.skin4,.skin5) .rail24 .tile24{background:transparent}
 #sheet .light41 small{display:block;margin-top:10px;color:#345653}
 /* 어두운 화면: 색을 뒤집고, 그림과 사진은 한 번 더 뒤집어 원래 색으로 둔다 */
 html[data-dark41]{background:#fff!important;color-scheme:light;scrollbar-color:#4a525b #15191d;scrollbar-gutter:auto!important;filter:invert(.92) hue-rotate(180deg)}
-html[data-dark41] #sheet[open],html[data-dark41] dialog[open]{filter:invert(.92) hue-rotate(180deg)}
+html[data-dark41] :is(#sheet,dialog)[open]{filter:invert(.92) hue-rotate(180deg)}
+/* 칠판 수업은 본래 짙은 화면이라 뒤집지 않고 밝기만 조금 낮춘다 */
+html[data-dark41] :is(#sheet,dialog)[open]:has(.t47,.s46,.cb75){filter:brightness(.9)}
+html[data-dark41] dialog:has(.t47,.s46,.cb75) .keep41{filter:none!important}
 html[data-dark41] dialog::backdrop{background:#000a!important}
 html[data-dark41] .keep41{filter:invert(1) hue-rotate(180deg) brightness(.94)!important}
 html[data-dark41] .keep41 .keep41{filter:none!important}
@@ -48,6 +52,7 @@ function apply(n,persist=false){
 const key2='mongle-dark-41',sys=window.matchMedia?.('(prefers-color-scheme: dark)');let mode='light',eye=null,wait=0
 try{const m=localStorage.getItem(key2);if(['light','dark','auto'].includes(m))mode=m}catch{}
 const pic=e=>{
+ if(e.tagName==='DIALOG')return false
  if(/^(IMG|VIDEO|CANVAS|IFRAME|PHOTO-61)$/.test(e.tagName))return true
  if(e.tagName==='svg'){const v=e.viewBox?.baseVal;return !!v&&Math.min(v.width,v.height)>40&&!e.querySelector('text')&&!e.closest('.sv67,.all67')}
  if(!(e instanceof HTMLElement))return false

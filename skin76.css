@@ -97,3 +97,11 @@ body .s46 .board46 .web46>b{background:#ffe27a!important;border-color:#ffe27a!im
 /* 마을 친구의 머리 장식: 눈을 가리지 않게. ear76 은 귀가 긴 토끼 */
 body .hero12 .piece16{width:32%;top:-7%;left:56%;rotate:16deg}body .hero12 .piece16.ear76{width:26%;top:12%;left:14%;rotate:-14deg}
 body .hero12 .hat16{width:44%;top:-22%;left:28%;rotate:0deg}body .hero12 .hat16.ear76{width:36%;top:7%;left:32%;rotate:0deg}
+
+/* 두 도막으로 된 단추 글자는 도막 안에서 줄을 바꾸지 않는다 */
+.w52{white-space:nowrap}.w52+.w52::before{content:'· '}@media(max-width:480px){.w52{display:block}.w52+.w52::before{content:none}}
+
+/* ---------- 배경 그림 위에 바로 놓이던 글자에 흰 판 ---------- */
+:root[data-bg] #app main :is(.v65,.v70)>header,:root[data-bg] #app main .v62>:has(>.sum62),:root[data-bg] #app main .v62>:has(>*>h1){background:#fffffff0;border:2.5px solid var(--ink75);border-radius:18px;padding:12px 18px!important;box-shadow:0 3px 0 #4b2b1633}
+:root[data-bg] #app main :is(.v65 section>h2,.cap62,.stage>p,.studio25>.line:first-child>h2,.v62>h2){background:#fffffff0;border-radius:14px;padding:6px 14px;width:fit-content;max-width:100%;box-sizing:border-box}
+:root[data-bg] #app main :is(.heading25,.topmeta,.v70 section>.line,.stage>.line:has(>.link),.courseHub>.line){background:#fffffff0;border-radius:14px;padding:6px 14px;box-sizing:border-box}
