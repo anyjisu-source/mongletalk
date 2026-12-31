@@ -1,0 +1,1 @@
+{"root":true,"env":{"browser":true,"es2022":true,"serviceworker":true},"parserOptions":{"ecmaVersion":"latest"},"rules":{"no-undef":"error","no-redeclare":"off"}}
