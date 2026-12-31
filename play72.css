@@ -42,3 +42,70 @@
 .hole72 b{white-space:nowrap}.holes72.h6 .hole72 b{font-size:clamp(15px,1.7vw,22px)}
 @media(min-width:760px) and (orientation:portrait){.holes72.h4{grid-template-columns:repeat(2,1fr);max-width:640px}}
 @media(max-width:759px){.cards72.c16 b,.cards72.c12 b{font-size:12.5px!important}}
+
+/* ---------- 놀이 다듬기 ---------- */
+.wp72{display:block;width:100%;aspect-ratio:1;object-fit:contain;flex:none;pointer-events:none}
+/* 두더지: 솟아오르는 움직임은 새 문제에서만 */
+#app .hole72{animation:none}#app .in72 .hole72{animation:pop72 .45s cubic-bezier(.3,1.5,.5,1) both;animation-delay:var(--d)}
+.hole72 .wp72{width:clamp(54px,9dvh,96px);margin:0 auto}
+#app .cards72 button>.wp72{place-self:center;width:min(86%,20dvh)}
+.bingo72 .wp72{width:60%}.bag72 .wp72{width:74px;height:74px}.shelf72 .wp72{width:min(78%,15dvh);margin:0 auto}.miss72 .wp72{width:46px}.cars72 .eng72{width:92px;height:92px}
+.end72{position:relative}#app .end72 .out72{position:absolute;right:14px;top:14px;width:46px;height:46px;border-radius:50%;background:#fff;border:2.5px solid #4b2b16}
+.simon72 .say72 small{font-size:18px;font-weight:600}
+.menu72x .old72 .board10 button{border:0}.more75 .bg72{background-repeat:no-repeat;background-color:#eaf6ff}
+.list72 button,.old72 .board10 button{border:2.5px solid #4b2b16!important;box-shadow:0 3px 0 #4b2b1633!important}
+
+/* 별빛 편의점, 도깨비 대결, 친구 구출, 숲속 이야기 */
+.g75{background-size:max(200%,300dvh) auto;gap:10px}
+.g75 button:disabled{opacity:1}
+.scene75{flex:1;display:flex;align-items:center;justify-content:center;gap:clamp(8px,3vw,44px);min-height:min(34dvh,300px);max-width:1040px;width:100%;margin:0 auto;box-sizing:border-box}
+.who75{flex:none;width:clamp(132px,30dvh,290px);position:relative}.who75 .plush13,.who75 .hero12,.who75 .bunny12{width:100%!important;height:auto!important;aspect-ratio:1;display:block;position:static!important;filter:drop-shadow(0 6px 5px #0003)}
+.say75{--tail:0;position:relative}#app .say75{display:flex;align-items:center;gap:14px;background:#fff;border:3.5px solid #4b2b16;border-radius:30px;padding:18px 26px;min-height:78px;height:auto;max-width:620px;box-shadow:0 5px 0 #4b2b1640;color:#2b1608;text-align:left}
+.say75 b{font-size:clamp(21px,3.3vw,36px);line-height:1.3}.say75 i{flex:none;display:grid;place-items:center;width:52px;height:52px;border-radius:50%;background:#2f8a5b;color:#fff}
+.say75:before{content:'';position:absolute;left:-19px;top:50%;width:26px;height:26px;margin-top:-13px;background:#fff;border:solid #4b2b16;border-width:0 0 3.5px 3.5px;transform:rotate(45deg) skew(8deg,8deg)}
+.word75{background:#fffaf0;border:3.5px solid #4b2b16;border-radius:28px;padding:16px 24px;max-width:560px;text-align:center;box-shadow:0 5px 0 #4b2b1640}#app .word75 h2{font-size:clamp(22px,3.2vw,36px);margin:0 0 10px;color:#2b1608;line-height:1.35}#app .word75 h2:last-child{margin:0}.word75 .hear72{margin:0 auto}
+.counter75{background:#fffaf0f2;border:3.5px solid #4b2b16;border-radius:28px;padding:16px clamp(12px,2vw,26px) 20px;max-width:1040px;width:100%;margin:0 auto;box-sizing:border-box;box-shadow:0 6px 0 #4b2b1640}.q75{margin:0 0 12px;text-align:center;font-size:clamp(17px,2vw,22px);font-weight:700;color:#4b2b16}
+.pick75,.list75,.road75{display:grid;gap:12px;grid-template-columns:repeat(3,minmax(0,1fr))}.road75{grid-template-columns:repeat(2,minmax(0,1fr))}
+#app .counter75 button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;min-height:72px;height:auto;padding:12px 10px;background:#fff;border:3px solid #4b2b16;border-radius:20px;box-shadow:0 4px 0 #4b2b1640;color:#2b1608;font-size:clamp(17px,2vw,24px)}
+.counter75 button img,.counter75 button>svg{width:min(120px,13dvh);height:min(120px,13dvh);object-fit:contain}.counter75 small{font-size:17px;color:#5b4a38}.counter75 button b{line-height:1.3;overflow-wrap:anywhere}
+#app .counter75 .yes75{background:#dff6d8;border-color:#2f8a5b;box-shadow:0 4px 0 #2f8a5b}#app .counter75 .dim75{opacity:.45}#app .counter75 .bad75{background:#ffe3df;border-color:#d5533f}
+.foe75{width:clamp(150px,34dvh,320px)}.gob75{width:100%;display:block;filter:drop-shadow(0 7px 5px #0004)}.life75,.locks75{display:flex;justify-content:center;gap:6px;margin-top:-6px}.life75 i svg{width:38px;display:block}.locks75 i svg{width:44px;display:block}.life75 i,.locks75 i{transition:.3s}.out75{opacity:.22;filter:grayscale(1)}
+.cage75 .locks75{position:absolute;left:0;right:0;bottom:4%}
+.slots75{display:flex;flex-wrap:wrap;gap:9px;justify-content:center;margin-bottom:14px}.slots75 span{min-width:54px;min-height:58px;padding:4px 14px;box-sizing:border-box;display:grid;place-items:center;border:3px dashed #a07850;border-radius:14px;font-size:30px;font-weight:700;color:#2b1608}.slots75 .in75{border-style:solid;border-color:#2f8a5b;background:#e6f8df}
+.chips75{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}#app .chips75 button{min-width:70px;font-size:30px;padding:8px 20px}#app .chips75 .gone75{visibility:hidden}
+.foot75{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px 18px;background:#fffaf0;border:3.5px solid #4b2b16;border-radius:22px;padding:10px 20px;max-width:900px;margin:0 auto;box-sizing:border-box}.foot75 b{font-size:21px;color:#1f6341}.no75 .foot75 b{color:#b53c1c}.foot75 span{font-size:18px;color:#2b1608}#app .foot75 button{min-height:54px;flex-direction:row}
+@media(prefers-reduced-motion:no-preference){
+ .g75 .who75>:first-child{animation:bob75 2.6s ease-in-out infinite alternate}@keyframes bob75{to{transform:translateY(-9px)}}
+ .hurt75{animation:hurt75 .55s ease!important}@keyframes hurt75{15%{transform:translateX(16px) rotate(6deg)}35%{transform:translateX(-14px) rotate(-6deg)}55%{transform:translateX(9px)}75%{transform:translateX(-6px)}}
+ .ok75 .plush13,.ok75 .hero12{animation:joy75 .5s ease 2!important}@keyframes joy75{50%{transform:translateY(-22px) rotate(-4deg)}}
+ .slots75 .in75{animation:win75 .3s ease}
+ .sky16:not(.yay16) .choose16 button{animation:sway75 3.4s ease-in-out infinite alternate}.sky16 .choose16 button:nth-child(2){animation-delay:-1.3s!important}.sky16 .choose16 button:nth-child(3){animation-delay:-2.2s!important}@keyframes sway75{from{transform:translateY(6px) rotate(-2.5deg)}to{transform:translateY(-10px) rotate(2.5deg)}}
+ .lake16:not(.yay16) .choose16 button{animation:swim75 2.8s ease-in-out infinite alternate}.lake16 .choose16 button:nth-child(2){animation-delay:-1s!important;animation-duration:3.3s!important}.lake16 .choose16 button:nth-child(3){animation-delay:-2s!important}@keyframes swim75{from{transform:translateX(-7px) rotate(-1.5deg)}to{transform:translateX(9px) translateY(4px) rotate(2deg)}}
+}
+/* 풍선 터지기, 낚아 올리기 */
+.fx75{position:fixed;inset:0;z-index:60;pointer-events:none;overflow:hidden}.fx75>i{position:absolute}.ring75{border:7px solid;border-radius:50%;box-sizing:border-box}.bit75{border-radius:60% 20% 70% 30%;box-shadow:inset 2px 2px 0 #ffffff70}.drop75{width:15px;height:20px;border-radius:50% 50% 50% 50%/65% 65% 38% 38%;background:#bfeaff;border:2px solid #5bb6e6;box-sizing:border-box}
+.fx75>svg{position:absolute;inset:0}.fish75{position:absolute;margin:0;padding:0;border:0;background:none;display:block;transform-origin:50% 50%;text-align:center}.fish75 .piece16{width:100%!important;height:100%!important;display:block;position:static!important;margin:0!important;scale:1!important}.fish75 b{position:absolute;left:58%;top:50%;transform:translate(-50%,-50%);font-size:1em;color:#48230e}
+.scene16.lake16{--rx75:.36;--ry75:.24}
+.lake16.yay16 .caught16,.sky16.yay16 .caught16{visibility:hidden}
+.catch75{position:absolute;left:33%;top:25%;width:24%;aspect-ratio:1.25;z-index:2;transform-origin:22% 0;rotate:62deg}.catch75 .piece16{display:block;width:100%;height:100%}.catch75 b{position:absolute;left:58%;top:50%;translate:-50% -50%;font-size:2cqw;color:#48230e}
+.boom75{position:absolute;left:calc(8% + var(--at,50%)*.84);top:56%;flex-direction:column;line-height:1;translate:-50% 0;display:flex;align-items:center;gap:.5em;font-size:clamp(28px,7cqw,80px);color:#fff;-webkit-text-stroke:.09em #4b2b16;paint-order:stroke fill;font-weight:900}.boom75 span{color:#ffd23d}
+@media(max-width:759px){.scene16.lake16{--rx75:.54;--ry75:.24}.catch75{left:48%;width:40%}.catch75 b{font-size:3.4cqw}.scene75{min-height:0;flex-wrap:wrap;gap:12px}.k754 .scene75,.k753 .scene75{flex-direction:column}.who75{width:clamp(110px,22dvh,190px)}.foe75{width:clamp(130px,24dvh,210px)}.say75:before{left:50%;top:-18px;margin:0 0 0 -13px;transform:rotate(135deg)}#app .say75{padding:12px 18px;min-height:64px}.list75{grid-template-columns:1fr}#app .list75 button{min-height:58px}}
+
+/* ---------- 언어공부 첫 화면 ---------- */
+.day75{display:grid;gap:16px;margin:0 0 20px}
+.day75p,.day75l{background:#fff;border:2.5px solid #4b2b16;border-radius:24px;box-shadow:0 3px 0 #4b2b1633;overflow:hidden}.day75p .limg61{border-radius:0!important;margin:0!important;aspect-ratio:2/1;border-bottom:2.5px solid #4b2b16}.day75p>div{padding:14px 18px 18px}.day75p small{font-size:15px;color:#465364;font-weight:600}#app .day75p h2{font-size:clamp(23px,2.4vw,31px);margin:2px 0 12px}
+#app .go75{display:flex;align-items:center;justify-content:center;width:100%;min-height:60px;height:auto;background:var(--a24,#176b63);color:#fff;border:2.5px solid #4b2b16;border-radius:18px;font-size:20px;font-weight:750;box-shadow:0 4px 0 #4b2b16}
+.day75l{padding:16px 18px}.day75l .head52{margin:0}.day75l>p{margin:4px 0 12px;font-size:16px;color:#465364}.day75l ol{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+#app .day75l li button{display:flex;align-items:center;gap:14px;width:100%;height:auto;min-height:78px;text-align:left;padding:10px 14px;background:#fff;border:2.5px solid #4b2b16;border-radius:18px;color:#1b2738;box-shadow:none}#app .day75l .now52 button{background:#fff3c9;box-shadow:0 3px 0 #4b2b16}#app .day75l .did52 button{background:#eef8ea}
+.day75l li i{flex:none;width:48px;height:48px;display:grid;place-items:center;font-style:normal}.day75l li i .ci75{width:46px;height:46px}.day75l li small{display:block;font-size:14px;color:#465364;font-weight:600}.day75l li b{display:block;font-size:20px;line-height:1.3}.day75l li em{display:block;font-style:normal;font-size:15.5px;color:#465364}
+@media(min-width:900px){.day75{grid-template-columns:1.08fr 1fr}.day75p{display:flex;flex-direction:column}.day75p .limg61{flex:1;min-height:0;object-fit:cover}}
+#app .home52 .more75>div{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}@media(min-width:760px){#app .home52 .more75>div{grid-template-columns:repeat(auto-fit,minmax(130px,1fr))}}
+#app .play75{display:flex;align-items:center;gap:16px;width:100%;height:auto;min-height:132px;margin:22px 0;padding:18px 24px;text-align:left;border:2.5px solid #4b2b16;border-radius:24px;background:linear-gradient(90deg,#fffaf0f5 38%,#fffaf000 78%),url(./art51/fields13.webp) 0 0/200% 200%;background-size:auto,max(200%,900px) auto;background-position:0 0,100% 100%;box-shadow:0 3px 0 #4b2b1633;color:#2b1608}
+.play75 span{flex:1}.play75 b{display:block;font-size:clamp(25px,2.8vw,34px)}.play75 small{display:block;font-size:16.5px;max-width:340px;line-height:1.5;color:#3b2a18}.play75 em{font-style:normal;font-size:19px;font-weight:750;padding:14px 22px;border-radius:16px;background:#f29b38;border:2.5px solid #4b2b16;box-shadow:0 3px 0 #4b2b16;white-space:nowrap}
+.due75 button{display:flex!important;align-items:center;gap:14px;width:100%;min-height:70px;background:#eaf6ff!important;border:2.5px solid #4b2b16!important;border-radius:20px;text-align:left;margin:0 0 18px}.due75 .ci75{width:44px;height:44px}.due75 b{display:block;font-size:19px}.due75 small{font-size:15px;color:#465364}
+.town75{max-width:1080px;margin:0 auto}.row75{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin:16px 0}#app .row75 button{display:flex;align-items:center;gap:10px;min-height:60px;padding:8px 22px;font-size:18px;font-weight:700;background:#fff;border:2.5px solid #4b2b16;border-radius:18px;color:#2b1608}.row75 .ci75{width:36px;height:36px}
+@media(max-width:599px){#app .play75{flex-wrap:wrap;padding:16px;background:linear-gradient(#fffaf0f0 45%,#fffaf066),url(./art51/fields13.webp);background-size:auto,300% auto;background-position:0 0,100% 100%}}
+#app .home52:has(.day75)>*{grid-column:1/-1!important;grid-row:auto!important}#app .play75,#app .play75 *{color:#2b1608}.home52 .more75 .k52{width:52px;height:52px;margin:0 auto 4px}
+#app .day75l li button{justify-content:flex-start!important}#app .day75p .go75{margin-top:12px}.counter75 button img,.counter75 button>svg{max-width:100%}
+@media(max-width:599px){#app .pick75 button{padding:10px 6px}.pick75 button img{width:76px!important;height:76px!important}}
+@media(min-width:1200px){#app .home52 .more75{display:none!important}}

@@ -89,9 +89,7 @@ body .reader div b{font-size:1rem;line-height:1.65}.reader div small{display:blo
 textarea.field8{height:5em;resize:vertical}
 .ko8,.pages8,.closet8,.route8,.picMenu{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:12px auto}
 .danger8{background:#fff0f0;color:#a72b3c;border-radius:14px;min-height:46px;padding:10px}
-.profile8,.person8,.strokeBtns,.bars8{display:flex;align-items:center;gap:9px}
-.profile8{margin-bottom:14px}.profile8 small{color:#54746b;white-space:nowrap}
-.profile8 button{background:#fff;color:#105b4b;border:1px solid #d6e7e3;border-radius:30px;padding:5px 12px 5px 6px;min-height:40px;max-width:60%;overflow-wrap:anywhere}
+.person8,.strokeBtns,.bars8{display:flex;align-items:center;gap:9px}
 .person8 span{display:grid;place-items:center;flex:none;width:29px;height:29px;background:#d0f2e2;border-radius:100%;color:#006859}
 .pages8{width:100%;grid-template-columns:repeat(4,1fr);margin:0}
 .pages8 button,.tools8 button{min-height:37px;font-size:.875rem;padding:5px}
@@ -118,4 +116,4 @@ ruby{ruby-position:over;line-height:2}rt{font-size:.58em;color:#00705c;font-weig
 .art8:before{content:"";position:absolute;left:14%;top:13%;width:38px;aspect-ratio:1;border-radius:100%;background:#ffdd78;box-shadow:0 0 0 9px #fff4bc60}
 .art8 span,.art8 b,.art8 em{font-style:normal;position:absolute;font-size:56px;bottom:3%;filter:drop-shadow(0 6px 4px #34512a26)}
 .art8 span{bottom:14%;font-size:76px;left:30%}.art8 b{left:10%}.art8 em{right:12%}.bubble .art8{height:110px;margin:0 0 10px}
-@media(max-width:699px){.profile8{margin:0 0 12px}.journey8 .line button{padding:8px}.picMenu button{min-height:44px}.courseHub{gap:6px}.glyphs button{font-size:1.125rem}.tracing{padding:12px}.pages8 button{min-height:34px}.tracing .traceWrap{width:min(100%,238px,32vh)}}
+@media(max-width:699px){.journey8 .line button{padding:8px}.picMenu button{min-height:44px}.courseHub{gap:6px}.glyphs button{font-size:1.125rem}.tracing{padding:12px}.pages8 button{min-height:34px}.tracing .traceWrap{width:min(100%,238px,32vh)}}
