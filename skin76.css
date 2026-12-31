@@ -1,0 +1,75 @@
+/* 사용자가 만든 3차 그림: 화면 배경, 과목 교실, 창 틀, 버튼, 상태 그림, 도장. 가장 뒤에 읽는다
+   어떤 배경과 틀을 쓸지는 app8.js 의 look76() 이 html 의 data-bg, data-win, data-side 로 정한다 */
+
+/* ---------- 화면 배경 ---------- */
+:root[data-bg]{background:#eef6f8}:root[data-bg] body:has(#app){background:none!important}
+:root[data-bg] body::before{content:'';position:fixed;inset:0;z-index:-1;background:var(--bg76) center bottom/cover no-repeat;pointer-events:none}
+@media(orientation:portrait){:root[data-bg] body::before{background-image:linear-gradient(#ffffff6b,#ffffff6b),var(--bp76)}}
+@media(min-width:1200px){:root[data-bg] body:has(#app.tabbed52)::before{left:248px}}
+/* 배경 그림 위에 바로 놓인 글자는 흰 판을 받쳐 또렷하게 */
+:root[data-bg] #app main :is(.first59,.page59,.month58)>header,:root[data-bg] #app main .hello24,:root[data-bg] #app main .menu72x>header{background:#fffffff0!important;border:2.5px solid var(--ink75);border-radius:18px;padding:12px 18px!important;box-shadow:0 3px 0 #4b2b1633}
+:root[data-bg] #app main .units71{background:#fffffff0;border:2.5px solid var(--ink75);border-radius:20px;padding:10px;box-shadow:0 3px 0 #4b2b1633}
+:root[data-bg] #app main :is(.home52 .head52,.home52 section>h2,.sc71 .uh72):not(.day75 *,.today52 *,.box58 *){background:#fffffff0;border-radius:14px;padding:6px 14px;width:fit-content;max-width:100%;box-sizing:border-box}
+:root[data-bg] #app main .home52 .thm52 .head52{width:auto}
+:root[data-bg] #app .head59{background:#fffffff0!important}
+
+/* ---------- 과목마다 다른 교실 ---------- */
+:root[data-subj="0"]{--room75:url(./pic75/room0.webp)!important}:root[data-subj="1"]{--room75:url(./pic75/room1.webp)!important}:root[data-subj="2"]{--room75:url(./pic75/room2.webp)!important}:root[data-subj="3"]{--room75:url(./pic75/room3.webp)!important}:root[data-subj="4"]{--room75:url(./pic75/room4.webp)!important}:root[data-subj="5"]{--room75:url(./pic75/room5.webp)!important}
+@media(min-width:600px) and (orientation:portrait){body #sheet:has(.s46,.play54,.q62,.t47){background:url(./pic75/bg-proom.webp) center bottom/cover no-repeat fixed!important}}
+
+/* ---------- 창 틀(9칸으로 늘여 쓴다) ---------- */
+:root{--im76:url(./pic75/w1-wood.webp);--sl76:89 89 89 89;--wd76:54px;--bd76:27px}
+:root[data-win=a][data-side=lang]{--im76:url(./pic75/w1-star.webp);--sl76:97 97 97 97;--wd76:58px;--bd76:22px}
+:root[data-win=b]{--im76:url(./pic75/w1-ring.webp);--sl76:88 50 36 32;--wd76:53px 30px 22px 19px;--bd76:52px 17px 19px 17px}
+:root[data-win=c]{--im76:url(./pic75/w1-navy.webp);--sl76:40 40 40 40;--wd76:26px;--bd76:15px}
+:root[data-win=d]{--im76:url(./pic75/w1-gold.webp);--sl76:54 54 54 54;--wd76:36px;--bd76:8px}
+@media(max-width:599px){:root{--wd76:34px;--bd76:17px}:root[data-win=a][data-side=lang]{--wd76:38px;--bd76:15px}:root[data-win=b]{--wd76:40px 22px 16px 14px;--bd76:39px 12px 14px 12px}:root[data-win=c]{--wd76:18px;--bd76:10px}:root[data-win=d]{--wd76:28px;--bd76:7px}}
+body #sheet:not(:has(.s46,.t47,.play54,.q62,.end54,.closet8,.map17,.shop10)),body #voice60,body #say64{border:0 solid transparent!important;border-width:var(--bd76)!important;border-image:var(--im76) var(--sl76) fill/var(--wd76) stretch!important;border-radius:0!important;background:none!important;box-shadow:none!important;filter:drop-shadow(0 12px 22px #0b264740)}
+:root[data-win=b] body #sheet:not(:has(.s46,.t47,.play54,.q62,.end54,.closet8,.map17,.shop10)),:root[data-win=b] body #voice60,:root[data-win=b] body #say64{border-image-repeat:round stretch!important}
+body #sheet:not(:has(.s46,.t47,.play54,.q62,.end54,.closet8,.map17,.shop10)) .shwrap{padding-top:14px}
+@media(min-width:600px){body #sheet:not(:has(.s46,.t47,.play54,.q62,.end54,.closet8,.map17,.shop10,.p63,.f63,.keep76)){width:min(500px,94vw)}}
+
+/* ---------- 큰 버튼: 저학년 주황, 고학년 청록, 중고등 남색 ---------- */
+:root{--gn76:url(./pic75/g-a.webp);--gp76:url(./pic75/g-a1.webp);--gk76:#3a1c06}:root[data-win=b]{--gn76:url(./pic75/g-b.webp);--gp76:url(./pic75/g-b1.webp);--gk76:#05302c}:root:is([data-win=c],[data-win=d]){--gn76:url(./pic75/g-c.webp);--gp76:url(./pic75/g-c1.webp);--gk76:#fff}
+#app :is(.go75,.focus30 .prime24,.hero71 .prime24,.empty59 .in59,.first25 .prime24){background:none!important;border:0 solid!important;border-radius:0!important;box-shadow:none!important;border-image:var(--gn76) 58 46 32 84 fill/29px 23px 16px 42px stretch!important;border-image-outset:9px 0 0 0!important;color:var(--gk76)!important;padding:12px 30px 12px 44px!important;min-height:62px;text-shadow:none!important}
+#app :is(.go75,.focus30 .prime24,.hero71 .prime24,.empty59 .in59,.first25 .prime24):active{border-image-source:var(--gp76)!important}
+#app :is(.go75,.prime24):disabled{border-image-source:url(./pic75/g-a0.webp)!important;color:#3b3b3b!important}
+
+/* ---------- 카드 상태 ---------- */
+#app .day75l .now52 button{background:none!important;border:0 solid!important;border-radius:0!important;box-shadow:none!important;border-image:url(./pic75/k-now.webp) 66 72 30 72 fill/31px 34px 14px 34px stretch!important}
+#app .day75l .did52 button{background:none!important;border:0 solid!important;border-radius:0!important;box-shadow:none!important;border-image:url(./pic75/k-done.webp) 56 56 30 56 fill/27px 27px 14px 27px stretch!important}
+
+/* ---------- 고른 답: 맞음과 틀림 표시 ---------- */
+#sheet .opt46 .yes46,#sheet .opts47 .yes47{background:#d3fa9d url(./pic75/q-v.webp) right 10px center/32px no-repeat!important;border:3px solid var(--ink75)!important;color:#123c08!important;padding-right:52px!important}
+#sheet .opt46 .no46,#sheet .opts47 .no47{background:#ffc3ce url(./pic75/q-x.webp) right 10px center/30px no-repeat!important;border:3px solid var(--ink75)!important;color:#5c0f17!important;padding-right:52px!important}
+
+/* ---------- 도장 ---------- */
+.stamp76{display:grid;place-items:center;width:clamp(96px,17vmin,150px);aspect-ratio:1;margin:0 auto;background:center/contain no-repeat;font:700 clamp(15px,2.5vmin,21px)/1.2 inherit;font-family:inherit;text-align:center;word-break:keep-all;transform:rotate(-8deg)}
+.st1{background-image:url(./pic75/st-red.webp);color:#c0151f}.st2{background-image:url(./pic75/st-green.webp);color:#2c6d08;padding-bottom:4%}.st3{background-image:url(./pic75/st-blue.webp);color:#1546b8}
+@media(prefers-reduced-motion:no-preference){.stamp76{animation:stamp76 .42s cubic-bezier(.3,1.5,.5,1) .35s backwards}@keyframes stamp76{from{opacity:0;transform:rotate(14deg) scale(2.1)}}}
+
+/* ---------- 상태 그림, 얼굴 ---------- */
+.st76{display:block;width:auto;height:clamp(110px,20vmin,170px);margin:0 auto 8px}.p76x{object-fit:contain}
+.face76{width:38px;height:38px;border-radius:50%;background:#fff}.head59 .chip59 .face76{width:28px;height:28px;margin-right:4px}.hello24 .who24 i:has(.face76){background:none!important;width:44px;height:44px;padding:0}.hello24 .face76{width:44px;height:44px;border:2px solid var(--ink75);box-sizing:border-box}
+#sheet .tierBtn:has(.face76){display:grid;grid-template-columns:52px 1fr;column-gap:12px;align-items:center;text-align:left}#sheet .tierBtn .face76{grid-row:1/3;width:52px;height:52px;border:2px solid var(--ink75);box-sizing:border-box}#sheet .face76b{display:flex;align-items:center;justify-content:center;gap:8px;margin:12px 0}
+.walk76{width:120px;height:150px;margin:8vh auto 10px;background:url(./pic75/x-w1.webp) center/contain no-repeat}@media(prefers-reduced-motion:no-preference){.walk76{animation:walk76 .8s steps(1) infinite}@keyframes walk76{0%{background-image:url(./pic75/x-w1.webp)}25%{background-image:url(./pic75/x-w2.webp)}50%{background-image:url(./pic75/x-w3.webp)}75%{background-image:url(./pic75/x-w4.webp)}}}
+
+/* ---------- 모으고 꾸미기 ---------- */
+body #sheet:has(.keep76){width:min(900px,96vw)}.keep76{color:#2b1608;text-align:left}.keep76 h2{margin:0 0 4px;padding-right:56px}.keep76 p{margin:0 0 12px;font-size:17px;color:#4a3526}.keep76 h3{margin:16px 0 8px;font-size:18px}
+.mix76{display:flex!important;align-items:center;justify-content:center;gap:6%}.mix76 .ci75{width:27%;height:auto;max-height:76%}.mix76 .ci75:nth-child(2){width:33%}
+.shelf76,.yard76{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}.shelf76 li,.yard76 li{display:grid;justify-items:center;text-align:center;gap:3px;padding:14px 8px 12px;border:2.5px solid #b9a894;border-radius:16px;background:#f4f1ec;word-break:keep-all}
+.shelf76 .ci75,.yard76 .ci75{width:82px;height:82px}.shelf76 li:not(.got76) .ci75,.yard76 .wait76 .ci75{filter:grayscale(1);opacity:.42}.shelf76 .got76,.yard76 .now76{border-color:var(--ink75);background:#fff3c9}.yard76 li:not(.wait76):not(.now76){border-color:var(--ink75);background:#e4f6d3}
+.shelf76 b,.yard76 b{font-size:17px}.shelf76 small,.yard76 small{font-size:14.5px;color:#4a3526;line-height:1.4}.shelf76 i{width:84%;height:10px;border:2px solid var(--ink75);border-radius:99px;background:#fff;overflow:hidden;margin-top:auto}.shelf76 i u{display:block;height:100%;background:#59c314}.shelf76 em{font-style:normal;font-size:14px;color:#4a3526}.sum76{text-align:center;margin-top:16px!important}
+.faces76{display:grid;grid-template-columns:repeat(auto-fill,minmax(82px,1fr));gap:10px}#sheet .faces76 button{display:grid;place-items:center;min-height:0;aspect-ratio:1;padding:6px;margin:0;border:2.5px solid #cdbfae;border-radius:18px;background:#fff;box-shadow:none}#sheet .faces76 .ci75{width:100%;height:100%}#sheet .faces76 .on76{border-color:#e07800;background:#fff0c4;box-shadow:0 0 0 3px #ffc046}
+#app main:has(.town75){width:min(1080px,100%);max-width:1080px}.town75 .paint12{width:100%}
+#sheet .go17{background:var(--a24,#176b63)!important;color:#fff!important}
+/* 내 정원은 꽃밭, 상장은 햇살 배경 위에 */
+.yard76{padding:14px;border-radius:18px;border:2.5px solid var(--ink75);background:url(./pic75/bg-la.webp) center bottom/cover}
+#app main .hello24 .who24{display:inline-flex;align-items:center;gap:8px}
+:root[data-bg] #app main .sc71>:is(.uhead71,.line,header):not(.hero71){text-shadow:0 0 3px #fff,0 0 8px #fff}
+.head59+.subs59>div,#app .subs59>div{background:#fffffff0!important}
+.keep76>h2+p{padding-right:54px}#app .hello24 .who24 i:has(.face76){width:44px!important;height:44px!important}
+@media(max-width:599px){.shelf76,.yard76{grid-template-columns:1fr 1fr;gap:9px}.yard76{padding:9px}.shelf76 .ci75,.yard76 .ci75{width:64px;height:64px}.shelf76 b,.yard76 b{font-size:16px}}
+:root[data-bg] #app main .menu72x>h2{background:#fffffff0;border-radius:14px;padding:6px 14px;width:fit-content}
+:root[data-bg] #app main .subj71{background:#fffffff0;border-radius:18px}
+:root[data-bg] #app main .sc71 .term71{background:#fffffff0;border-radius:16px;padding:6px 6px 6px 14px}

@@ -13,7 +13,7 @@ function mathRows(x){
   const f=c.s===2?x.focus(c):null
   if(f)les.push({name:'집중 수업',goal:'선생님 풀이 보고 혼자 4문제',act:f.act,state:f.solved===4?'done':f.half?'half':'',tag:f.solved+' / 4'})
   if(c.s===4&&x.studio(c))les.push({...x.studio(c),name:'글쓰기 교실',goal:'글감 고르기부터 고쳐 쓰기까지'})
-  return {name:c.name,goal:'',tile:window.tile71?.(c.s,c.g,c.name),now:x.now.k===c.k,done:les.filter(l=>l.state==='done').length,all:les.length,over,deep,lessons:les,
+  return {name:c.name,goal:'',pic:c.s===4&&window.pic61?.has('w'+(400+c.g*2+c.t)+'.'+c.j)?'w'+(400+c.g*2+c.t)+'.'+c.j:'',tile:window.tile71?.(c.s,c.g,c.name),now:x.now.k===c.k,done:les.filter(l=>l.state==='done').length,all:les.length,over,deep,lessons:les,
    test:deep?null:{act:c.ready?'exam27:'+c.k:'',best:over?c.score:null,num:c.s===2?4:c.tests?.length||1,label:c.s===4?'글쓰기':'단원 평가',text:x.status(c)},
    bank:c.s===2&&x.bank.has(k54)?{act:'unit54:'+k54,star:x.bank.stars(k54)}:null,paper:c.s===2?(x.bank.has(k54)?'paper63:m|'+k54:''):c.s===4?'paper63:w|'+c.id:''}})
 }

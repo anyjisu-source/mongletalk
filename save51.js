@@ -33,7 +33,7 @@ function rescue(raw,strict){
 }
 /* 두 기기 기록 합치기. late 는 더 나중에 저장한 쪽('a' 또는 'b') */
 const own=new Set(['miss','more','errors27','seeds','round','resume','live','test21','cards','queue','lastTest','skill','draft','family'])
-const setting=new Set(['age','lang','goal','voice','speed','time','learner','g','s','wear','pal','costume','mode','lv','level','next','reportDays','nickname','reading','alarm','large28'])
+const setting=new Set(['age','lang','goal','voice','speed','time','learner','face76','g','s','wear','pal','costume','mode','lv','level','next','reportDays','nickname','reading','alarm','large28'])
 function mix(a,b,late,key=''){
  if(a===undefined||a===null)return b
  if(b===undefined||b===null)return a

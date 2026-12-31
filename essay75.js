@@ -343,7 +343,7 @@ window.essay75=(()=>{
 function make(d,ix,H){
  const {say,act,list,card,quote,glue,paginate}=H,g=(ix%100)>>1,soft=g<4,pol=(a,b)=>soft?a:b
  const names=d.k.map(x=>x[0]),flow='<ol class="flow46g">'+d.k.map(([n,t])=>'<li><span><b>'+n+'</b><br>'+glue(t.split('. ')[0].replace(/\.$/,'')+'.')+'</span></li>').join('')+'</ol>'
- const tile='<div class="tile73">'+(window.tile71?.(4,g,d.n)||'')+'</div>'
+ const P61=window.pic61,tile=P61?.scene(H.key61,d.n)||'<div class="tile73">'+(window.tile71?.(4,g,d.n)||'')+'</div>'
  /* 좋은 글을 짜임에 맞추어 문장 단위로 나눈다. 따옴표 안의 마침표에서는 끊지 않는다 */
  const lines=d.good.match(/[^.?!]+[.?!]+["”’]?\s*/g)||[d.good],page=t=>'<div class="read46">'+t.map(x=>'<p>'+glue(x.trim())+'</p>').join('')+'</div>'
  const vs='<div class="miss57 essay75"><p><small>아쉬운 글</small><s>'+glue(d.bad)+'</s></p><p><small>고친 글</small><b>'+glue(d.good)+'</b></p></div>'
@@ -371,7 +371,7 @@ function make(d,ix,H){
   say(5,vs,pol('두 글을 다시 견주어 봐요. 어디가 달라졌는지 손으로 짚으며 말해 보세요.','두 글을 다시 견주어 봅니다. 달라진 곳과 그 까닭을 한 문장으로 말해 보세요.'))],
   how,set:[[S(better),1],[S(d.e[2]),1],[S(d.e[1]),1],[S(check),1],[PQ(1),1]],num:5,hw:pol('내가 전에 쓴 문장 하나를 골라 더 자세하게 고쳐 보세요.','전에 쓴 글에서 한 문장을 골라 고치고, 고친 까닭을 옆에 적어 보세요.')}
  const L3={name:'내 글 쓰기',goal:d.q,plan:list('문장 틀로 시작해요','내 글을 써요','소리 내어 읽고 고쳐요'),steps:[
-  say(0,'<b class="tit46">'+glue(d.q)+'</b>'+'<b class="cap57">문장 틀</b>'+quote(d.f.replace(/___/g,'（　　　）')),pol('오늘은 내 글을 써요. 빈칸을 채우면 첫 문장이 돼요. 입으로 먼저 말해 봐요.','오늘은 글 한 편을 완성합니다. 첫 문장이 막히면 문장 틀의 빈칸부터 채워 보세요.')),
+  say(0,(P61?.crop(H.key61,1)||'')+'<b class="tit46">'+glue(d.q)+'</b>'+'<b class="cap57">문장 틀</b>'+quote(d.f.replace(/___/g,'（　　　）')),pol('오늘은 내 글을 써요. 빈칸을 채우면 첫 문장이 돼요. 입으로 먼저 말해 봐요.','오늘은 글 한 편을 완성합니다. 첫 문장이 막히면 문장 틀의 빈칸부터 채워 보세요.')),
   say(2,flow,pol('쓰기 전에 뼈대를 한 번 더 봐요. 하나에 한 문장씩 쓰면 돼요.','쓰기 전에 뼈대를 확인합니다. 짜임마다 한두 문장씩 쓰면 한 문단이 됩니다.')),
   Q(check,3),
   {z:4,essay:true,task:d.q,checks:[...names.map(n=>'‘'+n+'’'+pol(' 내용을 썼나요?',' 내용이 있나요?')),d.c],better:d.good,words:pol('이제 써 봐요. 틀려도 괜찮아요. 다 쓰고 나서 고치면 돼요.','이제 씁니다. 처음에는 멈추지 말고 끝까지 쓰고, 고치는 일은 나중에 합니다.')},

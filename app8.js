@@ -18,15 +18,14 @@ refresh:'M20 10a8 8 0 1 0 0 5M20 4v6h-6',target:'M20 12a8 8 0 1 1-8-8m4 8a4 4 0 
 flask:'M9 3h6M10 3v6l-5.5 9.5Q3.5 21 6 21h12q2.5 0 1.5-2.5L14 9V3M7.5 15h9',globe:'M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0M3 12h18M12 3Q7 7 7 12t5 9q5-4 5-9t-5-9',print:'M7 8V3h10v5M7 17H4v-7q0-2 2-2h12q2 0 2 2v7h-3M7 14h10v7H7z',calc:'M5 3h14v18H5zM8 7h8M8.5 12h.1M12 12h.1M15.5 12h.1M8.5 16.5h.1M12 16.5h.1M15.5 16.5h.1',game:'M7 8h10q4 0 4.5 6t-2.5 5q-1.500 0-3-3H8q-1.500 3-3 3-3 1-2.500-5T7 8M8 10.500v4M6 12.500h4M15.500 11.500h.1M17.500 13.500h.1'}
 /* 만화 그림 아이콘(pic75). 단추가 하는 일(data-a)로 그림을 고르고, 없으면 선 아이콘을 쓴다 */
 window.ci75=(n,c='')=>'<img class="ci75 '+c+'" src="./pic75/'+n+'.webp" alt="" draggable="false">'
-const A75={home:'m-home',school20:'m-school',lang59:'m-talk',exam59:'m-exam',wrong59:'m-wrong',month58:'m-month',all63:'m-print',parent21:'m-report',road:'t-globe',talk:'m-talk',lobby:'m-mic',book:'t-books',open62:'m-cards','open65:g':'m-puzzle','open65:r':'t-books',games10:'m-game',chart:'m-report',voices:'m-sound',find63:'m-find',settings:'m-gear',glyphs:'t-chalk1',cards17:'a-box2','fun10:0':'a-balloon',safari:'a-box1',album9:'t-star',townPage10:'m-home',saved17:'t-heart',kanji70:'m-essay',start72:'m-game',dictStart:'m-ear',learn47:'m-talk',miss46:'m-wrong',plan52:'t-clock','go52:0':'m-kor','go52:1':'m-eng','go52:2':'m-math','go52:3':'m-sci','go52:4':'m-essay','go52:5':'m-soc'}
+const A75={home:'m-home',school20:'m-school',lang59:'m-talk',exam59:'m-exam',wrong59:'m-wrong',month58:'m-month',all63:'m-print',parent21:'m-report',road:'j-road',talk:'j-duo',lobby:'m-mic',book:'t-books',open62:'m-cards','open65:g':'m-puzzle','open65:r':'t-books',games10:'m-game',chart:'m-report',voices:'m-sound',find63:'m-find',settings:'m-gear',glyphs:'o-pen',cards17:'a-box2','fun10:0':'a-balloon',album9:'t-star',townPage10:'m-home',saved17:'t-heart',kanji70:'j-hanja',start72:'m-game',dictStart:'j-dict',learn47:'j-duo',miss46:'m-wrong',plan52:'j-time','go52:0':'m-kor','go52:1':'m-eng','go52:2':'m-math','go52:3':'m-sci','go52:4':'m-essay','go52:5':'m-soc',faces76:'j-me',awards76:'a-cup',garden76:'a-seed3',people:'j-me',grade24:'j-grade',level59:'j-grade',storage8:'j-link',diagnose:'j-goal'}
+/* 빈 화면과 상태 그림(3차): clean 오답 없음, empty 기록 없음, none 못 찾음, load 불러오는 중, net 끊김, sound 소리 연결, start 시작 전, mark 채점, again 다시 */
+window.st76=(n,g=0)=>'<img class="st76" src="./pic75/z-'+n+(/^(start|mark|again)$/.test(n)?g>8?2:1:'')+'.webp" alt="">'
 window.act75=(a,f='')=>{a=String(a||'');const n=A75[a]||A75[a.split(':')[0]];return n?window.ci75(n):f}
 const icon=(i,size=21,fill=false)=>`<svg aria-hidden="true" width="${size}" height="${size}" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="${fill?'currentColor':'none'}"><path d="${paths[i]}"/></svg>`
 function flag(l){return '<svg class="flag" aria-hidden="true" viewBox="0 0 36 24">'+(l==='en'?'<path fill="#fff" d="M0 0h36v24H0z"/><path stroke="#ea5265" stroke-width="2" d="M0 1H36M0 4.7H36M0 8.4H36M0 12.1H36M0 15.8H36M0 19.5H36M0 23H36"/><path fill="#3454a8" d="M0 0h16v13H0z"/><path stroke="white" stroke-width="1.3" stroke-dasharray="1.5 2" d="M1 2h14M2 4.2h13M1 6.5h14M2 8.8h13M1 11h14"/>':'<path fill="white" d="M0 0h36v24H0z"/><circle cx="18" cy="12" r="7" fill="#de2149"/>')+'</svg>'}
 const flame='<svg width="21" height="24" viewBox="0 0 22 26"><path fill="#ff8633" d="M10 0Q17 4 16 11l3-4C29 28 2 32 1 17 0 12 3 7 6 6q-1 4 1 5Q12 7 10 0"/><path fill="#ffdb59" d="M11 12q10 11 0 12-8-1 0-12"/></svg>'
 
-const cards=`<svg viewBox="0 0 100 94" width="85" aria-hidden="true"><rect transform="rotate(-14 48 50)" x="15" y="12" rx="10" width="55" height="68" fill="#b2a4fa"/><g transform="rotate(12 56 48)"><rect x="28" y="15" rx="10" width="56" height="69" fill="#795cde"/><rect x="28" y="11" rx="10" width="56" height="69" fill="#9378fa"/><path d="M56 23l6 11 12 2-9 9 2 12-11-6-11 6 2-12-9-9 12-2" fill="#fff"/><path d="M44 66h24" stroke="white" stroke-width="5" stroke-linecap="round"/></g></svg>`
-
-;
 const topics=['카페에서 주문하기','공항 체크인','병원에서 진료받기','옷 가게에서','호텔 체크인','주말 약속 잡기','식당에서 주문하기','기차표 구매하기','집 보러 가기','선물 고르기','호텔에 요청하기','점심 약속 잡기']
 const roles=['바리스타','항공사 직원','의사','점원','호텔 직원','친구','식당 직원','역무원','부동산 직원','점원','호텔 직원','친구']
 
@@ -212,7 +211,7 @@ function goal(){
 function book(){
  let a=due(true),n=due().length
  return '<div class="line hd"><h1>복습 노트</h1>'+(a.length?btn('복습하기','review','primary'):'')+'</div>'+
- (!a.length?`<section class="panel empty">${cards}<h2>아직 저장된 표현이 없어요</h2><p>어려웠던 문장은 자동으로 저장돼요.<br>회화 중에 책갈피를 눌러 직접 담아도 돼요.</p>${btn('회화 연습하기','talk','primary')}</section>`:
+ (!a.length?`<section class="panel empty">${window.st76('empty')}<h2>아직 저장된 표현이 없어요</h2><p>어려웠던 문장은 자동으로 저장돼요.<br>회화 중에 책갈피를 눌러 직접 담아도 돼요.</p>${btn('회화 연습하기','talk','primary')}</section>`:
  `<div class="row gap">${btn('전체 '+a.length,'showAll',reviewAll?'primary':'soft')}${btn('오늘 복습 '+n,'showDue',reviewAll?'soft':'primary')}</div><div class="list">`+(reviewAll?a:due()).map(id=>{
  let u=unit(id),o=course().deck[id];return `<section class="panel note"><div class="line"><small>${topics[u.i>>2]} · ${o.due<=day()?'오늘 복습':o.due+' 복습'}</small>${btn(icon('save',19,true),'remove:'+id,'icon link','노트에서 삭제')}</div><h3>${u.ex[1]}</h3>${readHint(u.ex[1])}<p>${u.task}</p><div class="row">${btn(icon('sound',18)+'듣기','hear:'+id,'soft')}${btn('말해 보기','retry:'+id,'soft')}</div></section>`}).join('')+(n||reviewAll?'':'<p>오늘 예정된 복습을 모두 마쳤어요.</p>')+'</div>')
 }
@@ -1045,13 +1044,14 @@ const seek63=window.find63?.({btn,icon,esc,openSheet:x=>openSheet(x),closeSheet:
 const sound64=window.say64?.({btn,icon,esc,lang:()=>S.lang,stop:()=>stopAudio(),log:()=>{log()[S.lang]=(log()[S.lang]||0)+1;save()}})
 const pen69w=window.pen69?.({btn,icon,esc,sheet,openSheet:x=>openSheet(x),closeSheet:()=>closeSheet(),toast:x=>toast(x),save:()=>save(),render:()=>render(),day:()=>day(),reg:()=>reg20(),grade:g=>grade20(g),did:()=>{log().completed=(log().completed||0)+1;window.earn62?.(2)}})
 const fr71=window.frame71?.({btn,icon,esc,pic:(k,c)=>window.pic61?.pic(k,c)||''})
-const pl72=window.play72?.({ready:()=>azure60.ready(),btn,icon,shuffle:a=>shuffle(a),S:()=>S,render:()=>render(),page:()=>page,go:p=>go(p),speak:(t,then)=>speak(t,S.age===0?.8:.95,then),earn:n=>window.earn62?.(n)||'',log:n=>{log()[S.lang]=(log()[S.lang]||0)+n;log().rounds=(log().rounds||0)+1;sticker75();save();mon58?.add(S.lang,'놀이')},miss:(e,j)=>voc62?.miss?.(e,j),old:()=>'<h2>낱말과 표현 놀이</h2><div class="old72">'+board10()+'</div><h2>모으고 꾸미기</h2><div class="list72 more75">'+[['townPage10','내 마을','코인으로 마을을 꾸며요','valley12-0'],['album9','스티커북','한 판 마칠 때마다 새 친구가 와요','friends13'],['safari','소리섬 탐험','세 섬에서 소리를 듣고 보물을 찾아요','valley12-1']].map(([k,n,t,b])=>btn('<i class="bg72" style="background-image:url(./art51/'+b+'.webp);background-size:'+(b==='friends13'?'46%':'cover')+'"></i><b>'+n+'</b><small>'+t+'</small>',k)).join('')+'</div>'})
+const pl72=window.play72?.({ready:()=>azure60.ready(),btn,icon,shuffle:a=>shuffle(a),S:()=>S,render:()=>render(),page:()=>page,go:p=>go(p),speak:(t,then)=>speak(t,S.age===0?.8:.95,then),earn:n=>window.earn62?.(n)||'',log:n=>{log()[S.lang]=(log()[S.lang]||0)+n;log().rounds=(log().rounds||0)+1;sticker75();save();mon58?.add(S.lang,'놀이')},miss:(e,j)=>voc62?.miss?.(e,j),old:()=>'<h2>낱말과 표현 놀이</h2><div class="old72">'+board10()+'</div><h2>모으고 꾸미기</h2><div class="list72 more75">'+kp76.menu()+'</div>'})
 const wpad67=window.pad67?.({btn,icon,esc,openSheet:x=>openSheet(x),who:()=>S.learner||'나',day:()=>day()})
 const kan70=window.kanji70?.({btn,icon,esc,shuffle:a=>shuffle(a),S:()=>S,save:()=>save(),render:()=>render(),go:p=>go(p),sheet,openSheet:x=>openSheet(x),closeSheet:()=>closeSheet(),speak:(w,done)=>speak(w,S.speed,done),stop:()=>stopAudio(),log:n=>{log().ja=(log().ja||0)+n;log().completed=(log().completed||0)+1},mark:n=>mon58?.add('ja',n)})
 const gr65=window.more65?.({btn,icon,esc,shuffle:a=>shuffle(a),S:()=>S,save:()=>save(),render:()=>render(),go:p=>go(p),sheet,openSheet:x=>openSheet(x),closeSheet:()=>closeSheet(),syllabus,course:()=>paths18[Math.max(1,S.age)].flat(),speak:(w,done)=>speak(w,S.speed,done),stop:()=>stopAudio(),ready:()=>!!window.azure60?.ready(),open47:i=>talk47.open(i),log:n=>{log()[S.lang]=(log()[S.lang]||0)+n;log().completed=(log().completed||0)+n},mark:n=>mon58?.add(S.lang,n)})
 const voc62=window.voca62?.({btn,icon,esc,shuffle:a=>shuffle(a),day:n=>day(n),S:()=>S,save:()=>save(),render:()=>render(),go:p=>go(p),openSheet:x=>openSheet(x),closeSheet:()=>closeSheet(),sheet,stop:()=>stopAudio(),ready:()=>!!window.azure60?.ready(),say:(w,r=1,done,l='en')=>{stopAudio();azure60.read(l,[w],{rate:(S.speed||1)*r*.92,done:ok=>done?.(ok)})},log:(ok,l='en')=>{log()[l]=(log()[l]||0)+1;log().completed=(log().completed||0)+1},mark:(n,l='en')=>mon58?.add(l,n)})
 const mon58=window.month58?.({btn,icon,esc,day,log:d=>log(d),save:()=>save(),render:()=>render(),go:p=>go(p),S:()=>S,reg:()=>reg20(),kor:()=>kor46,subjects:()=>subjects20,plan:()=>hm52.plan(),unit:(g,s,t,j)=>plan22(g,s).find(c=>c.t===t&&c.j===j)?.name,old:id=>{for(const s of [0,1,2,3])for(let g=0;g<12;g++)if(ids20(g,s).includes(id))return [s,units20[id]?.[0]||'연습']}})
-const hm52=window.home52?.({btn,icon,openSheet,closeSheet,esc,day,save:()=>save(),render:()=>render(),go:p=>go(p),toast:x=>toast(x),S:()=>S,reg:()=>reg20(),age:()=>ageName(),subjects:()=>subjects20,open:s=>open57(reg20().g,s),page:()=>page,sound:()=>azure60.ready(),long:g=>grade20(g),month:()=>mon58.mini(),did:c=>mon58.did(c),words:()=>listCards().length+due().length,wrongs:g=>wrongs52(g),lang:()=>language(),intro:a=>intro24(a),village:()=>village10(),next:(g,s)=>nextLesson52(g,s),start:v=>startLesson52(v),talk:()=>talk52(),unit:i=>syllabus[i].name,unitNow:()=>(next30(track().lv??0)||{i:group(track().lv??0)[0]}).i,scenes:()=>mix66().slice(0,3).map(card66).join(''),review:()=>review52(),reset:()=>{picture8=-1;part8=0;filterLv=-1;deckFilter=sceneFilter=0;glyphPage=0}})
+const kp76=window.keep76({btn,openSheet:x=>openSheet(x),S:()=>S,save:()=>save(),render:()=>render(),all:()=>mon58.all()})
+const hm52=window.home52?.({face:()=>kp76.face(),btn,icon,openSheet,closeSheet,esc,day,save:()=>save(),render:()=>render(),go:p=>go(p),toast:x=>toast(x),S:()=>S,reg:()=>reg20(),age:()=>ageName(),subjects:()=>subjects20,open:s=>open57(reg20().g,s),page:()=>page,sound:()=>azure60.ready(),long:g=>grade20(g),month:()=>mon58.mini(),did:c=>mon58.did(c),words:()=>listCards().length+due().length,wrongs:g=>wrongs52(g),lang:()=>language(),intro:a=>intro24(a),village:()=>village10(),next:(g,s)=>nextLesson52(g,s),start:v=>startLesson52(v),talk:()=>talk52(),unit:i=>syllabus[i].name,unitNow:()=>(next30(track().lv??0)||{i:group(track().lv??0)[0]}).i,scenes:()=>mix66().slice(0,3).map(card66).join(''),review:()=>review52(),reset:()=>{picture8=-1;part8=0;filterLv=-1;deckFilter=sceneFilter=0;glyphPage=0}})
 const talk47=window.talk47?.({syllabus,courseReadings,btn,icon,openSheet,closeSheet,speak:(...x)=>speak(...x),stopAudio:()=>stopAudio(),jp:()=>jp(),S,save:()=>save(),track:()=>track(),launch:(...x)=>launch(...x),hangul:v=>hangul(v),esc,shuffle,sheet,toast:x=>toast(x),wrong:id=>{grade(id,false)},role:g=>{nextRole60=g},mark58:t=>mon58?.add(S.lang,t),score:(v,k)=>sound64?.open(v,k)})
 window.azure60?.setup({state:()=>S,toast:x=>toast(x),changed:()=>{save();if(!sheet.open&&navitems.some(([p])=>p===page))render();else if(sheet.open&&sheet.querySelector('.prefs25'))settings25(false)}})
 const activeLevel18=i=>{let l=paths18[S.age].findIndex(u=>u.includes(i));return l<0?syllabus[i].lv:l}
@@ -1107,7 +1107,7 @@ function stageList(){
  return `<article class="${now?'now30':done===3?'done30':''}"><div class="line">${window.pic61?.has('t'+i)?'<span class="tb61">'+pic61.thumb('t'+i)+`<i>${done===3?'✓':pad(j+1)}</i></span>`:`<i>${done===3?'✓':pad(j+1)}</i>`}<h2>${syllabus[i].name}</h2>${btn('예문 '+icon('chev',14),'lines:'+i,'link')}</div><div class="tasks30">${btn(icon(track().learn47?.[i]?'check':'play',16)+'수업','learn47:'+i,track().learn47?.[i]?'pass30':now&&next.m===0&&!next.resume?'next30':'',syllabus[i].name+' 수업 듣기')}${modes.map((m,k)=>{
  let ok=t.done[i+'-'+k],resume=now&&next.resume&&next.m===k
  return btn(icon(ok?'check':['book','edit','mic'][k],16)+m,resume?'nextPath':'unitGo:'+i+'-'+k,now&&next.m===k&&(k||track().learn47?.[i])?'next30':ok?'pass30':'',m+(resume?' 이어 하기':ok?' 완료':''))}).join('')}</div></article>`
- }).join('')}</div>${strip19()}<div class="extras">${btn(icon('target',18)+'실력 테스트','diagnose','soft')}${btn(icon('sound',18)+'목소리','voices','soft')}${S.age<2?btn('글자 놀이','glyphs','soft'):btn('표현 복습','book','soft')}${btn(S.age<2?'소리섬':'상황 회화',S.age<2?'safari':'talk','soft')}</div>${toggles8()}</section>`
+ }).join('')}</div>${strip19()}<div class="extras">${btn(icon('target',18)+'실력 테스트','diagnose','soft')}${btn(icon('sound',18)+'목소리','voices','soft')}${S.age<2?btn('글자 놀이','glyphs','soft'):btn('표현 복습','book','soft')}${btn(S.age<2?'놀이 광장':'상황 회화',S.age<2?'games10':'talk','soft')}</div>${toggles8()}</section>`
 }
 function studyDeck30(){
  let ids=listCards(deckFilter)
@@ -1472,7 +1472,7 @@ function review52(){
  return {total:a+b,act:'book',text:[b?'틀린 문제 '+b+'개':'',a?'오늘 볼 표현 '+a+'개':''].filter(Boolean).join(' · ')}
 }
 function dash(){return hm52.home()}
-function townPage10(){return '<div class="town75">'+bar('내 마을',from16)+village10()+'<div class="row75">'+btn(window.ci75('a-coin')+'마을 미션','tasks10','soft')+btn(window.act75('album9')+'스티커북','album9','soft')+btn(window.act75('games10')+'놀이 광장','games10','soft')+'</div></div>'}
+function townPage10(){return '<div class="town75">'+bar('내 마을','return16')+village10()+'<div class="row75">'+btn(window.ci75('a-coin')+'마을 미션','tasks10','soft')+btn(window.act75('album9')+'스티커북','album9','soft')+btn(window.act75('games10')+'놀이 광장','games10','soft')+'</div></div>'}
 function tasks10(){
  let v=town10(),[d,w]=goals10()
  openSheet('<h2>이번 주 도전</h2><p>글자 짝, 단계 연습, 마을 게임에서 정답을 맞힐 때마다 2코인을 받아요.</p><h3>오늘 '+d+'회 성공 · '+(d>=3?'10코인 지급 완료':'3회가 목표예요')+'</h3><p>월요일부터 일요일까지 하루 미션을 3일 달성하면 30코인을 받아요. 현재 '+w+'일 성공했어요.</p><h3>'+seasons10[season10()]+' 축제</h3><p>이번 계절의 놀이를 끝내면 하루 한 번 6코인을 더 받아요.</p>'+btn(names10[[5,0,1,6][season10()]]+' 시작','fun10:'+[5,0,1,6][season10()],'primary wide')+'<p>마을 성장 '+v.xp+'회 · 5회와 10회에 나무, 15회에 비밀 친구, 25회에 무지개가 열려요.</p>')
@@ -1534,7 +1534,7 @@ function do16(a,k){
  show16();return true
 }
 let from16='lang59'
-const games75=['valleyGame','townPage10'],enter75=()=>{if(!games75.includes(page))from16=page==='safari'?'safari':page==='glyphs'?'glyphs':page==='play72'?'play72':navitems.some(([p])=>p===page)?page:'lang59'}
+const games75=['valleyGame','townPage10'],enter75=()=>{if(!games75.includes(page))from16=page==='glyphs'?'glyphs':page==='play72'?'play72':navitems.some(([p])=>p===page)?page:'lang59'}
 function piece16(i,d=false){
  return '<span aria-hidden="true" class="piece16" style="--tile:var(--'+(d?'decor16':'pieces16')+');--x:'+i%3*50+'%;--y:'+Math.floor(i/3)*50+'%"></span>'
 }
@@ -1654,173 +1654,7 @@ function act10(a,j,b){
  return true
 }
 
-const friendsList=['토끼','곰','고양이','강아지','판다','여우','코알라','호랑이']
-function pet(i){return plush13(i)}
-let safariRun
-function collection(){
- let s=track().stars||0
- return `<div class="panel zoo"><div class="animals">${friendsList.map((x,i)=>`<div class="${i*4>s?'locked':''}">${pet(i)}<small>${i*4>s?'★ '+i*4:x}</small></div>`).join('')}</div><p>${s>=28?'모든 친구를 만났어요!':'별 '+(4-s%4)+'개를 더 모으면 '+friendsList[Math.floor(s/4)+1]+' 등장!'}</p>${btn(S.age===0?'동물 이름 퀴즈':'짝꿍 카드 놀이',S.age===0?'animal':'memory','primary wide')+btn('모든 게임 보기','safari','link wide')}</div>`
-}
-let isleRun
-const isTitles=['소리 방울','단어 기차','메아리 숲']
-function islandStats(){
- let t=track(),s=t.island??={rounds:0,first:0,errors:{},days:{},wins:[0,0,0]}
- return s
-}
-function safari(){
- let s=islandStats(),n=s.days[day()]||0
- return `<div class="stage isle16">${bar('소리섬 탐험','games10')}${journey8()}<div class="isMap"><div class="line"><b>오늘의 보물 ${Math.min(n,4)} / 4</b><b>★ ${track().stars||0}</b></div>
- <svg viewBox="0 0 340 202" aria-hidden="true"><circle cx="285" cy="38" r="24" fill="#ffe28a"/><path d="M0 97Q58 -8 143 77T340 65V202H0" fill="#74cba6"/><path d="M0 96Q93 143 240 93T340 155V202H0" fill="#bbeb87"/><path d="M46 159Q99 180 149 111T292 59" stroke="#fff4cc" stroke-width="26" fill="none"/><path d="M46 159Q99 180 149 111T292 59" stroke="#ebb46c" stroke-width="3" stroke-dasharray="6 8" fill="none"/></svg>
- ${isTitles.map((x,i)=>btn(pet([0,2,7][i])+`<b>${x}</b>`,'island:'+i,'isNode node'+i)).join('')}</div>
- <p>${n>=4?'오늘의 보물을 찾았어요!':'친구를 눌러 별 네 개를 모아 봐요.'} ${S.age?'소리를 기억하고 단어를 조립해요.':'천천히 해도 괜찮아요.'}</p>
- <div class="moreGames">${['짝꿍 카드','동물 퀴즈','글자 찾기','표현 탐험'].map((x,i)=>btn(x,['memory','animal','playLetters','playPhrases'][i],'soft')).join('')}</div>
- ${btn(icon('chart')+' 보호자 학습 기록','parentLog','link wide space')}${collection().replace(btn('모든 게임 보기','safari','link wide'),'')}</div>`
-}
-function animalWord(id){return animalNames[id][jp()?1:0]}
-function parentLog(){
- let s=islandStats(),weak=Object.keys(s.errors).filter(k=>s.errors[k]>0).sort((a,b)=>s.errors[b]-s.errors[a])
- openSheet(`<h2>${ages[S.age]} · ${language()} 소리섬</h2><p>새 놀이 3종에서 모은 기록이에요. 오늘 ${s.days[day()]||0}문제를 풀었어요.</p><section class="panel"><h3>처음에 맞힌 문제 ${s.first} / ${s.rounds}</h3>${isTitles.map((x,i)=>`<p>${x} · ${s.wins[i]}문제 완료</p>`).join('')}</section><h3>다시 들을 낱말</h3><p>${weak.map(k=>animalWord(k)+' · '+friendsList[k]).join(' / ')||'지금은 복습할 낱말이 없어요.'}</p><p>틀린 낱말은 다음 놀이에서 먼저 나와요. 도움 없이 맞히면 목록에서 빠져요.</p>${btn('듣기 놀이 시작','island:0','primary wide')}`)
-}
-function beginIsle(kind){
- let s=islandStats(),pool=shuffle(friendsList.map((_,i)=>i)).sort((a,b)=>(s.errors[b]||0)-(s.errors[a]||0))
- isleRun={kind,queue:pool.slice(0,4),pos:-1}
- nextIsle()
-}
-function nextIsle(){
- let r=isleRun,id=r.queue[++r.pos],s=islandStats()
- if(id===undefined){go('isle');return}
- let simple=S.age===0||s.rounds<4||s.errors[id],pool=shuffle(friendsList.map((_,i)=>i).filter(i=>i!==id))
- let options=shuffle([id,...pool.slice(0,simple?1:S.age===1?3:2)])
- let target=r.kind===1?[...animalWord(id)]:r.kind===2?[id,...shuffle(options.filter(x=>x!==id)).slice(0,simple?1:2)]:[id]
- if(r.kind===1){options=shuffle([...target]);if(options.join('')===target.join(''))options.push(options.shift())}
- Object.assign(r,{id,options,target,chosen:[],miss:false,help:false,won:false,note:''})
- go('isle');isSound()
-}
-function isSound(){
- let r=isleRun
- speak((r.kind===2?r.target:[r.id]).map(animalWord).join(jp()?'。':'. '),r.help?.62:.84)
-}
-function isle(){
- let r=isleRun,{kind,pos,options,chosen,target,id,won,help}=r
- let head=`<div class="stage">${bar(isTitles[kind],'safari')}<section class="isPlay game${kind}"><div class="stars">${[0,1,2,3].map(i=>icon('star',30,i<pos+Number(!!won))).join('')}</div>`
- if(pos===4)return head+pet(id)+`<h1>보물을 찾았어요!</h1><p>${r.queue.map(animalWord).join(' · ')}</p>${btn('다른 섬으로','safari','primary wide')}${btn('한 판 더','island:'+kind,'soft wide space')}</section></div>`
- let fallback=!azure60.ready()
- return head+`<h2>${won?'멋지게 해냈어!':['누구의 방울일까?','기차를 완성해 줘!','들은 순서대로 눌러 봐!'][kind]}</h2>
- ${kind===1?pet(id):''}<div>${btn(icon('sound')+' 다시 듣기','againSound','soft')}${won?'':btn('도와줘','isHelp','link')}</div>
- <div class="isClue">${won||help||fallback||S.age===0&&kind===1?(kind===2?target:[id]).map(x=>animalWord(x)+' · '+friendsList[x]).join(' → '):kind===1?friendsList[id]:'소리를 들어 봐요'}</div>
- ${kind?`<div class="isTrain">${target.map((x,i)=>`<b>${i<chosen.length?(kind===1?x:friendsList[x]):'·'}</b>`).join('')}</div>`:''}
- <div class="isChoices">${options.map((x,i)=>chosen.includes(i)?`<span aria-hidden="true"></span>`:btn(kind===1?x:pet(x)+(help||fallback?`<small>${friendsList[x]}</small>`:''),'isPick:'+i,'',kind===1?x:friendsList[x])).join('')}</div>
- <b role="status">${won?'★ 별 하나 획득!':r.note}</b>
- ${won?readHint(animalWord(id))+btn(pos===3?'보물 열기':'다음으로','isNext','primary wide space'):''}</section></div>`
-}
-function isPick(i){
- let r=isleRun,s=islandStats(),t=track()
- if(r.won||r.chosen.includes(i))return
- let expected=r.target[r.chosen.length]
- if(expected!==r.options[i]){
- r.miss=true;r.help=true;r.note='괜찮아! 다시 들어 봐.'
- s.errors[r.kind===2?expected:r.id]=1;render();isSound();return
- }
- r.chosen.push(i);r.note='좋아, 계속해 봐!'
- if(r.chosen.length===r.target.length){
- r.won=true;s.rounds++;s.wins[r.kind]++;s.days[day()]=(s.days[day()]||0)+1;t.stars=(t.stars||0)+1;log().completed=(log().completed||0)+1
- if(!r.miss&&!r.help){s.first++;delete s.errors[r.id]}
- isSound()
- }
- render()
-}
-function playGame(isLetter){
- let t=track(),pool=isLetter?chars().map((_,i)=>i).filter(i=>!jp()||S.age>0||i<46||Object.keys(t.glyph).length>=46):group(t.lv??0).flatMap(i=>[3*i,3*i+1,3*i+2])
- let missed=isLetter?t.letterMiss||[]:listCards(1).filter(id=>pool.includes(id))
- let queue=[...new Set([...shuffle([...missed]),...shuffle([...pool])])].slice(0,4)
- safariRun={isLetter,pool,queue,n:0};gameQuestion()
-}
-function gameQuestion(){
- let g=safariRun,k=g.queue[0];g.k=k;g.pick=null
- if(k!==undefined){
- g.options=shuffle([k,...shuffle(g.pool.filter(x=>x!==k)).slice(0,S.age===0?1:2)])
- g.line=g.isLetter?(jp()&&k===44?'お':chars()[k]==='っ'?'きって':chars()[k]):lineOf(k)
- }
- go('quest');if(k!==undefined&&azure60.ready())speak(g.line,.78)
-}
-function quest(){
- let g=safariRun,s=track().stars||0
- return `<div class="stage">${bar('친구 탐험대','safari')}<section class="panel quest">${pet(Math.min(7,Math.floor(s/4)))}<div class="stars">${[0,1,2,3].map(i=>icon('star',33,i<g.n)).join('')}</div>${g.n===4?`<h1>별 네 개를 모았어요!</h1><p>${s<=28?friendsList[Math.floor(s/4)]+' 친구를 만났어요.':'오늘도 탐험 성공!'}</p>${btn('친구 보러 가기','safari','primary wide')}`:`<h2>${g.isLetter?'어떤 글자가 들렸을까?':esc(g.line)}</h2>${btn(icon('sound')+' 다시 듣기','questSay','soft space')}${g.isLetter?'<p>짝꿍 글자 · '+gPair(g.k)[1]+'</p>':''}<div class="${g.isLetter?'pair':'answers'}">${g.options.map(k=>btn(g.isLetter?gPair(k)[0]:expr(k)[0],'questPick:'+k,g.pick===null?'':k===g.k?'master':g.pick===k?'mist':'')).join('')}</div>${g.pick===null?'':`<p>${g.pick===g.k?'정답! 별 하나를 얻었어요.':'초록색이 정답이에요. 잠시 후 다시 만나요!'}</p>${btn('계속하기','questNext','primary wide')}`}`}</section></div>`
-}
-function questPick(k){
- let g=safariRun,t=track()
- if(g.pick!==null)return
- g.pick=k;let correct=g.k===k;g.queue.shift()
- if(correct){earn10();t.stars=(t.stars||0)+1;log().completed=(log().completed||0)+1;g.n++}else g.queue.push(g.k)
- if(g.isLetter){
- t.letterMiss=(t.letterMiss||[]).filter(i=>i!==g.k)
- if(!correct)t.letterMiss.push(g.k)
- }else if(!correct)grade(g.k,false)
- if(g.n===4)gameQuestion();else render()
-}
-
-const animalNames=[['rabbit','うさぎ'],['bear','くま'],['cat','ねこ'],['dog','いぬ'],['panda','パンダ'],['fox','きつね'],['koala','コアラ'],['tiger','とら']]
-let puzzle
-function newPuzzle(kind){
- const animal=kind==='animal'
- let pool=animal?friendsList.map((_,n)=>n):group(track().lv??0).flatMap(i=>[i*3,i*3+1,i*3+2])
- let ids=shuffle([...pool]).slice(0,4)
- puzzle={animal,queue:ids,pairs:shuffle(ids.flatMap(id=>[{id,ko:true},{id,ko:false}])),open:[],solved:[],wrong:[],pool}
- nextPuzzle()
-}
-function nextPuzzle(){
- let p=puzzle
- p.open=[];p.pick=null
- if(p.animal&&p.queue.length){
- let id=p.queue[0]
- p.options=shuffle([id,...shuffle(p.pool.filter(n=>n!==id)).slice(0,S.age===0?1:2)])
- }
- go('puzzleView')
- if(p.animal&&p.queue.length)hearAnimal()
-}
-function hearAnimal(){speak(animalNames[puzzle.queue[0]][jp()?1:0],.72)}
-function addStar(id){earn10();
- let t=track()
- t.stars=(t.stars||0)+1;log().completed=(log().completed||0)+1;puzzle.solved.push(id)
-}
-function puzzleView(){
- let p=puzzle,t=track(),count=p.solved.length,top=`<div class="stage">${bar(p.animal?'동물 이름 퀴즈':'짝꿍 카드','safari')}<div class="panel quest"><div class="stars">${[0,1,2,3].map(i=>icon('star',32,i<count)).join('')}</div>`
- if(count===4)return top+pet(Math.min(7,Math.floor(t.stars/4)))+`<h1>네 개 모두 찾았어요!</h1><p>모은 별 ${t.stars}개 · ${friendsList[Math.min(7,Math.floor(t.stars/4))]}와 함께해요.</p>${btn('한 판 더',p.animal?'animal':'memory','primary wide')}${btn('친구 보러 가기','safari','link wide space')}</div></div>`
- if(p.animal){
- let id=p.queue[0],chosen=p.pick!==null
- return top+`<h2>어떤 동물일까요?</h2><p>${animalNames[id][jp()?1:0]}${chosen?' · '+friendsList[id]:''}</p>${btn(icon('sound',26)+' 다시 듣기','petSound','primary wide')}<div class="pair petPick">${p.options.map(k=>btn(pet(k)+(chosen||!window.speechSynthesis?friendsList[k]:''),'petPick:'+k,chosen?k===id?'master':k===p.pick?'mist':'':'',friendsList[k])).join('')}</div>${chosen?'<p>'+(p.pick===id?'딩동댕! 잘 찾았어요.':'초록색 친구를 기억해요. 다시 나올 거예요.')+'</p>'+btn('다음 동물','petNext','primary wide'):''}</div></div>`
- }
- return top+'<h2>같은 뜻을 찾아요</h2><p>왼쪽과 오른쪽에서 카드를 하나씩 뒤집어요.</p><div class="matchboard">'+[true,false].map(ko=>'<div><b>'+(ko?'한국어':language())+'</b>'+p.pairs.map(({id,ko:side},i)=>{if(side!==ko)return '';let done=p.solved.includes(id),open=p.open.includes(i);return btn(open||done?esc(ko?expr(id)[0]:lineOf(id)):icon('star',24),'flipPair:'+i,done?'master':open?'flipped':'backCard',open||done?(ko?expr(id)[0]:lineOf(id)):(ko?'한국어':'외국어')+' 카드 '+(i+1))}).join('')+'</div>').join('')+'</div>'+(p.open.length===2?btn('다시 뒤집기','turnDown','primary wide space'):'')+'</div></div>'
-}
-function puzzleClick(a,k){
- let p=puzzle
- if(a==='animal'||a==='memory'){newPuzzle(a);return true}
- if(page!=='puzzleView'||!p)return false
- if(a==='petSound')hearAnimal()
- else if(a==='petPick'){
- if(p.pick!==null)return true
- let id=p.queue[0];p.pick=k
- if(id===k)addStar(id)
- render();speak(animalNames[id][jp()?1:0],.7)
- }else if(a==='petNext'){let id=p.queue.shift();if(p.pick!==id)p.queue.push(id);nextPuzzle()}
- else if(a==='turnDown'){p.open=[];render()}
- else if(a==='flipPair'){
- let card=p.pairs[k]
- if(p.solved.includes(card.id))return true
- if(p.open.length===2)p.open=[]
- if(p.open.length&&p.pairs[p.open[0]].ko===card.ko)p.open=[]
- p.open.push(k)
- if(!card.ko)speak(lineOf(card.id),.8)
- if(p.open.length===2){
- let other=p.pairs[p.open[0]]
- if(card.id===other.id){addStar(card.id);p.open=[];if(card.ko)speak(lineOf(card.id),.8)}
- }
- render()
- }else return false
- return true
-}
 function academyAction(a,v){
- if(puzzleClick(a,+v))return true
  let t=track(),k=+v
  switch(a){
  case 'ages':hm52?hm52.level():agePicker24();break
@@ -1861,11 +1695,6 @@ function academyAction(a,v){
  case 'gSay':speak(gSound(),.68);break
  case 'gWord':speak(gWord()[0],.72);break
  case 'gPick':if(gGuess===gi)break;gGuess=k;if(k===gi){earn10();t.glyph[gPair(gi)[0]]=true;log().completed=(log().completed||0)+1}{render()};speak(gSound(),.7);break
- case 'safari':go('safari');break
- case 'playLetters':case 'playPhrases':playGame(a==='playLetters');break
- case 'questSay':speak(safariRun.line,.68);break
- case 'questPick':questPick(k);break
- case 'questNext':gameQuestion();break
  default:return false
  }
  return true
@@ -1922,12 +1751,6 @@ function upAction(a,v,b){
  r.sent=v;r.ok=!!v&&clean(v)===clean(lineOf(id));if(r.ok)r.hits++
  grade(id,r.ok);render();break}
  case 'dictNext':dictRound.n++;dictRound.sent=null;go('dictate');if(dictRound.n<3)speak(lineOf(dictRound.base+dictRound.n),.86);break
- case 'island':beginIsle(k);break
- case 'parentLog':parentLog();break
- case 'isPick':isPick(k);break
- case 'againSound':isSound();break
- case 'isHelp':isleRun.help=true;render();isSound();break
- case 'isNext':nextIsle();break
  default:return false
  }
  return true
@@ -1984,8 +1807,8 @@ function persistSwap(next){
  S=next;saved8=JSON.stringify(next);hang();stopAI();clearRec();location.reload()
 }
 function people(){
- openSheet(`<h2>학습자 관리</h2><p>이 브라우저에서 이름마다 학습과 복습을 따로 기록해요. 가족끼리 사용하는 기능으로 잠금은 없어요.</p>`+famList().map((p,i)=>btn(`<b>${esc(p.learner)}</b><small>${ages[p.age]} · ${p.lang==='ja'?'일본어':'영어'} · ${i?'전환':'학습 중'}</small>`,'person:'+i,i?'tierBtn':'tierBtn master')).join('')+
- `<h3>학습자 이름</h3><input class="field8" id="learner8" maxlength="16" value="${esc(S.learner)}" aria-label="학습자 이름"><div class="pair">${btn('이름 변경','rename8','soft')}${btn('새 학습자 추가','new8','primary')}</div><p>새 이름을 적고 추가하면 새 학습자로 전환해요. 회화에서 불리는 이름은 별도로 설정할 수 있어요.</p>`)
+ openSheet(`<h2>학습자 관리</h2><p>이 브라우저에서 이름마다 학습과 복습을 따로 기록해요. 가족끼리 사용하는 기능으로 잠금은 없어요.</p>`+famList().map((p,i)=>btn(kp76.face(p)+`<b>${esc(p.learner)}</b><small>${ages[p.age]} · ${p.lang==='ja'?'일본어':'영어'} · ${i?'전환':'학습 중'}</small>`,'person:'+i,i?'tierBtn':'tierBtn master')).join('')+
+ `${''}`+btn(kp76.face()+'내 얼굴 바꾸기','faces76','soft wide face76b')+`<h3>학습자 이름</h3><input class="field8" id="learner8" maxlength="16" value="${esc(S.learner)}" aria-label="학습자 이름"><div class="pair">${btn('이름 변경','rename8','soft')}${btn('새 학습자 추가','new8','primary')}</div><p>새 이름을 적고 추가하면 새 학습자로 전환해요. 회화에서 불리는 이름은 별도로 설정할 수 있어요.</p>`)
 }
 function freshPerson(learner){return {learner,age:S.age,lang:S.lang,en:fresh(),ja:fresh(),goal:15,log:{},speed:.9,time:'20:00',alarm:false,say:false,since:day(),tracks:{},voice:1,z:{i:0,done:[],cards:{}}}}
 function backupData(){return JSON.stringify({app:'MongleTalk',v:2,date:day(),profile:famList()[0]},(k,v)=>['memory8','draft'].includes(k)?undefined:v)}
@@ -2075,6 +1898,7 @@ function storage8(){
 }
 function profileAction(a,k){
  switch(a){
+ case 'faces76':case 'face76':case 'awards76':case 'garden76':kp76.act(a,k);break
  case 'people':people();break
  case 'person':if(k){let f=famList(),p=f.splice(k,1)[0];persistSwap({...p,family:f})}break
  case 'new8':case 'rename8':{
@@ -2173,22 +1997,7 @@ function traceIntro(x,word){
  let more=jp()?`글자 읽기 · ${gi===104?'촉음':romaji[gi]}`:`글자 이름 · ${x.toUpperCase()} ${x.toLowerCase()}${gi===25?' (영국식 zed)':''}<br>${word}에서 나는 소리 /${extended.phonics[gi][1]}/ · ${extended.phonics[gi][2]}`
  return `<div class="traceWrap"><div id="guides8">${traceSvg(x)}</div><canvas width="600" height="600" id="draw" aria-label="글자 따라 쓰기"></canvas></div><div class="strokeBtns">${btn(icon('play',15)+' 쓰는 순서','showInk:-1','soft')}${Array.from({length:n},(_,j)=>btn(j+1,'showInk:'+j,'soft',(j+1)+'획 보기')).join('')}</div><small>숫자에서 시작해 주황색 점을 따라가요. · ${n}획</small><details class="reader"><summary>${icon('sound',16)} ${x} ${jp()?'글자 발음 힌트':'소리 내는 법'}</summary><div>${h?'<b>'+h+'</b>':''}<small>${more}</small>${btn('글자 듣기','gSay','link')}${btn('낱말 듣기','gWord','link')}</div></details>`
 }
-const chapters8=[
- ['씨앗 정원','잠든 씨앗을 깨워서 새싹을 만나자!',0,'🌱'],['구름 언덕','구름 길을 건너며 꼬마 새를 찾아 줘.',1,'☁️'],['산호 해변','파도 소리에 숨어 있는 낱말을 기억해!',2,'🐚'],['별빛 숲','길 잃은 친구들에게 글자 등불을 켜 줘.',3,'🏮'],['달빛 마을','친구와 짝을 맞춰 축제를 열자!',4,'🌙'],['무지개 성','동물 친구를 모두 불러 소풍을 떠나자!',5,'🌈']
-]
-const gear8=['기본','빨강 리본','초록 스카프','파랑 조끼','별 왕관','탐험 모자']
-function buddy8(){
- let t=track(),n=t.stars||0,c=t.costume||0
- return `<div class="buddy8" style="--growth:${Math.min(1.22,.85+.013*n)}">${pet(t.buddy||0)}<span class="wear8 wear${c}">${['','🎀','🧣','🦺','👑','🧢'][c]}</span></div>`
-}
-function journey8(){
- let t=track(),n=t.stars||0,l=Math.min(5,Math.floor(n/4))
- return `<section class="panel pack journey8"><div class="line">${buddy8()}<div><small>Lv.${l+1} · ${n>=24?'탐험 완료':4-n%4+'별 뒤 다음 보상'}</small><h2>${chapters8[l][0]}</h2></div>${btn('꾸미기','closet8','soft')}</div><p>${n>=24?'여섯 지역을 모두 여행했어! 어느 곳이 가장 좋았어?':chapters8[l][1]}</p><div class="route8">${chapters8.map(([name,story,i])=>btn(`${window.ci75('a-seed'+(i+1),i<=l?'':'lock75')}<small>${i<=l?name:i*4+'★'}</small>`,'trip8:'+i,i===l?'master':'')).join('')}</div></section>`
-}
-function wardrobe8(){
- let t=track(),n=t.stars||0
- openSheet(`<h2>내 탐험 친구</h2>${buddy8()}<p>별 4개마다 새로운 옷과 친구가 열려요.</p><div class="closet8">${friendsList.map((x,i)=>i*4<=n?btn(pet(i)+x,'buddy8:'+i,(t.buddy||0)===i?'master':'soft'):'').join('')}</div><h3>옷과 장식</h3><div class="moreGames">${gear8.map((x,i)=>btn(n>=4*i?x:'별 '+4*i+'개','wear8:'+i,(t.costume||0)===i?'master':'soft')).join('')}</div>${btn('탐험 계속하기','dismiss','primary wide space')}`)
-}
+
 const pictures8=[
  ['공항',1,'🛫','🧳','🎫','gate 7, suitcase and boarding pass','Where are you flying today?','今日はどちらまでですか。','오늘 어디까지 가세요?','Do you have a bag to check?','預ける荷物はありますか。','부치실 짐이 있나요?','Here is your boarding pass. Please go to gate seven.','搭乗券です。七番ゲートへどうぞ。','탑승권이에요. 7번 게이트로 가세요.'],
  ['호텔',4,'🏨','🛎️','🔑','hotel lobby, bell and key','Welcome! Do you have a reservation?','いらっしゃいませ。ご予約はありますか。','어서 오세요. 예약하셨나요?','How many nights will you stay?','何泊ですか。','몇 박 하실 건가요?','Here is your key. Breakfast starts at seven.','鍵です。朝食は七時からです。','열쇠입니다. 아침 식사는 7시부터예요.'],
@@ -2309,11 +2118,6 @@ function actions8(a,v,b){
  $('#phNote').textContent=good?'정답이에요! '+extended.phonics[i][3]:'소리를 다시 듣고 골라 봐요.'
  speak(extended.phonics[i][3],.7);break}
  case 'showInk':$('#guides8').innerHTML=traceSvg(gPair(gi)[0],k,true);break
- case 'closet8':wardrobe8();break
- case 'buddy8':case 'wear8':if(k*4>(t.stars||0)){toast('별을 더 모아 봐요.');break}
- t[a==='buddy8'?'buddy':'costume']=k;render();wardrobe8();break
- case 'trip8':if(k*4>(t.stars||0)){toast('별 '+k*4+'개를 모으면 열려요.');break}
- if(k<3)beginIsle(k);else academyAction(['playLetters','memory','animal'][k-3],'');break
  case 'pic8':picture8=k;theme=k<0?-1:pictures8[k][1];render();break
  case 'talk8':if(cloudKey)startCloud();else{stopAI();startChat()}break
  case 'forget8':t.memory8=[];t.keep8=false;render();break
@@ -2326,7 +2130,7 @@ function push8(p,dialog=false){
  if(!window.history?.pushState)return
  let state={mt8:true,p,dialog,lv:filterLv,part:part8,age:S.age,lang:S.lang}
  if(page===p&&!dialog&&!hasDialog)return
- if(!dialog&&[...navitems.map(x=>x[0]),'safari','glyphs','play72','townPage10'].includes(page))window.history.replaceState({...state,p:page,dialog:false},'')
+ if(!dialog&&[...navitems.map(x=>x[0]),'glyphs','play72','townPage10'].includes(page))window.history.replaceState({...state,p:page,dialog:false},'')
  window.history.pushState(state,'')
 }
 function boot8(){
@@ -2339,7 +2143,7 @@ function boot8(){
  if(page==='play72'&&pl72?.back?.()){window.history.pushState({mt8:true,p:'play72',lv:filterLv,part:part8,age:S.age,lang:S.lang},'');render();window.scrollTo(0,0);return}
  const base75=S.tab59==='lang'?'lang59':S.tab59==='school'?'school20':'home'
  if(!state?.mt8||state.dialog||state.age!==undefined&&(state.age!==S.age||state.lang!==S.lang))page='home'
- else page=[...navitems.map(x=>x[0]),'glyphs','safari','phonics8','play72','townPage10','parent21'].includes(state.p)?state.p:state.p==='practice'?'road':base75
+ else page=[...navitems.map(x=>x[0]),'glyphs','phonics8','play72','townPage10','parent21'].includes(state.p)?state.p:state.p==='practice'?'road':base75
  if(page==='play72')pl72?.leave()
  filterLv=state?.lv??-1;part8=state?.part||0;paused=false;render();window.scrollTo(0,0)
  })
@@ -2917,7 +2721,7 @@ function deepTask34(c){
  let pair=rows34[c.k]?.[pos23]
  return pair?solution34(...pair,true):missing34()
 }
-function missing34(){return '<p role="status">추가 수업 자료를 불러오지 못했어요. 인터넷 연결을 확인하고 새로고침해 주세요.</p>'}
+function missing34(){return window.st76('net')+'<p role="status">추가 수업 자료를 불러오지 못했어요. 인터넷 연결을 확인하고 새로고침해 주세요.</p>'}
 function practice34(c,i,f){
  if(!f.transfer)return try31(c,i)
  const task=c.s===4?try31(c,i):`<label>내 생각<textarea maxlength="1200" rows="3" placeholder="말로 답해도 좋아요. 연습 칸은 화면을 벗어나면 지워져요."></textarea></label>`
@@ -3780,7 +3584,7 @@ function tile24(name,key,ico,desc='',n=0){
 }
 function intro24(a){
  let t=track(),pc=Math.min(100,Math.round(log().ms/(S.goal*600))),mins=Math.floor(log().ms/60000)
- return `<div class="hello24">${btn(`<i>${icon('book',18)}</i><span>${esc(S.learner||'나')}</span>`+icon('down',14),'people','who24','학습자 변경')}${btn(t.lv===null?'실력 테스트':tiers[t.lv],t.lv===null?'diagnose':'level24','tag24')}<div class="pace24">${btn(`오늘 ${mins} / ${S.goal}분`,'settings')}<i><b style="width:${pc}%"></b></i></div></div>`
+ return `<div class="hello24">${btn(`<i>${kp76.face()}</i><span>${esc(S.learner||'나')}</span>`+icon('down',14),'people','who24','학습자 변경')}${btn(t.lv===null?'실력 테스트':tiers[t.lv],t.lv===null?'diagnose':'level24','tag24')}<div class="pace24">${btn(`오늘 ${mins} / ${S.goal}분`,'settings')}<i><b style="width:${pc}%"></b></i></div></div>`
 }
 
 function term27(g,s){
@@ -3931,7 +3735,7 @@ function chart25(){
  let hero=banner25(labels,`${esc(S.learner||'나')}　·　${streak()}일 연속 학습`,btn(icon('chart',17)+' 영역별 분석','coach19','prime24'))
  let bars=days.map((d,i)=>{let ms=S.log[d]?.ms||0;return btn(`<i style="height:${ms?Math.max(5,ms/peak*100):2}%"></i><small>${p===7?d.slice(8):i===0||i===p-1?d.slice(8):''}</small>`,'date25:'+d,focus===d?'active25':'',d+' '+duration(ms))}).join('')
  return `<div class="hub25">${hero}${heading25('최근 '+p+'일',btn(p===7?'30일 보기':'7일 보기','period8','soft'))}
- <div class="nums25">${sum('ms')<60000&&!sum('rounds')?'<div class="box25 first25"><h2>아직 기록이 없어요</h2><p>첫 수업을 마치면 여기에 날짜와 시간이 쌓여요.</p>'+btn('첫 수업 시작하기','learn47:'+group(track().lv??0)[0],'prime24')+'</div>':[['학습 일수',days.filter(studied).length+'일'],['학습 시간',Math.floor(sum('ms')/60000)+'분'],['완료 횟수',sum('rounds')+'회']].map(([t,v])=>`<div class="box25"><small>${t}</small><strong>${v}</strong></div>`).join('')}</div>
+ <div class="nums25">${sum('ms')<60000&&!sum('rounds')?'<div class="box25 first25">'+window.st76('empty')+'<h2>아직 기록이 없어요</h2><p>첫 수업을 마치면 여기에 날짜와 시간이 쌓여요.</p>'+btn('첫 수업 시작하기','learn47:'+group(track().lv??0)[0],'prime24')+'</div>':[['학습 일수',days.filter(studied).length+'일'],['학습 시간',Math.floor(sum('ms')/60000)+'분'],['완료 횟수',sum('rounds')+'회']].map(([t,v])=>`<div class="box25"><small>${t}</small><strong>${v}</strong></div>`).join('')}</div>
  <div class="split25"><section class="box25"><h2>날짜별 학습 시간</h2><div class="bar25">${bars}</div><div class="line"><small>${days[0].slice(5)} ~ ${day().slice(5)}</small><small>영어 ${sum('en')}회 · 일본어 ${sum('ja')}회</small></div></section>
  <section class="box25" aria-live="polite"><div class="line">${btn('‹','date25:'+days[Math.max(0,days.indexOf(focus)-1)],'icon','이전 날짜')}<h2>${focus===day()?'오늘':focus.slice(5).replace('-','월 ')+'일'}의 활동</h2>${btn('›','date25:'+days[Math.min(p-1,days.indexOf(focus)+1)],'icon','다음 날짜')}</div>
  ${[['학습 시간',duration(record.ms||0)],['영어 연습',(record.en||0)+'회'],['일본어 연습',(record.ja||0)+'회'],['완료한 회화',(record.rounds||0)+'개'],['복습한 표현',(record.reviews||0)+'개']].map(([t,v])=>`<div class="line fact25"><span>${t}</span><b>${v}</b></div>`).join('')}</section></div>
@@ -4034,7 +3838,7 @@ function room26(c){
  const next=i?(writing?'글쓰기 시작':'단원 평가 시작'):'다음 수업 · '+c.L[1][0]
  const tags=['함께 배워요','오늘의 탐험','핵심 개념','개념 정리','강의 노트','학습 포인트']
  return `<div class="study24 room26 class31 ${S.large28?'large28':''}">${bar('단원 수업','school20')}
- <article><div class="title26 title71" style="--tn:${tones20[c.s]};--ws:${washes20[c.s]}"><span class="tpic71">${(c.s===2||c.s===4)&&window.tile71?.(c.s,c.g,c.name)||window.pic61?.pic("k"+(c.g*2+c.t)+"."+c.j,"")||""}</span><div><small>${grade20(c.g)} · ${subjects20[c.s]} · ${c.t+1}학기</small><h1>${esc(c.name)}</h1><p>${i+1}차시　${esc(l[0])}</p></div></div>
+ <article><div class="title26 title71" style="--tn:${tones20[c.s]};--ws:${washes20[c.s]}"><span class="tpic71">${c.s===4&&window.pic61?.pic('w'+(400+c.g*2+c.t)+'.'+c.j,'')||(c.s===2||c.s===4)&&window.tile71?.(c.s,c.g,c.name)||window.pic61?.pic("k"+(c.g*2+c.t)+"."+c.j,"")||""}</span><div><small>${grade20(c.g)} · ${subjects20[c.s]} · ${c.t+1}학기</small><h1>${esc(c.name)}</h1><p>${i+1}차시　${esc(l[0])}</p></div></div>
  ${stage32(c)}${tools28()}
  <div class="pages26 path31"><section class="concept31"><small>01　${tags[S.age]}</small><h2>${esc(f.intro)}</h2>${f.extra?'<p class="teach34">'+esc(f.extra)+'</p>':f.transfer?'':missing34()}${board22(c,i)}${board31(c,i)}
  ${i?'<details><summary>이전 수업 돌아보기</summary><p>'+esc(c.L[0][1])+'</p></details>':''}</section>
@@ -4343,8 +4147,17 @@ function read25(value,speed=S.koSpeed25||1,_name,_net,repeat=false,complete32=nu
  readParts25(repeat?String(value).split(/[,，]\s*/):[value],{rate:speed*(repeat?.85:S.age<2?.95:1),onstart:complete32?signal33:null,done:ok=>{if(ok)complete32?.();else end32()}})
 }
 
-const views={play72:()=>pl72.view(),room22,quiz22,parent21,exam21,review21,class20,school20,story19,lab19,coach19:dashboard19,result19,mini17,townPage10,valleyGame,phonics8,dictate,isle,abc,zero,chat,lobby:lobby25,home:dash,lang59:()=>hm52.lang(),exam59:()=>hm52.exams(),wrong59:()=>hm52.wrongs(),month58:()=>mon58.view(),voca62:()=>voc62.view(),more65:()=>gr65.view(),kanji70:()=>kan70.view(),road:stageList,talk:talk25,book:review25,chart:chart25,learn,summary,glyphs:glyphBook,trace,safari,quest,practice,finishPath,puzzleView}
+const views={play72:()=>pl72.view(),room22,quiz22,parent21,exam21,review21,class20,school20,story19,lab19,coach19:dashboard19,result19,mini17,townPage10,valleyGame,phonics8,dictate,abc,zero,chat,lobby:lobby25,home:dash,lang59:()=>hm52.lang(),exam59:()=>hm52.exams(),wrong59:()=>hm52.wrongs(),month58:()=>mon58.view(),voca62:()=>voc62.view(),more65:()=>gr65.view(),kanji70:()=>kan70.view(),road:stageList,talk:talk25,book:review25,chart:chart25,learn,summary,glyphs:glyphBook,trace,practice,finishPath}
 let shown75=''
+/* 화면마다 다른 배경 그림과, 나이마다 다른 창 틀. 배경은 skin76.css 가 --bg76(가로), --bp76(세로)로 그린다 */
+function look76(){
+ const el=document.documentElement,sc=hm52?.side(page)==='school',g=reg20().g,w=sc?g<3?'a':g<6?'b':'c':S.age<1||S.age===1&&!S.up71?'a':S.age<2?'b':S.age<4?'c':'d'
+ const P={home:'home',exam59:'exam',exam21:'exam',quiz22:'exam',wrong59:'wrong',review21:'wrong',month58:'month',chart:'report',parent21:'report',talk:'talk',lobby:'talk',book:'words',voca62:'words',more65:'words',kanji70:'words',glyphs:'words',play72:'play',townPage10:'play',school20:'s'+w,lang59:'l'+(S.age?w:'a'),road:'l'+(S.age?w:'a')}
+ if(S.age===1&&!S.up71&&P[page]==='la')P[page]='lb'
+ el.dataset.win=w;el.dataset.side=sc?'school':page==='home'?'home':'lang'
+ const b=P[page];if(!b){delete el.dataset.bg;return}
+ el.dataset.bg=b;el.style.setProperty('--bg76','url(./pic75/bg-'+b+'.webp)');el.style.setProperty('--bp76','url(./pic75/bg-'+(b==='home'?'phome':sc?w==='a'?'psa':'psb':w<'c'?'pla':'plb')+'.webp)')
+}
 function render(){if(auto32)stopAudio();clearTimeout(move12);if(capture)stopCapture();if(mic)stopAudio();
  let style24=document.documentElement.style; const k52=look52();style24.setProperty('--a24',hue24[k52]);style24.setProperty('--bg24',paper24[k52]);style24.setProperty('--t24',tint24[k52]);
  window.month58&&mon58?.keep();let tabs=navitems.some(([p])=>p===page),head52=tabs?headerNew():'',body52,own52=S.age
@@ -4352,7 +4165,7 @@ function render(){if(auto32)stopAudio();clearTimeout(move12);if(capture)stopCapt
  window.pic61?.kid(story71());if(hm52?.side(page)==='school')S.age=k52;try{body52=views[page]()}finally{S.age=own52}
  /* 다른 화면으로 옮길 때만 부드럽게 들어온다. 같은 화면을 다시 그릴 때는 움직이지 않는다 */
  const mv75=page===shown75?'':' mv-'+(!tabs?'in':navitems.findIndex(([p])=>p===page)>=navitems.findIndex(([p])=>p===shown75)?'next':'prev');shown75=page
- app.innerHTML=head52+'<main class="'+(tabs?'':'session')+mv75+'">'+body52+'</main>'
+ look76();app.innerHTML=head52+'<main class="'+(tabs?'':'session')+mv75+'">'+body52+'</main>'
  /* 화면을 읽어 주는 기능이 제목을 찾을 수 있게, 큰 제목이 없는 화면에는 보이지 않는 제목을 넣는다 */
  {const m=$('#app main');if(m&&!m.querySelector('h1'))m.insertAdjacentHTML('afterbegin','<h1 class="sr63">'+esc((m.querySelector('h2,.bar b,b')?.textContent||'몽글엠스쿨').slice(0,40))+'</h1>')}
  app.className='skin'+k52+(tabs?' tabbed52':'')+(k52===1?((hm52?.side(page)==='school'?reg20().g>2:S.up71)?' up71':' low71'):'');const on59=$('.subs59 [aria-selected=true]');if(on59)on59.parentNode.parentNode.scrollLeft=Math.max(0,on59.offsetLeft-90); if(page==='trace'||page==='glyphs')initTrace()
@@ -4362,18 +4175,18 @@ function exit(){if(page==='chat')stopAI();if(page==='learn'&&$('#words'))course(
 function pause(end=false){if(page==='chat'){hang();drawChat()}
  if(sheet.open)closeSheet();
  stopAudio();paused=true
- openSheet('<h2>'+(end?'오늘 목표 달성!':'잠시 쉬어가요')+'</h2><p>'+(end?'오늘 '+S.goal+'분을 채웠어요. 지금까지의 진행 상황을 저장했어요.':'남은 시간 '+duration(left())+' · 지금까지의 진행 상황을 저장했어요.')+'</p>'+btn(end?'오늘은 여기까지':'계속하기',end?'exit':'continue','primary wide')+btn(end?'추가 연습 계속하기':'홈으로',end?'continue':'exit','soft wide space'))
+ openSheet('<img class="st76" src="./pic75/'+(end?'x-fly':'x-nap')+'.webp" alt=""><h2>'+(end?'오늘 목표 달성!':'잠시 쉬어가요')+'</h2><p>'+(end?'오늘 '+S.goal+'분을 채웠어요. 지금까지의 진행 상황을 저장했어요.':'남은 시간 '+duration(left())+' · 지금까지의 진행 상황을 저장했어요.')+'</p>'+btn(end?'오늘은 여기까지':'계속하기',end?'exit':'continue','primary wide')+btn(end?'추가 연습 계속하기':'홈으로',end?'continue':'exit','soft wide space'))
 }
 function tick(){
  if(mic||calling||speaking||capture||recorder?.state==='recording'||window.azure60?.playing())nowActive()
  let now=Date.now(),d=new Date()
- if(day()!==currentDay){currentDay=day();if(!['learn','zero','chat','practice','trace','glyphs','quest','puzzleView','isle','dictate','phonics8','class20','room22','quiz22','story19','lab19','mini17','valleyGame','mini17'].includes(page)&&!sheet.open)render();save()}
+ if(day()!==currentDay){currentDay=day();if(!['learn','zero','chat','practice','trace','glyphs','dictate','phonics8','class20','room22','quiz22','story19','lab19','mini17','valleyGame','mini17'].includes(page)&&!sheet.open)render();save()}
  if(S.alarm&&S.time===pad(d.getHours())+':'+pad(d.getMinutes())&&S.alertDay!==day()&&!document.hidden){
  S.alertDay=day();save()
- if(!sheet.open&&!['learn','zero','chat','practice','trace','glyphs','quest','puzzleView','isle','dictate','phonics8','class20','room22','quiz22','story19','lab19','mini17','valleyGame'].includes(page))openSheet('<h2>몽글엠스쿨 학습 시간이에요</h2><p>오늘의 '+S.goal+'분을 시작해 볼까요?</p>'+btn('학습 시작','daily','primary wide')+btn('나중에','dismiss','soft wide space'))
+ if(!sheet.open&&!['learn','zero','chat','practice','trace','glyphs','dictate','phonics8','class20','room22','quiz22','story19','lab19','mini17','valleyGame'].includes(page))openSheet('<h2>몽글엠스쿨 학습 시간이에요</h2><p>오늘의 '+S.goal+'분을 시작해 볼까요?</p>'+btn('학습 시작','daily','primary wide')+btn('나중에','dismiss','soft wide space'))
  else toast('몽글엠스쿨 학습 시간이에요!')
  }
- if(['learn','zero','chat','practice','trace','glyphs','quest','puzzleView','isle','dictate','phonics8','class20','room22','quiz22','story19','lab19','mini17','valleyGame'].includes(page)&&!document.hidden&&!sheet.open&&!paused&&!(page==='chat'&&busy)){
+ if(['learn','zero','chat','practice','trace','glyphs','dictate','phonics8','class20','room22','quiz22','story19','lab19','mini17','valleyGame'].includes(page)&&!document.hidden&&!sheet.open&&!paused&&!(page==='chat'&&busy)){
  let delta=now-last,prev=left()
  if(delta>=0&&delta<2500&&now-awake<60000){
  log().ms+=delta;let clock=$('#clock');if(clock)clock.textContent=duration(left())
