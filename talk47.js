@@ -10,7 +10,8 @@ const sound=s=>String(s).replace(/(?<=[ぁ-ん])(?<!お)(?<![^ん]ご|^ご)(?=[�
  .replace(/(おうち|どこ|こちら|どちら|いえ|うち)へ/g,'$1え')
 const learnRuby=s=>{const p=plain(s);if(!spoken.has(p))spoken.set(p,sound(s));return p}
 /* 표기 고침과 새 과를 코스 전체에 반영한다 */
-const pic=(i,c='')=>'<div class="pic47 '+c+'" aria-hidden="true">'+(T[i][6]||[]).map(x=>'<img src="./img46/'+x+'.webp" alt="">').join('')+'</div>'
+const P61=window.pic61
+const pic=(i,c='',n=0)=>c?P61?.crop('t'+i,n,'tiny47')||'':P61?.scene('t'+i,T[i][0],'pic61t')||'<div class="pic47 '+c+'" aria-hidden="true">'+(T[i][6]||[]).map(x=>'<img src="./img46/'+x+'.webp" alt="">').join('')+'</div>'
 for(const [k,[,e,d,r,name,row]] of Object.entries(T)){
  const i=+k,o=syllabus[i];if(!o)continue
  if(row){o.name=name;o.rows=row.map(x=>[...x])}
@@ -61,7 +62,7 @@ function draw(play=true){
  if(p===0)body='<div class="two47"><section class="card47 intro47">'+pic(i)+'<small>오늘의 장면</small><h2>'+glue(scene)+'</h2><p>'+(kid()?'소리를 듣고 큰 소리로 따라 해 봐요.':'문장을 먼저 듣고 뜻을 짐작해 보세요. 자세한 설명은 다음 화면부터 나와요.')+'</p>'+btn(icon('sound',18)+' 대화 먼저 들어 보기','play47','soft47')+'</section><section class="card47"><small>배울 표현 세 가지</small>'+rows.map((r,j)=>'<div class="row47">'+ear('say47:'+j)+'<div><strong lang="'+S.lang+'">'+(jp()?rowRuby(i,j):esc(r[1]))+'</strong><p>'+glue(r[0])+'</p></div></div>').join('')+'</section></div>'
  else if(p<4){
   const j=p-1,e=ex[j],v=line(i,j)
-  body='<div class="two47"><section class="card47 main47c"><small>표현 '+p+'</small><h2 lang="'+S.lang+'" class="big47'+(v.length>(jp()?14:30)?' long47':'')+'">'+(jp()?rowRuby(i,j):esc(v))+'</h2>'+hint(v)+'<p class="mean47">'+glue(rows[j][0])+'</p><div class="btns47">'+btn(icon('sound',18)+' 듣기','say47:'+j,'soft47')+btn('천천히','slow47:'+j,'soft47')+'</div><div class="note47">'+notes(e[lang()-1])+'</div>'+pic(i,'tiny47')+'</section>'
+  body='<div class="two47"><section class="card47 main47c"><small>표현 '+p+'</small><h2 lang="'+S.lang+'" class="big47'+(v.length>(jp()?14:30)?' long47':'')+'">'+(jp()?rowRuby(i,j):esc(v))+'</h2>'+hint(v)+'<p class="mean47">'+glue(rows[j][0])+'</p><div class="btns47">'+btn(icon('sound',18)+' 듣기','say47:'+j,'soft47')+btn('천천히','slow47:'+j,'soft47')+'</div><div class="note47">'+notes(e[lang()-1])+'</div>'+pic(i,'tiny47',j)+'</section>'
   +'<section class="card47"><div class="line47"><small>바꿔 말하기</small>'+btn(L.hide?'문장 보기':'가리고 말해 보기','hide47','link47')+'</div>'+[2,3].map(n=>{const w=e[n],o=L.hide&&!L.open[n];return '<div class="swap47"><p>'+glue(w[0])+'</p>'+(o?btn('말해 본 뒤 눌러서 확인','peek47:'+n,'peek47'):'<div class="row47">'+ear('swap47:'+j+'-'+n)+'<div><strong lang="'+S.lang+'">'+show(w)+'</strong>'+hint(plain(w[lang()]))+'</div></div>')+'</div>'}).join('')+'<p class="tip47">'+(kid()?'한 문장을 세 번씩 따라 말해 봐요.':'듣고, 따라 말하고, 가린 다음 한 번 더 말해 보세요.')+'</p>'+used(j)+'</section></div>'
  }
  else if(p===4){
@@ -133,7 +134,7 @@ document.head.insertAdjacentHTML('beforeend',`<style>
 .t47 .top47{padding:14px 58px 10px 0}.t47 .top47>small{color:var(--sub);font-size:14px;margin-right:10px}.t47 .top47>b{font-size:20px}
 .t47 .nav47{display:flex;gap:6px;margin-top:10px;margin-right:-58px;overflow-x:auto;scrollbar-width:none}.t47 .nav47 button{flex:1 1 0;min-width:max-content;display:flex;gap:6px;align-items:center;justify-content:center;background:#fff;border:0;border-radius:10px;padding:7px 10px;min-height:38px;font-size:14px;color:var(--sub);box-shadow:none}.t47 .nav47 i{font-style:normal;font-weight:700;color:var(--a)}.t47 .nav47 .on47{background:var(--a);color:#fff;font-weight:700}.t47 .nav47 .on47 i{color:#fff}
 .t47 .body47{flex:1;padding:8px 0 16px;display:flex;flex-direction:column;justify-content:safe center}.t47 .two47{display:grid;grid-template-columns:1.05fr 1fr;gap:16px;align-items:stretch}
-.t47 .pic47{display:flex;justify-content:center;gap:22px;background:var(--soft);border-radius:14px;padding:20px;margin-bottom:18px}.t47 .pic47 img{width:clamp(78px,10vw,132px);height:auto}.t47 .tiny47{background:none;padding:18px 0 0;margin:auto 0 0;gap:14px}.t47 .tiny47 img{width:64px}.t47 .main47c{display:flex;flex-direction:column}
+.t47 .pic47{display:flex;justify-content:center;gap:22px;background:var(--soft);border-radius:14px;padding:20px;margin-bottom:18px}.t47 .pic47 img{width:clamp(78px,10vw,132px);height:auto}.t47 .pic61t{margin-bottom:18px}.t47 .crp61.tiny47{margin:18px 0 0}.t47 .intro47+.card47{display:flex;flex-direction:column}.t47 .intro47+.card47 .row47{flex:1;align-items:center}.t47 .main47c{display:flex;flex-direction:column}
 #sheet .t47 i.tail47{text-wrap:nowrap;white-space:nowrap;display:inline;margin:0;font:inherit;color:inherit;font-style:normal;font-weight:inherit!important}
 .t47 .use47{border-top:1px solid #e3ebe9;margin-top:16px;padding-top:14px}.t47 .use47 small{font-size:14px;font-weight:700;color:var(--a)}.t47 .use47 p{display:flex;gap:10px;margin-top:8px;opacity:.72}.t47 .use47 p b{flex:none;width:26px;height:26px;border-radius:50%;background:#dfe7e5;color:var(--sub);display:grid;place-items:center;font-size:13px}.t47 .use47 .me47{opacity:1}.t47 .use47 .me47 b{background:var(--a);color:#fff}.t47 .use47 span{min-width:0}.t47 .use47 strong{display:block;font-size:17px;color:var(--ink);line-height:1.5}.t47 .use47 em{font-style:normal;color:var(--sub);font-size:15px}
 .t47 .card47{background:#fff;border-radius:18px;padding:clamp(16px,2.2vw,28px);box-sizing:border-box;min-width:0}.t47 .card47>small,.t47 .line47>small{display:block;font-size:14px;font-weight:700;color:var(--a);margin:0 0 10px}

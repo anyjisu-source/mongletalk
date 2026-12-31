@@ -55,16 +55,16 @@ const pics=l=>'<span class="pics59" aria-hidden="true">'+l.map(x=>'<img src="./i
 /* ---------- 첫 페이지 ---------- */
 function home(){
  const S=d.S(),t=new Date(),g=grade(),r=d.reg(),s=d.open(r.s)?r.s:0,a=d.next(g,s),b=d.talk(),who=S.learner&&S.learner!=='나'?esc(S.learner)+'님, ':''
- const door=(k,name,sub,list,now,pic,go,set)=>'<section class="door59 '+k+'59">'+pics(pic)+'<div><small>'+sub+'</small><h2>'+name+'</h2><p>'+list+'</p>'+(now?'<p class="now59"><span>이어서</span><b>'+esc(now)+'</b></p>':'')+'<div class="go59">'+btn(name+' 들어가기'+icon('chev',18),go,'in59')+btn(set[0],set[1],'set59')+'</div></div></section>'
+ const door=(k,name,sub,list,now,pic,go,set)=>'<section class="door59 '+k+'59">'+(typeof pic==='string'?window.pic61?.pic(pic,'dimg61')||window.pic61?.pic('t11','dimg61')||'':pics(pic))+'<div><small>'+sub+'</small><h2>'+name+'</h2><p>'+list+'</p>'+(now?'<p class="now59"><span>이어서</span><b>'+esc(now)+'</b></p>':'')+'<div class="go59">'+btn(name+' 들어가기'+icon('chev',18),go,'in59')+btn(set[0],set[1],'set59')+'</div></div></section>'
  return '<div class="first59"><header><p>'+(t.getMonth()+1)+'월 '+t.getDate()+'일 '+week[t.getDay()]+'요일</p><h1>'+who+'오늘은 무엇을 공부할까요?</h1></header>'
- +'<div class="doors59">'+door('school','학원',d.long(g),names().filter((n,i)=>d.open(i)).join(' · '),chosen()&&a?names()[s]+' · '+a.title:'',['books','straight-ruler','test-tube'],'school20',['학년 바꾸기','grade24'])
- +door('lang','언어공부',d.lang()+' · '+d.ages[S.age],S.age?'단계별 코스 · 상황 회화 · 자유 대화':'그림 놀이 · 말놀이 · 글자 놀이',b?.title,S.age?['speech-balloon','microphone','globe-showing-asia-australia']:['teddy-bear','speech-balloon','musical-note'],'lang59',['단계와 언어','level59'])+'</div>'
+ +'<div class="doors59">'+door('school','학원',d.long(g),names().filter((n,i)=>d.open(i)).join(' · '),chosen()&&a?names()[s]+' · '+a.title:'',g<6?'k2.0':'k10.1','school20',['학년 바꾸기','grade24'])
+ +door('lang','언어공부',d.lang()+' · '+d.ages[S.age],S.age?'단계별 코스 · 상황 회화 · 자유 대화':'그림 놀이 · 말놀이 · 글자 놀이',b?.title,S.age?'t151':'t126','lang59',['단계와 언어','level59'])+'</div>'
  +'<div class="under59">'+card()+d.month()+'</div></div>'
 }
 /* ---------- 언어공부 첫 화면 · 유아 놀이와 회화 ---------- */
 function lang(){
  const S=d.S(),a=S.age,top=d.intro(a),x=d.talk(),n=d.words()
- const now='<section class="today52"><div class="head52"><h2>오늘의 '+d.lang()+' 회화</h2></div>'+btn('<i class="k52 k52talk">'+icon(x.done?'check':'mic',20)+'</i><span><small>'+esc(x.sub)+'</small><strong>'+esc(x.title)+'</strong></span><em>'+(x.done?'한 번 더':x.go||'시작')+'</em>',x.act,'job52')+(n?btn('<i class="k52 k52read">'+icon('book',20)+'</i><span><small>복습</small><strong>오늘 볼 표현 '+n+'개</strong></span><em>복습</em>','book','job52'):'')+'</section>'
+ const now='<section class="today52"><div class="head52"><h2>오늘의 '+d.lang()+' 회화</h2></div>'+(window.pic61?.pic('t'+(String(x.act).match(/:(\d+)/)||[])[1],'limg61')||'')+btn('<i class="k52 k52talk">'+icon(x.done?'check':'mic',20)+'</i><span><small>'+esc(x.sub)+'</small><strong>'+esc(x.title)+'</strong></span><em>'+(x.done?'한 번 더':x.go||'시작')+'</em>',x.act,'job52')+(n?btn('<i class="k52 k52read">'+icon('book',20)+'</i><span><small>복습</small><strong>오늘 볼 표현 '+n+'개</strong></span><em>복습</em>','book','job52'):'')+'</section>'
  const play=(t,l)=>'<section class="pick52"><h2>'+t+'</h2><div>'+l.map(([n,k,i])=>btn('<i class="k52 k52'+i+'">'+icon(i,22)+'</i>'+n,k)).join('')+'</div></section>'
  if(a===0)return '<div class="home52 kid52">'+top+d.village()+now+play('놀이',[['글자 쓰기','glyphs','edit'],['풍선 톡톡','fun10:0','star'],['소리섬','safari','sound'],['놀이 광장','games10','grid'],['스티커북','album9','book'],['내 마을','townPage10','home']])+'</div>'
  if(a===1)return '<div class="home52">'+top+now+play('바로 가기',[['단계별 코스','road','grid'],['상황 회화','talk','talk'],['자유 대화','lobby','sound'],['단어 도감','cards17','book'],['글자 놀이','glyphs','edit'],['내 마을','townPage10','home']])+'<section class="play52"><div class="head52"><h2>쉬는 시간 놀이</h2>'+btn('모두 보기','games10','link52')+'</div>'+d.island()+'</section></div>'

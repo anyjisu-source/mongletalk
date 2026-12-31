@@ -12,12 +12,9 @@ const mixed=H.mixed=(a,b)=>{const g=gcd(a,b);a/=g;b/=g;const n=Math.floor(a/b),m
 /* 약분을 아직 배우지 않은 4학년용 */
 const f0=(a,b)=>a%b?'{'+a+'/'+b+'}':String(a/b),m0=(a,b)=>{const n=Math.floor(a/b),m=a%b;return m?(n?n+' ':'')+'{'+m+'/'+b+'}':String(n)}
 const who=()=>pick(['민서','도윤','지우','하준','서아','유나','시우','예린']),two=()=>mix(['민서','도윤','지우','하준','서아','유나']).slice(0,2)
-const svg=(w,h,s)=>'<svg viewBox="0 0 '+w+' '+h+'" class="fig54" role="img">'+s+'</svg>'
-const clock=H.clock=(h,m)=>{const p=(a,l)=>[60+l*Math.sin(a*Math.PI/180),60-l*Math.cos(a*Math.PI/180)].map(x=>x.toFixed(1)).join(' ');return svg(120,120,'<circle cx="60" cy="60" r="54" fill="#fff" stroke="#3b6ea5" stroke-width="4"/>'+Array.from({length:12},(_,i)=>{const [x,y]=p((i+1)*30,43).split(' ');return '<text x="'+x+'" y="'+(+y+4.5)+'" font-size="12" text-anchor="middle" fill="#223">'+(i+1)+'</text>'}).join('')+'<path d="M60 60L'+p(h%12*30+m/2,25)+'" stroke="#c94f29" stroke-width="5" stroke-linecap="round"/><path d="M60 60L'+p(m*6,38)+'" stroke="#223" stroke-width="3" stroke-linecap="round"/>')}
+/* 시계, 그래프, 도형은 fig61.js 가 그린다 */
+const {clock,bars,line,box}=window.F61;Object.assign(H,{clock,bars,line,box})
 const table=H.table=rows=>'<table class="tab54">'+rows.map((x,i)=>'<tr>'+x.map(c=>i?'<td>'+c+'</td>':'<th>'+c+'</th>').join('')+'</tr>').join('')+'</table>'
-const bars=H.bars=(n,v,u=1)=>{const m=Math.max(...v),k=90/m;return svg(40+n.length*52,130,'<path d="M30 8V104H'+(36+n.length*52)+'" fill="none" stroke="#667"/>'+n.map((x,i)=>'<rect x="'+(42+i*52)+'" y="'+(104-v[i]*k)+'" width="28" height="'+v[i]*k+'" rx="3" fill="#5b8fd0"/><text x="'+(56+i*52)+'" y="'+(99-v[i]*k)+'" font-size="11" text-anchor="middle" fill="#223">'+v[i]+'</text><text x="'+(56+i*52)+'" y="120" font-size="11" text-anchor="middle" fill="#223">'+x+'</text>').join(''))}
-const line=H.line=(n,v)=>{const m=Math.max(...v),k=80/m,p=v.map((y,i)=>[42+i*46,100-y*k]);return svg(40+n.length*46,130,'<path d="M30 8V104H'+(30+n.length*46)+'" fill="none" stroke="#667"/><path d="M'+p.map(x=>x.join(' ')).join('L')+'" fill="none" stroke="#c94f29" stroke-width="3"/>'+p.map(([x,y],i)=>'<circle cx="'+x+'" cy="'+y+'" r="4" fill="#c94f29"/><text x="'+x+'" y="'+(y-8)+'" font-size="11" text-anchor="middle" fill="#223">'+v[i]+'</text><text x="'+x+'" y="120" font-size="11" text-anchor="middle" fill="#223">'+n[i]+'</text>').join(''))}
-const box=H.box=(a,b,c)=>svg(190,130,'<rect x="25" y="18" width="130" height="80" fill="#dcebfa" stroke="#3b6ea5" stroke-width="3"/><text x="90" y="118" font-size="14" text-anchor="middle" fill="#223">'+a+'</text><text x="160" y="63" font-size="14" fill="#223">'+b+'</text>'+(c?'<text x="90" y="63" font-size="14" text-anchor="middle" fill="#223">'+c+'</text>':''))
 const row=s=>'<div class="row54">'+s+'</div>',em=(e,n)=>row(Array(n).fill(e).join(' '))
 const add=(k,...f)=>M[k]=f
 /* ---------- 1학년 ---------- */

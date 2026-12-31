@@ -1136,11 +1136,11 @@ function stageList(){
  const start=next?btn((next.resume?'이어 하기':'다음 학습')+icon('chev',16),next.act,'prime24'):btn('복습하기','today30','prime24')
  return `<section class="courseHub map30">${banner25(['말놀이 길','단계별 모험','레벨별 미션','단계별 학습','학습 로드맵','단계별 코스'],goals18[S.age],btn(ages[S.age]+icon('down',15),'ages','soft'))}
  <div class="levelDock">${tiers.map((n,i)=>btn('<small>Lv. '+(i+1)+'</small>'+n,'showLv:'+i,lv===i?'on':'')).join('')}</div>
- <section class="focus30"><div><small>${tiers[lv]} · ${count} / 30 완료</small><h2>${next?syllabus[next.i].name:'이 단계 학습 완료'}</h2><p>${next?modes[next.m]+(next.resume?' · '+(next.idx+1)+'번째 문제':'')+'　·　':''}${aims[lv]}</p></div>${start}</section>
+ <section class="focus30">${next&&window.pic61?.pic('t'+next.i,'fimg61')||''}<div><small>${tiers[lv]} · ${count} / 30 완료</small><h2>${next?syllabus[next.i].name:'이 단계 학습 완료'}</h2><p>${next?modes[next.m]+(next.resume?' · '+(next.idx+1)+'번째 문제':'')+'　·　':''}${aims[lv]}</p></div>${start}</section>
  <div class="line"><b>${S.age<2?'모험 순서':'단원별 학습'}</b>${t.lv===lv?'<small>✓ 내 단계</small>':btn('이 단계로 설정','manualLv:'+lv,'link')}</div>
  <div class="route30">${ids.map((i,j)=>{
  let done=completed(i),now=next?.i===i
- return `<article class="${now?'now30':done===3?'done30':''}"><div class="line"><i>${done===3?'✓':pad(j+1)}</i><h2>${syllabus[i].name}</h2>${btn('예문 '+icon('chev',14),'lines:'+i,'link')}</div><div class="tasks30">${btn(icon(track().learn47?.[i]?'check':'play',16)+'수업','learn47:'+i,track().learn47?.[i]?'pass30':now&&next.m===0&&!next.resume?'next30':'',syllabus[i].name+' 수업 듣기')}${modes.map((m,k)=>{
+ return `<article class="${now?'now30':done===3?'done30':''}"><div class="line">${window.pic61?.has('t'+i)?'<span class="tb61">'+pic61.thumb('t'+i)+`<i>${done===3?'✓':pad(j+1)}</i></span>`:`<i>${done===3?'✓':pad(j+1)}</i>`}<h2>${syllabus[i].name}</h2>${btn('예문 '+icon('chev',14),'lines:'+i,'link')}</div><div class="tasks30">${btn(icon(track().learn47?.[i]?'check':'play',16)+'수업','learn47:'+i,track().learn47?.[i]?'pass30':now&&next.m===0&&!next.resume?'next30':'',syllabus[i].name+' 수업 듣기')}${modes.map((m,k)=>{
  let ok=t.done[i+'-'+k],resume=now&&next.resume&&next.m===k
  return btn(icon(ok?'check':['book','edit','mic'][k],16)+m,resume?'nextPath':'unitGo:'+i+'-'+k,now&&next.m===k&&(k||track().learn47?.[i])?'next30':ok?'pass30':'',m+(resume?' 이어 하기':ok?' 완료':''))}).join('')}</div></article>`
  }).join('')}</div>${strip19()}<div class="extras">${btn(icon('target',18)+'수준 진단','diagnose','soft')}${btn(icon('sound',18)+'목소리','voices','soft')}${S.age<2?btn('글자 놀이','glyphs','soft'):btn('표현 복습','book','soft')}${btn(S.age<2?'소리섬':'상황 회화',S.age<2?'safari':'talk','soft')}</div>${toggles8()}</section>`
@@ -2334,7 +2334,8 @@ const pictures8=[
 ]
 let picture8=-1
 function art8(i){
- let a=pictures8[i]
+ let a=pictures8[i],s=window.pic61?.scene('p'+i,a[0])
+ if(s)return s
  return `<div class="art8" role="img" aria-label="${a[0]} · ${a[5]}"><span>${a[2]}</span><b>${a[3]}</b><em>${a[4]}</em></div>`
 }
 function cue8(n){
@@ -2346,7 +2347,7 @@ function lobby8(){
  return `<section class="panel pack"><div class="line"><h3>${p?p[0]+' · 그림 회화':sceneName(theme)}</h3><small>${mode}</small></div>${p?art8(picture8):''}
  ${btn(icon('mic')+' 대화 시작','talk8','primary wide space')}
  <p>${cloudKey?'이름, 주제, 최근 대화와 사용 중인 기억을 Cloudflare로 전송해요.':'준비된 상황으로 연습해요. 자유 대화는 아래 고급 설정에서 연결해요.'}</p>
- <div class="picMenu">${pictures8.map((x,i)=>btn(x[2]+' '+x[0],'pic8:'+i,picture8===i?'master':'soft')).join('')}${btn('그림 끄기','pic8:-1','link')}</div>
+ <div class="picMenu">${pictures8.map((x,i)=>btn(x[0],'pic8:'+i,picture8===i?'master':'soft')).join('')}${btn('그림 끄기','pic8:-1','link')}</div>
  <label class="line">이전 대화 기억 · 선택<input id="keep8" type="checkbox" ${track().keep8?'checked':''}></label><small>최근 대화 3쌍을 이 학습자에 저장해요. 개인정보는 말하지 마세요.</small>${m.length?`<details><summary>기억 확인</summary>${m.map(x=>`<p>${esc(x.text)}</p>`).join('')}${btn('기억 지우기','forget8','link')}</details>`:''}</section>`
 }
 function meaning8(k){speak(expr(k)[0],.9)}
@@ -4155,7 +4156,7 @@ function lobby25(){
  ${btn(icon('mic')+' 대화 시작','talk8','prime24 wide')}<small>${cloudKey?'이름, 주제, 최근 대화와 사용 중인 기억을 Cloudflare로 전송해요.':'준비된 상황으로 연습해요. AI 자유 대화는 아래 고급 설정에서 연결해요.'}</small></section>
  <section class="box25">${heading25('상대 목소리',btn(icon('gear',16)+'속도와 연결','voices','link'))}${azure60.chips(S.lang)}</section></div>
  <div><section class="box25"><h2>${a<2?'어디에서 이야기할까요?':'대화 주제'}</h2><div class="themes25">${scenes25.map(k=>btn(sceneName(k),'scene:'+k,k===theme&&!p?'sel25':'')).join('')}</div>
- <h3>그림 회화</h3><div class="themes25 gallery29">${pictures8.map((x,i)=>btn('<span aria-hidden="true">'+x[2]+'</span>'+x[0],'pic8:'+i,picture8===i?'sel25':'')).join('')}${p?btn('그림 끄기','pic8:-1','link'):''}</div></section>
+ <h3>그림 회화</h3><div class="themes25 gallery29">${pictures8.map((x,i)=>btn((window.pic61?.pic('p'+i,'gimg61')||'<span aria-hidden="true">'+x[2]+'</span>')+x[0],'pic8:'+i,picture8===i?'sel25':'')).join('')}${p?btn('그림 끄기','pic8:-1','link'):''}</div></section>
  ${flow19()}</div></div>
  <section class="box25"><label class="line">이전 대화 기억 · 선택<input id="keep8" type="checkbox" ${track().keep8?'checked':''}></label><small>최근 대화 3쌍을 이 학습자에 저장해요. 개인정보는 말하지 마세요.</small>${memory.length?'<details><summary>기억 확인</summary>'+memory.map(x=>'<p>'+esc(x.text)+'</p>').join('')+btn('기억 지우기','forget8','link')+'</details>':''}</section>
  <details class="box25 advanced8"><summary>고급 설정 · 이름과 발음, 자동 재생, AI 연결</summary><section class="panel space">${advanced}</details></div>`

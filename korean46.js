@@ -267,38 +267,49 @@ for(const [u,U] of first.entries())for(const [l,L] of U.lessons.entries()){
 }
 /* ---------- 글 중심 단원 (자료는 kor46-*.js, 기본 예문은 학기 학습지와 함께 쓴다) ---------- */
 const quote=x=>x?'<blockquote class="quo46">'+glue(x)+'</blockquote>':''
-const scene=s=>'<div class="scene46">'+String(s||'').split(' ').filter(Boolean).map(x=>'<i>'+x+'</i>').join('')+'</div>'
+/* 단원 장면: 3D 그림(pic61)을 쓰고, 그림이 없는 단원만 낱말 그림을 늘어놓는다 */
+const P61=window.pic61
+const scene=(s,k,alt)=>P61?.scene(k,alt)||'<div class="scene46">'+String(s||'').split(' ').filter(Boolean).map(x=>'<i>'+x+'</i>').join('')+'</div>'
 /* 대본·회의 글: ' / ' 자리에서 줄을 바꾸고 말하는 사람을 굵게 */
 const turns=h=>h.replace(/(<span[^>]*>)\/[\s\u00a0]/g,'<br>$1').replace(/[\s\u00a0]\/[\s\u00a0]/g,'<br>').replace(/(^|>)([가-힣]{2,3}):/g,'$1<b>$2</b>')
-const read=(x,pic)=>(pic?'<div class="mini46"><i>'+pic+'</i></div>':'')+'<div class="read46"><p>'+(x.includes(' / ')?turns(lines(x)):lines(x))+'</p></div>'
+const read=(x,pic)=>(pic?pic[0]==='<'?pic:'<div class="mini46"><i>'+pic+'</i></div>':'')+'<div class="read46"><p>'+(x.includes(' / ')?turns(lines(x)):lines(x))+'</p></div>'
 const card=(h,x)=>'<div class="card46"><b>'+glue(h)+'</b><p>'+glue(x)+'</p></div>'
 const vocab=v=>'<dl class="voc46">'+v.map(([w,m])=>'<div role="button" tabindex="0" data-say="'+w+'. '+m+'"><dt>'+w+'</dt><dd>'+glue(m)+'</dd></div>').join('')+'</dl>'
 /* 좁은 칸: 한 글자만 떨어지지 않게 묶고 괄호 앞에서 줄을 바꾼다 */
 const tight=x=>x.replace(/(?<!\S)([가-힣]) (?=\S)/g,'$1'+NB).replace(/ (\S)$/,NB+'$1').replace(/(\S)\(/g,'$1<wbr>(')
+/* 막대 눈금: 0부터 4~5칸으로 나누기 좋은 수 */
+const ticks=m=>{const p=10**Math.floor(Math.log10(m/4)),s=[1,2,2.5,5,10].map(x=>x*p).find(x=>m/x<=5),n=Math.ceil(m/s-1e-9);return Array.from({length:n+1},(_,i)=>+(i*s).toFixed(4))}
+const part2=(x,r)=>{const m=x.match(r);return m?'<b>'+m[1]+'</b>'+glue(x.slice(m[0].length)):glue(x)}
 function graph(g){
  const [kind,...a]=String(g||'').split('|')
- if(kind==='flow')return '<ol class="flow46g">'+a.map(x=>'<li>'+glue(x)+'</li>').join('')+'</ol>'
- if(kind==='vs'){const [x,y,...rows]=a;return '<table class="vs46"><tr><th></th><th>'+x+'</th><th>'+y+'</th></tr>'+rows.map(q=>{const [h,l,m]=q.split(':');return '<tr><th>'+tight(h)+'</th><td>'+tight(l)+'</td><td>'+tight(m)+'</td></tr>'}).join('')+'</table>'}
- if(kind==='bar'){const [name,...b]=a,v=b.map(x=>x.split(':')),m=Math.max(...v.map(x=>parseFloat(x[1])));return '<figure class="chart46"><figcaption>'+name+'</figcaption>'+v.map(([l,n])=>'<div><span>'+tight(l)+'</span><i style="width:'+Math.round(parseFloat(n)/m*100)*.58+'%"></i><b>'+n+'</b></div>').join('')+'</figure>'}
- if(kind==='web'){const [c,...b]=a;return '<div class="web46"><b>'+c+'</b><ul>'+b.map(x=>{const i=x.indexOf(' · ');return '<li>'+(i>0?'<b>'+x.slice(0,i)+'</b>'+x.slice(i+3):x)+'</li>'}).join('')+'</ul></div>'}
+ if(kind==='flow')return '<ol class="flow46g">'+a.map(x=>'<li><span>'+part2(x,/^(\d{3,4}년|[^·]{2,14}(?= · ))(?: · |\s+)/)+'</span></li>').join('')+'</ol>'
+ if(kind==='vs'){const [x,y,...rows]=a;return '<table class="vs46"><tr><td></td><th scope="col">'+tight(x)+'</th><th scope="col">'+tight(y)+'</th></tr>'+rows.map(q=>{const [h,l,m]=q.split(':');return '<tr><th scope="row">'+tight(h)+'</th><td>'+tight(l)+'</td><td>'+tight(m)+'</td></tr>'}).join('')+'</table>'}
+ if(kind==='bar'){
+  const [name,...b]=a,v=b.map(x=>{const i=x.lastIndexOf(':');return [x.slice(0,i),x.slice(i+1)]}),n=v.map(x=>parseFloat(x[1])),unit=v[0][1].replace(/^[\d.,\s]+/,''),T=ticks(Math.max(...n)),m=T.at(-1)
+  /* 시간·거리처럼 차례가 있는 자료는 세로 막대, 종류를 견주는 자료는 가로 막대 */
+  const col=v.length>2&&v.every(x=>/^\d/.test(x[0]))
+  const axis=T.map(x=>'<i style="--v:'+(x/m*100).toFixed(2)+'%"><em>'+x+'</em></i>').join('')
+  return '<figure class="chart46 '+(col?'col46':'row46b')+'" style="--lab:min(38%,'+(Math.max(...v.map(x=>Math.min(9,x[0].length)))*1.02+.6).toFixed(1)+'em)"><figcaption>'+glue(name)+(unit&&!name.includes('(')?' <small>단위 '+unit+'</small>':'')+'</figcaption><div class="plot46"><div class="axis46" aria-hidden="true">'+axis+'</div>'+v.map(([l,x],i)=>'<div class="br46"><span>'+tight(l)+'</span><p><u style="--v:'+(n[i]/m*100).toFixed(2)+'%;--n:'+(n[i]/m).toFixed(4)+'"></u><b>'+x+'</b></p></div>').join('')+'</div></figure>'
+ }
+ if(kind==='web'){const [c,...b]=a;return '<div class="web46"><b>'+c+'</b><ul>'+b.map(x=>{const i=x.indexOf(' · ');return '<li>'+(i>0?'<b>'+x.slice(0,i)+'</b>'+tight(x.slice(i+3)):tight(x))+'</li>'}).join('')+'</ul></div>'}
  return ''
 }
 const askq=([q,a,b,c,why,board],passage)=>({z:3,board:board?quote(board):passage||'',words:q,options:[a,b,c].filter(Boolean),yes:'맞아요. '+why,no:[b,c].filter(Boolean).map(()=>'다시 생각해 봐요. '+why)})
 const toq=([q,a,b,c,why,board],passage)=>[q,board?quote(board):passage||'',[a,b,c].filter(Boolean),why]
 function makeUnit(ix,u,row,d){
- const g=ix>>1,[name,sample,lesson]=row,whole='<div class="read46 full46">'+d.p.map(x=>'<p>'+(x.includes(' / ')?turns(glue(x)):glue(x))+'</p>').join('')+'</div>',heads=d.k.map(x=>x[0])
+ const g=ix>>1,K61='k'+ix+'.'+u,[name,sample,lesson]=row,whole='<div class="read46 full46">'+d.p.map(x=>'<p>'+(x.includes(' / ')?turns(glue(x)):glue(x))+'</p>').join('')+'</div>',heads=d.k.map(x=>x[0])
  const old=[3,6,9].map(i=>[row[i]+(/[?.!]$/.test(row[i])?'':'?'),row[i+1],row[i+2],'',lesson,i<9?sample:'']),[q0,q1,q2,q3,q4]=d.q,[task,weak,better,why,checks]=d.w
  const soft=g<4,open=soft?'먼저 이 글을 읽어 봐요. 뜻은 알겠는데 조금 아쉬워요. 무엇을 더하면 좋을지 생각해 봐요.':'먼저 이 글을 읽어 봅시다. 뜻은 통하지만 아쉬운 점이 있습니다. 어디를 어떻게 고칠지 스스로 찾아보세요.'
  const L1={name:heads[0],goal:d.goal,plan:list(...heads),steps:[
- say(0,scene(d.s),d.h),...d.k.map(([h,x,e])=>say(1,card(h,e),x)),say(2,(soft?scene(d.s):'')+quote(sample),(soft?'선생님과 예문을 함께 살펴봐요. ':'예문을 보며 방법을 익혀 봅시다. ')+lesson),
+ say(0,scene(d.s,K61,d.t),d.h),...d.k.map(([h,x,e])=>say(1,card(h,e),x)),say(2,(soft?P61?.crop(K61,1)||scene(d.s):'')+quote(sample),(soft?'선생님과 예문을 함께 살펴봐요. ':'예문을 보며 방법을 익혀 봅시다. ')+lesson),
  askq(old[0]),askq(old[1]),askq(q3),say(5,list(...heads),(soft?'오늘 배운 것을 정리해요. ':'배운 내용을 정리합시다. ')+heads.map(x=>x+'.').join(' '))],
  how:['예문을 처음부터 다시 읽어요.','배운 내용에 해당하는 말을 찾아요.','보기를 하나씩 견주어 보고 골라요.'],
  set:[...old.map(q=>[()=>toq(q),1]),[()=>toq(q3),1],...d.k.map((k,i)=>[()=>['다음 보기는 어떤 내용과 가장 관계있을까요?',quote(k[2]),[k[0],...d.k.filter((_,j)=>j!==i).map(x=>x[0])],k[1]],1])],num:7,
  hw:d.hw||'오늘 배운 내용을 가족에게 설명하고, 생활 속에서 알맞은 예를 하나 찾아보세요.'}
  const L2={name:'글 읽기 · '+d.t,goal:soft?'글을 읽고 중요한 내용을 찾아요.':'글을 읽고 중요한 내용과 근거를 찾는다.',plan:list('낱말의 뜻을 먼저 알아요','글을 문단별로 읽어요','내용을 한눈에 정리해요'),steps:[
  say(0,vocab(d.v),soft?'글을 읽기 전에 낱말부터 알아봐요. 낱말을 누르면 뜻을 읽어 줘요. 아는 낱말이 몇 개인지 세어 보고, 모르는 낱말은 두 번 읽어 봐요.':'글을 읽기 전에 낱말의 뜻을 확인합시다. 낱말을 누르면 뜻을 읽어 줍니다. 뜻을 가리고 스스로 설명할 수 있는지 확인해 보세요.'),
- say(0,scene(d.s)+'<b class="tit46">'+d.t+'</b>',soft?'오늘 읽을 글의 제목이에요. 제목과 그림을 보고 어떤 이야기일지 생각해 봐요. 다 읽은 다음에 내 생각이 맞았는지 확인해요.':'오늘 읽을 글입니다. 제목과 그림을 보고 어떤 내용일지 예상해 보세요. 읽으면서 예상과 같은 점, 다른 점을 확인합시다.'),
- ...d.p.map((x,i)=>({z:1,board:read(x,d.s.split(' ')[i%d.s.split(' ').length]),read:x,words:d.n[i]||''})),
+ say(0,scene(d.s,K61,d.t)+'<b class="tit46">'+d.t+'</b>',soft?'오늘 읽을 글의 제목이에요. 제목과 그림을 보고 어떤 이야기일지 생각해 봐요. 다 읽은 다음에 내 생각이 맞았는지 확인해요.':'오늘 읽을 글입니다. 제목과 그림을 보고 어떤 내용일지 예상해 보세요. 읽으면서 예상과 같은 점, 다른 점을 확인합시다.'),
+ ...d.p.map((x,i)=>({z:1,board:read(x,P61?.crop(K61,i)||d.s.split(' ')[i%d.s.split(' ').length]),read:x,words:d.n[i]||''})),
  askq(q0,whole),askq(q1,whole),askq(q2,whole),
  say(5,graph(d.g)||list(...heads),soft?'글의 내용을 한눈에 정리했어요. 그림을 보면서 자기 말로 이야기해 봐요.':'글의 내용을 한눈에 정리했습니다. 글을 보지 않고 자기 말로 다시 설명해 보세요.')],
  how:['질문에서 중요한 낱말을 찾아요.','글에서 그 낱말이 나오는 곳을 다시 읽어요.','글에 나온 말과 보기를 견주어 봐요.'],
@@ -309,7 +320,7 @@ function makeUnit(ix,u,row,d){
  say(1,list(...checks),(soft?'글을 쓰기 전에 세 가지를 확인해요. ':'글을 쓰기 전에 확인할 점입니다. ')+checks.map(x=>x+(/[.!?]$/.test(x)?'':'.')).join(' ')),
  askq(q4),askq(old[2]),
  {z:4,essay:true,task,checks,better,words:(soft?'이제 직접 해 볼 차례예요. ':'이제 직접 써 봅시다. ')+task+(soft?' 틀려도 괜찮으니 생각나는 대로 먼저 써 봐요.':' 처음부터 완벽할 필요는 없습니다. 먼저 쓰고 나중에 고치세요.')},
- {z:4,act:true,board:scene('🙋 👏')+'<b class="tit46">'+(soft?'소리 내어 읽어요':'소리 내어 읽고 고쳐요')+'</b>',words:soft?'내가 쓴 글을 소리 내어 읽어 봐요. 읽다가 어색한 곳이 있으면 고쳐요. 다 고쳤으면 가족에게 읽어 줘요.':'쓴 글을 소리 내어 읽어 보세요. 읽다가 막히는 곳은 문장이 길거나 뜻이 분명하지 않은 곳입니다. 고친 뒤 다른 사람에게 들려주고 의견을 들어 보세요.'},
+ {z:4,act:true,board:(P61?.crop(K61,2)||scene('🙋 👏'))+'<b class="tit46">'+(soft?'소리 내어 읽어요':'소리 내어 읽고 고쳐요')+'</b>',words:soft?'내가 쓴 글을 소리 내어 읽어 봐요. 읽다가 어색한 곳이 있으면 고쳐요. 다 고쳤으면 가족에게 읽어 줘요.':'쓴 글을 소리 내어 읽어 보세요. 읽다가 막히는 곳은 문장이 길거나 뜻이 분명하지 않은 곳입니다. 고친 뒤 다른 사람에게 들려주고 의견을 들어 보세요.'},
  say(5,list(...checks),soft?'오늘은 직접 글을 써 봤어요. 확인할 점 세 가지를 기억하면 다음에는 더 쉽게 쓸 수 있어요.':'오늘은 직접 글을 써 봤습니다. 확인할 점 세 가지는 다른 글을 쓸 때도 그대로 쓸 수 있습니다.')],
  how:['무엇을 묻는지 확인해요.','배운 내용을 떠올려요.','어울리지 않는 보기를 먼저 지워요.'],
  set:[[()=>toq(q4),1],[()=>toq(old[2]),1],[()=>['두 글 가운데 더 잘 쓴 글은?','',[better,weak],why],1],...d.v.map((v,i)=>[()=>['다음 뜻을 가진 낱말은?',quote(v[1]),[v[0],...shuffle(d.v.filter((_,j)=>j!==i)).slice(0,2).map(x=>x[0])],'‘'+v[0]+'’의 뜻이에요.'],1])],num:7,
@@ -320,7 +331,7 @@ function makeUnit(ix,u,row,d){
 let units=first,cur=0
 const shelf={},GR=()=>(cur%100)>>1,SU=()=>Math.floor(cur/100)
 /* 영어(1), 과학(3), 사회(5)는 자료(SUBJ57)와 틀(subj57.js)로 만든다. 번호 ix = 과목*100 + 학년*2 + 학기 */
-const other=(ix)=>(window.SUBJ57?.[ix]||[]).map(d=>window.make57(d,ix,{say,act,ask,askq,toq,list,card,vocab,graph,read,scene,quote,glue,paginate,shuffle,esc,last}))
+const other=(ix)=>(window.SUBJ57?.[ix]||[]).map((d,u)=>window.make57(d,ix,{key61:({1:'e',3:'s',5:'h'})[Math.floor(ix/100)]+ix+'.'+u,say,act,ask,askq,toq,list,card,vocab,graph,read,scene,quote,glue,paginate,shuffle,esc,last}))
 function build(ix){
  if(ix>99)return other(ix)
  const rows=window.books45?.[ix]||[],data=window.KOR46||{},out=ix?[]:first.slice(0,2)
@@ -345,11 +356,11 @@ function hero(){
  if(!n)return '<h1>'+term()+' 수업을 모두 마쳤어요</h1><p>틀린 문제를 모아 다시 풀어 봐요.</p>'+btn('오답 다시 풀기 · '+missed().length+'개','miss46','prime24')+play
  const name=n.test?(n.u+1)+'단원 평가':units[n.u].lessons[n.l].name
  const act=n.test?'test46:'+n.u:n.quiz?'quiz46:'+n.k:'open46:'+n.k
- return '<small>'+(subjects20[SU()]||'국어')+' '+term()+' · '+(n.u+1)+'단원 '+units[n.u].name+'</small><h1>'+name+'</h1><p>수업 '+count+' / '+a.length+'차시 완료</p>'+btn(n.test?'단원 평가 시작':n.quiz?'연습 문제 풀기':d.pos[n.k]?'이어서 배우기':'수업 시작',act,'prime24')+play
+ return (P61?.pic(({0:'k',1:'e',3:'s',5:'h'})[SU()]+cur+'.'+n.u,'hero61')||'')+'<small>'+(subjects20[SU()]||'국어')+' '+term()+' · '+(n.u+1)+'단원 '+units[n.u].name+'</small><h1>'+name+'</h1><p>수업 '+count+' / '+a.length+'차시 완료</p>'+btn(n.test?'단원 평가 시작':n.quiz?'연습 문제 풀기':d.pos[n.k]?'이어서 배우기':'수업 시작',act,'prime24')+play
 }
 function panel(){
  const d=db(),n=next(),m=missed()
- return '<div class="c46"><h3>차시별 수업</h3><p>'+['선생님 설명 → 시범 → 함께 하기 → 혼자 하기 → 연습 문제 순서로 배워요.','낱말 → 표현 → 읽기 → 말하고 쓰기 순서로 배워요.','','개념 → 탐구 → 생활 속 과학 순서로 배워요.','','핵심 내용 → 자료 읽기 → 이야기로 정리하기 순서로 배워요.'][SU()]+'</p>'+units.map((u,i)=>{const fin=u.lessons.filter((_,j)=>d.done[key(i,j)]).length,best=d.best[tkey(i)];return '<details class="unit46" '+((n?n.u:0)===i?'open':'')+'><summary><small>'+(i+1)+'단원 · '+fin+' / '+u.lessons.length+'차시</small><b>'+u.name+'</b></summary><p>'+u.goal+'</p>'+u.lessons.map((l,j)=>{const k=key(i,j),b=d.best[k];return '<article class="'+(n?.k===k?'now46':'')+'"><b>'+(d.done[k]?'✓ ':'')+(j+1)+'차시　'+l.name+'</b><small>'+l.goal+'</small><div>'+btn(d.done[k]?'다시 배우기':d.pos[k]?'이어서 배우기':'수업 시작','open46:'+k,'go46')+(d.done[k]?btn('연습 문제'+(b!=null?' · 최고 '+b+'/'+num(l):''),'quiz46:'+k,'q46'):'<span>수업을 마치면 문제가 열려요</span>')+'</div></article>'}).join('')+(canTest(i)?btn((i+1)+'단원 평가 '+total(i)+'문제'+(best!=null?' · 최고 '+best+'/'+total(i):''),'test46:'+i,'q46 wide46'):'<span class="lock46">'+(i+1)+'단원 평가 · 모든 차시를 마치면 열려요</span>')+'</details>'}).join('')+(m.length?btn('틀린 문제 다시 풀기 · '+m.length+'개','miss46','q46 wide46'):'')+'<details><summary>수업 기준</summary><p>'+(SU()?'2022 개정 교육과정의 내용을 바탕으로 이 사이트에서 정한 단원 순서예요. 학교 교과서와 순서나 지문이 다를 수 있어요.':'2022 개정 교육과정 국어의 학기별 단원 순서를 따라 만들었어요. 설명과 글, 문제는 직접 만든 것이라 학교 교과서의 지문과는 달라요.')+'</p></details></div>'
+ return '<div class="c46"><h3>차시별 수업</h3><p>'+['선생님 설명 → 시범 → 함께 하기 → 혼자 하기 → 연습 문제 순서로 배워요.','낱말 → 표현 → 읽기 → 말하고 쓰기 순서로 배워요.','','개념 → 탐구 → 생활 속 과학 순서로 배워요.','','핵심 내용 → 자료 읽기 → 이야기로 정리하기 순서로 배워요.'][SU()]+'</p>'+units.map((u,i)=>{const fin=u.lessons.filter((_,j)=>d.done[key(i,j)]).length,best=d.best[tkey(i)];return '<details class="unit46" '+((n?n.u:0)===i?'open':'')+'><summary>'+(P61?.thumb(({0:'k',1:'e',3:'s',5:'h'})[SU()]+cur+'.'+i)||'')+'<span><small>'+(i+1)+'단원 · '+fin+' / '+u.lessons.length+'차시</small><b>'+u.name+'</b></span></summary><p>'+u.goal+'</p>'+u.lessons.map((l,j)=>{const k=key(i,j),b=d.best[k];return '<article class="'+(n?.k===k?'now46':'')+'"><b>'+(d.done[k]?'✓ ':'')+(j+1)+'차시　'+l.name+'</b><small>'+l.goal+'</small><div>'+btn(d.done[k]?'다시 배우기':d.pos[k]?'이어서 배우기':'수업 시작','open46:'+k,'go46')+(d.done[k]?btn('연습 문제'+(b!=null?' · 최고 '+b+'/'+num(l):''),'quiz46:'+k,'q46'):'<span>수업을 마치면 문제가 열려요</span>')+'</div></article>'}).join('')+(canTest(i)?btn((i+1)+'단원 평가 '+total(i)+'문제'+(best!=null?' · 최고 '+best+'/'+total(i):''),'test46:'+i,'q46 wide46'):'<span class="lock46">'+(i+1)+'단원 평가 · 모든 차시를 마치면 열려요</span>')+'</details>'}).join('')+(m.length?btn('틀린 문제 다시 풀기 · '+m.length+'개','miss46','q46 wide46'):'')+'<details><summary>수업 기준</summary><p>'+(SU()?'2022 개정 교육과정의 내용을 바탕으로 이 사이트에서 정한 단원 순서예요. 학교 교과서와 순서나 지문이 다를 수 있어요.':'2022 개정 교육과정 국어의 학기별 단원 순서를 따라 만들었어요. 설명과 글, 문제는 직접 만든 것이라 학교 교과서의 지문과는 달라요.')+'</p></details></div>'
 }
 /* ---------- 수업 진행 ---------- */
 let live=null,seq=0
@@ -635,6 +646,7 @@ document.head.insertAdjacentHTML('beforeend',`<style>
 @media(min-width:860px) and (max-height:840px){.s46 .blk46{gap:9px;padding:12px 18px}.s46 .blk46 .board46{min-height:130px}.s46 .blk46 .talk46{padding:10px 14px}.s46 .talk46 p{font-size:19px}.s46 .talk46 span{margin-bottom:5px}.s46 .fill46{gap:7px}.s46 .tap46 span{font-size:20px;padding:4px 8px}.s46 .tip46{padding:5px 12px;font-size:17px}.s46 .cards46 .img46,.s46 .blk46 .cards46 .img46{width:34px}.s46 .pad46{width:min(100%,calc(var(--n)*40dvh))}.s46 .top46{padding-bottom:6px}.s46 .spread46,.s46 .two46{padding-top:10px}}
 @media(max-width:859px){.s46 .how46{display:none}.s46 .left46 .board46{min-height:20dvh}}
 /* 글 중심 단원 */
+.s46 .scn61{max-width:calc(52dvh*2);margin:0 auto}.s46 .crp61{flex:none}@media(min-width:860px){.s46 .board46:has(photo-61) .scn61{max-width:calc(31dvh*2)}.s46 .crp61{max-width:calc(26dvh*2.5)}}
 #app :is(p,li,h1,h2,h3,small,summary,figcaption,blockquote),#sheet :is(p,li,h1,h2,h3,small,summary,figcaption,blockquote,button,dd,td),.s46 .talk46 span{word-break:keep-all;text-wrap:pretty}
 .s46 .board46:empty{display:none}.s46.quiz46 .page46:has(.board46:empty){justify-content:center}
 .s46 .scene46{display:flex;align-items:flex-end;justify-content:center;gap:clamp(6px,1.4vw,22px);width:100%;box-sizing:border-box;padding:22px 14px 14px;border-radius:calc(var(--rad)*.8);background:linear-gradient(var(--soft) 72%,color-mix(in srgb,var(--pri) 22%,var(--card)) 72%)}
@@ -646,16 +658,35 @@ document.head.insertAdjacentHTML('beforeend',`<style>
 .s46 .read46{width:100%;text-align:left}.s46 .read46 p{margin:0;font-size:calc(var(--fs)*clamp(19px,1.8vw,25px));line-height:1.95;color:#1b2333}.s46 .read46 span{border-radius:5px;transition:background .3s;padding:2px 3px;margin-left:-3px;box-decoration-break:clone;-webkit-box-decoration-break:clone}.s46 .read46 .now46{background:var(--soft)}
 .s46 .full46{max-height:52dvh;overflow:auto;padding-right:6px}.s46 .full46 p{font-size:calc(var(--fs)*var(--z,1)*clamp(17px,1.5vw,21px));line-height:1.75;margin-bottom:12px;text-indent:.8em}
 .s46 .voc46{margin:0;width:100%;display:grid;gap:8px;text-align:left}.s46 .voc46 div{display:flex;gap:14px;align-items:baseline;padding:9px 14px;background:var(--bg);border-radius:calc(var(--rad)*.5);cursor:pointer;border:2px solid transparent}.s46 .voc46 .hear46{border-color:var(--pri)}.s46 .voc46 dt{flex:none;min-width:4.2em;font-size:clamp(19px,1.8vw,25px);font-weight:700;color:var(--pri)}.s46 .voc46 dd{margin:0;font-size:clamp(17px,1.5vw,20px);line-height:1.5}
-.s46 .flow46g{list-style:none;margin:0;padding:0;width:100%;display:flex;flex-direction:column;gap:26px;counter-reset:f}.s46 .flow46g li{counter-increment:f;position:relative;background:var(--bg);border-radius:calc(var(--rad)*.6);padding:12px 18px 12px 58px;text-align:left;font-size:clamp(18px,1.7vw,23px);line-height:1.5}.s46 .flow46g li:before{content:counter(f);position:absolute;left:16px;top:10px;width:30px;height:30px;line-height:30px;text-align:center;border-radius:50%;background:var(--pri);color:#fff;font-size:17px;font-weight:700}.s46 .flow46g li:not(:last-child):after{content:'▼';position:absolute;left:23px;bottom:-24px;color:var(--pri);font-size:14px}
-.s46 .vs46{border-collapse:separate;border-spacing:6px;width:100%;font-size:clamp(17px,1.6vw,22px);line-height:1.5}.s46 .vs46 th{color:var(--pri);font-size:.92em;white-space:nowrap}.s46 .vs46 tr:first-child th{background:var(--pri);color:#fff;border-radius:calc(var(--rad)*.4);padding:8px}.s46 .vs46 tr:first-child th:first-child{background:none}.s46 .vs46 td{background:var(--bg);border-radius:calc(var(--rad)*.4);padding:10px 12px;width:42%}
-.s46 .chart46{margin:0;width:100%}.s46 .chart46 figcaption{font-size:19px;font-weight:700;margin-bottom:10px}.s46 .chart46 div{display:flex;align-items:center;gap:10px;margin:9px 0;font-size:18px}.s46 .chart46 span{flex:0 0 22%;text-align:right}.s46 .chart46 i{display:block;height:30px;background:var(--pri);border-radius:0 6px 6px 0;min-width:4px}
-.s46 .web46{width:100%;text-align:center}.s46 .web46>b{display:inline-block;background:var(--pri);color:#fff;border-radius:calc(var(--rad)*.8);padding:12px 26px;font-size:clamp(21px,2vw,28px)}.s46 .web46 ul{list-style:none;margin:0;padding:18px 0 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;border-top:3px solid var(--pri);margin-top:18px}.s46 .web46 li{background:var(--bg);border-radius:calc(var(--rad)*.5);padding:12px;font-size:clamp(17px,1.6vw,21px);line-height:1.5}
+/* 도표: 굵은 선, 진한 글자, 바로 읽히는 값 */
+.s46 :is(.flow46g,.vs46,.chart46,.web46){--ink:#16223a;--line:color-mix(in srgb,var(--pri) 38%,#fff);--sec:#7a3f8f;--fsz:clamp(17px,1.55vw,22px);width:100%;box-sizing:border-box;font-size:calc(var(--fs)*var(--fsz));color:var(--ink);line-height:1.5;text-align:left}
+:root[data-band=a] .s46 :is(.flow46g,.vs46,.chart46,.web46){--sec:#1f6f8f;--fsz:clamp(18px,1.75vw,25px)}
+.s46 .flow46g{list-style:none;margin:0;padding:0;display:grid;gap:12px;counter-reset:f}
+.s46 .flow46g li{counter-increment:f;position:relative;display:flex;gap:14px;align-items:stretch}
+.s46 .flow46g li:before{content:counter(f);flex:none;z-index:1;align-self:center;width:38px;height:38px;line-height:38px;text-align:center;border-radius:50%;background:var(--pri);color:#fff;font-size:19px;font-weight:800}
+.s46 .flow46g li:not(:last-child):after{content:'';position:absolute;left:17px;top:50%;height:calc(100% + 12px);width:4px;background:var(--line)}
+.s46 .flow46g span{flex:1;min-width:0;background:var(--bg);border-left:5px solid var(--pri);border-radius:10px;padding:11px 16px;font-weight:500;text-wrap:pretty}.s46 .board46 .flow46g li span b{display:block;color:var(--pri);font-weight:800}
+.s46 .vs46{border-collapse:separate;border-spacing:0;table-layout:auto;border:2px solid var(--line);border-radius:14px;overflow:hidden;background:#fff}
+.s46 .vs46 :is(th,td){padding:12px 14px;vertical-align:middle;overflow-wrap:break-word;word-break:keep-all;text-wrap:balance;border-top:1.5px solid var(--line)}
+.s46 .vs46 tr:first-child>*{border-top:0;padding-block:11px;text-align:center}.s46 .vs46 tr:first-child td{background:color-mix(in srgb,var(--pri) 9%,#fff)}.s46 .vs46 tr:first-child th{color:#fff;font-weight:800}.s46 .vs46 tr:first-child th:nth-child(2){background:var(--pri)}.s46 .vs46 tr:first-child th:nth-child(3){background:var(--sec)}
+.s46 .vs46 [scope=row]{background:color-mix(in srgb,var(--pri) 9%,#fff);color:var(--ink);font-weight:800;text-align:left;width:1%;min-width:4.6em}.s46 .vs46 tr:not(:first-child) td{width:42%;font-weight:500;border-left:1.5px solid var(--line)}.s46 .vs46 tr:not(:first-child) td:last-child{background:color-mix(in srgb,var(--sec) 5%,#fff)}
+.s46 .chart46{margin:0;background:#fff;border:2px solid var(--line);border-radius:14px;padding:16px 18px}.s46 .chart46 figcaption{font-size:1.08em;font-weight:800;margin:0 0 12px;text-wrap:balance}.s46 .chart46 figcaption small{font-size:.76em;font-weight:600;color:#4a586a;white-space:nowrap;margin-left:6px}
+.s46 .plot46{position:relative}.s46 .axis46{position:absolute;pointer-events:none}.s46 .axis46 i{position:absolute;background:#d9e0ea}.s46 .axis46 em{position:absolute;font-style:normal;font-size:14px;font-weight:600;color:#55606f;line-height:1;white-space:nowrap}
+.s46 .br46 p{margin:0;min-width:0}.s46 .br46 span{font-weight:700;overflow-wrap:break-word}.s46 .br46 b{font-weight:800;font-size:1.1em;white-space:nowrap;color:var(--ink)}.s46 .br46 u{display:block;background:var(--pri);flex:none}
+.s46 .row46b .plot46{padding-bottom:26px}.s46 .row46b .axis46{left:calc(var(--lab) + 10px);right:4.6em;top:0;bottom:22px}.s46 .row46b .axis46 i{left:var(--v);top:0;bottom:0;width:1.5px}.s46 .row46b .axis46 i:first-child{background:var(--ink);width:2.5px}.s46 .row46b .axis46 em{bottom:-19px;left:0;transform:translateX(-50%)}
+.s46 .row46b .br46{position:relative;display:flex;align-items:center;gap:10px;padding:9px 0}.s46 .row46b .br46 span{flex:0 0 var(--lab);text-align:right;line-height:1.35}.s46 .row46b .br46 p{flex:1;display:flex;align-items:center;gap:8px;padding-right:4.6em}.s46 .row46b .br46 u{width:max(4px,var(--v));height:36px;border-radius:0 5px 5px 0}.s46 .row46b .br46 b{margin-right:-4.6em}
+.s46 .col46 .plot46{display:flex;gap:clamp(6px,2vw,22px);padding-left:44px}.s46 .col46 .axis46{left:44px;right:0;top:34px;height:clamp(150px,27dvh,250px)}.s46 .col46 .axis46 i{left:0;right:0;bottom:var(--v);height:1.5px}.s46 .col46 .axis46 i:first-child{background:var(--ink);height:2.5px}.s46 .col46 .axis46 em{right:calc(100% + 8px);bottom:-6px}
+.s46 .col46 .br46{flex:1 1 0;min-width:0;display:flex;flex-direction:column-reverse;align-items:center;position:relative;text-align:center}.s46 .col46 .br46 span{margin-top:9px;font-size:.92em;line-height:1.3}.s46 .col46 .br46 p{height:calc(clamp(150px,27dvh,250px) + 34px);width:100%;display:flex;flex-direction:column-reverse;align-items:center}.s46 .col46 .br46 u{height:calc((100% - 34px)*var(--n,1));width:min(64px,74%);border-radius:5px 5px 0 0}.s46 .col46 .br46 b{line-height:30px;font-size:1em}
+.s46 .web46{text-align:center}.s46 .board46 .web46>b{display:inline-block;background:var(--pri);color:#fff;border-radius:999px;padding:13px 32px;font-size:1.25em;font-weight:800;line-height:1.35}
+.s46 .web46 ul{list-style:none;margin:0;padding:44px 0 0;position:relative;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(200px,45%),1fr));gap:20px 14px}.s46 .web46 ul:before{content:'';position:absolute;left:50%;top:0;width:4px;height:24px;margin-left:-2px;background:var(--line)}
+.s46 .web46 li{position:relative;background:#fff;border:2px solid var(--line);border-top:6px solid var(--pri);border-radius:12px;padding:12px 14px;font-weight:500;text-wrap:balance;word-break:keep-all}.s46 .web46 li:before{content:'';position:absolute;left:50%;top:-22px;width:4px;height:17px;margin-left:-2px;background:var(--line)}.s46 .board46 .web46 li b{display:block;color:var(--pri);font-weight:800;margin-bottom:2px}
+.s46 .web46 ul:after{content:'';position:absolute;left:8%;right:8%;top:22px;height:4px;border-radius:2px;background:var(--line)}
+@media(max-width:599px){.s46 .vs46 :is(th,td){padding:10px 9px}.s46 .vs46{font-size:16px}.s46 .vs46 [scope=row]{min-width:3.8em}.s46 .vs46 tr:not(:first-child) td{width:38%}.s46 .chart46{padding:14px 12px}.s46 .web46 ul{grid-template-columns:1fr 1fr}.s46 .web46>b{padding:11px 22px}.s46 .col46 .plot46{padding-left:34px}.s46 .col46 .axis46{left:34px}.s46 .col46 .br46 b{font-size:.9em}.s46 .row46b .axis46 i:nth-child(even) em{display:none}}
 .s46 .essay46{display:flex;flex-direction:column;gap:10px;flex:1}.s46 .essay46 p{margin:0;font-size:calc(var(--fs)*19px);line-height:1.6}.s46 .essay46 p b{color:var(--pri);margin-right:10px}.s46 .essay46 textarea{flex:1;min-height:34dvh;width:100%;box-sizing:border-box;border:1px solid #c5cddb;border-radius:calc(var(--rad)*.5);padding:12px 16px;font:inherit;font-size:calc(var(--fs)*20px);line-height:40px;background:#fff repeating-linear-gradient(transparent 0 39px,#d9dfe9 39px 40px) 0 12px;background-attachment:local;color:#1b2333;resize:vertical}
 .s46 .chk46 span{font-size:calc(var(--fs)*16px);font-weight:500;text-align:left}.s46 .chk46 span:before{content:'☐ '}.s46 .chk46 .on46:before{content:'☑ '}
 .s46 .opt46 button{line-height:1.45}.s46.quiz46 .opt46 button:has(i+*){}
 #app .c46 .unit46{border:1px solid #d9cfae;border-radius:18px;margin:12px 0;padding:14px;background:#fff3dc}:root[data-band=b] #app .c46 .unit46{background:#e6f4f1;border-color:#bfe0da;border-radius:14px}:root[data-band=c] #app .c46 .unit46{background:#f1f3f9;border-color:#d3daea;border-radius:8px}
-#app .c46 .unit46>summary{cursor:pointer;list-style:none;position:relative;padding-right:30px}#app .c46 .unit46>summary::-webkit-details-marker{display:none}#app .c46 .unit46>summary:after{content:'';position:absolute;right:6px;top:50%;width:9px;height:9px;margin-top:-7px;border:solid #5a6478;border-width:0 2px 2px 0;transform:rotate(45deg)}#app .c46 .unit46[open]>summary:after{margin-top:-2px;transform:rotate(-135deg)}#app .c46 .unit46>summary b{display:block;font-size:18px}#app .c46 .unit46>summary small{font-size:14px;color:#5a6478}
-.s46 .vs46 td,.s46 .web46 li{text-wrap:balance;word-break:keep-all}.s46 .web46 li b{display:block;color:var(--pri);margin-bottom:2px}@media(max-width:599px){.s46 .vs46{border-spacing:4px;font-size:16px}.s46 .vs46 td{padding:8px 7px}.s46 .vs46 td{width:37%}.s46 .vs46 th{white-space:normal;max-width:7em}}
+#app .c46 .unit46>summary{cursor:pointer;list-style:none;position:relative;padding-right:30px;display:flex;align-items:center;gap:14px}#app .c46 .unit46>summary>span{min-width:0}#app .c46 .unit46>summary::-webkit-details-marker{display:none}#app .c46 .unit46>summary:after{content:'';position:absolute;right:6px;top:50%;width:9px;height:9px;margin-top:-7px;border:solid #5a6478;border-width:0 2px 2px 0;transform:rotate(45deg)}#app .c46 .unit46[open]>summary:after{margin-top:-2px;transform:rotate(-135deg)}#app .c46 .unit46>summary b{display:block;font-size:18px}#app .c46 .unit46>summary small{font-size:14px;color:#5a6478}
 .s46 .mini46{line-height:0}.s46 .mini46 i{font-style:normal}.s46 .blk46 .mini46 .img46{width:clamp(70px,13vmin,128px)}:root[data-band=c] .s46 .blk46 .mini46 .img46{width:clamp(48px,8vmin,76px)}:root[data-band=c] .s46 .blk46 .mini46{margin-bottom:6px}
 :root[data-band=a] .s46 .read46 p{font-size:clamp(24px,2.5vw,34px);line-height:1.8}:root[data-band=a] .s46 .full46 p{font-size:calc(var(--z,1)*clamp(20px,1.9vw,26px))}:root[data-band=a] .s46 .quo46{font-size:clamp(22px,2.2vw,30px)}:root[data-band=a] .s46 .card46>b{font-size:clamp(24px,2.5vw,34px)}:root[data-band=a] .s46 .card46 p{font-size:clamp(21px,2.1vw,29px)}
 :root[data-band=b] .s46 .read46 p{font-size:clamp(20px,2vw,27px)}:root:is([data-band=b],[data-band=c]) .s46 .full46 p{font-size:calc(var(--z,1)*clamp(18px,1.6vw,23px))}
