@@ -55,7 +55,7 @@ function card(){
  +'<div class="days52" aria-label="이번 주 공부한 날">'+dots+'</div></section>'
 }
 const links=L=>'<div class="links52">'+L.map(([n,a,i])=>btn(icon(i,18)+n,a)).join('')+'</div>'
-const pics=l=>'<span class="pics59" aria-hidden="true">'+l.map(x=>'<img src="./pic73/'+x+'.webp" alt="" loading="lazy">').join('')+'</span>'
+const pics=l=>'<span class="pics59" aria-hidden="true">'+l.map(x=>'<img src="./pic74/'+x+'.webp" alt="" loading="lazy">').join('')+'</span>'
 /* ---------- 첫 페이지 ---------- */
 function home(){
  const S=d.S(),t=new Date(),g=grade(),r=d.reg(),s=d.open(r.s)?r.s:0,a=d.next(g,s),b=d.talk(),who=S.learner&&S.learner!=='나'?esc(S.learner)+'님, ':''

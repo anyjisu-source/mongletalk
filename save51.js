@@ -5,7 +5,7 @@ const dict=o=>!!o&&typeof o==='object'&&!Array.isArray(o)
 const html=s=>{
  const t=document.createElement('template');t.innerHTML=s
  t.content.querySelectorAll('script,style,iframe,object,embed,link,meta,base,form,input,textarea,button,a,foreignObject,animate,set,use').forEach(x=>x.remove())
- t.content.querySelectorAll('*').forEach(x=>{for(const a of [...x.attributes])if(/^on|^srcdoc$|^formaction$|^xlink/i.test(a.name)||/^\s*(javascript|data:text)/i.test(a.value)||a.name==='src'&&!/^\.\/(?:img46|pic73)\/[a-z0-9_-]+\.webp$/.test(a.value))x.removeAttribute(a.name)})
+ t.content.querySelectorAll('*').forEach(x=>{for(const a of [...x.attributes])if(/^on|^srcdoc$|^formaction$|^xlink/i.test(a.name)||/^\s*(javascript|data:text)/i.test(a.value)||a.name==='src'&&!/^\.\/(?:img46|pic73|pic74)\/[a-z0-9_-]+\.webp$/.test(a.value))x.removeAttribute(a.name)})
  return t.innerHTML
 }
 const board=/^school20\/(kor46\/(miss|more)|bank54\/miss)\//,raw=/^school20\/(writing|kor46\/text|notes29)\//

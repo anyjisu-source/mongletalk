@@ -55,14 +55,16 @@ function questions(){
  return out
 }
 const kid=()=>S.age<2
+/* 나이에 맞는 선생님(자세 번호는 korean46.js 와 같다) */
+const who74=()=>S.age===0||S.age===1&&!S.up71?'a':S.age<3?'b':'c',tc74=n=>'<img class="tc74 t74'+who74()+'" src="./pic74/t'+who74()+n+'.webp" alt="">'
 function head(){return '<div class="top47"><small>'+(jp()?'일본어':'영어')+' 수업</small><b>'+esc(syllabus[L.i].name)+'</b><div class="nav47" role="navigation" aria-label="수업 순서">'+steps.map((x,n)=>btn('<i>'+(n<L.p||L.seen>n?'✓':n+1)+'</i><span>'+x+'</span>','step47:'+n,n===L.p?'on47':'')).join('')+'</div></div>'}
 function foot(next='다음',act='next47',extra=''){return '<div class="foot47">'+(L.p?btn('이전','back47','soft47'):'<span></span>')+extra+btn(next,act,'main47')+'</div>'}
 function draw(play=true){
  const i=L.i,[scene,ex,,]=T[i],p=L.p,rows=syllabus[i].rows;let body='',f=foot()
- if(p===0)body='<div class="two47 keep41"><section class="card47 intro47">'+pic(i)+'<small>오늘의 장면</small><h2>'+glue(scene)+'</h2><p>'+(kid()?'소리를 듣고 큰 소리로 따라 해 봐요.':'문장을 먼저 듣고 뜻을 짐작해 보세요. 자세한 설명은 다음 화면부터 나와요.')+'</p>'+btn(icon('sound',18)+' 대화 먼저 들어 보기','play47','soft47')+'</section><section class="card47"><small>배울 표현 세 가지</small>'+rows.map((r,j)=>'<div class="row47">'+ear('say47:'+j)+'<div><strong lang="'+S.lang+'">'+(jp()?rowRuby(i,j):esc(r[1]))+'</strong><p>'+glue(r[0])+'</p></div></div>').join('')+'</section></div>'
+ if(p===0)body='<div class="two47 keep41"><section class="card47 intro47">'+pic(i)+tc74(2)+'<small>오늘의 장면</small><h2>'+glue(scene)+'</h2><p>'+(kid()?'소리를 듣고 큰 소리로 따라 해 봐요.':'문장을 먼저 듣고 뜻을 짐작해 보세요. 자세한 설명은 다음 화면부터 나와요.')+'</p>'+btn(icon('sound',18)+' 대화 먼저 들어 보기','play47','soft47')+'</section><section class="card47"><small>배울 표현 세 가지</small>'+rows.map((r,j)=>'<div class="row47">'+ear('say47:'+j)+'<div><strong lang="'+S.lang+'">'+(jp()?rowRuby(i,j):esc(r[1]))+'</strong><p>'+glue(r[0])+'</p></div></div>').join('')+'</section></div>'
  else if(p<4){
   const j=p-1,e=ex[j],v=line(i,j)
-  body='<div class="two47 keep41"><section class="card47 main47c"><small>표현 '+p+'</small><h2 lang="'+S.lang+'" class="big47'+(v.length>(jp()?14:30)?' long47':'')+'">'+(jp()?rowRuby(i,j):esc(v))+'</h2>'+hint(v)+'<p class="mean47">'+glue(rows[j][0])+'</p><div class="btns47">'+btn(icon('sound',18)+' 듣기','say47:'+j,'soft47')+btn('천천히','slow47:'+j,'soft47')+(kid()?'':btn(icon('mic',18)+' 발음 점수','score47:'+j,'soft47'))+'</div><div class="note47">'+notes(e[lang()-1])+'</div>'+pic(i,'tiny47',j)+'</section>'
+  body='<div class="two47 keep41"><section class="card47 main47c"><small>표현 '+p+'</small><h2 lang="'+S.lang+'" class="big47'+(v.length>(jp()?14:30)?' long47':'')+'">'+(jp()?rowRuby(i,j):esc(v))+'</h2>'+hint(v)+'<p class="mean47">'+glue(rows[j][0])+'</p><div class="btns47">'+btn(icon('sound',18)+' 듣기','say47:'+j,'soft47')+btn('천천히','slow47:'+j,'soft47')+(kid()?'':btn(icon('mic',18)+' 발음 점수','score47:'+j,'soft47'))+'</div><div class="note47 with74">'+tc74([0,1,7][j])+'<div>'+notes(e[lang()-1])+'</div></div>'+pic(i,'tiny47',j)+'</section>'
   +'<section class="card47"><div class="line47"><small>바꿔 말하기</small>'+btn(L.hide?'문장 보기':'가리고 말해 보기','hide47','link47')+'</div>'+[2,3].map(n=>{const w=e[n],o=L.hide&&!L.open[n];return '<div class="swap47"><p>'+glue(w[0])+'</p>'+(o?btn('말해 본 뒤 눌러서 확인','peek47:'+n,'peek47'):'<div class="row47">'+ear('swap47:'+j+'-'+n)+'<div><strong lang="'+S.lang+'">'+show(w)+'</strong>'+hint(plain(w[lang()]))+'</div></div>')+'</div>'}).join('')+'<p class="tip47">'+(kid()?'한 문장을 세 번씩 따라 말해 봐요.':'듣고, 따라 말하고, 가린 다음 한 번 더 말해 보세요.')+'</p>'+used(j)+'</section></div>'
  }
  else if(p===4){
@@ -71,11 +73,11 @@ function draw(play=true){
  }
  else if(p===5){
   const q=L.qs[L.q]
-  if(!q){const ok=L.hit,n=L.qs.length;body='<section class="card47 end47 keep41"><small>확인 문제 결과</small><h2>'+n+'문제 중 '+ok+'문제를 맞혔어요</h2><p>'+(ok===n?'아주 잘했어요. 이제 정리하고 연습으로 넘어가요.':'틀린 문장은 복습 카드에 넣어 두었어요. 아래에서 한 번 더 듣고 따라 말해 보세요.')+'</p>'+L.miss.map((x,n)=>'<div class="row47 left47">'+ear('miss47:'+n)+'<div><strong lang="'+S.lang+'">'+x.html+'</strong><p>'+glue(x.ko)+'</p></div></div>').join('')+btn('새 문제로 다시 풀기','again47','soft47')+'</section>'}
+  if(!q){const ok=L.hit,n=L.qs.length;body='<section class="card47 end47 keep41">'+tc74(ok/n>=.7?3:6)+'<small>확인 문제 결과</small><h2>'+n+'문제 중 '+ok+'문제를 맞혔어요</h2><p>'+(ok===n?'아주 잘했어요. 이제 정리하고 연습으로 넘어가요.':'틀린 문장은 복습 카드에 넣어 두었어요. 아래에서 한 번 더 듣고 따라 말해 보세요.')+'</p>'+L.miss.map((x,n)=>'<div class="row47 left47">'+ear('miss47:'+n)+'<div><strong lang="'+S.lang+'">'+x.html+'</strong><p>'+glue(x.ko)+'</p></div></div>').join('')+btn('새 문제로 다시 풀기','again47','soft47')+'</section>'}
   else{
    const done=L.pick!=null,title={hear:'소리를 듣고 뜻을 골라요',say:'이 말을 '+(jp()?'일본어':'영어')+'로 어떻게 할까요?',talk:'빈칸에 들어갈 말을 골라요'}[q.k]
    const ask=q.k==='hear'?btn(icon('sound',26)+' 듣기','qsay47','hear47')+(done?'<strong lang="'+S.lang+'">'+q.q.html+'</strong>':''):q.k==='say'?'<h2>'+glue(q.q.ko)+'</h2>':'<div class="mini47"><b>'+q.before.who+'</b><strong lang="'+S.lang+'">'+q.before.html+'</strong></div><div class="mini47"><b>'+q.q.who+'</b><strong>'+(done?q.q.html:'＿＿＿＿')+'</strong><p>'+glue(q.q.ko)+'</p></div>'
-   body='<div class="two47 keep41"><section class="card47 quiz47"><small>'+(L.q+1)+' / '+L.qs.length+' · '+title+'</small>'+ask+'</section><section class="card47 opts47">'+q.opts.map((x,n)=>btn(q.k==='hear'?glue(x.ko):'<span lang="'+S.lang+'">'+x.html+'</span>','pick47:'+n,done?(x===q.q?'yes47':L.pick===n?'no47':''):'')).join('')+(done?'<p class="res47" role="status">'+(q.opts[L.pick]===q.q?'맞았어요!':'정답은 초록색이에요. 소리 내어 한 번 읽어 봐요.')+'</p>':'')+'</section></div>'
+   body='<div class="two47 keep41"><section class="card47 quiz47"><small>'+(L.q+1)+' / '+L.qs.length+' · '+title+'</small>'+tc74(!done?q.k==='hear'?5:4:L.qs[L.q].opts[L.pick]===q.q?3:6)+ask+'</section><section class="card47 opts47">'+q.opts.map((x,n)=>btn(q.k==='hear'?glue(x.ko):'<span lang="'+S.lang+'">'+x.html+'</span>','pick47:'+n,done?(x===q.q?'yes47':L.pick===n?'no47':''):'')).join('')+(done?'<p class="res47" role="status">'+(q.opts[L.pick]===q.q?'맞았어요!':'정답은 초록색이에요. 소리 내어 한 번 읽어 봐요.')+'</p>':'')+'</section></div>'
    f=foot(done?(L.q+1===L.qs.length?'결과 보기':'다음 문제'):'건너뛰기',done?'qnext47':'next47')
   }
  }

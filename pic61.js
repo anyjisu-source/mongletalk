@@ -12,14 +12,15 @@ const story=new Set((D.story||'').split(' '));let kidOn=false
 const photo=D.photo||{},plan=new Set((D.plan||'').split(' '))
 const toon=new Set((D.toon||'').split(' '))
 const name=k=>{if(photo[k])return photo[k];const n=have.has(k)?k:same[k]||'',q=String(n||k).replace(/^t/,'');return kidOn&&story.has('y'+q)?'y'+q:toon.has('d'+q)?'d'+q:story.has('y'+q)?'y'+q:have.has(n)||story.has(n)?n:''}
-const src=k=>'./scene61/'+name(k)+'.webp'
+/* 과학 구조 그림(s302.0)은 만화 그림 파일(t302.0.webp)을 쓴다 */
+const src=k=>'./scene61/'+name(k).replace(/^s/,'t')+'.webp'
 const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))
 /* 이름표가 그림 밖으로 나가지 않게 글자 수만큼 안쪽에 둔다 */
 const labels=k=>(D.tag[name(k)]||[]).map(([t,x,y])=>{const h=([...t].reduce((a,c)=>a+(/[ .·()]/.test(c)?.45:1),0)*3.5+4)/2;return '<b style="left:'+Math.min(99-h,Math.max(1+h,x)).toFixed(1)+'%;top:'+Math.min(94,Math.max(6,y))+'%">'+esc(t)+'</b>'}).join('')
 const scene=(k,alt='',cls='')=>name(k)?'<figure class="scn61 '+cls+'" data-z61="'+name(k)+'"><img src="'+src(k)+'" width="960" height="480" alt="'+esc(alt)+'" decoding="async">'+labels(k)+'</figure>':''
 /* 글을 읽는 화면: 같은 장면을 문단마다 다른 자리로 가까이 보여 준다 */
 const spots=['8%','92%','50%','28%','72%']
-const diagram=k=>plan.has(k)&&have.has(k)&&photo[k]?'<figure class="scn61 plan61" data-z61="'+k+'"><img src="./scene61/'+k+'.webp" width="960" height="480" alt="" decoding="async">'+(D.tag[k]||[]).map(([t,x,y])=>'<b style="left:'+x+'%;top:'+y+'%">'+esc(t)+'</b>').join('')+'</figure>':''
+const diagram=k=>plan.has(k)&&have.has(k)&&photo[k]?'<figure class="scn61 plan61" data-z61="'+k+'"><img src="./scene61/t'+k.slice(1)+'.webp" width="960" height="480" alt="" decoding="async">'+(D.tag[k]||[]).map(([t,x,y])=>'<b style="left:'+x+'%;top:'+y+'%">'+esc(t)+'</b>').join('')+'</figure>':''
 const crop=(k,i=0,cls='')=>name(k)?'<div class="crp61 '+cls+'" aria-hidden="true" style="background-image:url('+src(k)+');background-position:'+spots[i%5]+' 60%"></div>':''
 const thumb=k=>name(k)?'<img class="th61" src="'+src(k)+'" alt="" loading="lazy" decoding="async" width="192" height="96">':''
 /* ---------- 실제 사진 ---------- */
