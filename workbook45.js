@@ -297,13 +297,13 @@ function showTest(){
  const {c,key}=live,rec=c.db.tests[key],qs=questions(c,key),finish=graded(c,key),title=key==='f'?'학기 전체평가':key[0]==='m'?(+key[1]+1)+'회 월말평가':'단원평가'
  let html='<section class="ws42"><small>'+grade20(c.g)+' · '+(c.t+1)+'학기 · 국어</small><h2>'+title+'</h2>'
  if(finish){
- html+='<h3>맞힌 문제 '+rec.score+' / '+qs.length+'　·　최고 '+rec.best+'</h3><p>틀린 문항부터 확인하고 다시 도전해 보세요.</p>'+rec.order.map((ix,i)=>{
+ html+='<h3>맞힌 문제 '+rec.score+' / '+qs.length+'　·　최고 '+rec.best+'</h3><p>틀린 문제는 수업을 다시 듣고 도전해 보세요.</p>'+(f=>window.gd77?.veil(f)||'')(()=>rec.order.map((ix,i)=>{
  const [label,s,q,a,b,why]=qs[ix],bad=rec.picks[i]!==0
  return '<details '+(bad?'open':'')+'><summary>'+(bad?'다시 보기':'정답')+' · '+label+'</summary><p>'+s+'</p><b>'+q+'</b><p>'+(bad?'내 답　'+b+'<br>':'')+'정답　'+a+'</p><p>'+why+'</p></details>'
- }).join('')+btn('다시 풀기','retry42','soft')+btn('학습지로','close42','primary')
+ }).join(''))+btn('다시 풀기','retry42','soft')+btn('학습지로','close42','primary')
  }else{
  let i=rec.picks.length,[label,s,q,a,b]=qs[rec.order[i]],swap=rec.flip[i]
- html+='<small>'+label+' · '+(i+1)+' / '+qs.length+'</small>'+(s?'<blockquote>'+s+'</blockquote>':'')+'<h3>'+q+'</h3>'+[+swap,1-swap].map(k=>btn(k?b:a,'answer42:'+k,'choice42')).join('')+'<small>고르면 다음 문제로 넘어가요. 마지막에 해설이 나와요.</small>'
+ html+='<small>'+label+' · '+(i+1)+' / '+qs.length+'</small>'+(s?'<blockquote>'+s+'</blockquote>':'')+'<h3>'+q+'</h3>'+[+swap,1-swap].map(k=>btn(k?b:a,'answer42:'+k,'choice42')).join('')+'<small>고르면 다음 문제로 넘어가요. 채점은 마지막에 해요.</small>'
  }
  openSheet(html+'</section>')
 }

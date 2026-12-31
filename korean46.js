@@ -492,32 +492,39 @@ function draws(set,n){
 }
 const valid=q=>Array.isArray(q)&&Array.isArray(q[2])&&q[2].length>1
 const hearQ=q=>q[5]==='en'?sayEn(q[4]):read25(q[4])
+/* 단원 평가(열쇠가 t로 시작)는 끝까지 맞고 틀림을 알리지 않는다. 오답 복습은 정답을 알려 주지 않고 맞힐 때까지 다시 고르게 한다 */
+const isExam=()=>live.k[0]==='t',isSoft=()=>!isExam()&&(live.k==='miss'||window.gd77?.strict())
 function begin(k,items,title){hush();live={quiz:true,k,title,items,i:0,score:0,first:items.length,pick:null,order:null};question()}
 function question(){
  const q=live.items[live.i]
  if(!q)return result()
  live.order??=shuffle(q[2].map((_,x)=>x))
- const p=live.pick,ok=p===0
- openSheet('<section class="s46 quiz46">'+top(live.title,live.i<live.first?(live.i+1)+' / '+live.first:'틀린 문제 다시')+'<div class="two46"><div class="left46"><div class="page46 keep41"><h3><b>'+no2(live.i+1)+'</b><span>'+glue(q[0])+'</span></h3><div class="board46">'+art(redraw(q[1],p!=null))+'</div>'+(q[4]?btn('소리 듣기','sound46','soft wide46'):'')+'</div></div><div class="side46"><div class="opt46">'+live.order.map((x,n)=>'<button type="button" data-a="pick46:'+x+'" '+(p!=null?'disabled':'')+' class="'+(p!=null&&!x?'yes46':p===x?'no46':'')+'"><i>'+'①②③'[n]+'</i>'+glue(q[2][x])+'</button>').join('')+'</div>'+(p!=null?'<div class="talk46 with74 '+(ok?'good46':'hint46')+'" role="status">'+tc74(ok?3:4)+'<p><b>'+(ok?'정답':'오답 풀이')+'</b>'+lines(q[3])+'</p></div>':'')+'</div></div><footer><div class="bar46"><i style="width:'+100*(live.i+(p!=null))/live.items.length+'%"></i></div>'+(p!=null?btn(live.i===live.items.length-1?'결과 보기':'다음 문제','next46','primary'):btn('문제 듣기','say46','soft'))+'</footer></section>')
+ const p=live.pick,ok=p===0,exam=isExam(),soft=isSoft()&&p!=null&&!ok,show=p!=null&&!exam&&!soft,tried=live.tried||[]
+ openSheet('<section class="s46 quiz46">'+top(live.title,live.i<live.first?(live.i+1)+' / '+live.first:'틀린 문제 다시')+'<div class="two46"><div class="left46"><div class="page46 keep41"><h3><b>'+no2(live.i+1)+'</b><span>'+glue(q[0])+'</span></h3><div class="board46">'+art(redraw(q[1],show))+'</div>'+(q[4]?btn('소리 듣기','sound46','soft wide46'):'')+'</div></div><div class="side46"><div class="opt46">'+live.order.map((x,n)=>'<button type="button" data-a="pick46:'+x+'" '+(show||tried.includes(x)?'disabled':'')+' class="'+(exam?(p===x?'pick46e':''):show&&!x?'yes46':p===x||tried.includes(x)?'no46':'')+'"'+(exam?' aria-pressed="'+(p===x)+'"':'')+'><i>'+'①②③'[n]+'</i>'+glue(q[2][x])+'</button>').join('')+'</div>'+(soft?'<div class="talk46 with74 hint46" role="status">'+tc74(4)+'<p><b>다시 생각해 봐요</b>문제를 한 번 더 읽고 남은 보기에서 골라 보세요.</p></div>':show?'<div class="talk46 with74 '+(ok?'good46':'hint46')+'" role="status">'+tc74(ok?3:4)+'<p><b>'+(ok?'정답':'오답 풀이')+'</b>'+lines(q[3])+'</p></div>':'')+'</div></div><footer><div class="bar46"><i style="width:'+100*(live.i+(p!=null))/live.items.length+'%"></i></div>'+(p!=null&&!soft?btn(live.i===live.items.length-1?(exam?'제출하기':'결과 보기'):'다음 문제','next46','primary'):btn('문제 듣기','say46','soft'))+'</footer></section>')
  fitSoon()
  fitPas()
- if(p!=null)read25((ok?'맞았어요. ':'다시 살펴봐요. ')+q[3]);else if(q[4])hearQ(q)
+ if(soft)read25('다시 생각해 봐요.');else if(show)read25((ok?'맞았어요. ':'다시 살펴봐요. ')+q[3]);else if(q[4]&&p==null)hearQ(q)
 }
 function answer(x){
- const q=live.items[live.i];if(live.pick!=null)return
- live.pick=x
+ const q=live.items[live.i];if(isExam()){live.pick=x;return question()}
+ if(live.pick!=null&&!(isSoft()&&live.pick))return
+ live.pick=x;const again=!!live.tried;if(x&&isSoft())(live.tried??=[]).push(x)
+ if(again)return question()
+ mark46(q,x);save();question()
+}
+function mark46(q,x){
  const d=db(),miss=missed(),same=y=>y[0]===q[0]&&y[1]===q[1]&&y[2][0]===q[2][0]
  if(x===0){if(live.i<live.first)live.score++;if(live.k==='miss'||live.i>=live.first){const j=miss.findIndex(same);if(live.k==='miss'&&j>=0)miss.splice(j,1)}}
- else{if(!miss.some(same)){miss.push(q);if(miss.length>40)miss.shift()}if(live.items.length<live.first*3)live.items.push(q)}
- save();question()
+ else{if(!miss.some(same)){miss.push(q);if(miss.length>40)miss.shift()}if(!isExam()&&live.items.length<live.first*3)live.items.push(q)}
 }
 function result(){
- const d=db(),miss=missed(),{k,score,first}=live,coin=k!=='miss'&&d.best[k]==null&&window.earn62?.()||''
+ const d=db(),miss=missed(),{k,score,first,log}=live,exam=isExam();if(exam&&log)window.gd77?.keep(grade20((cur%100)>>1)+' '+(units[live.unit]?.name||live.title)+' 단원 평가',Math.floor(cur/100),log)
+ const coin=k!=='miss'&&d.best[k]==null&&window.earn62?.()||''
  if(k!=='miss')d.best[k]=Math.max(d.best[k]??0,score)
  const keep=[cur,units];save();render();[cur,units]=keep
  const rate=score/first,msg=k==='miss'?'다시 맞힌 문제는 오답 목록에서 빠졌어요.':rate>=.9?'아주 잘 알고 있어요. 다음 수업으로 가도 좋아요.':rate>=.7?'잘했어요. 틀린 문제를 한 번 더 풀면 더 튼튼해져요.':'설명을 한 번 더 듣고 다시 풀어 봐요. 천천히 해도 괜찮아요.'
  const u=k[0]==='t'?live.unit:null
- openSheet('<section class="s46 end46">'+top(live.title,'결과')+'<div class="win75">'+ci75(rate>=.9?'a-gold':rate>=.7?'a-silver':rate>=.5?'a-bronze':'a-seed2')+tc74(rate>=.7?3:10,'end74')+ci75(rate>=.9?'a-s3':rate>=.7?'a-s2':rate>=.5?'a-s1':'t-heart')+'</div>'+'<div class="board46"><b class="big46">'+score+' / '+first+'</b><span class="stamp76 st'+(rate>=.9?1:rate>=.7?2:3)+'">'+(rate>=.9?'참<br>잘했어요':rate>=.7?'통과':'다시<br>해 봐요')+'</span></div><p>'+msg+'</p>'+coin+(miss.length?btn('틀린 문제 다시 풀기 · '+miss.length+'개','miss46','primary wide46'):'')+(k!=='miss'?btn('새 문제로 다시 풀기',u!=null?'test46:'+u:'quiz46:'+k,'soft wide46')+(u==null?btn('수업 다시 듣기','open46:'+k,'soft wide46'):''):'')+btn('목록으로','close46','soft wide46')+'</section>')
+ openSheet('<section class="s46 end46">'+top(live.title,'결과')+'<div class="win75">'+ci75(rate>=.9?'a-gold':rate>=.7?'a-silver':rate>=.5?'a-bronze':'a-seed2')+tc74(rate>=.7?3:10,'end74')+ci75(rate>=.9?'a-s3':rate>=.7?'a-s2':rate>=.5?'a-s1':'t-heart')+'</div>'+'<div class="board46"><b class="big46">'+score+' / '+first+'</b><span class="stamp76 st'+(rate>=.9?1:rate>=.7?2:3)+'">'+(rate>=.9?'참<br>잘했어요':rate>=.7?'통과':'다시<br>해 봐요')+'</span></div><p>'+msg+'</p>'+coin+(exam&&log&&score<first?window.gd77?.paper(log)||'':'')+(miss.length?btn('틀린 문제 다시 풀기 · '+miss.length+'개','miss46','primary wide46'):'')+(k!=='miss'?btn('새 문제로 다시 풀기',u!=null?'test46:'+u:'quiz46:'+k,'soft wide46')+(u==null?btn('수업 다시 듣기','open46:'+k,'soft wide46'):''):'')+btn('목록으로','close46','soft wide46')+'</section>')
 }
 /* ---------- 버튼 처리 ---------- */
 function act46(a,v){
@@ -540,7 +547,7 @@ function act46(a,v){
  if(a==='pick46'&&q[2][+v]!=null)return hush(),answer(+v)
  if(a==='sound46')return hearQ(q)
  if(a==='say46')return read25(q[0]+' '+live.order.map(x=>q[2][x]).join('. ')+'.')
- if(a==='next46'&&live.pick!=null){hush();window.mv75='next';live.i++;live.pick=null;live.order=null;return question()}
+ if(a==='next46'&&live.pick!=null&&!(isSoft()&&live.pick)){hush();window.mv75='next';if(isExam()){(live.log??=[]).push([q[0],q[2][live.pick],q[2][0],q[3]]);mark46(q,live.pick);save()}live.i++;live.pick=null;live.order=null;live.tried=null;return question()}
  return
  }
  const s=step()

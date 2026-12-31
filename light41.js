@@ -8,7 +8,7 @@ css.textContent=`
 html[data-dim41]:not([data-bg]) {--bg24:#dde6e4!important;background:#dde6e4}
 html[data-dim41]:not([data-bg]) body,html[data-dim41]:not([data-bg]) #app:is(.skin4,.skin5) {background-color:#dde6e4}
 html[data-dim41]::after{content:'';position:fixed;inset:0;background:black;opacity:var(--dim41);pointer-events:none;z-index:2147483647}
-html[data-dim41] #sheet[open]{filter:brightness(var(--lit41))}
+html[data-dim41] :is(#sheet,#guard77)[open]{filter:brightness(var(--lit41))}
 html[data-dim41] #app:is(.skin4,.skin5) :is(.headNew nav,.rail24,.tile24,.topics24 button,.who,.lang,.school20 .card20,.study24 article){background-color:#f0f5f2;border-color:#c9d8d5}
 html[data-dim41] #app:is(.skin4,.skin5) .listen24{background:#dceae7}
 html[data-dim41] #app:is(.skin4,.skin5) .rail24 .tile24{background:transparent}
@@ -29,7 +29,7 @@ html[data-dark41] dialog::backdrop{background:#000a!important}
 html[data-dark41] .keep41{filter:invert(1) hue-rotate(180deg) brightness(.94)!important}
 html[data-dark41] .keep41 .keep41{filter:none!important}
 #sheet .light41 .tone41{margin:4px 0 14px}
-@media print, (forced-colors:active){html[data-dim41]::after{display:none}html[data-dim41] #sheet[open],html[data-dark41],html[data-dark41] #sheet[open],html[data-dark41] .keep41{filter:none!important}}
+@media print, (forced-colors:active){html[data-dim41]::after{display:none}html[data-dim41] :is(#sheet,#guard77)[open],html[data-dark41],html[data-dark41] :is(#sheet,#guard77)[open],html[data-dark41] .keep41{filter:none!important}}
 `
 document.head.append(css)
 function apply(n,persist=false){

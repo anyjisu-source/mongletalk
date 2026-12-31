@@ -34,15 +34,18 @@ const keys=g=>g<2?['7','8','9','4','5','6','1','2','3','지움','0','확인']:['
 const math=()=>d.pad&&(L?.s==null||L.s===2),plain=t=>String(t).replace(/\{(\d+)\/(\d+)\}/g,' $1/$2').replace(/[{}]/g,'')
 function draw(){
  const q=L.items[L.i];if(!q)return done()
- const [t,a,why,o={}]=q.x,p=L.pick!=null,ok=q.ok
+ const [t,a,why,o={}]=q.x,p=L.pick!=null,ok=q.redo?q.got:q.ok,soft=p&&!L.exam&&!ok&&quiet()
  box='<div class="b54 play54" data-done="'+p+'"><div class="top54"><small>'+esc(L.title)+'</small><b>'+(L.i+1)+' / '+L.items.length+'</b><progress max="'+L.items.length+'" value="'+(L.i+(p?1:0))+'"></progress></div><div class="two54"><section><h3>'+view(t)+'</h3>'+(o.f?'<div class="board54">'+o.f+'</div>':'')+(q.name?'<small class="from54">'+esc(q.name)+'</small>':'')+btn(icon('sound',17)+' 문제 듣기','say54','say54')+(math()?d.pad.html('Q'+t+'='+a,plain(t)):'')+'</section><section>'
- +(q.opts?'<div class="opt54">'+q.opts.map((x,n)=>btn('<i>'+(n+1)+'</i><span>'+view(x)+'</span>','pick54:'+n,p&&!L.exam?(x===a?'yes54':n===L.pick?'no54':''):n===L.pick?'on54':'')).join('')+'</div>'
+ +(q.opts?'<div class="opt54">'+q.opts.map((x,n)=>btn('<i>'+(n+1)+'</i><span>'+view(x)+'</span>','pick54:'+n,p&&!L.exam?(x===a&&!soft?'yes54':n===L.pick?'no54':''):n===L.pick?'on54':'')).join('')+'</div>'
  :'<div class="in54"><output aria-live="polite">'+(L.typed?view(L.typed.replace(/(\d+)\/(\d+)/,'{$1/$2}').replace('-','−')):'<span>답을 눌러 쓰세요</span>')+'</output>'+(o.u?'<em>'+o.u+'</em>':'')+'</div>'+(p&&!L.exam?'':'<div class="pad54'+(L.g<2?' three54':'')+'">'+keys(L.g).map(k=>btn(k==='지움'?'⌫':k==='-'?'−':k==='/'?'분수':k,'key54:'+k,k==='확인'?'ok54':/\d/.test(k)?'':'sub54',{지움:'지우기','띄기':'대분수 띄어 쓰기','/':'분수 선','-':'음수 기호','.':'소수점'}[k]||k)).join('')+'</div>'+(L.g>1&&(need(t)||/\{/.test(a))?'<small class="tip54">4분의 3은 3, 분수, 4를 차례로 눌러요.'+(L.g<6?' 대분수는 자연수 다음에 띄기를 눌러요.':'')+'</small>':'')))
- +(p&&!L.exam?'<div class="why54 '+(ok?'good54':'')+'" role="status"><b>'+(ok?'맞았어요':'정답은 '+view(a)+(o.u||''))+'</b><p>'+view(why)+'</p></div>'+btn(L.i+1===L.items.length?'결과 보기':'다음 문제','next54','main54'):'')
+ +(soft?'<div class="why54" role="status"><b>다시 생각해 봐요</b><p>문제를 한 번 더 읽고 풀어 보세요.</p></div><div class="nav54">'+btn(L.i+1===L.items.length?'결과 보기':'넘어가기','next54','soft54')+btn('다시 풀기','redo54','main54')+'</div>':p&&!L.exam?'<div class="why54 '+(ok?'good54':'')+'" role="status"><b>'+(ok?'맞았어요':'정답은 '+view(a)+(o.u||''))+'</b><p>'+view(why)+'</p></div>'+btn(L.i+1===L.items.length?'결과 보기':'다음 문제','next54','main54'):'')
  +(L.exam?'<div class="nav54">'+btn('이전','back54','soft54')+btn(L.i+1===L.items.length?'제출하기':'다음','next54','main54')+'</div>':'')+'</section></div></div>'
  openSheet(box);document.activeElement?.blur?.();if(p&&!L.exam)sheet.querySelector('.main54')?.scrollIntoView({block:'nearest'})
 }
+/* 오답 복습에서는(보호자가 켜면 모든 연습에서) 정답을 알려 주지 않고 다시 풀게 한다 */
+const quiet=()=>L.again||window.gd77?.strict()
 function mark(ok,q){
+ if(q.redo){q.got=ok;return}
  q.ok=ok;const m=db().miss,id=q.x[0]+q.x[1],i=m.findIndex(y=>y.x[0]+y.x[1]===id)
  if(ok){L.hit++;if(L.again&&i>=0)m.splice(i,1)}
  else if(q.k&&i<0){m.push({k:q.k,i:q.i,x:q.x});if(m.length>60)m.shift()}
@@ -74,14 +77,14 @@ function move(n){
 }
 function done(){
  const n=L.items.length,b=db()
- if(L.exam){L.items.forEach((q,i)=>{const a=L.ans[i];mark(a!=null&&a!==''&&(q.opts?q.opts[a]===q.x[1]:right(q.x,String(a))===true),q)});b.exam.push({d:day(),g:L.g,s:L.s,hit:L.hit,n,sec:Math.round((Date.now()-L.at)/1000)});b.exam=b.exam.slice(-40)}
+ if(L.exam){L.items.forEach((q,i)=>{const a=L.ans[i];mark(a!=null&&a!==''&&(q.opts?q.opts[a]===q.x[1]:right(q.x,String(a))===true),q)});b.exam.push({d:day(),g:L.g,s:L.s,hit:L.hit,n,sec:Math.round((Date.now()-L.at)/1000)});b.exam=b.exam.slice(-40);window.gd77?.keep(L.title,L.s,L.items.map((q,i)=>{const a=L.ans[i];return [q.x[0],a==null||a===''?'':q.opts?q.opts[a]:q.ok?q.x[1]:a,q.x[1],q.x[2]]}))}
  else if(L.key){const p=L.hit/n;if(p>=(b.best[L.key]??0))b.best[L.key]=p}
  const t=b.sum[day()]??=[0,0];t[0]+=L.hit;t[1]+=n;for(const k of Object.keys(b.sum).sort().slice(0,-90))delete b.sum[k]
  const on=b.act[L.g]??=[];if(!on.includes(day()))on.push(day());b.act[L.g]=on.slice(-60);save();d.render()
  const p=L.hit/n,bad=L.items.filter(q=>!q.ok),by={};L.items.forEach(q=>{const k=q.name||'';if(k){(by[k]??=[0,0])[1]++;if(q.ok)by[k][0]++}})
  const sec=L.exam?Math.round((Date.now()-L.at)/1000):0
- openSheet('<div class="b54 end54"><small>'+esc(L.title)+'</small>'+window.st76(p>=.5?'mark':'again',d.reg().g)+'<div class="ring54" style="--p:'+Math.round(p*100)+'%"><b>'+L.hit+' / '+n+'</b></div><h2>'+(p===1?'모두 맞았어요!':p>=.8?'아주 잘했어요':p>=.5?'조금만 더 하면 돼요':'풀이를 읽고 다시 해 봐요')+'</h2>'+(sec?'<p>걸린 시간 '+Math.floor(sec/60)+'분 '+sec%60+'초</p>':'')+(Object.keys(by).length>1?'<div class="by54"><h3>단원별 결과</h3>'+Object.entries(by).sort((a,b)=>a[1][0]/a[1][1]-b[1][0]/b[1][1]).map(([k,[a,c]])=>'<p><span>'+esc(k)+'</span><progress max="'+c+'" value="'+a+'"></progress><b>'+a+'/'+c+'</b></p>').join('')+'</div>':'')
- +(bad.length?'<div class="bad54"><h3>틀린 문제 풀이</h3>'+bad.map(q=>'<details><summary>'+view(q.x[0])+'</summary>'+(q.x[3]?.f?'<div class="board54">'+q.x[3].f+'</div>':'')+'<p><b>정답 '+view(q.x[1])+(q.x[3]?.u||'')+'</b> '+view(q.x[2])+'</p>'+(d.pad?.has('Q'+q.x[0]+'='+q.x[1])?'<div class="all67"><figure>'+d.pad.art(d.pad.get('Q'+q.x[0]+'='+q.x[1]))+'<figcaption><b>내가 쓴 풀이</b></figcaption></figure></div>':'')+'</details>').join('')+'</div>':'')
+ openSheet('<div class="b54 end54"><small>'+esc(L.title)+'</small>'+window.st76(p>=.5?'mark':'again',d.reg().g)+'<div class="ring54" style="--p:'+Math.round(p*100)+'%"><b>'+L.hit+' / '+n+'</b></div><h2>'+(p===1?'모두 맞았어요!':p>=.8?'아주 잘했어요':p>=.5?'조금만 더 하면 돼요':L.exam?'수업을 다시 듣고 또 도전해 봐요':'풀이를 읽고 다시 해 봐요')+'</h2>'+(sec?'<p>걸린 시간 '+Math.floor(sec/60)+'분 '+sec%60+'초</p>':'')+(Object.keys(by).length>1?'<div class="by54"><h3>단원별 결과</h3>'+Object.entries(by).sort((a,b)=>a[1][0]/a[1][1]-b[1][0]/b[1][1]).map(([k,[a,c]])=>'<p><span>'+esc(k)+'</span><progress max="'+c+'" value="'+a+'"></progress><b>'+a+'/'+c+'</b></p>').join('')+'</div>':'')
+ +(bad.length?'<div class="bad54"><h3>틀린 문제 풀이</h3>'+(f=>L.exam||quiet()?window.gd77?.veil(f)||'':f())(()=>bad.map(q=>'<details><summary>'+view(q.x[0])+'</summary>'+(q.x[3]?.f?'<div class="board54">'+q.x[3].f+'</div>':'')+'<p><b>정답 '+view(q.x[1])+(q.x[3]?.u||'')+'</b> '+view(q.x[2])+'</p>'+(d.pad?.has('Q'+q.x[0]+'='+q.x[1])?'<div class="all67"><figure>'+d.pad.art(d.pad.get('Q'+q.x[0]+'='+q.x[1]))+'<figcaption><b>내가 쓴 풀이</b></figcaption></figure></div>':'')+'</details>').join(''))+'</div>':'')
  +(L.again54?btn('새 문제로 한 번 더','go54:'+L.again54,'main54'):L.exam?btn('다른 시험 보기','exam54','main54'):'')+btn('닫기','close54','soft54')+'</div>')
  L=null
 }
@@ -119,13 +122,14 @@ function act(a,v){
  if(a==='pick54')return answer(+v)
  if(a==='key54')return key(v)
  if(a==='next54')return move(1)
+ if(a==='redo54'&&L.pick!=null){L.items[L.i].redo=true;L.pick=null;L.typed='';return draw()}
  if(a==='back54')return move(-1)
  if(a==='say54'){const q=L.items[L.i];return read(spoken(q.x[0])+(q.opts?'. '+q.opts.map((x,i)=>(i+1)+'번, '+spoken(x)).join('. '):''))}
 }
 document.addEventListener('keydown',e=>{
  if(!L||!sheet.open||!sheet.querySelector('.play54')||e.ctrlKey||e.metaKey||e.altKey)return
  const q=L.items[L.i],k=e.key;if(!q)return
- if(k==='Enter'){if(e.target.closest?.('button'))return;e.preventDefault();return L.pick!=null&&!L.exam?move(1):q.opts?undefined:typed()}
+ if(k==='Enter'){if(e.target.closest?.('button'))return;e.preventDefault();return L.pick!=null&&!L.exam?sheet.querySelector('.main54')?.click():q.opts?undefined:typed()}
  if(q.opts){if(/^[1-5]$/.test(k)&&q.opts[k-1]!=null){e.preventDefault();answer(k-1)}return}
  const m={Backspace:'지움',' ':'띄기'}[k]||(/^[0-9./-]$/.test(k)?k:'');if(m&&(m!==' '&&keys(L.g).includes(m)||m==='-')){e.preventDefault();key(m)}
 })

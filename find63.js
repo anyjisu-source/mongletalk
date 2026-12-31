@@ -41,18 +41,23 @@ const num=['①','②','③','④','⑤']
 const long=x=>x.art.replace(/<[^>]+>/g,'').length>90,first=x=>P.items.findIndex(y=>y===x||long(x)&&y.art===x.art)
 function sheetHTML(){
  if(P.pen)return penHTML()
- const {title,sub}=P,items=[...P.items].sort((a,b)=>first(a)-first(b))
+ const {title,sub}=P,key=P.key&&!P.bare,items=[...P.items].sort((a,b)=>first(a)-first(b))
  let before=''
  const q=(x,i)=>'<li><p><b>'+(i+1)+'</b><span>'+x.q+(x.u?' <em>(단위: '+x.u+')</em>':'')+'</span></p>'+(x.art?'<div class="art63">'+(long(x)&&x.art===before?'<small>위의 글을 읽고 답하세요.</small>':(before=x.art))+'</div>':'')+(x.o?'<ol'+(x.o.every(y=>y.replace(/<[^>]+>/g,'').length<13)?' class="wide63'+(x.o.length===3&&x.o.every(y=>y.replace(/<[^>]+>/g,'').length<7)?' tri63':'')+'"':'')+'>'+x.o.map((y,n)=>'<li>'+num[n]+' '+y+'</li>').join('')+'</ol>':'<div class="line63">답 <i></i></div>')+'</li>'
  return '<section class="pg63"><header><div><small>'+sub+'</small><h1>'+title+'</h1></div><p>이름 <i></i> 날짜 <i></i> 점수 <i></i></p></header><ol class="qs63'+(P.math?' math63'+(P.g<3?' big63':''):'')+'">'+items.map(q).join('')+'</ol></section>'
- +'<section class="pg63 ans63"><header><div><small>'+sub+'</small><h1>'+title+' 답지</h1></div></header><ol>'+items.map((x,i)=>'<li><b>'+(i+1)+'</b><span><strong>'+(x.o?num[x.a]+' ':'')+(x.o?x.o[x.a]:x.a)+(x.u&&!x.o?x.u:'')+'</strong>'+(x.why?' '+x.why:'')+'</span></li>').join('')+'</ol></section>'
+ +(!key?'':'<section class="pg63 ans63"><header><div><small>'+sub+'</small><h1>'+title+' 답지</h1></div></header><ol>'+items.map((x,i)=>'<li><b>'+(i+1)+'</b><span><strong>'+(x.o?num[x.a]+' ':'')+(x.o?x.o[x.a]:x.a)+(x.u&&!x.o?x.u:'')+'</strong>'+(x.why?' '+x.why:'')+'</span></li>').join('')+'</ol></section>')
 }
 function make(v){
+ const open=!!P?.key&&sheet.open&&!!sheet.querySelector('.p63 .prev63')
  const [kind,key,opt]=v.split('|')
  if(kind==='w'||kind==='g')return essay(kind,key,opt)
  const lv=kind==='m'?Math.min(2,Math.max(0,+opt||0)):0,x=kind==='m'?bank().paper(key,lv):kor().paper(key);if(!x||!x.items.length)return
- const seen=new Set();P={...x,v,math:kind==='m',items:x.items.slice(0,kind==='m'&&x.g<3?14:99).filter(y=>{const id=y.q+y.art+y.a;return !seen.has(id)&&seen.add(id)}).map(y=>{if(!y.w)return y;const o=shuffle([y.a,...y.w].slice(0,5));return {...y,o,a:o.indexOf(y.a)}})}
- openSheet('<div class="p63"><h2>학습지</h2><p>문제 '+P.items.length+'개와 답지예요. 답지는 다른 장에 나와요.</p>'+(P.math?'<div class="lv63">'+['골고루','기본','응용·심화'].map((n,i)=>btn(n,'paper63:m|'+key+'|'+i,i===lv?'on63':'')).join('')+'</div>':'')+'<div class="do63">'+btn(icon('book',18)+' 인쇄하기','print63','go63')+btn('다른 문제로','again63')+'</div><div class="prev63">'+sheetHTML()+'</div></div>')
+ const seen=new Set();P={...x,v,key:open,math:kind==='m',items:x.items.slice(0,kind==='m'&&x.g<3?14:99).filter(y=>{const id=y.q+y.art+y.a;return !seen.has(id)&&seen.add(id)}).map(y=>{if(!y.w)return y;const o=shuffle([y.a,...y.w].slice(0,5));return {...y,o,a:o.indexOf(y.a)}})}
+ show()
+}
+function show(){
+ const [,key,opt]=P.v.split('|'),lv=P.math?Math.min(2,Math.max(0,+opt||0)):0
+ openSheet('<div class="p63"><h2>학습지</h2><p>문제 '+P.items.length+'개예요. '+(P.key?'답지는 다른 장에 나와요.':'답지는 보호자가 번호를 넣으면 보이고, 인쇄할 때도 함께 나와요.')+'</p>'+(P.math?'<div class="lv63">'+['골고루','기본','응용·심화'].map((n,i)=>btn(n,'paper63:m|'+key+'|'+i,i===lv?'on63':'')).join('')+'</div>':'')+'<div class="do63">'+btn(icon('book',18)+(P.key?' 답지까지 인쇄':' 문제 인쇄'),'print63','go63')+(P.key?btn('문제만 인쇄','bare63'):btn('답지 보기 · 보호자','key63'))+btn('다른 문제로','again63')+'</div><div class="prev63">'+sheetHTML()+'</div></div>')
 }
 /* ---------- 논술 학습지: 생각 정리, 글 쓰는 종이, 고쳐 쓰기 ---------- */
 function essay(kind,key,opt){
@@ -110,7 +115,9 @@ function act63(a,v){
  if(a==='paper63')return make(v)
  if(a==='all63')return all(v)
  if(a==='again63')return make(P.v)
- if(a==='print63')return print()
+ if(a==='print63'){P.bare=false;return print()}
+ if(a==='bare63'){P.bare=true;return print()}
+ if(a==='key63')return window.gd77?.ask('답지는 보호자만 볼 수 있어요.',()=>{P.key=true;show()})
 }
 document.head.insertAdjacentHTML('beforeend',`<style>
 .f63{text-align:left;color:#16223a;min-height:56dvh}.f63>label{font-size:22px;font-weight:700}.box63{display:flex;align-items:center;gap:10px;border:2px solid var(--a24,#176b63);border-radius:16px;padding:0 14px;margin:10px 0 14px;background:#fff}.box63 input{flex:1;min-width:0;border:0;outline:0;background:none;font:inherit;font-size:18px;min-height:52px;color:inherit}

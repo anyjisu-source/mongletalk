@@ -1050,6 +1050,11 @@ const kan70=window.kanji70?.({btn,icon,esc,shuffle:a=>shuffle(a),S:()=>S,save:()
 const gr65=window.more65?.({btn,icon,esc,shuffle:a=>shuffle(a),S:()=>S,save:()=>save(),render:()=>render(),go:p=>go(p),sheet,openSheet:x=>openSheet(x),closeSheet:()=>closeSheet(),syllabus,course:()=>paths18[Math.max(1,S.age)].flat(),speak:(w,done)=>speak(w,S.speed,done),stop:()=>stopAudio(),ready:()=>!!window.azure60?.ready(),open47:i=>talk47.open(i),log:n=>{log()[S.lang]=(log()[S.lang]||0)+n;log().completed=(log().completed||0)+n},mark:n=>mon58?.add(S.lang,n)})
 const voc62=window.voca62?.({btn,icon,esc,shuffle:a=>shuffle(a),day:n=>day(n),S:()=>S,save:()=>save(),render:()=>render(),go:p=>go(p),openSheet:x=>openSheet(x),closeSheet:()=>closeSheet(),sheet,stop:()=>stopAudio(),ready:()=>!!window.azure60?.ready(),say:(w,r=1,done,l='en')=>{stopAudio();azure60.read(l,[w],{rate:(S.speed||1)*r*.92,done:ok=>done?.(ok)})},log:(ok,l='en')=>{log()[l]=(log()[l]||0)+1;log().completed=(log().completed||0)+1},mark:(n,l='en')=>mon58?.add(l,n)})
 const mon58=window.month58?.({btn,icon,esc,day,log:d=>log(d),save:()=>save(),render:()=>render(),go:p=>go(p),S:()=>S,reg:()=>reg20(),kor:()=>kor46,subjects:()=>subjects20,plan:()=>hm52.plan(),unit:(g,s,t,j)=>plan22(g,s).find(c=>c.t===t&&c.j===j)?.name,old:id=>{for(const s of [0,1,2,3])for(let g=0;g<12;g++)if(ids20(g,s).includes(id))return [s,units20[id]?.[0]||'연습']}})
+const gd77=window.gd77=window.guard77({btn,icon,esc,openSheet:x=>openSheet(x),day:n=>day(n),toast:x=>toast(x),S:()=>S,save:()=>save(),render:()=>render(),page:()=>page,go:p=>go(p),close:()=>closeSheet(),all:()=>mon58.all(),subjects:()=>subjects20,family:()=>famList(),file:i=>export8(famList()[i]),erase:i=>{
+ const l=famList(),[p]=l.splice(i,1);if(!p||!l.length||!persistSwap({...l[0],family:l.slice(1)}))return
+ gd77.bury(p.learner);wpad67?.forget(p.learner);try{sessionStorage.said77='“'+p.learner+'” 학습자를 지웠어요.'}catch{}
+}})
+try{if(sessionStorage.said77){const t=sessionStorage.said77;delete sessionStorage.said77;setTimeout(()=>toast(t),600)}}catch{}
 const kp76=window.keep76({btn,openSheet:x=>openSheet(x),S:()=>S,save:()=>save(),render:()=>render(),all:()=>mon58.all(),toast:x=>toast(x),close:()=>closeSheet()})
 const hm52=window.home52?.({face:()=>kp76.face(),btn,icon,openSheet,closeSheet,esc,day,save:()=>save(),render:()=>render(),go:p=>go(p),toast:x=>toast(x),S:()=>S,reg:()=>reg20(),age:()=>ageName(),subjects:()=>subjects20,open:s=>open57(reg20().g,s),page:()=>page,sound:()=>azure60.ready(),long:g=>grade20(g),month:()=>mon58.mini(),did:c=>mon58.did(c),words:()=>listCards().length+due().length,wrongs:g=>wrongs52(g),lang:()=>language(),intro:a=>intro24(a),village:()=>village10(),next:(g,s)=>nextLesson52(g,s),start:v=>startLesson52(v),talk:()=>talk52(),unit:i=>syllabus[i].name,unitNow:()=>(next30(track().lv??0)||{i:group(track().lv??0)[0]}).i,scenes:()=>mix66().slice(0,3).map(card66).join(''),review:()=>review52(),reset:()=>{picture8=-1;part8=0;filterLv=-1;deckFilter=sceneFilter=0;glyphPage=0}})
 const talk47=window.talk47?.({syllabus,courseReadings,btn,icon,openSheet,closeSheet,speak:(...x)=>speak(...x),stopAudio:()=>stopAudio(),jp:()=>jp(),S,save:()=>save(),track:()=>track(),launch:(...x)=>launch(...x),hangul:v=>hangul(v),esc,shuffle,sheet,toast:x=>toast(x),wrong:id=>{grade(id,false)},role:g=>{nextRole60=g},mark58:t=>mon58?.add(S.lang,t),score:(v,k)=>sound64?.open(v,k)})
@@ -1786,17 +1791,17 @@ function famList(){let {family,...active}=S;return [active,...family]}
 function persistSwap(next){
  if(localStorage.getItem(key)!==saved8)return toast("다른 탭의 기록을 확인한 뒤 새로고침해 주세요.")
  try{localStorage.setItem(key,JSON.stringify(next))}catch{toast('저장 공간이 부족해 변경하지 않았어요.');return}
- S=next;saved8=JSON.stringify(next);hang();stopAI();clearRec();location.reload()
+ S=next;saved8=JSON.stringify(next);hang();stopAI();clearRec();location.reload();return true
 }
 function people(){
- openSheet(`<h2>학습자 관리</h2><p>이 브라우저에서 이름마다 학습과 복습을 따로 기록해요. 가족끼리 사용하는 기능으로 잠금은 없어요.</p>`+famList().map((p,i)=>btn(kp76.face(p)+`<b>${esc(p.learner)}</b><small>${ages[p.age]} · ${p.lang==='ja'?'일본어':'영어'} · ${i?'전환':'학습 중'}</small>`,'person:'+i,i?'tierBtn':'tierBtn master')).join('')+
+ openSheet(`<h2>학습자 관리</h2><p>이름마다 학습과 복습을 따로 기록해요. 이름을 누르면 그 학습자로 바뀌고, 지우기는 보호자 번호가 있어야 해요.</p>`+famList().map((p,i)=>'<div class="who77">'+btn(kp76.face(p)+`<b>${esc(p.learner)}</b><small>${ages[p.age]} · ${p.lang==='ja'?'일본어':'영어'} · ${i?'전환':'학습 중'}</small>`,'person:'+i,i?'tierBtn':'tierBtn master')+btn('지우기','del77:'+i,'del77',p.learner+' 학습자 지우기')+'</div>').join('')+
  `${''}`+btn(kp76.face()+'내 얼굴 바꾸기','faces76','soft wide face76b')+`<h3>학습자 이름</h3><input class="field8" id="learner8" maxlength="16" value="${esc(S.learner)}" aria-label="학습자 이름"><div class="pair">${btn('이름 변경','rename8','soft')}${btn('새 학습자 추가','new8','primary')}</div><p>새 이름을 적고 추가하면 새 학습자로 전환해요. 회화에서 불리는 이름은 별도로 설정할 수 있어요.</p>`)
 }
 function freshPerson(learner){return {learner,age:S.age,lang:S.lang,en:fresh(),ja:fresh(),goal:15,log:{},speed:.9,time:'20:00',alarm:false,say:false,since:day(),tracks:{},voice:1,z:{i:0,done:[],cards:{}}}}
-function backupData(){return JSON.stringify({app:'MongleTalk',v:2,date:day(),profile:famList()[0]},(k,v)=>['memory8','draft'].includes(k)?undefined:v)}
-function export8(){
- const a=document.createElement('a'),url=URL.createObjectURL(new Blob([backupData()],{type:'application/json'}))
- a.href=url;a.download='MongleTalk-'+S.learner+'-'+day()+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),5000)
+function backupData(p=famList()[0]){return JSON.stringify({app:'MongleTalk',v:2,date:day(),profile:p},(k,v)=>['memory8','draft'].includes(k)?undefined:v)}
+function export8(p=famList()[0]){
+ const a=document.createElement('a'),url=URL.createObjectURL(new Blob([backupData(p)],{type:'application/json'}))
+ a.href=url;a.download='MongleTalk-'+p.learner+'-'+day()+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),5000)
 }
 function checkCopy(raw){return window.save51?save51.rescue(raw,strict51):strict51(raw)}
 function strict51(raw){
@@ -1880,7 +1885,7 @@ function storage8(){
 }
 function profileAction(a,k){
  switch(a){
- case 'faces76':case 'face76':case 'awards76':case 'garden76':case 'lock76':case 'setlock76':case 'open76':case 'off76':case 'lost76':case 'found76':kp76.act(a,k);break
+ case 'faces76':case 'face76':case 'awards76':case 'garden76':kp76.act(a,k);break
  case 'people':people();break
  case 'person':if(k){let f=famList(),p=f.splice(k,1)[0];persistSwap({...p,family:f})}break
  case 'new8':case 'rename8':{
@@ -1890,7 +1895,7 @@ function profileAction(a,k){
  else{S.learner=n;save();render();people()}break}
  case 'storage8':storage8();break
  case 'export8':export8();break
- case 'reset8':openSheet(`<h2>학습자 초기화</h2><p><b>${esc(S.learner)}</b>의 영어·일본어 진도, 복습, 게임, 대화 기억과 설정을 모두 지워요. 다른 가족의 기록은 유지해요.</p>${btn('먼저 백업하기','export8','soft wide')}<label>확인하려면 학습자 이름을 입력해 주세요<input id="erase8" autocomplete="off" class="field8"></label>${btn('기록 초기화','erase8','danger8 wide')}${btn('취소','dismiss','link wide')}`);break
+ case 'reset8':gd77.ask('학습자 기록을 비우려면 확인이 필요해요.',()=>openSheet(`<h2>학습자 초기화</h2><p><b>${esc(S.learner)}</b>의 영어·일본어 진도, 복습, 게임, 대화 기억과 설정을 모두 지워요. 다른 가족의 기록은 유지해요.</p>${btn('먼저 백업하기','export8','soft wide')}<label>확인하려면 학습자 이름을 입력해 주세요<input id="erase8" autocomplete="off" class="field8"></label>${btn('기록 초기화','erase8','danger8 wide')}${btn('취소','dismiss','link wide')}`));break
  case 'erase8':if($('#erase8').value.trim()===S.learner)persistSwap({...freshPerson(S.learner),family:S.family});else toast('학습자 이름이 일치하지 않아요.');break
  case 'accept8':if(pendingCopy)delete pendingCopy.lost51,persistSwap({...pendingCopy,family:famList().filter(x=>x.learner!==pendingCopy.learner)});break
  default:return false
@@ -2256,7 +2261,7 @@ function lab19(){
  let prompt=['어떤 뜻일까요?','자연스러운 순서로 놓아 보세요.','글을 읽고 답을 찾아보세요.','듣고 뜻을 선택하세요.','문장을 듣고 따라 말해 보세요.'][k]
  if(k===0)body='<h1>'+esc(sound19(q))+'</h1>'+listen
  if(k===1)body='<h2>'+esc(ko)+'</h2><div class="slots19">'+(q.picks.map(j=>'<span>'+esc(q.opts[j])+'</span>').join('')||'아래 조각을 눌러요')+'</div>'
- if(k===2)body='<div class="passage19">'+syllabus[id].rows.map((r,j)=>'<p class="'+(f&&j===row?'key19':'')+'">'+written8(r[jp()?2:1])+'</p>').join('')+'</div><h3>'+esc(q.title)+'</h3>'
+ if(k===2)body='<div class="passage19">'+syllabus[id].rows.map((r,j)=>'<p class="'+(f&&!test&&j===row?'key19':'')+'">'+written8(r[jp()?2:1])+'</p>').join('')+'</div><h3>'+esc(q.title)+'</h3>'
  if(k===3)body='<div class="listen19">'+listen+'</div><small id="status19" role="status">'+(played19?'다시 들어도 돼요.':'먼저 듣기를 누르세요.')+'</small>'
  if(k===4)body='<h2>'+written8(w)+'</h2>'+listen+(f?'':editor(draft19))
  if(!f){
@@ -2266,7 +2271,8 @@ function lab19(){
  body+=btn('잘 모르겠어요','unknown19','link')+(k>=3?btn('기기 문제로 건너뛰기','skip19','link'):'')
  }else{
  let right=k===0?v[0]:k===1?w:k===2?q.opts[0]:ko
- body+='<section role="status" class="result19 '+(f.ok?'yes19':'')+'"><b>'+(f.skip?'이번 문항은 미측정':f.ok?'정확해요!':'여기를 다시 살펴보세요')+'</b><h3>'+esc(right)+'</h3>'+(k===3?'<p>'+written8(w)+'</p>':'')+(k===2?'<p>근거 · '+esc(ko)+'</p>':'')+(k===4&&draft19?'<p>내 문장 · '+esc(draft19)+'</p>':'')+(k===0?readHint(sound19(q),jp()?undefined:v[3]):readHint(w))+(f.ok?'':'<p>'+advice19[k]+'</p>')+'</section>'+btn(i+1===items.length?'결과 확인':'다음 문제 →','next19','primary wide space')
+ if(test)body+='<section role="status" class="result19 yes19"><b>'+(f.skip?'이번 문제는 건너뛰었어요':'답을 받았어요')+'</b><p>결과는 테스트를 마치면 알려 줘요.</p></section>'+btn(i+1===items.length?'결과 확인':'다음 문제 →','next19','primary wide space')
+ else body+='<section role="status" class="result19 '+(f.ok?'yes19':'')+'"><b>'+(f.skip?'이번 문항은 미측정':f.ok?'정확해요!':'여기를 다시 살펴보세요')+'</b><h3>'+esc(right)+'</h3>'+(k===3?'<p>'+written8(w)+'</p>':'')+(k===2?'<p>근거 · '+esc(ko)+'</p>':'')+(k===4&&draft19?'<p>내 문장 · '+esc(draft19)+'</p>':'')+(k===0?readHint(sound19(q),jp()?undefined:v[3]):readHint(w))+(f.ok?'':'<p>'+advice19[k]+'</p>')+'</section>'+btn(i+1===items.length?'결과 확인':'다음 문제 →','next19','primary wide space')
  }
  return '<div class="lab19">'+bar(test?'실력 테스트':g.type==='review'?'다시 풀기':'집중 연습','coach19')+'<div class="progress"><span style="width:'+100*(i+Number(!!f))/items.length+'%"></span></div><div class="line"><b>'+labels19[k]+' · '+tiers[q.l]+'</b><small>'+(i+1)+' / '+items.length+'</small></div><article><small>'+esc(syllabus[id].name)+'</small><h2>'+prompt+'</h2>'+body+'</article></div>'
 }
@@ -2527,7 +2533,7 @@ function class20(){
  let active=Math.floor(id/48)
  body='<small>'+grade20(r.g)+'  ·  '+subjects20[active]+'　'+(study?(idx+1)+' / 4강':(mode===1?'단원 평가':'오답 복습')+'　'+(i+1)+' / '+ids.length)+'</small><h1>'+u[0]+'</h1>'
  if(active===4)body+=write20(id,u)+panel21(id)
- else body+=(study?'<div class="concept20"><b>개념 한 걸음</b><p>'+u[1]+'</p></div>':'')+'<h2>'+u[2]+'</h2>'+seq.map((j,k)=>'<button class="opt20 '+(pick===null?'':j===0?'right20':pick===j?'bad20':'')+'" data-a="pick20:'+j+'" '+(pick===null?'':'disabled')+'><b>'+(k+1)+'</b>'+u[j+3]+(pick!==null&&j===0?' ✓':'')+'</button>').join('')+(pick===null?'':'<div role="status" class="concept20"><b>'+(pick===0?'정확해요!':'정답 · '+u[3])+'</b><p>'+u[1]+'</p></div>'+btn(tail?'결과 보기':'다음 문제 →','next20','cta20'))
+ else body+=(study?'<div class="concept20"><b>개념 한 걸음</b><p>'+u[1]+'</p></div>':'')+'<h2>'+u[2]+'</h2>'+seq.map((j,k)=>'<button class="opt20 '+(pick===null?'':mode===1?pick===j?'chosen21':'':j===0?'right20':pick===j?'bad20':'')+'" data-a="pick20:'+j+'" '+(pick===null?'':'disabled')+'><b>'+(k+1)+'</b>'+u[j+3]+(pick!==null&&j===0&&mode!==1?' ✓':'')+'</button>').join('')+(pick===null?'':(mode===1?'':'<div role="status" class="concept20"><b>'+(pick===0?'정확해요!':'정답 · '+u[3])+'</b><p>'+u[1]+'</p></div>')+btn(tail?'결과 보기':'다음 문제 →','next20','cta20'))
  }
  if(u&&id<192&&pick!==null)body+=panel21(id);return '<div class="school20 work20"'+theme20(s)+'>'+bar('학원','school20')+'<article class="card20">'+body+'</article></div>'
 }
@@ -2603,7 +2609,7 @@ function source21(g,s){
 }
 function deck21(){
  let r=reg20(),test=r.test21
- return '<div class="deck21">'+btn('시험 대비',bank54?'exam54':'prep21','','시험 대비')+btn(S.age>=4?'학습 리포트':'학부모 리포트','parent21')+btn('기기 동기화','connect21')+btn('학습지 인쇄','all63')+'</div>'+(test?btn('진행 중인 '+name68(test)+' 이어 풀기 · '+test.ans.filter(x=>x>=0).length+'/'+test.ids.length,'resume21','pale20'):'')
+ return '<div class="deck21">'+btn('시험 대비',bank54?'exam54':'prep21','','시험 대비')+btn('보호자 리포트','parent21')+btn('기기 동기화','connect21')+btn('학습지 인쇄','all63')+'</div>'+(test?btn('진행 중인 '+name68(test)+' 이어 풀기 · '+test.ans.filter(x=>x>=0).length+'/'+test.ids.length,'resume21','pale20'):'')
 }
 const examNames21=['중간 대비','기말 대비','수능 미니 모의고사','시험 오답 연습']
 let config21=null, report21=null
@@ -2656,7 +2662,7 @@ function finish21(){
 }
 function review21(){
  let t=report21;if(!t)return school20()
- return '<div class="school20 work20"'+theme20(1)+'>'+btn('‹ 학원','school20','back20')+'<article class="card20"><small>'+t.d+' · '+grade20(t.g)+' · '+name68(t)+'</small><h1>'+t.score+' / '+t.ids.length+' 정답</h1><p>시작부터 제출까지 '+Math.floor(t.sec/60)+'분 '+t.sec%60+'초 · 자리 비운 시간 포함</p>'+[0,2,1,5,3].map(i=>{let s=subjects20[i],a=t.ans.filter((_,k)=>field21(t.ids[k])===i);return a.length?'<p>'+s+'　'+a.filter(x=>x===0).length+' / '+a.length+'</p>':''}).join('')+(t.score<t.ids.length?btn('이번 시험 오답 다시 풀기','redo21','cta20'):'')+t.ids.map((id,j)=>{let q=task21(t,j);return '<details '+(t.ans[j]?'open':'')+'><summary>'+(t.ans[j]?'다시 보기':'정답')+' · '+(j+1)+'. '+q[0]+'</summary><b>'+q[2]+'</b><p>내 답　'+q[t.ans[j]+3]+'<br>정답　'+q[3]+'</p><p>'+q[1]+'</p></details>'}).join('')+'</article></div>'
+ return '<div class="school20 work20"'+theme20(1)+'>'+btn('‹ 학원','school20','back20')+'<article class="card20"><small>'+t.d+' · '+grade20(t.g)+' · '+name68(t)+'</small><h1>'+t.score+' / '+t.ids.length+' 정답</h1><p>시작부터 제출까지 '+Math.floor(t.sec/60)+'분 '+t.sec%60+'초 · 자리 비운 시간 포함</p>'+[0,2,1,5,3].map(i=>{let s=subjects20[i],a=t.ans.filter((_,k)=>field21(t.ids[k])===i);return a.length?'<p>'+s+'　'+a.filter(x=>x===0).length+' / '+a.length+'</p>':''}).join('')+(t.score<t.ids.length?btn('이번 시험 오답 다시 풀기','redo21','cta20'):'')+gd77.veil(()=>t.ids.map((id,j)=>{let q=task21(t,j);return '<details '+(t.ans[j]?'open':'')+'><summary>'+(t.ans[j]?'다시 보기':'정답')+' · '+(j+1)+'. '+q[0]+'</summary><b>'+q[2]+'</b><p>내 답　'+q[t.ans[j]+3]+'<br>정답　'+q[3]+'</p><p>'+q[1]+'</p></details>'}).join(''))+'</article></div>'
 }
 function wave29(){
  return '<span class="wave29" aria-hidden="true">'+[8,16,11,25,34,21,15,28,19,9,15,7].map(n=>'<i style="height:'+n+'px"></i>').join('')+'</span>'
@@ -3098,14 +3104,14 @@ function score28(c,x){
  let title=miss?(S.age<2?'한 번 더 해 볼까?':'다시 볼 문제가 있어요'):(S.age<2?'모두 맞혔어요!':x.repeat?'오답 복습 완료':'단원 평가 완료')
  let list=plan22(c.g,c.s),idx=list.findIndex(y=>y.k===c.k)
  let next=list.slice(idx+1).concat(list.slice(0,idx)).find(y=>y.score==null)
- let main=miss?btn('틀린 '+miss+'문제만 다시 풀기','retry27:'+c.k,'prime24'):next?btn('다음 단원 · '+esc(next.name)+icon('chev',17),'continue28:'+next.k,'prime24'):btn('학습 리포트','report28','prime24')
+ let main=miss?btn('틀린 '+miss+'문제만 다시 풀기','retry27:'+c.k,'prime24'):next?btn('다음 단원 · '+esc(next.name)+icon('chev',17),'continue28:'+next.k,'prime24'):btn('학원으로','school20','prime24')
  return `<div class="study24 results28">${bar(x.repeat?'오답 복습':'평가 결과','school20')}<article>
  <div class="summary28"><div class="ring28" style="--pct:${rate}%"><b>${rate}%</b></div><div><small>${grade20(c.g)} · ${subjects20[c.s]} · ${esc(c.name)}</small><h1>${title}</h1><p>총 ${total}문제　·　정답 ${x.points}　·　오답 ${miss}</p></div></div>
  <div class="actions28">${main}${btn('수업 다시 보기',deep23[c.k]?'read23:'+c.s+'-0':'study22:'+c.k+'-0','more28')}${btn('학원으로','school20','more28')}</div>
- <h2>문제별 해설</h2>${x.items.map((q,i)=>{
+ <h2>문제별 해설</h2>${gd77.veil(()=>x.items.map((q,i)=>{
  let n=x.answers28?.[i],bad=n!==2
  return `<details class="solution28 ${bad?'bad28':''}" ${bad?'open':''}><summary><b>${bad?'복습':'정답'} ${i+1}</b> ${esc(q[0])}</summary><div>${bad?'<p>내 답　'+esc(q[n])+'</p>':''}<strong>정답　${esc(q[2])}</strong><p>${esc(q[1])}</p></div></details>`
- }).join('')}</article></div>`
+ }).join(''))}</article></div>`
 }
 function report37(list){
  if(!window.math37)return ''
@@ -3118,16 +3124,16 @@ function report37(list){
  }).join('')+'<small>힌트를 보거나 오답을 낸 최근 단계를 표시해요. 해당 문제를 혼자 다시 풀면 목록에서 사라져요.</small></section>'
 }
 function parent21(){
- if(kp76.locked())return '<div class="report28">'+bar('학부모 리포트','school20')+kp76.gate()+'</div>'
+ if(gd77.shut())return '<div class="report28">'+bar('보호자 리포트','school20')+gd77.gate()+'</div>'
  let r=reg20(),g=r.g,tests=(r.results21||[]).filter(t=>t.g===g),wrong=wrong20(g)
  let count=missed27(g).reduce((n,c)=>n+r.errors27[c.k].length,wrong.length+koWrong50(g))
  let days=Array.from({length:7},(_,i)=>day(i-6)),read=Object.entries(r.read22||{}).filter(([k])=>k.startsWith(g+'-'))
  let active=days.map(d=>Object.values(r.essay69||{}).some(w=>w?.done&&w.d===d)||[0,1,2,3,4,5].some(s=>kor46?.active?.(g,d,s))||r.bank54?.act?.[g]?.includes(d)||r.dates37?.[g+'_'+d]||read.some(([,v])=>v===d)||(r.days[d]||[]).some(id=>Math.floor(id%48/4)===g)||tests.some(x=>x.d===d))
  let plans=subjects20.map((_,i)=>plan22(g,i)),ko50=subjects20.map((_,i)=>kor46?.tally(g,i)),span50=(l,i)=>ko50[i]?.[1]?ko50[i]:[l.filter(c=>c.ready).length,l.length],all={length:plans.reduce((n,l,i)=>n+span50(l,i)[1],0)},done=plans.reduce((n,l,i)=>n+span50(l,i)[0],0),step50=subjects20.map((_,i)=>kor46?.steps?.(g,i))
- let heading=S.age<2?'우리 아이 학습 기록':S.age<4?'학습 리포트':'나의 학습 리포트'
+ let heading='보호자 리포트'
  let week=days.map((d,i)=>`<div class="${active[i]?'did28':''}"><small>${'일월화수목금토'[new Date(d+'T12:00:00').getDay()]}</small><b>${+d.slice(-2)}</b><span>${active[i]?'✓':'·'}</span></div>`).join('')
  return `<div class="report28">${bar(heading,'school20')}<div class="summary28"><div class="ring28" style="--pct:${100*done/all.length}%"><b>${done} / ${all.length}</b></div><div><small>${esc(S.learner||'나')} · ${grade20(g)} · 두 학기 합계</small><h1>수업을 마친 단원 ${done}개</h1><p>최근 7일 활동 ${active.filter(Boolean).length}일　·　남은 오답 ${count}개</p></div></div>
- ${advice63(g)}
+ ${gd77.report()}${advice63(g)}
  <div class="split28"><div><section class="paper28"><h2>과목별 진도</h2><small>과목을 누르면 수업 목록이 열려요.</small>
  ${plans.map((list,i)=>{
  if(!open57(g,i))return ''
@@ -3138,7 +3144,7 @@ function parent21(){
  ${report37(plans[2])}<section class="paper28">${bank54?.history(g)||''}${history21(g)}</section></div>
  <div><section class="paper28"><h2>최근 7일</h2><div class="days28">${week}</div><small>수업 단계별 마지막 완료일과 연습·시험 기록 기준</small></section>
  <div class="paper28">${notebook27(g,wrong)}</div>${bookmarks28(g)}</div></div>
- <div class="foot76"><small>현재 학습자와 선택한 학년의 기록이에요.</small>${kp76.lockBtn()}</div></div>`
+ <div class="foot76"><small>현재 학습자와 선택한 학년의 기록이에요.</small>${gd77.foot()}</div></div>`
 }
 
 function tag21(i){
@@ -3527,7 +3533,7 @@ function quiz22(){
  let c=lesson22(),x=test22;if(!c?.ready||!x||c.k!==x.k)return school20()
  let u=x.items[x.i]
  if(!u)return score28(c,x)
- return '<div class="school20 work20"'+theme20(c.s)+'>'+bar(x.repeat?'오답 다시 풀기':'단원 평가','school20')+'<article class="card20 lecture22 quiz26"><small>'+esc(c.name)+'</small>'+('<progress max="'+x.items.length+'" value="'+(x.i+1)+'"></progress><h3>'+(x.i+1)+' / '+x.items.length+'</h3><h2>'+esc(u[0])+'</h2>'+x.seq.map(n=>btn((x.pick!=null?(n===2?'✓ ':n===x.pick?'✕ ':''):'')+esc(String(u[n])),'choice22:'+n,'pale20'+(x.pick==null?'':n===2?' correct26':n===x.pick?' wrong26':''))).join('')+(c.s===2&&wpad67?wpad67.html('Q'+u[0]+'='+u[2],u[0]):'')+(x.pick==null?'':'<div class="paper22" role="status"><b>'+(x.pick===2?'정답이에요':'다시 살펴봐요')+'</b><p>'+esc(u[1])+'</p>답　'+esc(String(u[2]))+'</div>'+btn(x.i+1===x.items.length?'결과 보기':'다음 문제','next22','cta20')))+'</article></div>'
+ return '<div class="school20 work20"'+theme20(c.s)+'>'+bar(x.repeat?'오답 다시 풀기':'단원 평가','school20')+'<article class="card20 lecture22 quiz26"><small>'+esc(c.name)+'</small>'+('<progress max="'+x.items.length+'" value="'+(x.i+1)+'"></progress><h3>'+(x.i+1)+' / '+x.items.length+'</h3><h2>'+esc(u[0])+'</h2>'+x.seq.map(n=>btn(esc(String(u[n])),'choice22:'+n,'pale20'+(n===x.pick?' chosen21':''))).join('')+(c.s===2&&wpad67?wpad67.html('Q'+u[0]+'='+u[2],u[0]):'')+(x.pick==null?'':'<div class="paper22" role="status"><b>답을 골랐어요</b><p>채점은 마지막 문제까지 풀면 해요.</p></div>'+btn(x.i+1===x.items.length?'결과 보기':'다음 문제','next22','cta20')))+'</article></div>'
 }
 function act22(a,v){
  let r=reg20()
@@ -3711,6 +3717,7 @@ function review25(){
 }
 let focus25=''
 function chart25(){
+ if(gd77.shut())return '<div class="report28">'+gd77.gate()+'</div>'
  let p=S.reportDays===30?30:7,days=Array.from({length:p},(_,i)=>day(i+1-p)),sum=k=>days.reduce((v,d)=>v+(S.log[d]?.[k]||0),0)
  let focus=days.includes(focus25)?focus25:day(),record=S.log[focus]||{},peak=Math.max(60000,...days.map(d=>S.log[d]?.ms||0))
  let weak=Object.entries(track().grammar8||{}).sort((a,b)=>b[1]-a[1]).slice(0,4)
@@ -4143,7 +4150,7 @@ function look76(){
 }
 function render(){if(auto32)stopAudio();clearTimeout(move12);if(capture)stopCapture();if(mic)stopAudio();
  let style24=document.documentElement.style; const k52=look52();style24.setProperty('--a24',hue24[k52]);style24.setProperty('--bg24',paper24[k52]);style24.setProperty('--t24',tint24[k52]);
- window.month58&&mon58?.keep();let tabs=navitems.some(([p])=>p===page),head52=tabs?headerNew():'',body52,own52=S.age
+ window.month58&&mon58?.keep();gd77.left(page);let tabs=navitems.some(([p])=>p===page),head52=tabs?headerNew():'',body52,own52=S.age
  /* 학원 화면만 학년에 맞춘 말투로 그린다. 첫 페이지는 언어 단계를 그대로 보여 준다 */
  window.pic61?.kid(story71());if(hm52?.side(page)==='school')S.age=k52;try{body52=views[page]()}finally{S.age=own52}
  /* 다른 화면으로 옮길 때만 부드럽게 들어온다. 같은 화면을 다시 그릴 때는 움직이지 않는다 */
@@ -4198,6 +4205,7 @@ document.addEventListener('click',e=>{
  if(a==='weak63'){const [g,s,t,...x]=v.split('|'),r=reg20();r.g=+g;r.s=+s;(r.terms27??={})[g+'-'+s]=+t;go('school20');kor46?.on(+g,+s,+t);return x[0]==='unit54'?bank54.act(x[0],x[1]):kor46.act(x[0],x[1])}
  if(a==='score64')return sound64?.open(lineOf(run.id),expr(run.id)[0],run.m===2&&!run.fb?r=>{run.pron=r.total;scored(true,r.heard)}:null)
  if(a==='open67')return wpad67?.open()
+ if(a.endsWith('77'))return gd77.act(a,v)
  if(a.endsWith('72')&&pl72){stopAudio();return pl72.act(a,v)}
  if(a.endsWith('71')&&fr71)return fr71.act(a,v)
  if(a.endsWith('70')&&kan70)return kan70.act(a,v)

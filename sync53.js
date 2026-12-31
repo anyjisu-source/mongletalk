@@ -16,8 +16,8 @@ async function unlock(s){const [iv,c]=s.split('.');return JSON.parse(new TextDec
 const call=(method,body)=>fetch(conf.url+'/v1/'+conf.id,{method,credentials:'omit',referrerPolicy:'no-referrer',cache:'no-store',headers:body?{'Content-Type':'application/json'}:{},body:body&&JSON.stringify(body),signal:AbortSignal.timeout(15000)})
 /* 같은 이름끼리 합치고, 한쪽에만 있는 학습자는 그대로 더한다 */
 function join(mine,theirs,fresh=false){
- const out=mine.map(a=>{const b=theirs.find(x=>x.learner===a.learner);return b?{...window.save51.mix(a,b,fresh||(b.t51||0)>(a.t51||0)?'b':'a'),t51:Math.max(a.t51||0,b.t51||0)}:a})
- for(const b of theirs)if(!mine.some(a=>a.learner===b.learner))out.push(b)
+ const live=x=>window.gd77?.alive(x)??true/* 이 기기에서 지운 학습자는 되살리지 않는다 */,out=mine.map(a=>{const b=theirs.find(x=>x.learner===a.learner&&live(x));return b?{...window.save51.mix(a,b,fresh||(b.t51||0)>(a.t51||0)?'b':'a'),t51:Math.max(a.t51||0,b.t51||0)}:a})
+ for(const b of theirs)if(live(b)&&!mine.some(a=>a.learner===b.learner))out.push(b)
  return out
 }
 const strip=l=>l.map(({memory8,draft,...p})=>p)

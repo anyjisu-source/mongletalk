@@ -37,10 +37,10 @@ window.assess43=({reg20,term27,questions22,subjects20,grade20,units20,esc,btn,sh
  const {c,k}=current,r=reg20(),a=c.db[k],i=a.picks.length,u=a.items[i],writing=c.s===4
  let h='<section class="ws42"><small>'+grade20(c.g)+' · '+subjects20[c.s]+' '+(c.t+1)+'학기</small><h2>'+(k==='all'?'학기 전체평가':(+k+1)+'회 월말평가')+'</h2>'
  if(c.complete(k)){
- h+='<h3>'+(writing?'내 글 점검을 마쳤어요':'최근 '+a.score+' / '+i+'　·　최고 '+a.best)+'</h3>'+a.items.map((item,j)=>{
+ h+='<h3>'+(writing?'내 글 점검을 마쳤어요':'최근 '+a.score+' / '+i+'　·　최고 '+a.best)+'</h3>'+(f=>writing?f():window.gd77?.veil(f)||'')(()=>a.items.map((item,j)=>{
  const p=a.picks[j]
  return '<details '+(!writing&&p?'open':'')+'><summary>'+esc(item.name)+(writing?'':p?' · 다시 보기':' · 정답')+'</summary>'+(writing?'<p>'+esc(p)+'</p>':'<p>'+esc(item.q)+'</p><p>내 답　'+esc(item.choices[p])+'<br>정답　'+esc(item.choices[0])+'</p><p>'+esc(item.why)+'</p>')+'</details>'
- }).join('')+btn(writing?'다시 점검':'다시 풀기','retry43','soft')+btn('수업으로','leave43','primary')
+ }).join(''))+btn(writing?'다시 점검':'다시 풀기','retry43','soft')+btn('수업으로','leave43','primary')
  }else{
  h+='<small>'+esc(u.name)+' · '+(i+1)+' / '+a.items.length+'</small><progress value="'+(i+1)+'" max="'+a.items.length+'"></progress>'
  if(writing){
@@ -49,7 +49,7 @@ window.assess43=({reg20,term27,questions22,subjects20,grade20,units20,esc,btn,sh
  let prev=c.db[c.sets.findIndex(xs=>xs.some(v=>v.id===u.id))]
  h+='<details><summary>지난 월말 기록</summary>'+esc(prev?.picks?.[prev.items.findIndex(v=>v.id===u.id)]||'')+'</details>'
  }
- }else h+='<h3>'+esc(u.q)+'</h3>'+u.order.map(j=>btn(esc(u.choices[j]),'pick43:'+j,'choice42')).join('')+'<small>마지막 문제를 풀면 해설이 나와요.</small>'
+ }else h+='<h3>'+esc(u.q)+'</h3>'+u.order.map(j=>btn(esc(u.choices[j]),'pick43:'+j,'choice42')).join('')+'<small>마지막 문제를 풀면 채점해요.</small>'
  }
  openSheet(h+'</section>')
  }

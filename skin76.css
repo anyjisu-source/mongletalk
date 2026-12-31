@@ -44,7 +44,7 @@ body #sheet:not(:has(.s46,.t47,.play54,.q62,.end54,.closet8,.map17,.shop10)) .sh
 #sheet .opt46 .no46,#sheet .opts47 .no47{background:#ffc3ce url(./pic75/q-x.webp) right 10px center/30px no-repeat!important;border:3px solid var(--ink75)!important;color:#5c0f17!important;padding-right:52px!important}
 
 /* ---------- 도장 ---------- */
-.stamp76{display:grid;place-items:center;width:clamp(96px,17vmin,150px);aspect-ratio:1;margin:0 auto;background:center/contain no-repeat;font:700 clamp(15px,2.5vmin,21px)/1.2 inherit;font-family:inherit;text-align:center;word-break:keep-all;transform:rotate(-8deg)}
+.stamp76{display:grid;place-items:center;width:clamp(96px,17vmin,150px);aspect-ratio:1;margin:0 auto;background:center/contain no-repeat;font-weight:700;font-size:clamp(15px,2.5vmin,21px)!important;line-height:1.2;text-align:center;word-break:keep-all;transform:rotate(-8deg)}
 .st1{background-image:url(./pic75/st-red.webp);color:#c0151f}.st2{background-image:url(./pic75/st-green.webp);color:#2c6d08;padding-bottom:4%}.st3{background-image:url(./pic75/st-blue.webp);color:#1546b8}
 @media(prefers-reduced-motion:no-preference){.stamp76{animation:stamp76 .42s cubic-bezier(.3,1.5,.5,1) .35s backwards}@keyframes stamp76{from{opacity:0;transform:rotate(14deg) scale(2.1)}}}
 
@@ -87,13 +87,8 @@ body #sheet:has(.keep76){width:min(900px,96vw)}.keep76{color:#2b1608;text-align:
 body .s46 .board46 .web46>b{background:#ffe27a!important;border-color:#ffe27a!important;color:#1b2333!important;-webkit-mask-image:none!important;mask-image:none!important}
 @media(max-width:599px){.s46 .talk46 span,.s46 .cap57{text-wrap:balance}}
 .toy15.toy76{background-size:contain;background-position:center;background-repeat:no-repeat}
-/* 리포트 잠금 */
-.gate76{max-width:420px;margin:6vh auto;padding:34px 28px;display:grid;gap:16px;justify-items:stretch;text-align:center;background:#fff;border:3px solid #3a2417;border-radius:24px}
-.gate76 img{width:92px;margin:0 auto}.gate76 h1{font-size:24px;margin:0}
-.pin76{display:grid;gap:8px;font-weight:700;font-size:17px;text-align:center}
-.pin76 input{width:100%;box-sizing:border-box;height:60px;font-size:28px;letter-spacing:.35em;text-align:center;border:2.5px solid #3a2417;border-radius:16px;background:#fffdf4;color:#1b2333}
-.set76{display:grid;gap:14px}.foot76{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin:14px 0;padding:12px 16px;background:#fffffff0;border-radius:16px}
-.set76 .sum76 b{font-size:30px}
+/* 리포트 아래쪽 */
+.foot76{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin:14px 0;padding:12px 16px;background:#fffffff0;border-radius:16px}
 /* 마을 친구의 머리 장식: 눈을 가리지 않게. ear76 은 귀가 긴 토끼 */
 body .hero12 .piece16{width:32%;top:-7%;left:56%;rotate:16deg}body .hero12 .piece16.ear76{width:26%;top:12%;left:14%;rotate:-14deg}
 body .hero12 .hat16{width:44%;top:-22%;left:28%;rotate:0deg}body .hero12 .hat16.ear76{width:36%;top:7%;left:32%;rotate:0deg}
@@ -117,3 +112,32 @@ html body #sheet#sheet .s46 footer .primary{background-color:transparent!importa
 @media(max-width:759px) and (max-height:719px) and (orientation:portrait){.holes72.h4{grid-template-columns:repeat(4,1fr);gap:4px;max-width:100%}.holes72.h6{gap:2px 4px;max-width:270px}.holes72 .hole72 b{font-size:13px!important}.holes72 .hole72 .sp72{width:44px}}
 :root[data-bg] #app main .stage>.line:has(>small):not(.topmeta):not(:has(>button)),:root[data-bg] #app .lab19>.line:first-child>h2{background:#fffffff0;border-radius:14px;padding:6px 14px;box-sizing:border-box}
 @media(max-width:759px){.game72:has(.holes72) .ask72{flex-wrap:nowrap;gap:6px}.game72:has(.holes72) .ask72>span{min-width:0;padding-left:9px;padding-right:9px;font-size:clamp(14px,4vw,17px)}#app .game72:has(.holes72) .hear72{flex:none;padding-left:10px;padding-right:12px;white-space:nowrap}}
+/* 보호자 확인 */
+#guard77{width:min(420px,calc(100vw - 28px));max-height:94dvh;padding:0;border:3px solid #3a2417;border-radius:26px;background:#fffdf4;color:#1b2333;overflow:auto}
+#guard77::backdrop{background:#141a2ab8}
+.in77,.gate77{display:grid;gap:14px;justify-items:stretch;text-align:center;padding:26px 24px 20px;word-break:keep-all}
+.in77 img,.gate77 img{width:84px;margin:0 auto}.in77 h2,.gate77 h1{margin:0;font-size:25px;line-height:1.35;color:#1b2333}.in77 p,.gate77 p{margin:0;font-size:17px;line-height:1.6;color:#33405a;text-wrap:balance}
+.gate77{max-width:440px;margin:5vh auto;background:#fffdf4;border:3px solid #3a2417;border-radius:26px}
+.pin77{display:grid;gap:8px;font-weight:700;font-size:17px;color:#1b2333}
+.pin77 input{width:100%;box-sizing:border-box;height:62px;font-size:28px;letter-spacing:.35em;text-align:center;border:2.5px solid #3a2417;border-radius:16px;background:#fff;color:#1b2333}
+.in77 .msg77{min-height:1.6em;color:#b02a16;font-weight:700}.in77 .code77{font-size:36px;letter-spacing:.12em;padding:14px;border:2.5px dashed #b06a1c;border-radius:16px;background:#fff3cf;color:#3a2417}
+#guard77 button,.gate77 button{width:100%;min-height:54px;font-size:18px}
+#sheet .who77{display:grid;grid-template-columns:1fr auto;gap:8px;align-items:stretch;margin:8px 0}#sheet .who77>button{margin:0}#sheet .who77 .del77{min-width:78px;border:2.5px solid #b3402c;border-radius:16px;background:#fff1ed;color:#96281a;font-weight:700;font-size:16px;box-shadow:none}
+.veil77{display:grid;gap:12px;justify-items:center;text-align:center;margin:16px 0;padding:20px 16px;border:2.5px dashed #8a7a5a;border-radius:18px;background:#fffaf0;color:#2a3346}.veil77 p{margin:0!important;font-size:17px;line-height:1.6;color:#2a3346!important;text-wrap:balance;word-break:keep-all}
+.ans77{list-style:none;margin:12px 0;padding:0;display:grid;gap:10px;text-align:left;counter-reset:q}.ans77 li{padding:12px 14px;border-radius:14px;background:#eef7f1;border-left:6px solid #1f7a55;color:#1b2333}.ans77 li.no77{background:#fff1ed;border-color:#c0452e}.ans77 b,.ans77 p{display:block;margin:0 0 4px;font-size:16.5px;line-height:1.55;color:#1b2333;word-break:keep-all;overflow-wrap:anywhere}.ans77 strong{color:#14583c}
+.chk77 ul{list-style:none;margin:0 0 18px;padding:0;display:grid;gap:10px}.chk77 li:not(.ans77 li){display:grid;grid-template-columns:1fr auto;gap:12px;align-items:center;padding:14px 16px;border:2px solid #d9cfb4;border-radius:16px;background:#fffdf7}.chk77 li p{margin:4px 0 0;font-size:16px;line-height:1.55;word-break:keep-all}.chk77 li em{font-style:normal;font-weight:700;margin-right:4px}.chk77 .did77{background:#e4f3ea;color:#14583c;border:2px solid #1f7a55;box-shadow:none}
+.chk77 details{border:2px solid #d9cfb4;border-radius:14px;background:#fffdf7;margin:8px 0;padding:0 14px}.chk77 summary{display:flex;justify-content:space-between;gap:12px;align-items:center;min-height:52px;cursor:pointer;font-size:17px;font-weight:600;word-break:keep-all}.chk77 summary b{white-space:nowrap}
+.word77:is(p){display:flex;gap:10px;align-items:center;margin:12px 0 0;padding:10px 14px;border-radius:14px;background:#fff3cf;color:#3a2417;font-size:16.5px;line-height:1.5;word-break:keep-all}.word77 .ci75,.word77 img{width:34px;height:34px;flex:none}.word77 b{display:block}
+.set77{display:flex;flex-wrap:wrap;gap:8px}.stamp77{display:grid;gap:12px;text-align:left}.stamp77 textarea{width:100%;box-sizing:border-box;border:2.5px solid #3a2417;border-radius:14px;padding:12px;font:inherit;font-size:18px;color:#1b2333;background:#fff}.say77{display:flex;flex-wrap:wrap;gap:8px}
+.s46 .opt46 button.pick46e{outline:4px solid #2358c4;outline-offset:-2px;background:#e4edff!important}
+@media(max-width:599px){.chk77 li:not(.ans77 li){grid-template-columns:1fr}.set77{display:grid;width:100%}}
+/* 수업과 평가를 마친 화면의 글: 배경 그림 위에 바로 뜨지 않게 흰 판에 싣는다 */
+body #sheet .s46.end46>p{background:#fffffff2;border-radius:16px;padding:12px 18px;margin:10px 0;text-align:center;text-wrap:balance;word-break:keep-all;color:#1b2333}
+body #sheet .s46.end46>h2{background:#fffffff2;border-radius:16px;padding:8px 18px;width:fit-content}
+#sheet .do63{flex-wrap:wrap}#sheet .do63 button{white-space:nowrap;width:auto;flex:0 1 auto}
+@media(max-width:599px){.gate77{margin:4vh 10px}#sheet .do63 button{flex:1 1 40%;justify-content:center;padding:8px 10px;font-size:16px}#sheet .who77 .del77{min-width:62px;padding:6px}#sheet .who77>button:first-child{padding:12px 10px;gap:8px;min-width:0}#sheet .who77 .face76{width:44px;height:44px}#sheet .who77 small{font-size:14px;letter-spacing:-.02em}}
+.chk77 li>button{min-width:112px;padding:10px 16px!important;border-radius:14px!important;white-space:nowrap}
+@media(max-width:599px){#sheet .who77 small{text-wrap:balance}}
+/* 대화 수업: 아래 단추가 칠판의 지우개 그림과 글에 반쯤 걸치지 않게 받침을 깐다 */
+body #sheet .t47 .foot47{background:#fffaf0f5!important;border-radius:20px 20px 0 0;padding:7px 14px max(7px,env(safe-area-inset-bottom))!important;margin-top:4px;box-shadow:0 -2px 10px #1b233314!important;z-index:3}
+@media(min-width:760px) and (max-height:830px){body #sheet .t47 .two47{padding-top:14px;padding-bottom:36px}body #sheet .t47 .two47 .scn61{width:86%}body #sheet .t47 .top47{margin-top:6px}}

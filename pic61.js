@@ -4,14 +4,16 @@
    사진은 위키미디어 공용에 있는 자유 이용 사진을 주소로 불러오고, 만든 사람과 이용 조건을 사진 아래에 적는다 */
 window.pic61=(()=>{
 const D=window.PIC61||{have:'',tag:{}},have=new Set(D.have.split(' '))
-/* 회화 장면과 상황이 같은 영어 단원은 그 그림을 함께 쓴다 */
-const same={'e102.0':'t135','e102.1':'t130','e103.0':'t50','e103.1':'t36','e104.0':'k2.0','e104.1':'t7','e105.0':'t8','e105.1':'t126','e106.0':'t98','e106.1':'t129','e107.0':'t19','e107.1':'t51','e108.0':'t146','e108.1':'t134','e109.0':'t37','e109.1':'t40','e110.0':'t64','e111.0':'t144','e112.0':'t104','e112.1':'t20','e113.0':'t109','e113.1':'k11.2','e115.0':'t69','e116.1':'t149','e117.0':'t32','e117.1':'t17','e118.1':'t159','e121.1':'t151','e122.0':'t21'}
+/* 회화 장면과 상황이 같은 영어 단원은 그 그림을 함께 쓴다. 제 그림(de…)이 있는 단원은 여기에 적지 않는다 */
+const same={'e102.0':'t135','e102.1':'t130','e103.0':'t50','e103.1':'t36','e104.0':'k2.0','e104.1':'t7','e105.0':'t8'}
 /* 유아와 초등 1~3학년은 동물 친구 동화 그림(y로 시작)을 쓴다. 화면을 그리기 전에 kid(true/false) 로 정한다 */
 const story=new Set((D.story||'').split(' '));let kidOn=false
 /* 과학 단원은 실제 모습 사진(f로 시작)을 앞세우고, 만든 그림은 구조를 설명할 때만 쓴다 */
 const photo=D.photo||{},plan=new Set((D.plan||'').split(' '))
 const toon=new Set((D.toon||'').split(' '))
-const name=k=>{if(photo[k])return photo[k];const n=have.has(k)?k:same[k]||'',q=String(n||k).replace(/^t/,'');return kidOn&&story.has('y'+q)?'y'+q:toon.has('d'+q)?'d'+q:story.has('y'+q)?'y'+q:have.has(n)||story.has(n)?n:''}
+/* 다시 그린 그림은 새 파일 이름을 쓴다(브라우저가 옛 그림을 저장해 두기 때문). alt = {옛 이름: 새 이름} */
+const name=k=>{const n=name0(k);return D.alt?.[n]||n}
+const name0=k=>{if(photo[k])return photo[k];const n=have.has(k)?k:same[k]||'',q=String(n||k).replace(/^t/,'');return kidOn&&story.has('y'+q)?'y'+q:toon.has('d'+q)?'d'+q:story.has('y'+q)?'y'+q:have.has(n)||story.has(n)?n:''}
 /* 과학 구조 그림(s302.0)은 만화 그림 파일(t302.0.webp)을 쓴다 */
 const src=k=>'./scene61/'+name(k).replace(/^s/,'t')+'.webp'
 const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))

@@ -61,5 +61,5 @@ document.head.insertAdjacentHTML('beforeend',`<style>
 .all67 figure{margin:16px 0 0;border:1px solid #d5dde7;border-radius:16px;overflow:hidden;background:#fff}.all67 figure svg{display:block;width:100%;height:auto}.all67 figcaption{display:flex;align-items:center;flex-wrap:wrap;gap:6px 12px;padding:10px 14px;border-top:1px solid #e3e9f0;font-size:16px;color:#14213a}.all67 figcaption b{flex:1 1 200px;min-width:0;word-break:keep-all;overflow-wrap:anywhere;font-weight:600}.all67 figcaption small{font-size:14px;color:#4b586c;white-space:nowrap}
 @media(min-width:760px){.all67{display:grid;grid-template-columns:1fr 1fr;gap:0 16px}.all67>h2,.all67>p{grid-column:1/-1}}
 </style>`)
-return {html,open,button,art,get,has:id=>get(id).length>0}
+return {html,open,button,art,get,forget:n=>{delete DB[n];save()},has:id=>get(id).length>0}
 }

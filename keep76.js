@@ -26,26 +26,13 @@ function faces(){
  const now=d.S().face76
  openSheet('<div class="keep76"><h2>내 얼굴 고르기</h2><p>고른 얼굴은 첫 페이지와 학습자 관리에 나와요.</p>'+FACE.map(([n,a,b])=>'<h3>'+n+'</h3><div class="faces76">'+Array.from({length:b-a},(_,i)=>btn(ci('f'+(a+i)),'face76:'+(a+i),now===a+i?'on76':'',n+' 얼굴 '+(i+1)+(now===a+i?' 선택됨':''))).join('')+'</div>').join('')+'</div>')
 }
-/* 리포트 잠금: 이 기기에만 저장한다(백업에 들어가지 않는다). 화면을 새로 열면 다시 잠긴다 */
-const LK='mongle.lock.v1',mix=x=>{let h=7;for(const c of 'm76'+x)h=(h*31+c.charCodeAt())%2147483647;return String(h)},lockNow=()=>{try{return localStorage.getItem(LK)||''}catch{return ''}}
-let opened=false,sum=[0,0]
-const val=id=>document.getElementById(id)?.value.trim()||'',field=(id,label,n)=>'<label class="pin76">'+label+'<input id="'+id+'" type="password" inputmode="numeric" autocomplete="off" maxlength="'+n+'"></label>'
-const locked=()=>!!lockNow()&&!opened
-const gate=()=>'<div class="gate76"><img src="./pic75/pr-lock.webp" alt=""><h1>리포트가 잠겨 있어요</h1>'+field('pin76','네 자리 번호',4)+btn('열기','open76','primary')+btn('번호를 잊었어요','lost76','soft')+'</div>'
-const lockBtn=()=>btn(lockNow()?'리포트 잠금 풀기':'리포트를 번호로 잠그기',lockNow()?'off76':'lock76','soft')
-function setLock(v){try{v?localStorage.setItem(LK,mix(v)):localStorage.removeItem(LK);return true}catch{d.toast('이 기기에는 저장할 수 없어요.');return false}}
 const MENU=[['townPage10','내 마을','코인으로 소품을 사서 꾸며요'],['album9','스티커북','놀이 한 판마다 새 친구가 와요'],['faces76','내 얼굴','마음에 드는 얼굴을 골라요'],['awards76','상장 진열장','공부한 만큼 상을 받아요'],['garden76','내 정원','공부한 날마다 화분이 자라요'],['cards17','단어 도감','그림 낱말을 눌러 소리를 들어요']]
 const menu=()=>MENU.map(([k,n,t],i)=>btn('<i class="bg72 kp76" style="background-image:url(./pic75/kp'+i+'.webp)"></i><b>'+n+'</b><small>'+t+'</small>',k)).join('')
 function act(a,v){
  if(a==='awards76')awards();else if(a==='garden76')garden();else if(a==='faces76')faces()
- else if(a==='face76'){d.S().face76=+v;d.save();d.render();faces()}else if(a==='lock76')openSheet('<div class="keep76 set76"><h2>리포트 잠그기</h2><p>네 자리 번호를 정해요. 이 기기에서만 잠기고, 사이트를 새로 열 때마다 다시 잠겨요.</p>'+field('new76','새 번호',4)+field('re76','한 번 더',4)+btn('잠그기','setlock76','primary wide')+'</div>')
- else if(a==='setlock76'){const p=val('new76');if(!/^\d{4}$/.test(p))d.toast('숫자 네 자리를 넣어 주세요.');else if(p!==val('re76'))d.toast('두 번호가 달라요.');else if(setLock(p)){opened=true;d.close();d.render();d.toast('잠갔어요. 다음에 열 때 번호를 물어봐요.')}}
- else if(a==='open76'){if(mix(val('pin76'))===lockNow()){opened=true;d.render()}else d.toast('번호가 맞지 않아요.')}
- else if(a==='off76'){setLock('');d.render();d.toast('잠금을 풀었어요.')}
- else if(a==='lost76'){sum=[12+Math.floor(Math.random()*8),13+Math.floor(Math.random()*7)];openSheet('<div class="keep76 set76"><h2>어른 확인</h2><p>계산이 맞으면 잠금을 풀어요.</p><p class="sum76"><b>'+sum[0]+' × '+sum[1]+'</b></p>'+field('sum76','답',4)+btn('확인','found76','primary wide')+'</div>')}
- else if(a==='found76'){if(+val('sum76')===sum[0]*sum[1]&&sum[0]){setLock('');d.close();d.render();d.toast('잠금을 풀었어요. 새 번호로 다시 잠글 수 있어요.')}else d.toast('답이 맞지 않아요.')}
+ else if(a==='face76'){d.S().face76=+v;d.save();d.render();faces()}
  else return false
  return true
 }
-return {menu,act,face,stats,locked,gate,lockBtn}
+return {menu,act,face,stats}
 }
