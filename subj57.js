@@ -13,7 +13,8 @@ const P61=window.pic61,K61=H.key61,scene=s=>H.scene(s,K61,d.t),near=i=>P61?.crop
 const g=(ix%100)>>1,sub=Math.floor(ix/100),soft=g<4,polite=(a,b)=>soft?a:b
 
 const part=(a,n)=>a.reduce((o,x,i)=>{if(i%n)o.at(-1).push(x);else o.push([x]);return o},[])
-const other=(a,i,n=2)=>shuffle(a.filter((x,j)=>j!==i&&x!==a[i])).slice(0,n)
+/* 틀린 보기는 정답과 길이가 비슷한 것부터 고른다. 정답만 유난히 길면 읽지 않고도 맞힐 수 있기 때문 */
+const other=(a,i,n=2)=>{const L=String(a[i]).length,s=shuffle(a.filter((x,j)=>j!==i&&x!==a[i])).sort((x,y)=>Math.abs(String(x).length-L)-Math.abs(String(y).length-L));return n<2||s.length<=n?s.slice(0,n):[s[0],...shuffle(s.slice(1,n+2)).slice(0,n-1)]},lone=(a,i)=>{const L=String(a[i]).length;return L>12&&L>1.45*Math.max(...a.filter((_,j)=>j!==i).map(x=>String(x).length))}
 if(sub===1){
  /* ---------- 영어 ---------- */
  const right=x=>x.replace(/\[([^\]/]+)[^\]]*\]/g,'$1'),hole=x=>x.replace(/\[[^\]]+\]/,'<b class="gap57">?</b>'),alts=x=>x.match(/\[([^\]]+)\]/)?.[1].split('/')
@@ -77,8 +78,8 @@ const look=x=>{const [k,...a]=x.split('|')
  if(k==='vs')return ['가로줄 제목 · '+a[0]+', '+a[1],'세로줄 제목 · '+a.slice(2).map(y=>y.split(':')[0]).join(', '),'같은 줄에서 두 칸을 견주어 다른 점을 찾기']
  if(k==='flow')return ['처음 · '+a[0],'마지막 · '+a.at(-1),'모두 '+a.length+'단계, 바뀌는 까닭을 말해 보기']
  return ['가운데 주제 · '+a[0],'가지 '+(a.length-1)+'개 · '+a.slice(1).map(y=>y.split(' · ')[0]).join(', '),'가지마다 예를 하나씩 말해 보기']}
-const G=graph(pic),V=d.v.map((v,i)=>[()=>['‘'+v[0]+'’의 뜻으로 알맞은 것은?','<b class="tit46">'+v[0]+'</b>',[v[1],...other(d.v.map(x=>x[1]),i)],'‘'+v[0]+'’ · '+v[1]],1]),B=d.v.map((v,i)=>[()=>['다음 뜻을 가진 말은?',quote(v[1]),[v[0],...other(d.v.map(x=>x[0]),i)],'‘'+v[0]+'’의 뜻이에요.'],1])
-const K=d.k.map((k,i)=>[()=>['다음은 어떤 내용의 예일까요?',quote(k[2]),[k[0],...other(heads,i)],k[1]],1])
+const G=graph(pic),V=d.v.map((v,i)=>[()=>lone(d.v.map(x=>x[1]),i)?B[i][0]():['‘'+v[0]+'’의 뜻으로 알맞은 것은?','<b class="tit46">'+v[0]+'</b>',[v[1],...other(d.v.map(x=>x[1]),i)],'‘'+v[0]+'’ · '+v[1]],1]),B=d.v.map((v,i)=>[()=>['다음 뜻을 가진 말은?',quote(v[1]),[v[0],...other(d.v.map(x=>x[0]),i)],'‘'+v[0]+'’의 뜻이에요.'],1])
+const K=d.k.map((k,i)=>[()=>lone(heads,i)?['이 내용의 예로 알맞은 것은?',quote(k[0]),[k[2],...other(d.k.map(x=>x[2]),i)],k[1]]:['다음은 어떤 내용의 예일까요?',quote(k[2]),[k[0],...other(heads,i)],k[1]],1])
 const L1={name:sci||kor?'개념 배우기':'핵심 내용 배우기',goal:heads.map(mark).join(' '),plan:list(...heads),steps:[
  say(0,scene(d.s)+(P61?.photos(K61)||''),d.h),say(0,vocab(d.v),'오늘 나올 말이에요. 누르면 뜻을 읽어 줘요. 뜻을 가리고 말할 수 있는지 확인해 보세요.'),
  ...d.k.map(([h,x,e],i)=>say(1,(sci&&i===(DIA57[K61]||0)&&P61?.diagram(K61)||'')+'<!--k'+i+'-->'+card(h,e),x)),...(d.k.length%2?[say(2,'<b class="cap57">'+polite('한 번 더 살펴봐요','한눈에 정리')+'</b><div class="miss57">'+d.k.map(k=>'<p><b>'+glue(k[0])+'</b><span>'+glue(k[2])+'</span></p>').join('')+'</div>',polite('배운 내용과 예를 나란히 놓았어요. 예를 가리고 스스로 다른 예를 하나씩 말해 봐요.','개념과 예를 나란히 놓았습니다. 예를 가리고 다른 예를 하나씩 떠올려 보세요.'))]:[]),askq(d.q[0]),askq(d.q[1]),say(5,list(...heads),'오늘 배운 내용이에요. '+heads.map(mark).join(' '))],
@@ -93,7 +94,7 @@ const L2={name:sci?'탐구하기':kor?'방법 익히기':'자료 읽기',goal:la
  {z:4,essay:true,task:sci?'결과를 보고 알아낸 점을 까닭과 함께 두세 문장으로 써 보세요.':'자료를 보고 알게 된 점을 근거와 함께 두세 문장으로 써 보세요.',checks:sci?['무엇을 알아보려고 했는지 썼나요?','결과를 그대로 썼나요?','까닭을 설명했나요?']:['자료에서 찾은 사실을 썼나요?','까닭이나 배경을 썼나요?','내 생각과 사실을 나누었나요?'],better:so,words:sci?'이제 과학자처럼 결론을 써 봐요. 본 것과 생각한 것을 나누어 쓰면 좋아요.':'이제 알게 된 점을 글로 정리해요. 자료에서 찾은 사실을 먼저 쓰세요.'},
  say(5,'<b class="cap57">알게 된 점</b>'+quote(so),so)],
  how:['그림이나 표의 제목을 읽어요.','견주는 것이 무엇인지 찾아요.','결과에서 답을 골라요.'],
- set:[[()=>toq([...d.q[2].slice(0,5)],G),1],[()=>toq([...d.q[3].slice(0,5)],G),1],[()=>['‘'+lab+'’에서 가장 먼저 할 일은?','',[todo[0],...todo.slice(-2)],'순서는 '+todo.map((x,i)=>(i+1)+'. '+x).join(' ')],1],...B],num:Math.min(7,3+B.length),hw:kor?'오늘 읽고 있는 책이나 기사에서 배운 방법을 한 번 써 보고 찾은 문장을 적어 보세요.':sci?'집에서 안전하게 해 볼 수 있는 관찰을 하나 정해 결과를 표로 적어 보세요.':'신문이나 책에서 오늘 배운 내용과 관련 있는 자료를 하나 찾아 제목을 적어 보세요.'}
+ set:[[()=>toq([...d.q[2].slice(0,5)],G),1],[()=>toq([...d.q[3].slice(0,5)],G),1],[()=>Math.random()<.5&&todo.length>2?['‘'+lab+'’에서 가장 마지막에 할 일은?','',[todo.at(-1),...other(todo,todo.length-1)],'순서는 '+todo.map((x,i)=>(i+1)+'. '+x).join(' ')]:['‘'+lab+'’에서 가장 먼저 할 일은?','',[todo[0],...other(todo,0)],'순서는 '+todo.map((x,i)=>(i+1)+'. '+x).join(' ')],1],...B],num:Math.min(7,3+B.length),hw:kor?'오늘 읽고 있는 책이나 기사에서 배운 방법을 한 번 써 보고 찾은 문장을 적어 보세요.':sci?'집에서 안전하게 해 볼 수 있는 관찰을 하나 정해 결과를 표로 적어 보세요.':'신문이나 책에서 오늘 배운 내용과 관련 있는 자료를 하나 찾아 제목을 적어 보세요.'}
 const L3={name:(sci?'생활 속 과학 · ':kor?'글 읽기 · ':'읽고 정리하기 · ')+d.t,goal:'글을 읽고 배운 내용과 이어 봐요.',plan:list('글을 문단별로 읽어요','배운 말을 글에서 찾아요','단원을 정리해요'),steps:[
  ...(d.r.length%2?[say(0,scene(d.s)+'<b class="tit46">'+d.t+'</b>','오늘 읽을 글의 제목이에요. 배운 내용과 어떤 관계가 있을지 생각해 봐요.')]:[]),
  ...d.r.map((x,i)=>({z:1,board:(i?'':'<b class="tit46">'+d.t+'</b>')+read(verse(x),near(i)),read:flat(x),words:polite('배운 말이 어디에 나오는지 찾아봐요.','배운 개념이 어디에 쓰였는지 찾아보세요.')})),

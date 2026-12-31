@@ -304,7 +304,7 @@ function makeUnit(ix,u,row,d){
  say(0,scene(d.s,K61,d.t),d.h),...d.k.map(([h,x,e],i)=>say(1,'<!--k'+i+'-->'+card(h,e),x)),say(2,(soft?P61?.crop(K61,1)||scene(d.s):'')+quote(sample),(soft?'선생님과 예문을 함께 살펴봐요. ':'예문을 보며 방법을 익혀 봅시다. ')+lesson),
  askq(old[0]),askq(old[1]),askq(q3),say(5,list(...heads),(soft?'오늘 배운 것을 정리해요. ':'배운 내용을 정리합시다. ')+heads.map(x=>x+'.').join(' '))],
  how:['예문을 처음부터 다시 읽어요.','배운 내용에 해당하는 말을 찾아요.','보기를 하나씩 견주어 보고 골라요.'],
- set:[...old.map(q=>[()=>toq(q),1]),[()=>toq(q3),1],...d.k.map((k,i)=>[()=>['다음 보기는 어떤 내용과 가장 관계있을까요?',quote(k[2]),[k[0],...d.k.filter((_,j)=>j!==i).map(x=>x[0])],k[1]],1])],num:7,
+ set:[...old.map(q=>[()=>toq(q),1]),[()=>toq(q3),1],...d.k.map((k,i)=>[()=>k[0].length>12&&k[0].length>1.45*Math.max(...d.k.filter((_,j)=>j!==i).map(x=>x[0].length))?['이 내용과 가장 관계있는 보기는?',quote(k[0]),[k[2],...d.k.filter((_,j)=>j!==i).map(x=>x[2])],k[1]]:['다음 보기는 어떤 내용과 가장 관계있을까요?',quote(k[2]),[k[0],...d.k.filter((_,j)=>j!==i).map(x=>x[0])],k[1]],1])],num:7,
  hw:d.hw||'오늘 배운 내용을 가족에게 설명하고, 생활 속에서 알맞은 예를 하나 찾아보세요.'}
  const L2={name:'글 읽기 · '+d.t,goal:soft?'글을 읽고 중요한 내용을 찾아요.':'글을 읽고 중요한 내용과 근거를 찾는다.',plan:list('낱말의 뜻을 먼저 알아요','글을 문단별로 읽어요','내용을 한눈에 정리해요'),steps:[
  say(0,vocab(d.v),soft?'글을 읽기 전에 낱말부터 알아봐요. 낱말을 누르면 뜻을 읽어 줘요. 아는 낱말이 몇 개인지 세어 보고, 모르는 낱말은 두 번 읽어 봐요.':'글을 읽기 전에 낱말의 뜻을 확인합시다. 낱말을 누르면 뜻을 읽어 줍니다. 뜻을 가리고 스스로 설명할 수 있는지 확인해 보세요.'),
@@ -313,7 +313,7 @@ function makeUnit(ix,u,row,d){
  askq(q0,whole),askq(q1,whole),askq(q2,whole),
  say(5,graph(d.g)||list(...heads),soft?'글의 내용을 한눈에 정리했어요. 그림을 보면서 자기 말로 이야기해 봐요.':'글의 내용을 한눈에 정리했습니다. 글을 보지 않고 자기 말로 다시 설명해 보세요.')],
  how:['질문에서 중요한 낱말을 찾아요.','글에서 그 낱말이 나오는 곳을 다시 읽어요.','글에 나온 말과 보기를 견주어 봐요.'],
- set:[...[q0,q1,q2].map(q=>[()=>toq(q,whole),1]),...d.v.map((v,i)=>[()=>['‘'+v[0]+'’의 뜻으로 알맞은 것은?','<b class="tit46">'+v[0]+'</b>',[v[1],...shuffle(d.v.filter((_,j)=>j!==i)).slice(0,2).map(x=>x[1])],'‘'+v[0]+'’ · '+v[1]],1])],num:7,
+ set:[...[q0,q1,q2].map(q=>[()=>toq(q,whole),1]),...d.v.map((v,i)=>[()=>v[1].length>12&&v[1].length>1.45*Math.max(...d.v.filter((_,j)=>j!==i).map(x=>x[1].length))?['다음 뜻을 가진 낱말은?',quote(v[1]),[v[0],...shuffle(d.v.filter((_,j)=>j!==i)).slice(0,2).map(x=>x[0])],'‘'+v[0]+'’의 뜻이에요.']:['‘'+v[0]+'’의 뜻으로 알맞은 것은?','<b class="tit46">'+v[0]+'</b>',[v[1],...shuffle(d.v.filter((_,j)=>j!==i)).sort((a,b)=>Math.abs(a[1].length-v[1].length)-Math.abs(b[1].length-v[1].length)).slice(0,2).map(x=>x[1])],'‘'+v[0]+'’ · '+v[1]],1])],num:7,
  hw:'‘'+d.t+'’'+(last(d.t.replace(/[^가-힣]/g,'').slice(-1)||'가')?'을':'를')+' 한 번 더 소리 내어 읽고, 가장 기억에 남는 문장을 공책에 옮겨 써 보세요.'}
  const L3={name:'직접 해 보기',goal:task,plan:list('아쉬운 글을 고쳐 봐요','확인할 점 세 가지를 익혀요','내 글을 쓰고 발표해요'),steps:[
  say(0,'<small class="cap46t">고치기 전</small>'+quote(weak),open),say(2,'<small class="cap46t">고친 뒤</small>'+quote(better),why),
@@ -323,7 +323,7 @@ function makeUnit(ix,u,row,d){
  {z:4,act:true,board:(P61?.crop(K61,2)||scene('🙋 👏'))+'<b class="tit46">'+(soft?'소리 내어 읽어요':'소리 내어 읽고 고쳐요')+'</b>',words:soft?'내가 쓴 글을 소리 내어 읽어 봐요. 읽다가 어색한 곳이 있으면 고쳐요. 다 고쳤으면 가족에게 읽어 줘요.':'쓴 글을 소리 내어 읽어 보세요. 읽다가 막히는 곳은 문장이 길거나 뜻이 분명하지 않은 곳입니다. 고친 뒤 다른 사람에게 들려주고 의견을 들어 보세요.'},
  say(5,list(...checks),soft?'오늘은 직접 글을 써 봤어요. 확인할 점 세 가지를 기억하면 다음에는 더 쉽게 쓸 수 있어요.':'오늘은 직접 글을 써 봤습니다. 확인할 점 세 가지는 다른 글을 쓸 때도 그대로 쓸 수 있습니다.')],
  how:['무엇을 묻는지 확인해요.','배운 내용을 떠올려요.','어울리지 않는 보기를 먼저 지워요.'],
- set:[[()=>toq(q4),1],[()=>toq(old[2]),1],[()=>['두 글 가운데 더 잘 쓴 글은?','',[better,weak],why],1],...d.v.map((v,i)=>[()=>['다음 뜻을 가진 낱말은?',quote(v[1]),[v[0],...shuffle(d.v.filter((_,j)=>j!==i)).slice(0,2).map(x=>x[0])],'‘'+v[0]+'’의 뜻이에요.'],1])],num:7,
+ set:[[()=>toq(q4),1],[()=>toq(old[2]),1],[()=>Math.random()<.5?['두 글 가운데 더 잘 쓴 글은?','',[better,weak],why]:['두 글 가운데 더 다듬어야 할 글은?','',[weak,better],why],1],...d.v.map((v,i)=>[()=>['다음 뜻을 가진 낱말은?',quote(v[1]),[v[0],...shuffle(d.v.filter((_,j)=>j!==i)).slice(0,2).map(x=>x[0])],'‘'+v[0]+'’의 뜻이에요.'],1])],num:7,
  hw:'오늘 쓴 글을 공책에 바르게 옮겨 쓰고, 한 문장을 더 보태 보세요.'}
  return {name,goal:d.goal,lessons:[L1,L2,L3].map(paginate),text:true}
 }
