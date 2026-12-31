@@ -14,7 +14,8 @@ play:'M6 4v16l13-8z',edit:'M4 16 16 4q1-1 2 0l2 2q1 1 0 2L8 20l-5 1zM14 6l4 4',
 mic:'M9 5a3 3 0 0 1 6 0v7a3 3 0 0 1-6 0zM5 11a7 7 0 0 0 14 0m-7 7v4m-3 0h6',
 sound:'M3 9h4l5-5v16l-5-5H3zM16 9q3 3 0 6m3-9q6 6 0 12',save:'M5 3h14v18l-7-5-7 5z',
 pause:'M6 4v16h3V4zM15 4v16h3V4z',star:'M12 2l3 6 7 1-5 5 1 7-6-3-6 3 1-7-5-5 7-1z',cal:'M3 6h18v15H3zM8 3v5m8-5v5M3 11h18',
-refresh:'M20 10a8 8 0 1 0 0 5M20 4v6h-6',target:'M20 12a8 8 0 1 1-8-8m4 8a4 4 0 1 1-4-4m0 4 9-9m-4 0v4h4'}
+refresh:'M20 10a8 8 0 1 0 0 5M20 4v6h-6',target:'M20 12a8 8 0 1 1-8-8m4 8a4 4 0 1 1-4-4m0 4 9-9m-4 0v4h4',
+flask:'M9 3h6M10 3v6l-5.5 9.5Q3.5 21 6 21h12q2.5 0 1.5-2.5L14 9V3M7.5 15h9',globe:'M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0M3 12h18M12 3Q7 7 7 12t5 9q5-4 5-9t-5-9',print:'M7 8V3h10v5M7 17H4v-7q0-2 2-2h12q2 0 2 2v7h-3M7 14h10v7H7z',calc:'M5 3h14v18H5zM8 7h8M8.5 12h.1M12 12h.1M15.5 12h.1M8.5 16.5h.1M12 16.5h.1M15.5 16.5h.1',game:'M7 8h10q4 0 4.5 6t-2.5 5q-1.500 0-3-3H8q-1.500 3-3 3-3 1-2.500-5T7 8M8 10.500v4M6 12.500h4M15.500 11.500h.1M17.500 13.500h.1'}
 const icon=(i,size=21,fill=false)=>`<svg aria-hidden="true" width="${size}" height="${size}" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="${fill?'currentColor':'none'}"><path d="${paths[i]}"/></svg>`
 function flag(l){return '<svg class="flag" aria-hidden="true" viewBox="0 0 36 24">'+(l==='en'?'<path fill="#fff" d="M0 0h36v24H0z"/><path stroke="#ea5265" stroke-width="2" d="M0 1H36M0 4.7H36M0 8.4H36M0 12.1H36M0 15.8H36M0 19.5H36M0 23H36"/><path fill="#3454a8" d="M0 0h16v13H0z"/><path stroke="white" stroke-width="1.3" stroke-dasharray="1.5 2" d="M1 2h14M2 4.2h13M1 6.5h14M2 8.8h13M1 11h14"/>':'<path fill="white" d="M0 0h36v24H0z"/><circle cx="18" cy="12" r="7" fill="#de2149"/>')+'</svg>'}
 const flame='<svg width="21" height="24" viewBox="0 0 22 26"><path fill="#ff8633" d="M10 0Q17 4 16 11l3-4C29 28 2 32 1 17 0 12 3 7 6 6q-1 4 1 5Q12 7 10 0"/><path fill="#ffdb59" d="M11 12q10 11 0 12-8-1 0-12"/></svg>'
@@ -1041,6 +1042,7 @@ var sync50=window.sync53&&window.save51?window.sync53({btn,openSheet:x=>openShee
 const seek63=window.find63?.({btn,icon,esc,openSheet:x=>openSheet(x),closeSheet:()=>closeSheet(),sheet,shuffle:a=>shuffle(a),reg:()=>reg20(),kor:()=>kor46,bank:()=>bank54,pen:()=>({lesson:k=>pen40?.paper(k),topic:k=>pen69w?.paper(k),titles:g=>pen69w?.titles(g)||[]}),has:(g,s)=>open57(g,s),grade:g=>grade20(g),subjects:()=>subjects20,plan:(g,s)=>plan22(g,s),go:p=>go(p),syllabus,S,act:(a,v)=>a==='learn47'?talk47.open(+v):a==='theme62'?(voc62.pick('en'),go('voca62'),voc62.act(a,v)):a==='themeJ'?(voc62.pick('ja'),go('voca62'),voc62.act('theme62',v)):kor46.act(a,v)})
 const sound64=window.say64?.({btn,icon,esc,lang:()=>S.lang,stop:()=>stopAudio(),log:()=>{log()[S.lang]=(log()[S.lang]||0)+1;save()}})
 const pen69w=window.pen69?.({btn,icon,esc,sheet,openSheet:x=>openSheet(x),closeSheet:()=>closeSheet(),toast:x=>toast(x),save:()=>save(),render:()=>render(),day:()=>day(),reg:()=>reg20(),grade:g=>grade20(g),did:()=>{log().completed=(log().completed||0)+1;window.earn62?.(2)}})
+const fr71=window.frame71?.({btn,icon,esc,pic:(k,c)=>window.pic61?.pic(k,c)||''})
 const wpad67=window.pad67?.({btn,icon,esc,openSheet:x=>openSheet(x),who:()=>S.learner||'나',day:()=>day()})
 const kan70=window.kanji70?.({btn,icon,esc,shuffle:a=>shuffle(a),S:()=>S,save:()=>save(),render:()=>render(),go:p=>go(p),sheet,openSheet:x=>openSheet(x),closeSheet:()=>closeSheet(),speak:(w,done)=>speak(w,S.speed,done),stop:()=>stopAudio(),log:n=>{log().ja=(log().ja||0)+n;log().completed=(log().completed||0)+1},mark:n=>mon58?.add('ja',n)})
 const gr65=window.more65?.({btn,icon,esc,shuffle:a=>shuffle(a),S:()=>S,save:()=>save(),render:()=>render(),go:p=>go(p),sheet,openSheet:x=>openSheet(x),closeSheet:()=>closeSheet(),syllabus,course:()=>paths18[Math.max(1,S.age)].flat(),speak:(w,done)=>speak(w,S.speed,done),stop:()=>stopAudio(),ready:()=>!!window.azure60?.ready(),open47:i=>talk47.open(i),log:n=>{log()[S.lang]=(log()[S.lang]||0)+n;log().completed=(log().completed||0)+n},mark:n=>mon58?.add(S.lang,n)})
@@ -2883,11 +2885,18 @@ function theme20(s){return ' style="--tone:'+tones20[s]+';--wash:'+washes20[s]+'
 const campusArt20='<svg aria-hidden="true" viewBox="0 0 260 164" class="campusArt20"><g fill="#fff" opacity=".85"><path d="M13 38q-1-10 13-11a17 17 0 0 1 32 0q13 0 13 11Z"/><path d="M178 24q0-9 12-9a12 12 0 0 1 22 0q12 0 13 9Z"/></g><circle cx="205" cy="49" r="19" fill="#ffda87"/><path d="M0 164Q8 100 83 120Q206 63 260 141V164" fill="#a5d6ad"/><path fill="#ffe7bb" d="M43 79h166v70H43z"/><path fill="#d87858" d="M32 88l18-32h151l19 32z"/><path stroke="#526558" stroke-width="3" d="M126 14v32"/><path d="M127 13l28 7-28 9" fill="#ea9065"/><path d="M89 149V71l37-31 37 31v78" fill="#fff6dc"/><path d="M83 74l43-36 43 36" stroke="#ad5946" fill="none" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/><circle cx="126" cy="80" r="16" fill="white" stroke="#548987" stroke-width="4"/><path stroke="#456869" stroke-width="3" d="M126 70v10l8 4"/><path fill="#337670" d="M109 150v-24a17 17 0 0 1 34 0v24"/><path stroke="#ffc071" stroke-width="3" d="M126 110v39"/><path fill="#ffe8bc" d="M109 149l-16 15h66l-16-15"/><g fill="#79abb5" stroke="#fffaf0" stroke-width="3">'+[54,172].map(x=>[98,123].map(y=>'<path d="M'+x+' '+y+'h26v16h-26z"/>').join('')).join('')+'</g>'+[29,223].map(x=>'<g transform="translate('+x+' 0)"><path stroke="#996e4d" stroke-width="6" d="M0 150v-40"/><ellipse cy="110" rx="18" ry="28" fill="#579c72"/><ellipse cx="-4" cy="105" rx="13" ry="21" fill="#77b687"/></g>').join('')+'</svg>'
 function school20(){
  if(!open57(reg20().g,reg20().s))reg20().s=0
- let r=reg20(),{g,s}=r,tier=g<6?0:g<9?1:2,base=[0,6,9][tier],ids=ids20(g,s),miss=wrong20(g),all=subjects20.flatMap((_,i)=>ids20(g,i)),count=a=>a.filter(i=>r.done[i]).length
- let next=all.slice(s*4).concat(all.slice(0,s*4)).find(i=>!r.done[i]),week=day(-((new Date().getDay()+6)%7)),total=Object.entries(r.read22||{}).filter(([k,d])=>(k.endsWith("-1")||k.includes("-v"))&&d>=week&&d<=day()).length+Object.entries(r.days).reduce((n,[d,a])=>n+(d>=week&&d<=day()?a.length:0),0)
- let subnote=s===4?'글쓰기 심화 · 직접 쓰고 고쳐 보기':g<2&&s===1?'영어 미리 배우기 · 교과 시작 전':g<2&&s===3?'슬기로운 생활 연계 탐구':g>=10?'선택과목 예시 · 학교별 순서가 달라요':'교과 연계 기초 · 개념과 확인 문제'
- let pick=(n,a,on)=>btn(n,a,on?'sel20':'')
- return '<div class="school20 academy27"'+theme20(s)+'><div class="mast20">'+btn('‹ 몽글엠스쿨','home','back20','몽글엠스쿨 홈')+''+btn(grade20(g)+icon('down',14),'grade24','gradeBtn24')+btn(esc(S.learner||'나')+' ▾','who20','user20','학습자 관리')+'</div>'+subjects30(g,s)+classroom24(g,s)+week27(total,r,g,miss)+'<div class="grid20"><section class="card20"><h2>'+subjects20[s]+' 수업</h2>'+catalog22(g,s)+(s===4?pen69w?.card(g)||'':'')+(ids.length?'<details class="past22"><summary>이전 연습 및 기록</summary>':'<details hidden>')+ids.map((id,i)=>btn('<i>'+(r.miss[id]?'↻':r.done[id]?'✓':'0'+(i+1))+'</i><span>'+units20[id][0]+'<small>'+tag21(id)+(r.miss[id]?'오답 복습':r.done[id]?'완료 · 다시 보기':r.writing[id]?'이어서 쓰기':s===4?'생각 정리 · 글쓰기':'개념 · 확인 문제')+'</small></span>›','open20:'+id,'lesson20')).join('')+(s===4?'':btn((s===2?'숫자를 바꾼 ':'')+'단원 평가 4문제'+(r.best[ids[0]]!=null?' · 최고 '+r.best[ids[0]]+'/4':''),'exam20','pale20'))+'</details></section><aside>'+notebook27(g,miss)+bookmarks28(g)+deck21()+'</aside></div><details class="info20"><summary>학습 범위와 교육과정 안내</summary><p>2022 개정 교육과정을 참고해 재구성한 학년별 입문 수업이에요. 초등 국어 번호 단원에는 자체 학습지가 있어요. 학기 평가는 기존 문항을 다시 활용해요. 전체 교과서 진도나 모든 성취기준을 다루지는 않아요. 2026학년도 중3·고3은 이전 교육과정이 적용되며 2027학년도부터 개정 과정이 적용돼요.</p><p>초등 1·2학년 영어는 예비 과정, 과학은 통합교과 연계예요. 논술은 전 학년 보충 활동이에요. 고등 선택과목은 학교와 이수 계획에 따라 달라요.</p><a href="https://ncic.re.kr/" target="_blank" rel="noopener">국가교육과정정보센터 ↗</a></details></div>'
+ const r=reg20(),{g,s}=r,ids=ids20(g,s),miss=wrong20(g);kor46?.theme(g,s)
+ const {list,p,t,now}=term27(g,s),live=!!(kor46?.has(g,s)&&kor46.on(g,s,t)),kids=!s&&g<6
+ const week=day(-((new Date().getDay()+6)%7)),total=Object.entries(r.read22||{}).filter(([k,d])=>(k.endsWith("-1")||k.includes("-v"))&&d>=week&&d<=day()).length+Object.entries(r.days).reduce((n,[d,a])=>n+(d>=week&&d<=day()?a.length:0),0)
+ const det=(name,x,cls='')=>x?'<details class="etc71 '+cls+'"><summary>'+name+'</summary>'+x+'</details>':''
+ const old=ids.map((id,i)=>btn('<i>'+(r.miss[id]?'↻':r.done[id]?'✓':'0'+(i+1))+'</i><span>'+units20[id][0]+'<small>'+tag21(id)+(r.miss[id]?'오답 복습':r.done[id]?'완료 · 다시 보기':r.writing[id]?'이어서 쓰기':s===4?'생각 정리 · 글쓰기':'개념 · 확인 문제')+'</small></span>›','open20:'+id,'lesson20')).join('')+(s===4||!ids.length?'':btn((s===2?'숫자를 바꾼 ':'')+'단원 평가 4문제'+(r.best[ids[0]]!=null?' · 최고 '+r.best[ids[0]]+'/4':''),'exam20','pale20'))
+ const more=(list.length&&examPanel?.panel(g,s,t,list)||'')+(live&&kids&&wb42?det('학기 학습지와 기초 연습',wb42.panel(g,t)+path71(list,now),'work71'):'')+(live&&!kids&&list.length?det('짧은 요약 수업과 단원 평가',path71(list,now)):'')+(s===2?det('이번 학기 집중 수업 모아 보기',dashboard37(list,g,t)):'')+det('이전 연습과 기록',old)
+  +det('수업 범위와 참고 자료','<p>'+(live?kor46.basis():scope21(g,s)+' · 선별한 주제로 구성한 학기별 수업이에요.')+'</p>'+(s===3&&g<6?'<p>'+(g<2?'생활 속 과학 탐구 · 통합교과 연계':'지학사 단원 순서 참고')+'</p>':'')+(s===5?'':source21(g,s))+'<p>2022 개정 교육과정을 참고해 다시 구성한 수업이에요. 학교 교과서의 지문이나 문제를 옮긴 것이 아니며, 단원 순서는 학교마다 다를 수 있어요. 2026학년도 중3·고3은 이전 교육과정, 2027학년도부터 개정 과정이 적용돼요. 고등 선택과목은 학교와 이수 계획에 따라 달라요.</p><a href="https://ncic.re.kr/" target="_blank" rel="noopener">국가교육과정정보센터 ↗</a>')
+ return fr71.school({g,s,t,list,now,tone:tones20[s],wash:washes20[s],has:i=>open57(g,i),rows:live?kor46.rows():null,hero:heroIn71(g,s,live),terms:[0,1].map(i=>{if(live)return kor46.term(g,s,i);const u=p.filter(c=>c.t===i);return [u.filter(c=>c.ready).length,u.length]}),
+  deep:c=>deep23[c.k]?menu23(c):'',status:c=>status27(c),focus:c=>{if(!window.math37)return null;const id=point37(c),x=record36(id);return lesson36(id,0)?{act:'tutor36:'+id,solved:x.solved,half:x.k>0}:null},
+  studio:c=>{if(!pen40?.link(c))return null;const x=r.studio40?.[c.id];return {act:'studio40:'+c.id,state:x?.finished&&r.done[c.id]?'done':x?'half':''}},bank:{has:k=>!!bank54?.has(k),stars:k=>bank54.stars(k)},
+  voca:live&&s===1&&g<9?btn(icon('book',22)+'<span><b>초등 영어 낱말장 800</b><small>하루 10개, 듣고 쓰고 고르기</small></span>','open62:en','t71 voca71'):'',miss:live?kor46.missed().length:0,store:s===4?pen69w?.card(g)||'':'',more,
+  week:week27(total,r,g,miss),aside:notebook27(g,miss)+deck21()+bookmarks28(g)})
 }
 let work20=null
 function begin20(ids,mode){stopTutor21();
@@ -4025,6 +4034,13 @@ function status27(c){
  if(deep23[c.k])return progress23(c.k)+' / '+deep23[c.k].rows.length+' 수업'
  return c.done[0]?'두 번째 수업':'시작 전'
 }
+/* 학원 화면 위쪽: 지금 할 수업 (그림은 frame71 이 따로 놓는다) */
+function heroIn71(g,s,live){
+ if(live)return kor46.hero().replace(/<img[^>]*hero61[^>]*>/,'').replace(/<p>수업 \d+ \/ \d+차시 완료<\/p>/,'')
+ const {t,now:c}=term27(g,s);if(!c)return '<small>'+subjects20[s]+'</small><h1>수업을 불러오고 있어요</h1><p>잠시 뒤에도 그대로이면 새로고침해 주세요.</p>'
+ const d=deep23[c.k],n=d?progress23(c.k):Number(c.done[0]),title=d&&!c.ready?d.rows[n][0]:c.name
+ return '<small>'+subjects20[s]+' '+(t+1)+'학기 · '+(c.j+1)+'단원</small><h1>'+esc(title)+'</h1><p>'+(d&&!c.ready?c.name+' · '+label23(d,n):c.ready?status27(c):c.L[n][0])+'</p>'+btn((c.score!=null?'다시 보기':c.ready?(d?'단원 평가':'수업 정리'):n?'이어서 배우기':'수업 시작')+icon('chev',18),c.score!=null?(d?'read23:'+s+'-0':'study22:'+c.k+'-0'):target27(c),'prime24')+btn(icon('sound',18)+' 미리 듣기','hear27','hear27')+btn('■','stop25','mute27','낭독 멈춤')
+}
 function classroom24(g,s){
  kor46?.theme(g,s)
  if((s||g>5)&&kor46?.has(g,s)){const t=term27(g,s).t;kor46.on(g,s,t);return `<section class="hero24 campus24">${art24(S.age)}<div>${kor46.hero()}</div></section>`}
@@ -4036,11 +4052,7 @@ function classroom24(g,s){
  let action=c.score!=null?'다시 보기':c.ready?(d?'단원 평가':'수업 정리'):n?'이어서 배우기':a<2?'함께 시작하기':'수업 시작'
  return `<section class="hero24 campus24">${art24(a)}<div><small>${label}　·　${subjects20[s]} ${t+1}학기</small><h1>${esc(title)}</h1><p>${d&&!c.ready?c.name+' · '+label23(d,n):c.ready?status27(c):c.L[n][0]}</p>${btn(action+icon('chev',18),c.score!=null?(d?'read23:'+s+'-0':'study22:'+c.k+'-0'):target27(c),'prime24')}${btn(icon('sound',18)+' 미리 듣기','hear27','hear27')}${btn('■','stop25','mute27','낭독 멈춤')}</div></section>`
 }
-function catalog22(g,s){
- kor46?.theme(g,s)
- let {list,p,t,now}=term27(g,s)
- return `${s===3?'<p class="teach34">'+(!window.SCIENCE35?'추가 자료 연결 실패 · 인터넷 연결 후 새로고침해 주세요.':g<2?'생활 속 과학 탐구 · 통합교과 연계':g<6?'지학사 단원 순서 참고 · 학기별 4단원':g<9?'중학 과학 주제별 탐구 · 학교별 순서 확인':g===9?'통합과학 1·2 주제별 탐구':'선택과목 탐구 · 학교별 이수 학년 확인')+'</p>':''}<div class="term27">${!s&&g<6&&wb42?wb42.tabs(g,t):[0,1].map(i=>{let units=p.filter(c=>c.t===i),k=(s||g>5)&&kor46?.has(g,s)?kor46.term(g,s,i):[units.filter(c=>c.ready).length,units.length];return btn((i+1)+'학기 <small>'+k[0]+' / '+k[1]+'</small>','term27:'+i,i===t?'on27':'')}).join('')}</div>
- ${kor46?.on(g,s,t)?kor46.panel():''}${list.length&&examPanel?.panel(g,s,t,list)||''}${!s&&g<6&&wb42?wb42.panel(g,t):s===2?dashboard37(list,g,t):''}${(s||g>5)&&kor46?.has(g,s)&&list.length?'<details class="old57"><summary>짧은 요약 수업과 단원 평가</summary>':''}<div class="path27">${list.map(c=>{
+const path71=(list,now)=>`<div class="path27">${list.map(c=>{
  let on=c.k===now.k&&c.score==null
  let text=c.ready?'다시 읽기':c.done[0]?'이어 보기':'수업 보기'
  let name=esc(c.name)
@@ -4048,7 +4060,12 @@ function catalog22(g,s){
  ${deep23[c.k]?menu23(c):`<div class="unitHead27"><small>${on?'추천　·　':''}${status27(c)}</small><h3>${name}</h3></div>
  <div class="lessons27">${c.L.map((l,i)=>i&&!c.done[0]?'<span>'+icon('book',15)+' '+esc(l[0])+'</span>':btn(icon('book',15)+esc(l[0])+(c.done[i]?' ✓':''),'study22:'+c.k+'-'+i,'',''+text+' '+esc(l[0]))).join('')}
  ${c.ready?btn(c.s===4?'글쓰기':'단원 평가','exam27:'+c.k,'test27'):''}</div>`}${c.s===2&&bank54?bank54.button({k54:[c.g,c.t,c.j].join('-')})+(bank54.has([c.g,c.t,c.j].join('-'))?btn('학습지 인쇄','paper63:m|'+[c.g,c.t,c.j].join('-'),'print63b'):''):''}${unit37(c)}${labPanel?.link(c)||pen40?.link(c)||reader38?.link(c)||''}${c.s===4?btn('학습지 인쇄','paper63:w|'+c.id,'print63b'):''}</div></section>`
- }).join('')}</div>${(s||g>5)&&kor46?.has(g,s)&&list.length?'</details>':''}
+ }).join('')}</div>`
+function catalog22(g,s){
+ kor46?.theme(g,s)
+ let {list,p,t,now}=term27(g,s)
+ return `${s===3?'<p class="teach34">'+(!window.SCIENCE35?'추가 자료 연결 실패 · 인터넷 연결 후 새로고침해 주세요.':g<2?'생활 속 과학 탐구 · 통합교과 연계':g<6?'지학사 단원 순서 참고 · 학기별 4단원':g<9?'중학 과학 주제별 탐구 · 학교별 순서 확인':g===9?'통합과학 1·2 주제별 탐구':'선택과목 탐구 · 학교별 이수 학년 확인')+'</p>':''}<div class="term27">${!s&&g<6&&wb42?wb42.tabs(g,t):[0,1].map(i=>{let units=p.filter(c=>c.t===i),k=(s||g>5)&&kor46?.has(g,s)?kor46.term(g,s,i):[units.filter(c=>c.ready).length,units.length];return btn((i+1)+'학기 <small>'+k[0]+' / '+k[1]+'</small>','term27:'+i,i===t?'on27':'')}).join('')}</div>
+ ${kor46?.on(g,s,t)?kor46.panel():''}${list.length&&examPanel?.panel(g,s,t,list)||''}${!s&&g<6&&wb42?wb42.panel(g,t):s===2?dashboard37(list,g,t):''}${(s||g>5)&&kor46?.has(g,s)&&list.length?'<details class="old57"><summary>짧은 요약 수업과 단원 평가</summary>':''}${path71(list,now)}${(s||g>5)&&kor46?.has(g,s)&&list.length?'</details>':''}
  <details class="guide27" ${s===5?'hidden':''}><summary>수업 범위와 참고 자료</summary><p>${scope21(g,s)} · ${g===0&&(s===0||s===2)?'첫 단원은 차시별 수업, 나머지는 요약 수업이에요.':'선별한 주제로 구성한 학기별 요약 수업이에요.'}</p>${source21(g,s)}</details>`
 }
 function missed27(g){
@@ -4635,6 +4652,7 @@ document.addEventListener('click',e=>{
  if(a==='weak63'){const [g,s,t,...x]=v.split('|'),r=reg20();r.g=+g;r.s=+s;(r.terms27??={})[g+'-'+s]=+t;go('school20');kor46?.on(+g,+s,+t);return x[0]==='unit54'?bank54.act(x[0],x[1]):kor46.act(x[0],x[1])}
  if(a==='score64')return sound64?.open(lineOf(run.id),expr(run.id)[0],run.m===2&&!run.fb?r=>{run.pron=r.total;scored(true,r.heard)}:null)
  if(a==='open67')return wpad67?.open()
+ if(a.endsWith('71')&&fr71)return fr71.act(a,v)
  if(a.endsWith('70')&&kan70)return kan70.act(a,v)
  if(a.endsWith('69')&&pen69w)return pen69w.act(a,v)
  if(a.endsWith('65')&&gr65)return gr65.act(a,v)

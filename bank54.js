@@ -163,5 +163,5 @@ function fill54(k,l,seen){const out=[],id=new Set(),put=q=>{const t=q.x[0]+q.x[1
 /* lv: 0 골고루, 1 기본, 2 응용과 심화 */
 const paper=(k,lv=0)=>{if(!has(k))return null;const [g,t,j]=k.split('-').map(Number),name=d.units(g,2).find(u=>u.t===t&&u.j===j)?.name||'',seen=new Set();return {title:esc(name),sub:d.grade(g)+' 수학 '+(t+1)+'학기',g,items:fill54(k,[[0,0,1,1,0,1,2,2,3,3,2,3,2,3,4,4],[0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1],[2,3,2,3,4,2,3,4,2,3,4,3]][lv],seen).map(({x})=>({q:view(x[0]),art:x[3]?.f||'',u:x[3]?.w?'':x[3]?.u||'',a:view(x[1]),w:x[3]?.w?.map(view),why:view(x[2])}))}}
 const weak=g=>Object.entries(db().best).filter(([k,v])=>k.startsWith(g+'-')&&v<.7&&has(k.split('-').slice(0,3).join('-'))).map(([k,v])=>{const [,t,j,l]=k.split('-').map(Number);return {s:2,t,rate:v,name:(d.units(g,2).find(u=>u.t===t&&u.j===j)?.name||'')+' · '+LV[l]?.[0],act:['unit54',k.split('-').slice(0,3).join('-')]}})
-return {weak,paper,act,button,menu,unit,missed,has,view,history}
+return {stars:k=>[0,1,2].map(l=>(db().best[k+'-'+l]??0)>=.8),weak,paper,act,button,menu,unit,missed,has,view,history}
 }

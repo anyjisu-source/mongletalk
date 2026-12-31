@@ -33,7 +33,7 @@ function hit(x){
  if(x.k==='word')return act(x.j62?'themeJ':'theme62',String(x.i))
  const r=reg();r.g=x.g;r.s=x.s;(r.terms27??={})[x.g+'-'+x.s]=x.t;go('school20')
  if(x.k==='lesson')return act('open46',x.go)
- setTimeout(()=>{const d=document.querySelectorAll('#app .unit46')[x.j]||document.querySelectorAll('#app .path27 .unit27')[x.j];if(d){if(d.tagName==='DETAILS')d.open=true;d.scrollIntoView({block:'start',behavior:'smooth'})}},60)
+ setTimeout(()=>{const d=document.querySelectorAll('#app .units71>.u71')[x.j]?.querySelector('.uh71');if(d){if(d.getAttribute('aria-expanded')!=='true')d.click();d.scrollIntoView({block:'start',behavior:'smooth'})}},60)
 }
 /* ---------- 학습지 ---------- */
 const num=['①','②','③','④','⑤']

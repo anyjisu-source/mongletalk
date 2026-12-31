@@ -362,6 +362,15 @@ function panel(){
  const d=db(),n=next(),m=missed()
  return '<div class="c46"><h3>차시별 수업</h3><p>'+[GR()>5?'개념 → 방법 익히기 → 글 읽기 순서로 배워요.':'선생님 설명 → 시범 → 함께 하기 → 혼자 하기 → 연습 문제 순서로 배워요.','낱말 → 표현 → 읽기 → 말하고 쓰기 순서로 배워요.','','개념 → 탐구 → 생활 속 과학 순서로 배워요.','','핵심 내용 → 자료 읽기 → 이야기로 정리하기 순서로 배워요.'][SU()]+'</p>'+(SU()===1&&GR()<9?btn('<b>초등 영어 낱말장 800</b><small>하루 10개, 듣고 쓰고 고르기</small>','open62:en','voc62'):'')+units.map((u,i)=>{const fin=u.lessons.filter((_,j)=>d.done[key(i,j)]).length,best=d.best[tkey(i)];return '<details class="unit46" '+((n?n.u:0)===i?'open':'')+'><summary>'+(P61?.thumb(({0:'k',1:'e',3:'s',5:'h'})[SU()]+cur+'.'+i)||'')+'<span><small>'+(i+1)+'단원 · '+fin+' / '+u.lessons.length+'차시</small><b>'+u.name+'</b></span></summary><p>'+u.goal+'</p>'+u.lessons.map((l,j)=>{const k=key(i,j),b=d.best[k];return '<article class="'+(n?.k===k?'now46':'')+'"><b>'+(d.done[k]?'✓ ':'')+(j+1)+'차시　'+l.name+'</b><small>'+l.goal+'</small><div>'+btn(d.done[k]?'다시 배우기':d.pos[k]?'이어서 배우기':'수업 시작','open46:'+k,'go46')+(d.done[k]?btn('연습 문제'+(b!=null?' · 최고 '+b+'/'+num(l):''),'quiz46:'+k,'q46'):'<span>수업을 마치면 문제가 열려요</span>')+'</div></article>'}).join('')+(canTest(i)?btn((i+1)+'단원 평가 '+total(i)+'문제'+(best!=null?' · 최고 '+best+'/'+total(i):''),'test46:'+i,'q46 wide46'):'<span class="lock46">'+(i+1)+'단원 평가 · 모든 차시를 마치면 열려요</span>')+btn('학습지 인쇄','paper63:k|'+cur+'.'+i,'print46')+'</details>'}).join('')+(m.length?btn('틀린 문제 다시 풀기 · '+m.length+'개','miss46','q46 wide46'):'')+'<details><summary>수업 기준</summary><p>'+(SU()||GR()>5?'2022 개정 교육과정의 내용을 바탕으로 이 사이트에서 정한 단원 순서예요. 학교 교과서와 순서나 지문이 다를 수 있어요.':'2022 개정 교육과정 국어의 학기별 단원 순서를 따라 만들었어요. 설명과 글, 문제는 직접 만든 것이라 학교 교과서의 지문과는 달라요.')+'</p></details></div>'
 }
+/* 학원 화면(frame71.js)이 쓰는 단원 목록 */
+function rows(){
+ const d=db(),n=next(),L=({0:'k',1:'e',3:'s',5:'h'})[SU()]
+ return units.map((u,i)=>{const fin=u.lessons.filter((_,j)=>d.done[key(i,j)]).length
+  return {name:u.name,goal:u.goal,pic:L+cur+'.'+i,now:(n?n.u:0)===i,done:fin,all:u.lessons.length,over:d.best[tkey(i)]!=null,
+   lessons:u.lessons.map((l,j)=>{const k=key(i,j);return {name:l.name,goal:l.goal,act:'open46:'+k,state:d.done[k]?'done':d.pos[k]?'half':'',now:n?.k===k,quiz:d.done[k]?{act:'quiz46:'+k,best:d.best[k],num:num(l)}:null}}),
+   test:{act:canTest(i)?'test46:'+i:'',best:d.best[tkey(i)],num:total(i)},paper:'paper63:k|'+cur+'.'+i}})
+}
+const basis=()=>SU()||GR()>5?'2022 개정 교육과정의 내용을 바탕으로 이 사이트에서 정한 단원 순서예요. 학교 교과서와 순서나 지문이 다를 수 있어요.':'2022 개정 교육과정 국어의 학기별 단원 순서를 따라 만들었어요. 설명과 글, 문제는 직접 만든 것이라 학교 교과서의 지문과는 달라요.'
 /* ---------- 수업 진행 ---------- */
 let live=null,seq=0
 const speak=(words,done)=>{const id=++seq,here=live;read25(words,undefined,undefined,undefined,false,()=>{if(done&&id===seq&&live===here&&sheet.open)setTimeout(()=>{if(id===seq&&live===here&&sheet.open&&sheet.querySelector('.s46'))done()},900)})}
@@ -556,7 +565,7 @@ const paper=k=>{const [ix,u]=k.split('.').map(Number),g=(ix%100)>>1,s=Math.floor
  [cur,units]=keep;return x&&{title:(u+1)+'단원 '+x.name,sub:grade20(g)+' '+(subjects20[s]||'국어')+' '+(ix%2+1)+'학기',items:items.slice(0,24)}}
 /* 약한 곳: 연습이나 평가에서 70%를 못 넘긴 차시. 점수가 낮은 것부터 */
 const weak=g=>{const d=db(),out=[];for(const s of [0,1,3,5])for(const [ix,us] of grade(g,s)){const pre=ix?ix+'.':'';us.forEach((u,i)=>{u.lessons.forEach((l,j)=>{const k=pre+i+'-'+j,b=d.best[k];if(b!=null&&b/num(l)<.7)out.push({s,t:ix%2,rate:b/num(l),name:u.name+' · '+l.name,act:['open46',k]})});const b=d.best['t'+pre+i],all=u.lessons.length*5;if(b!=null&&b/all<.7)out.push({s,t:ix%2,rate:b/all,name:u.name+' 단원 평가',act:['test46',String(i)]})})}return out}
-return {weak,outline,paper,title,has:has57,term:term1,book,pool,todo,steps,wrong,active,tally,theme,extra,things,files,on,hero,panel,act:act46,check:{units:first,build,makeUnit,cutUp,glue,gen,open,closed,draws,split,comp}}
+return {rows,basis,missed,weak,outline,paper,title,has:has57,term:term1,book,pool,todo,steps,wrong,active,tally,theme,extra,things,files,on,hero,panel,act:act46,check:{units:first,build,makeUnit,cutUp,glue,gen,open,closed,draws,split,comp}}
 }
 document.head.insertAdjacentHTML('beforeend',`<style>
 #app .c46,.s46{line-height:1.7;color:#22393f;word-break:keep-all;overflow-wrap:anywhere;text-align:left}
