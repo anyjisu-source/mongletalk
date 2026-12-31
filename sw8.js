@@ -1,6 +1,6 @@
 /* 이 파일의 목록은 `node tools/release.mjs` 가 만든다. 직접 고치지 않는다 */
-const CACHE='mongletalk-68baa6af'
-const CORE=['./','./light41.js?v=437a21d4','./studio8.css?v=11cd8c11','./art51.css?v=01e4b4f9','./course8.js?v=2925f7fe','./lessons34.js?v=9fb3a980','./science35.js?v=46421e59','./math37.js?v=d160692b','./reading39.js?v=352fb689','./writing40.js?v=2bc6d69b','./lab41.js?v=baa4d2f0','./workbook45.js?v=6a67f781','./assess43.js?v=a213ba1a','./kor46-art.js?v=b96257b2','./kor46-g1.js?v=8e70f4a0','./kor46-g2.js?v=608a59a2','./kor46-g3.js?v=37b16b35','./kor46-g4.js?v=17adc47c','./kor46-g5.js?v=f2cb915b','./kor46-g6.js?v=4b76bb6c','./subj57.js?v=8f45cc01','./eng57-a.js?v=7322382b','./eng57-b.js?v=2c93f495','./eng57-c.js?v=87c55b03','./sci57-a.js?v=67067b8a','./sci57-b.js?v=d52e13bb','./sci57-c.js?v=4ceaf3ac','./sci57-d.js?v=4515f9e5','./sci57-e.js?v=267acdb6','./soc57-a.js?v=ebb53e0a','./soc57-b.js?v=f32a5c7e','./soc57-c.js?v=b3e91254','./korean46.js?v=4baecfcf','./talk47-data.js?v=28ce53fa','./talk47.js?v=e1fbc7c2','./voice-list.js?v=2cbfb774','./voice53.js?v=27ef713e','./sync53.js?v=9df9310f','./math54-e.js?v=f7768b5b','./math54-s.js?v=fda75e77','./bank54.js?v=57f67d7a','./home52.js?v=8674782d','./save51.js?v=230fa601','./app8.js?v=cbc98f0b','./mongle8.svg','./mongle8.webmanifest','./icon-192.png','./icon-512.png']
+const CACHE='mongletalk-4b7e7942'
+const CORE=['./','./light41.js?v=437a21d4','./studio8.css?v=a0d19080','./art51.css?v=01e4b4f9','./course8.js?v=2925f7fe','./lessons34.js?v=9fb3a980','./science35.js?v=46421e59','./math37.js?v=d160692b','./reading39.js?v=352fb689','./writing40.js?v=2bc6d69b','./lab41.js?v=baa4d2f0','./workbook45.js?v=6a67f781','./assess43.js?v=a213ba1a','./kor46-art.js?v=b96257b2','./kor46-g1.js?v=8e70f4a0','./kor46-g2.js?v=608a59a2','./kor46-g3.js?v=37b16b35','./kor46-g4.js?v=17adc47c','./kor46-g5.js?v=f2cb915b','./kor46-g6.js?v=4b76bb6c','./subj57.js?v=8f45cc01','./eng57-a.js?v=7322382b','./eng57-b.js?v=2c93f495','./eng57-c.js?v=87c55b03','./sci57-a.js?v=67067b8a','./sci57-b.js?v=d52e13bb','./sci57-c.js?v=4ceaf3ac','./sci57-d.js?v=4515f9e5','./sci57-e.js?v=267acdb6','./soc57-a.js?v=ebb53e0a','./soc57-b.js?v=f32a5c7e','./soc57-c.js?v=b3e91254','./korean46.js?v=9bcdfed3','./talk47-data.js?v=28ce53fa','./talk47.js?v=d050740d','./azure60.js?v=d100c474','./sync53.js?v=9df9310f','./math54-e.js?v=f7768b5b','./math54-s.js?v=fda75e77','./bank54.js?v=57f67d7a','./home52.js?v=8674782d','./save51.js?v=230fa601','./app8.js?v=7761cee6','./mongle8.svg','./mongle8.webmanifest','./icon-192.png','./icon-512.png']
 const ART='mongletalk-art'
 const at=x=>new URL(x,self.registration.scope).href
 self.addEventListener('install',e=>e.waitUntil((async()=>{
@@ -15,6 +15,8 @@ self.addEventListener('install',e=>e.waitUntil((async()=>{
 })()))
 self.addEventListener('activate',e=>e.waitUntil((async()=>{
  for(const k of await caches.keys())if(k.startsWith('mongletalk-')&&k!==CACHE&&k!==ART)await caches.delete(k)
+ /* 예전에 받아 둔 녹음 파일을 지운다 */
+ const old=await caches.open(ART);for(const k of await old.keys())if(k.url.includes('/voice/'))await old.delete(k)
  await self.clients.claim()
 })()))
 const wait=ms=>new Promise((_,no)=>setTimeout(no,ms))
@@ -28,8 +30,8 @@ self.addEventListener('fetch',e=>{
   try{const res=await Promise.race([fetch(r,{cache:'no-cache'}),wait(4000)]);if(res.ok){c.put(at('./'),res.clone()).catch(()=>{});return res}return await c.match(at('./'))||res}
   catch{return await c.match(at('./'))||fetch(r)}
  })())
- /* 그림과 소리: 한 번 받으면 저장해 두고 다시 쓴다. 바꿀 때는 파일 이름을 새로 짓는다 */
- if(/^(art51|img46|voice)\//.test(path))return e.respondWith((async()=>{
+ /* 그림: 한 번 받으면 저장해 두고 다시 쓴다. 바꿀 때는 파일 이름을 새로 짓는다 */
+ if(/^(art51|img46)\//.test(path))return e.respondWith((async()=>{
   const c=await caches.open(ART),old=await c.match(r.url);if(old)return old
   const res=await fetch(r);if(res.status===200)c.put(r.url,res.clone()).catch(()=>{});return res
  })())

@@ -1,7 +1,7 @@
 /* 초등 1학년 1학기 국어 · 차시별 수업 (1~2단원)
    단원 순서와 성취기준은 2022 개정 교육과정을 따르고, 설명·예문·문제는 모두 새로 만들었습니다.
    수업을 늘릴 때는 units 배열의 lessons에 같은 모양으로 추가하면 됩니다. */
-window.korean46=({reg20,btn,openSheet,closeSheet,read25,stopAudio,save,sheet,shuffle,render,day,esc,sayEn=()=>{},grade20=g=>'',subjects20=[]})=>{
+window.korean46=({reg20,btn,openSheet,closeSheet,read25,stopAudio,save,sheet,shuffle,render,day,esc,sayEn=()=>{},readParts=()=>false,hasVoice=()=>false,grade20=g=>'',subjects20=[]})=>{
 /* ---------- 한글 조합 도구 ---------- */
 const CHO=[...'ㄱㄲㄴㄷㄸㄹㅁㅂㅃㅅㅆㅇㅈㅉㅊㅋㅌㅍㅎ'],JUNG=[...'ㅏㅐㅑㅒㅓㅔㅕㅖㅗㅘㅙㅚㅛㅜㅝㅞㅟㅠㅡㅢㅣ']
 const JONG=['',...'ㄱㄲㄳㄴㄵㄶㄷㄹㄺㄻㄼㄽㄾㄿㅀㅁㅂㅄㅅㅆㅇㅈㅊㅋㅌㅍㅎ']
@@ -361,23 +361,22 @@ function enter(i){live.i=i;live.pick=null;live.ok=false;live.order=shuffle((step
 const cutUp=t=>t.split(/(?<=[.!?])\s+/).reduce((a,x)=>{if(a.length&&(a.at(-1).length<9||x.length<7))a[a.length-1]+=' '+x;else a.push(x);return a},[])
 const lines=(t,wait)=>cutUp(t).map(x=>'<span class="'+(wait?'wait46':'')+'">'+glue(x)+'</span>').join(' ')
 const showAll=()=>sheet.querySelectorAll('.wait46').forEach(x=>x.classList.remove('wait46'))
-/* 한 문장씩 읽으며 나타낸다. 음성이 없는 기기에서는 글자 수에 맞춰 시간으로 넘긴다. */
+/* 읽는 문장에 맞춰 글을 나타낸다. 소리를 연결하지 않았으면 글자 수에 맞춰 시간으로 넘긴다. */
 function talk(parts,tail,done){
- const id=++seq,here=live,ko=!!window.speechSynthesis?.getVoices().some(v=>/^ko/i.test(v.lang))
+ const id=++seq,here=live;let at=-1
  const alive=()=>id===seq&&live===here&&sheet.open
- if(!ko)read25(parts.join(' ')+' '+(tail||''))
- const go=i=>{
- if(!alive())return
+ const show=i=>{
+ at=i
  const spans=[...sheet.querySelectorAll('.blk46 .read46 span,.talk46 span')]
  spans.forEach((x,n)=>{x.classList.toggle('now46',n===i);if(n<=i)x.classList.remove('wait46')})
  const blk=spans[i]?.closest('.blk46')
  if(blk?.classList.contains('sleep46')){blk.classList.remove('sleep46');if(blk.getBoundingClientRect().bottom>innerHeight)blk.scrollIntoView({block:'nearest',behavior:'smooth'})}
- if(i>=parts.length){if(tail&&ko)read25(tail);if(done)setTimeout(()=>alive()&&done(),1200);return}
- let used=false;const step=()=>{if(!used){used=true;setTimeout(()=>go(i+1),180)}}
- if(ko)read25(parts[i],undefined,undefined,undefined,false,step)
- setTimeout(step,ko?parts[i].length*330+4000:parts[i].length*135+700)
  }
- go(0)
+ const end=()=>{show(parts.length);if(done)setTimeout(()=>alive()&&done(),1200)}
+ const quiet=i=>{if(!alive())return;if(i>=parts.length)return end();show(i);setTimeout(()=>quiet(i+1),parts[i].length*135+700)}
+ if(!hasVoice()){quiet(0);readParts([parts.join(' ')]);return}
+ show(0)
+ readParts(tail?[...parts,tail]:parts,{onpart:i=>{if(alive()&&i>at)show(i)},done:ok=>{if(alive())ok===false?quiet(Math.min(at+1,parts.length)):end()}})
 }
 /* 그림 낱말 · 눌러 읽기 · 꼭 기억 */
 function fill([w,read,tip]=[]){
@@ -396,7 +395,7 @@ function intro(){
 }
 const words=()=>{const s=step();return live.ok?s.yes:live.pick!=null?s.no[live.pick-1]:s.words}
 /* 우리말 설명이 끝나면 화면의 영어 문장을 차례로 읽는다 */
-const follow=(list,then)=>{const id=++seq,here=live;let i=0;const go=()=>{if(id!==seq||live!==here||!sheet.open)return;if(i>=list.length)return then?.();const x=list[i++];sheet.querySelectorAll('[data-en]').forEach(e=>e.classList.toggle('hear46',e.dataset.en===x));let used=false;const nx=()=>{if(!used){used=true;setTimeout(go,350)}};sayEn(x,nx);setTimeout(nx,x.length*110+5000)};go()}
+const follow=(list,then)=>{const id=++seq,here=live;let i=0;const go=()=>{if(id!==seq||live!==here||!sheet.open)return;if(i>=list.length)return then?.();const x=list[i++];sheet.querySelectorAll('[data-en]').forEach(e=>e.classList.toggle('hear46',e.dataset.en===x));let used=false;const nx=()=>{if(!used){used=true;setTimeout(go,350)}};sayEn(x,ok=>ok===false?setTimeout(nx,x.length*80+900):nx());setTimeout(nx,x.length*160+25000)};go()}
 function narrate(){const s=step(),P=page(),en=live.pick==null?P.ix.flatMap(x=>live.L.steps[x].en||[]):[],then=P.plain&&live.auto?()=>enter(live.i+1):null;talk(P.plain?P.ix.flatMap(x=>{const q=live.L.steps[x];return [...(q.read?cutUp(q.read).map(x=>x.replace(/\/ /g,'')):[]),...cutUp(q.words)]}):cutUp(words()),s.options&&live.pick==null?live.order.map(x=>s.options[x]).join('. ')+'.':'',en.length?()=>follow(en,then):then)}
 function draw(){
  const s=step(),n=live.L.pages.length,go=!s.options||live.ok
@@ -405,7 +404,7 @@ function draw(){
  if(s.write)task='<div class="pad46" style="--n:'+s.char.length+'"><div aria-hidden="true">'+[...s.char].map(x=>pen(x,-1,{num:true})).join('')+'</div><canvas aria-label="'+s.char+' 따라 쓰기"></canvas></div><div class="line46">'+btn('획순 다시 보기','order46','soft')+btn('지우기','wipe46','soft')+'</div>'
  if(s.essay)task='<div class="essay46"><p><b>할 일</b>'+glue(s.task)+'</p><textarea id="essay46" maxlength="3000" placeholder="여기에 써 보세요. 쓴 글은 이 기기에 저장돼요.">'+esc(db().text[live.k]||'')+'</textarea></div>'
  const text=words(),P=page();clock=.2
- const foot='<footer><div class="bar46"><i style="width:'+100*(live.i+1)/n+'%"></i></div>'+(live.i?btn('이전','back46','soft'):'')+btn('다시 듣기','say46','soft')+btn(live.auto?'자동 켜짐':'자동 꺼짐','auto46','soft')+'<small>'+(live.i+1)+' / '+n+'</small>'+(go?btn(live.i===n-1?'수업 마치기':s.act?'했어요':s.write||s.essay?'다 썼어요':'다음','next46','primary'):'<span>답을 골라 보세요</span>')+'</footer>'
+ const foot='<footer><div class="bar46"><i style="width:'+100*(live.i+1)/n+'%"></i></div>'+(live.i?btn('이전','back46','soft'):'')+btn('다시 듣기','say46','soft')+btn(live.auto?'자동 켜짐':'자동 꺼짐','auto46','soft')+'<button type="button" class="soft" data-az="open:ko">'+(hasVoice()?'목소리':'소리 연결')+'</button>'+'<small>'+(live.i+1)+' / '+n+'</small>'+(go?btn(live.i===n-1?'수업 마치기':s.act?'했어요':s.write||s.essay?'다 썼어요':'다음','next46','primary'):'<span>답을 골라 보세요</span>')+'</footer>'
  const head=top((live.u+1)+'단원 '+(live.l+1)+'차시','<b>'+live.L.name+'</b>')
  if(P.plain)openSheet('<section class="s46">'+head+'<div class="spread46 '+(P.ix.length<2?'one46':'')+'">'+P.ix.map((x,j)=>{const q=live.L.steps[x];return '<section class="blk46 '+(j?'sleep46':'')+'"><p class="tab46s"><b>'+(j+1)+'</b>'+stages[q.z]+'</p><div class="board46">'+art(redraw(q.board))+'</div><div class="talk46"><p>'+lines(q.words,true)+'</p></div><div class="fill46">'+fill(q.more)+'</div></section>'}).join('')+'</div>'+foot+'</section>')
  else{
