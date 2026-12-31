@@ -3317,12 +3317,11 @@ function ink33(){
  if(el?.animate&&!matchMedia('(prefers-reduced-motion: reduce)').matches)el.animate([{opacity:.7,transform:'translateY(3px)'},{opacity:1,transform:'none'}],{duration:210})
 }
 
-function badge32(){
- return S.age<2?`<svg class="owl33" viewBox="0 0 80 80" width="54" height="54" aria-hidden="true"><path fill="#f3b977" d="M10 10L25 19Q40 14 55 19L70 10V41Q74 72 40 74Q6 72 10 41Z"/><path fill="#fff1d7" d="M19 40Q40 32 61 40V54Q40 80 19 54Z"/><g fill="#fff8e8" stroke="#744931" stroke-width="3"><circle cx="26" cy="35" r="13"/><circle cx="54" cy="35" r="13"/></g><g class="eye33" fill="#513930"><circle cx="27" cy="35" r="4"/><circle cx="53" cy="35" r="4"/></g><path class="beak33" fill="#e78548" d="M34 45H46L40 52Z"/><path fill="#9adae1" d="M18 54L40 60L62 54V71L40 77L18 71Z"/><path stroke="white" d="M40 60V76"/></svg>`:icon('book',20)
-}
+/* 칠판 앞 선생님(그림은 korean46.js 의 tc74 와 같다): 부엉이 초1~3, 여자 선생님 초4~중3, 남자 선생님 고등 */
+function teach74(g,n){const w=g<3?'a':g<9?'b':'c';return '<img class="tc74 t74'+w+'" src="./pic74/t'+w+n+'.webp" alt="">'}
 function stage32(c){
  const frames=frames32(c),d=deep23[c.k]
- return `<section class="stage32" data-step="0" aria-label="수업 칠판"><div class="slate32"><div class="head32">${badge32()}<span>${S.age<2?'몽글 선생님':subjects20[c.s]+' 강의'}　·　<b id="tag32">${frames[0][0]}</b></span><span id="index32">1 / ${frames.length}</span></div>
+ return `<section class="stage32" data-step="0" aria-label="수업 칠판"><div class="slate32">${teach74(c.g,2)}<div class="head32"><span>${subjects20[c.s]+' 수업'}　·　<b id="tag32">${frames[0][0]}</b></span><span id="index32">1 / ${frames.length}</span></div>
  <div id="chalk32" aria-live="polite">${esc(frames[0][1])}</div>
  ${btn(visual33(c),"zoom33","see33","수업 그림 크게 보기")}<div class="ticks32">${frames.map((_,j)=>'<i class="'+(!j?'lit32':'')+'"></i>').join('')}</div></div>
  <div class="deckbar32">${btn('‹ 이전','back32')}${btn(icon('sound',17)+'<span id="state32">설명 듣기</span>',d?'cue24:'+panel24:'lesson25','listen32')}${btn('다음 ›','next32')}</div></section>`
@@ -3343,6 +3342,7 @@ function show32(n,play=false){
  $('#chalk32').textContent=frames[j][1];ink33()
  $('#tag32').textContent=frames[j][0]
  $('#index32').textContent=(j+1)+' / '+frames.length
+ {const t=box.querySelector('.tc74');if(t)t.src=t.src.replace(/\d\.webp$/,(j===frames.length-1?6:[2,0,1,7,0,1,4][j%7])+'.webp')}
  document.querySelectorAll('.ticks32 i').forEach((x,k)=>x.classList.toggle('lit32',k<=j))
  $('#state32').textContent=j?'여기부터 듣기':'설명 듣기'
  if(!play)return
