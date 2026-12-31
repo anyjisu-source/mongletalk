@@ -94,3 +94,6 @@ body .s46 .board46 .web46>b{background:#ffe27a!important;border-color:#ffe27a!im
 .pin76 input{width:100%;box-sizing:border-box;height:60px;font-size:28px;letter-spacing:.35em;text-align:center;border:2.5px solid #3a2417;border-radius:16px;background:#fffdf4;color:#1b2333}
 .set76{display:grid;gap:14px}.foot76{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin:14px 0;padding:12px 16px;background:#fffffff0;border-radius:16px}
 .set76 .sum76 b{font-size:30px}
+/* 마을 친구의 머리 장식: 눈을 가리지 않게. ear76 은 귀가 긴 토끼 */
+body .hero12 .piece16{width:32%;top:-7%;left:56%;rotate:16deg}body .hero12 .piece16.ear76{width:26%;top:12%;left:14%;rotate:-14deg}
+body .hero12 .hat16{width:44%;top:-22%;left:28%;rotate:0deg}body .hero12 .hat16.ear76{width:36%;top:7%;left:32%;rotate:0deg}
