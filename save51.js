@@ -20,7 +20,7 @@ function clean(o,path=''){
  return o
 }
 /* 문제가 있는 항목만 비우고 나머지는 살린다 */
-const parts=[['치르던 시험',['school20','test21']],['지난 시험 결과',['school20','results21']],['단원 평가 점수',['school20','scores22']],['학원 수업 날짜',['school20','read22']],['옛 연습 오답',['school20','miss'],{}],['논술 글',['school20','writing'],{}],['학원 활동 날짜',['school20','days'],{}],['국어 수업 기록',['school20','kor46']],['과목 오답',['school20','errors27']]]
+const parts=[['치르던 시험',['school20','test21']],['지난 시험 결과',['school20','results21']],['단원 평가 점수',['school20','scores22']],['학원 수업 날짜',['school20','read22']],['옛 연습 오답',['school20','miss'],{}],['논술 글',['school20','writing'],{}],['글감 창고 글',['school20','essay69']],['학원 활동 날짜',['school20','days'],{}],['국어 수업 기록',['school20','kor46']],['과목 오답',['school20','errors27']]]
 function rescue(raw,strict){
  try{return strict(raw)}catch{}
  const all=JSON.parse(raw),p=all.profile;if(!dict(p))throw Error()
@@ -39,6 +39,8 @@ function mix(a,b,late,key=''){
  if(b===undefined||b===null)return a
  const top=late==='b'?b:a
  if(key==='cards'&&dict(a)&&dict(b)){const r={...a};for(const k in b){const x=a[k],y=b[k];r[k]=!x?y:(y.last||'')===(x.last||'')?(late==='b'?y:x):(y.last||'')>(x.last||'')?y:x}return r}
+ /* 글은 반씩 섞지 않고, 더 나중에 쓴 한 편을 통째로 고른다 */
+ if(key==='essay69'&&dict(a)&&dict(b)){const r={...a};for(const k in b){const x=a[k],y=b[k];r[k]=!x?y:(y?.d||'')===(x.d||'')?(late==='b'?y:x):(y?.d||'')>(x.d||'')?y:x}return r}
  if(key==='more'&&dict(a)&&dict(b)){const r={...a};for(const k in b)r[k]=a[k]===undefined||late==='b'?b[k]:a[k];return r}
  if(own.has(key)||setting.has(key))return top
  if(Array.isArray(a)&&Array.isArray(b)){const seen=new Set(),r=[];for(const x of [...a,...b]){const id=x?.uid||JSON.stringify(x);if(!seen.has(id)){seen.add(id);r.push(x)}}return r.slice(-60)}
