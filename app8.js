@@ -28,92 +28,6 @@ function pic(i){return `<svg viewBox="0 0 160 126" aria-hidden="true"><path d="M
 const cards=`<svg viewBox="0 0 100 94" width="85" aria-hidden="true"><rect transform="rotate(-14 48 50)" x="15" y="12" rx="10" width="55" height="68" fill="#b2a4fa"/><g transform="rotate(12 56 48)"><rect x="28" y="15" rx="10" width="56" height="69" fill="#795cde"/><rect x="28" y="11" rx="10" width="56" height="69" fill="#9378fa"/><path d="M56 23l6 11 12 2-9 9 2 12-11-6-11 6 2-12-9-9 12-2" fill="#fff"/><path d="M44 66h24" stroke="white" stroke-width="5" stroke-linecap="round"/></g></svg>`
 
 ;
-const tests={
-en:[
-["How are you today?","I'm doing well, thanks.","It's Friday.","At the station.","오늘 기분이나 상태를 묻는 인사예요."],
-["Would you like a receipt?","Yes, please.","About two miles.","I'm from Seoul.","영수증을 받을지 묻고 있어요."],
-["How long have you lived here?","For about two years.","In a small house.","By subway.","How long은 여기서 살았던 기간을 물어요."],
-["Could we push the meeting back an hour?","Sure, let's meet at three instead of two.","Sure, let's meet an hour earlier.","I'll get back to the office yesterday.","Push back은 예정된 시간을 뒤로 미루는 표현이에요."],
-["Do you mind if I open the window?","Not at all. Go ahead.","Yes, the window costs ten dollars.","It's a window seat.","괜찮다고 허락할 때는 Not at all이라고 해요."],
-["I wish I'd taken the earlier train.","I missed a chance to leave earlier.","I'm about to catch the first train.","I was on the earlier train.","wish 뒤의 과거완료는 이미 지나간 일에 대한 아쉬움을 나타내요.","같은 의미의 문장을 고르세요."]],
-ja:[
-["おはようございます。","おはようございます。","いただきます。","おやすみなさい。","아침에 주고받는 인사예요."],
-["お名前は何ですか。","キムです。","三時です。","駅です。","お名前는 이름을 뜻해요."],
-["駅までどのくらいかかりますか。","歩いて十分です。","駅で買いました。","十人います。","どのくらいかかりますか는 걸리는 시간을 물어요."],
-["明日の予定を教えてください。","友達に会うつもりです。","昨日は休みでした。","去年行きました。","つもりです는 앞으로의 계획이나 의도를 말할 때 써요."],
-["ここに座ってもよろしいですか。","はい、どうぞ。","ごちそうさまでした。","はい、座りました。","～てもよろしいですか는 공손하게 허락을 구하는 말이에요."],
-["もっと早く出ればよかった。","早く出なかったことを後悔している。","いつも早く出ている。","早く出てよかったと思っている。","～ばよかった는 그렇게 하지 못한 일을 후회하는 표현이에요.","같은 의미의 문장을 고르세요."]]}
-const topics=['카페에서 주문하기','공항 체크인','병원에서 진료받기','옷 가게에서','호텔 체크인','주말 약속 잡기','식당에서 주문하기','기차표 구매하기','집 보러 가기','선물 고르기','호텔에 요청하기','점심 약속 잡기']
-const roles=['바리스타','항공사 직원','의사','점원','호텔 직원','친구','식당 직원','역무원','부동산 직원','점원','호텔 직원','친구']
-const colors=['#ffebcc','#d8efff','#eae3ff','#d9f5e5','#ffeadb','#ffe1e6']
-const units=`무엇을 드릴까요?|What can I get for you?|ご注文は何になさいますか。|라테 한 잔 주문하기|A latte, please.^Could I have a latte, please?|ラテをください。^ラテを一つお願いします。|latt[eé]|ラテ,らて
-뜨겁게 드릴까요, 차갑게 드릴까요?|Would you like that hot or iced?|ホットとアイス、どちらになさいますか。|아이스로 요청하기|Iced, please.^I'd like it iced, please.|アイスで。^アイスでお願いします。|ice,cold|アイス,冷た,あいす
-어떤 사이즈로 드릴까요?|What size would you like?|サイズはいかがなさいますか。|중간 사이즈 고르기|Medium, please.^I'll go with a medium, please.|Mサイズで。^Mサイズでお願いします。|medium,regular|mサイズ,エム,中くらい,ミディアム
-매장에서 드시나요, 가져가시나요?|For here or to go?|店内でお召し上がりですか。|포장 요청하기|To go, please.^Could I get that to go, please?|持ち帰りで。^持ち帰りでお願いします。|to go,take away,takeout,takeaway|持ち帰,もちかえ,テイクアウト
-어디로 가시나요?|Where are you flying today?|今日はどちらまでですか。|도쿄행이라고 말하기|To Tokyo.^I'm flying to Tokyo today.|東京まで。^今日は東京まで行きます。|tokyo|東京,とうきょう
-여권을 보여 주시겠어요?|May I see your passport?|パスポートを拝見できますか。|여권 건네기|Here you go.^Of course, here's my passport.|はい、どうぞ。^はい、こちらがパスポートです。|here,passport,there you go|どうぞ,こちら,パスポート
-부치실 짐이 있나요?|Are you checking any bags?|お預けになる荷物はありますか。|가방 하나 부치기|One bag.^I'd like to check one bag.|一つです。^荷物を一つ預けたいです。|one,1,a bag|一つ,ひとつ,1つ,一個,1個
-창가와 통로 중 어디가 좋으세요?|Window or aisle?|窓側と通路側、どちらがよろしいですか。|창가 좌석 요청하기|A window seat, please.^Could I get a window seat?|窓側で。^窓側の席をお願いします。|window|窓,まど
-어디가 불편하세요?|What seems to be the problem?|どうされましたか。|목이 아프다고 말하기|My throat hurts.^I have a sore throat.|喉が痛いです。^昨日から喉が痛いです。|throat|喉,のど
-언제부터 아팠어요?|When did it start?|いつからですか。|어제부터라고 말하기|Since yesterday.^It started yesterday.|昨日からです。^昨日から痛いです。|yesterday|昨日,きのう
-열도 있나요?|Do you have a fever?|熱はありますか。|조금 있다고 말하기|Yes, a little.^I have a slight fever.|はい、少しあります。^少し熱があります。|yes,little,slight,fever|はい,少し,すこし,熱
-약을 드릴게요. 알레르기 있으세요?|I'll give you some medicine. Any allergies?|お薬を出しますね。アレルギーはありますか。|없다고 말하기|No, I don't.^No, I don't have any allergies.|いいえ、ありません。^アレルギーはありません。|no,none,don't|いいえ,ありません,ない
-무엇을 찾고 계세요?|What are you looking for?|何をお探しですか。|재킷 찾기|A jacket.^I'm looking for a jacket.|ジャケットです。^ジャケットを探しています。|jacket|ジャケット,上着
-무슨 색을 좋아하시나요?|Which color do you prefer?|何色がよろしいですか。|검은색 선택하기|Black, please.^I'd prefer a black one.|黒です。^黒いものがいいです。|black|黒,くろ,ブラック
-어떤 사이즈를 입으세요?|What size do you wear?|サイズはおいくつですか。|라지 사이즈 요청하기|Large, please.^I usually wear a large.|Lサイズです。^普段はLサイズを着ています。|large,big|lサイズ,エル,ラージ
-이건 어떠세요?|How about this one?|こちらはいかがですか。|입어 봐도 되는지 묻기|Can I try it on?^Would it be possible to try it on?|試着できますか。^試着してもいいですか。|try.*on|試着,しちゃく,着て
-예약하셨나요?|Do you have a reservation?|ご予約はございますか。|김이라는 이름으로 예약했다고 하기|Yes, under Kim.^I have a reservation under Kim.|キムです。^キムの名前で予約しました。|kim|キム,きむ,金
-몇 박 하시나요?|How many nights are you staying?|何泊のご予定ですか。|이틀 밤 묵기|Two nights.^I'll be staying for two nights.|二泊です。^二泊する予定です。|two,2|二泊,2泊,にはく
-어떤 객실을 원하세요?|What kind of room would you like?|どんなお部屋がよろしいですか。|조용한 방 요청하기|A quiet room, please.^Could I have a quiet room?|静かな部屋です。^静かな部屋をお願いします。|quiet,peaceful|静か,しずか
-더 궁금하신 점 있나요?|Any other questions?|ほかにご質問はありますか。|조식 시간 물어보기|When is breakfast?^Could you tell me what time breakfast starts?|朝食は何時ですか。^朝食は何時からでしょうか。|when.*breakfast,time.*breakfast,breakfast.*time|朝食.*何時,朝ごはん.*いつ,朝食.*いつ,朝ご飯.*何時,ちょうしょく.*なんじ
-이번 주말 언제 시간 돼?|When are you free this weekend?|今週末はいつ暇？|토요일 제안하기|Saturday.^I'm free on Saturday.|土曜日だよ。^土曜日なら空いてるよ。|saturday|土曜,どよう
-뭐 하고 싶어?|What do you want to do?|何したい？|영화 보자고 하기|Let's see a movie.^How about going to the movies?|映画を見よう。^一緒に映画を見に行かない？|movie,film,cinema|映画,えいが
-몇 시에 만날까?|What time should we meet?|何時に会おうか。|세 시 제안하기|At three.^How about meeting at three?|三時にしよう。^三時に会うのはどう？|three,3|三時,3時,さんじ
-어디서 기다릴까?|Where should I wait?|どこで待てばいい？|역 앞에서 만나기|In front of the station.^Let's meet in front of the station.|駅の前だよ。^駅の前で待っててね。|station|駅前,駅の前,えきのまえ
-몇 분이세요?|How many people are in your party?|何名様ですか。|두 명이라고 답하기|Two, please.^We'd like a table for two.|二人です。^二人でお願いします。|two,2|二人,2人,ふたり,二名
-무엇을 드시겠어요?|What would you like to eat?|お食事は何になさいますか。|파스타 주문하기|Pasta, please.^I'd like to order the pasta.|パスタをください。^パスタを一つお願いします。|pasta,spaghetti|パスタ,スパゲッティ
-음료도 주문하시겠어요?|Anything to drink?|お飲み物はいかがですか。|물 한 잔 요청하기|Water, please.^Could I have a glass of water?|お水をください。^お水を一杯いただけますか。|water|水,みず
-더 필요하신 게 있나요?|Can I get you anything else?|ほかに何かございますか。|계산서 요청하기|The bill, please.^Could we have the check, please?|お会計を。^お会計をお願いします。|bill,check|会計,かいけい,勘定
-어디까지 가세요?|Where are you headed?|どちらまで行かれますか。|교토행 표 요청하기|To Kyoto.^I'd like a ticket to Kyoto.|京都まで。^京都までの切符をください。|kyoto|京都,きょうと
-편도인가요, 왕복인가요?|One way or round trip?|片道ですか、往復ですか。|편도 선택하기|One way, please.^I'd like a one-way ticket.|片道です。^片道でお願いします。|one way,single|片道,かたみち
-언제 출발하시겠어요?|When would you like to leave?|いつ出発されますか。|다음 기차를 타겠다고 하기|The next train.^I'd like to take the next train.|次の電車です。^次の電車に乗りたいです。|next|次,つぎ
-표 여기 있습니다.|Here's your ticket.|こちらが切符です。|몇 번 승강장인지 묻기|Which platform?^Could you tell me which platform to go to?|何番線ですか。^何番線から出発しますか。|platform,track|番線,ばんせん,ホーム,乗り場
-어떤 집을 찾으세요?|What kind of place are you looking for?|どんなお部屋をお探しですか。|조용한 집이라고 말하기|A quiet place.^I'm looking for a quiet place.|静かな部屋です。^静かな部屋を探しています。|quiet|静か,しずか
-언제 이사하실 거예요?|When would you like to move in?|いつごろ引っ越しますか。|다음 달이라고 말하기|Next month.^I'd like to move in next month.|来月です。^来月引っ越したいです。|next month|来月,らいげつ
-이 집은 어떠세요?|How do you like this one?|こちらはいかがですか。|밝아서 좋다고 말하기|It's bright. I like it.^I like it because it's so bright.|明るくていいですね。^とても明るくて気に入りました。|bright,like|明る,あかる,気に入
-더 궁금한 점 있으세요?|Do you have any other questions?|ほかにご質問はありますか。|월세 물어보기|How much is the rent?^Could you tell me how much the rent is?|家賃はいくらですか。^家賃を教えていただけますか。|rent|家賃,やちん
-누구를 위한 선물인가요?|Who is the gift for?|どなたへのプレゼントですか。|친구에게 줄 선물이라고 하기|For a friend.^I'm buying it for a friend.|友達です。^友達へのプレゼントです。|friend|友達,友人,ともだち
-생각하신 예산은요?|What's your budget?|ご予算はいくらですか。|3천 엔 정도라고 답하기|Three thousand yen.^I'd like to spend about three thousand yen.|三千円です。^三千円くらいで考えています。|three thousand,3000|三千,3000,さんぜん
-이 컵은 어떠세요?|How about this cup?|このカップはいかがですか。|이걸로 하겠다고 하기|I'll take it.^That's perfect, I'll take it.|これにします。^気に入りました。これにします。|take,buy,this one|これ,買い,いただ
-어떻게 포장해 드릴까요?|How would you like it packed?|包装はどうなさいますか。|선물 포장 요청하기|Gift wrap, please.^Could you gift wrap it for me?|ラッピングを。^プレゼント用に包んでください。|wrap|包,ラッピング,つつん,プレゼント用
-무엇을 도와드릴까요?|How can I help you?|どうなさいましたか。|수건을 더 요청하기|More towels, please.^Could I get some extra towels?|タオルをください。^タオルを追加でいただけますか。|towel|タオル
-몇 장 필요하신가요?|How many would you like?|何枚必要ですか。|두 장 요청하기|Two, please.^Could I have two, please?|二枚です。^二枚お願いします。|two,2|二枚,2枚,にまい
-객실 번호가 어떻게 되세요?|What's your room number?|お部屋は何号室ですか。|305호라고 답하기|Three oh five.^I'm in room three oh five.|305号室です。^305号室に泊まっています。|305,three oh five,three zero five|305,三百五,さんまるご
-언제 가져다드릴까요?|When should we bring them up?|いつお持ちしましょうか。|지금 가져다 달라고 하기|Now, please.^Could you bring them up now?|今です。^今持ってきていただけますか。|now,as soon|今,いま,すぐ
-점심 언제 먹을까?|When should we have lunch?|お昼は何時にしようか。|정오에 만나기|At noon.^Let's meet at noon.|十二時だよ。^十二時にしようよ。|noon,twelve,12|十二時,12時,じゅうにじ,正午
-뭐 먹고 싶어?|What are you in the mood for?|何が食べたい？|초밥 제안하기|Sushi.^How about getting some sushi?|お寿司だよ。^お寿司が食べたいな。|sushi|寿司,すし,スシ
-어떻게 갈까?|How should we get there?|どうやって行こうか。|걸어가자고 하기|Let's walk.^Why don't we walk there?|歩こう。^歩いて行こうよ。|walk,foot|歩,ある
-식사 후에 뭘 할까?|What should we do after lunch?|食べた後はどうする？|커피 마시자고 하기|Let's get coffee.^How about grabbing some coffee?|コーヒーを飲もう。^一緒にコーヒーを飲まない？|coffee,cafe|コーヒー,カフェ`.split('\n').map(row=>row.split('|'))
-const endings=['주문하신 음료를 곧 준비해 드릴게요.|Your drink will be ready shortly.|もうすぐお飲み物ができます。','좋은 여행 되세요!|Have a great flight!|よい旅を！','그때 뵐게요.|See you then.|では、その時に。','피팅룸은 이쪽입니다.|The fitting rooms are over here.|試着室はこちらです。','조식은 7시부터예요.|Breakfast starts at seven.|朝食は七時からです。','좋아, 그때 봐!|Great, see you then!|じゃあ、またね！','바로 가져다드릴게요.|I’ll bring it right over.|すぐにお持ちします。','3번 승강장입니다.|It’s platform three.|三番線です。','확인 메일을 보내겠습니다.|I’ll send a confirmation email.|確認メールをお送りします。','네, 포장해 드릴게요.|Of course, I’ll wrap it.|はい、お包みします。','바로 보내 드릴게요.|We’ll send them right up.|すぐにお届けします。','좋아!|Sounds good!|いいね！']
-// Extra answers with a contextual reaction from the partner
-const extra={
-0:"아메리카노 주문하기|An Americano, please.^Could I get an Americano, please?|アメリカーノをください。^アメリカーノを一つお願いします。|americano|アメリカーノ,アメリカン|아메리카노 한 잔이요.|One Americano.|アメリカーノですね。",
-1:"뜨겁게 요청하기|Hot, please.^I'd like it hot, please.|ホットで。^ホットでお願いします。|hot,warm|ホット,温か,あたたか|뜨겁게 해드릴게요.|I'll make it hot.|ホットですね。",
-2:"작은 사이즈로 고르기|Small, please.^I'll have a small one.|Sサイズで。^Sサイズでお願いします。|small|sサイズ,エス,小さ|작은 사이즈군요.|One small drink.|Sサイズですね。",
-3:"매장에서 마시기|For here.^I'll have it here, please.|店内で。^店内でいただきます。|here,stay|店内,ここ|편하게 앉으세요.|Please take a seat.|お席へどうぞ。",
-4:"오사카행이라고 말하기|To Osaka.^I'm flying to Osaka today.|大阪まで。^今日は大阪まで行きます。|osaka|大阪,おおさか|오사카행이군요.|Osaka, got it.|大阪ですね。",
-7:"통로 좌석 요청하기|Aisle, please.^I'd prefer an aisle seat.|通路側で。^通路側の席をお願いします。|aisle|通路,つうろ|통로 쪽으로 드릴게요.|You have an aisle seat.|通路側のお席です。",
-8:"오전 10시 제안하기|At ten.^How about ten tomorrow morning?|午前十時です。^明日の午前十時はどうですか。|ten,10|十時,10時,じゅうじ|10시 좋아요.|Ten works for me.|十時で大丈夫です。",
-13:"파란색 선택하기|Blue, please.^I'd like a blue one.|青です。^青いものがいいです。|blue|青,ブルー|파란색 있어요.|We have it in blue.|青もあります。",
-17:"3박이라고 답하기|Three nights.^I'm staying for three nights.|三泊です。^三泊する予定です。|three,3|三泊,3泊|3박이시군요.|Three nights, got it.|三泊ですね。",
-20:"일요일 제안하기|Sunday.^I'm free on Sunday.|日曜日だよ。^日曜日なら空いてるよ。|sunday|日曜,にちよう|일요일 좋아!|Sunday works!|日曜日、いいね！",
-25:"피자 주문하기|Pizza, please.^I'd like the pizza, please.|ピザをください。^ピザを一つお願いします。|pizza|ピザ|피자 하나요.|One pizza.|ピザですね。",
-29:"왕복 선택하기|Round trip.^I'd like a round-trip ticket.|往復です。^往復でお願いします。|round trip,return|往復,おうふく|왕복표군요.|Round trip, got it.|往復ですね。",
-34:"월요일까지 요청하기|By Monday.^Could you deliver them by Monday?|月曜日までです。^月曜日までに納品できますか。|monday|月曜,げつよう|월요일로 확인할게요.|I'll check for Monday.|月曜日で確認します。",
-36:"어머니께 드릴 선물이라고 하기|For my mother.^It's a gift for my mother.|母です。^母へのプレゼントです。|mother,mom,mum|母,はは|어머니 선물이군요.|For your mother, I see.|お母様にですね。",
-41:"세 장 요청하기|Three, please.^Could I have three, please?|三枚です。^三枚お願いします。|three,3|三枚,3枚|세 장이군요.|Three towels, got it.|三枚ですね。",
-45:"피자 제안하기|Pizza.^Let's get some pizza.|ピザだよ。^ピザが食べたいな。|pizza|ピザ|피자 좋아!|Pizza sounds great!|ピザ、いいね！"
-}
 const levels=['기초','초급','중급']
 const support=['짧은 표현과 뜻을 보며 연습해요.','상황에 맞게 직접 대답해요.','힌트 없이 문장으로 대답해요.']
 function unit(id){
@@ -202,7 +116,7 @@ function left(){return Math.max(0,S.goal*60000-log().ms)}
 const duration=ms=>pad(Math.floor(ms/60000))+':'+pad(Math.floor(ms/1000)%60)
 const due=(all=false)=>Object.keys(course().deck).filter(id=>all||course().deck[id].due<=day()).sort((a,b)=>course().deck[a].due.localeCompare(course().deck[b].due))
 /* 위쪽 메뉴가 보이는 화면 */
-const navitems=['home','school20','exam59','wrong59','month58','lang59','road','talk','lobby','book','chart'].map(p=>[p])
+const navitems=['home','school20','exam59','wrong59','month58','lang59','road','talk','lobby','book','chart','voca62'].map(p=>[p])
 /* 학원 화면은 학습자 모드가 아니라 보고 있는 학년의 그림과 말투를 따른다 */
 const look52=()=>{if(!hm52||!S.school20)return S.age;const t=hm52.side(page)||(S.tab59||(hm52.chosen()?'school':'lang'));return t==='school'?hm52.ageOf(S.school20.g):S.age}
 
@@ -229,7 +143,7 @@ function book(){
  let u=unit(id),o=course().deck[id];return `<section class="panel note"><div class="line"><small>${topics[u.i>>2]} · ${o.due<=day()?'오늘 복습':o.due+' 복습'}</small>${btn(icon('save',19,true),'remove:'+id,'icon link','노트에서 삭제')}</div><h3>${u.ex[1]}</h3>${readHint(u.ex[1])}<p>${u.task}</p><div class="row">${btn(icon('sound',18)+'듣기','hear:'+id,'soft')}${btn('말해 보기','retry:'+id,'soft')}</div></section>`}).join('')+(n||reviewAll?'':'<p>오늘 예정된 복습을 모두 마쳤어요.</p>')+'</div>')
 }
 function chart(){let c=course(),h=log(),days=Object.keys(S.log).filter(d=>studied(d)).sort().reverse()
- return `<div class="line hd"><h1>학습 기록</h1><span class="streak">${flame}${streak()}일 연속</span></div><div class="stats">${goal()}<div class="panel stat"><h2>오늘의 활동</h2><div class="line"><p>영어 발화</p><b>${h.en}회</b></div><div class="line"><p>일본어 발화</p><b>${h.ja}회</b></div><div class="line"><p>완료한 회화</p><b>${h.rounds}개</b></div><div class="line"><p>복습한 표현</p><b>${h.reviews}개</b></div></div><div class="panel stat"><h2>${language()} 수준</h2><h3>${c.level===null?'진단 전':levels[c.level]}</h3><p>${c.level===null?'6문항으로 시작 단계를 정해요.':support[c.level]}</p>${btn(c.level===null?'레벨 테스트':'다시 테스트하기','retest','soft')}</div></div><h2 class="sp">최근 14일 기록</h2><div class="panel stat">${days.filter(d=>d>=day(-13)).map(d=>`<div class="line"><p>${d}</p><b>${duration(S.log[d].ms)} / ${S.log[d].goal}분</b></div>`).join('')||'<p>첫 학습을 시작하면 기록이 쌓여요.</p>'}</div>`
+ return `<div class="line hd"><h1>학습 기록</h1><span class="streak">${flame}${streak()}일 연속</span></div><div class="stats">${goal()}<div class="panel stat"><h2>오늘의 활동</h2><div class="line"><p>영어 발화</p><b>${h.en}회</b></div><div class="line"><p>일본어 발화</p><b>${h.ja}회</b></div><div class="line"><p>완료한 회화</p><b>${h.rounds}개</b></div><div class="line"><p>복습한 표현</p><b>${h.reviews}개</b></div></div><div class="panel stat"><h2>${language()} 수준</h2><h3>${c.level===null?'단계 고르기 전':levels[c.level]}</h3><p>${c.level===null?'실력 테스트로 시작 단계를 정해요.':support[c.level]}</p>${btn(c.level===null?'실력 테스트':'다시 테스트하기','retest','soft')}</div></div><h2 class="sp">최근 14일 기록</h2><div class="panel stat">${days.filter(d=>d>=day(-13)).map(d=>`<div class="line"><p>${d}</p><b>${duration(S.log[d].ms)} / ${S.log[d].goal}분</b></div>`).join('')||'<p>첫 학습을 시작하면 기록이 쌓여요.</p>'}</div>`
 }
 document.addEventListener('click',e=>{
  let b=e.target.closest('[data-key42]'),t=b?.nextElementSibling
@@ -267,28 +181,11 @@ function go(p){if(page==='class20')stopTutor21();if(page==='lab19'&&p!=='lab19')
  else push8(p)
  closeSheet();nowActive();stopAudio();if(hm52?.side(p))S.tab59=hm52.side(p);page=p;last=Date.now();paused=false;render();window.scrollTo(0,0)}
 function frame(title,i,n,content){
- return `<div class="stage"><div class="line">${btn(icon('close',24),'exit','icon','학습 나가기')}<b>${title}</b>${btn(icon('pause',15,true)+'<span id="clock">'+duration(left())+'</span>','pause','soft clock','남은 시간과 일시 정지')}</div><div class="progress"><span style="width:${100*i/n}%"></span></div><div class="line topmeta"><small>${flag(S.lang)} ${language()} · ${page==='test'?'레벨 테스트':page==='zero'?'왕초보':levels[course().round.lv]}</small><small>${Math.min(i+1,n)} / ${n}</small></div>${content}</div>`
+ return `<div class="stage"><div class="line">${btn(icon('close',24),'exit','icon','학습 나가기')}<b>${title}</b>${btn(icon('pause',15,true)+'<span id="clock">'+duration(left())+'</span>','pause','soft clock','남은 시간과 일시 정지')}</div><div class="progress"><span style="width:${100*i/n}%"></span></div><div class="line topmeta"><small>${flag(S.lang)} ${language()} · ${page==='test'?'실력 테스트':page==='zero'?'왕초보':levels[course().round.lv]}</small><small>${Math.min(i+1,n)} / ${n}</small></div>${content}</div>`
 }
-function test(){
- let t=course().test,q=tests[S.lang][t.i],ans=t.answer
- return frame('내 수준 알아보기',t.i,6,`<h2>${q[5]||'자연스러운 대답을 골라 주세요.'}</h2><div class="question">${btn(icon('sound',23),'sound','sound','다시 듣기')}<strong lang="${S.lang}">${q[0]}</strong></div>${readHint(q[0])}<div class="answers">${t.order.map((n,i)=>btn('<span>'+(i+1)+'</span>'+q[n],'answer:'+n,ans?(n===1?'right':n===ans?'wrong':''):'')).join('')}</div>${ans?`<div class="feedback ${ans===1?'good':''}"><b>${ans===1?'정답이에요!':'함께 확인해요'}</b><p>${q[4]}</p></div>${btn(t.i===5?'결과 보기':'다음 문제','testNext','primary wide')}`:btn('잘 모르겠어요','answer:9','sub wide space')}`)
-}
-function testStart(reset=false){
- let c=course()
- if(!c.test||reset)c.test={i:0,score:0,order:shuffle([1,2,3])}
- go('test')
-}
-function testNext(){
- let c=course(),t=c.test;if(!t?.answer)return
- if(t.answer===1)t.score++
- if(++t.i===6){
- c.score=t.score;c.level=t.score<3?0:t.score<5?1:2;c.manual=false;c.wins=0;if(c.round)c.round.lv=c.level;c.test=null;go('result')
- }else{t.order=shuffle([1,2,3]);t.answer=null;render();if(S.say)speak(tests[S.lang][t.i][0])}
-}
-function result(){let c=course();return `<div class="stage panel empty"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+PHBhdGggZmlsbD0iIzMxNmRmZiIgZD0iTTEzIDQ5Qy01IDQ0IDAgMjAgMTQgMjAgMjEtMiA1MSA0IDUyIDIyIDcwIDI2IDY0IDUzIDQ4IDUzSDI5TDE1IDYxeiIvPjxnIGZpbGw9IiNmZmYiPjxlbGxpcHNlIGN4PSIyMyIgY3k9IjMxIiByeD0iMy4xIiByeT0iNC4yIi8+PGVsbGlwc2UgY3g9IjQyIiBjeT0iMzEiIHJ4PSIzLjEiIHJ5PSI0LjIiLz48cGF0aCBkPSJNMjcgMzdRMzIgNDUgMzggMzciIHN0cm9rZT0iI2ZmZiIgZmlsbD0ibm9uZSIgc3Ryb2tlLXdpZHRoPSIzLjUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjwvZz48L3N2Zz4NCg==" width="80" alt=""><h2>${language()} ${levels[c.level]}부터 시작해요</h2><p>6문항 중 ${c.score}개 정답 · 간단한 시작 단계 진단</p><p>${support[c.level]}<br>대화 결과에 맞춰 난이도를 조절할게요.</p>${btn('회화 시작하기','daily','primary wide')}${btn('홈으로','home','link space')}</div>`}
 function start(topic=null,ids=null,replace=false){
  let c=course()
- if(c.level===null){c.requested=topic;testStart();return}
+ if(c.level===null)c.level=Math.floor((track().lv??0)/2)
  if(c.round&&!replace){
  if(ids||topic!==null&&topic!==c.round.topic){
  pending=[topic,ids];openSheet('<h2>진행 중인 학습이 있어요</h2><p>새 연습을 시작하면 현재 대화가 종료돼요. 저장한 표현과 학습 시간은 유지돼요.</p>'+btn('이어서 학습하기','resume','primary wide')+btn('새 연습 시작','replace','soft wide space'));return
@@ -1062,6 +959,7 @@ var sync50=window.sync53&&window.save51?window.sync53({btn,openSheet:x=>openShee
  const me=list.find(x=>x.learner===S.learner)||list[0];for(const k of Object.keys(S))delete S[k];Object.assign(S,me,{family:list.filter(x=>x!==me)})
  save();const open=sheet.open;if(!open)render();return true
 }}):null
+const voc62=window.voca62?.({btn,icon,esc,shuffle:a=>shuffle(a),day:n=>day(n),S:()=>S,save:()=>save(),render:()=>render(),go:p=>go(p),openSheet:x=>openSheet(x),closeSheet:()=>closeSheet(),sheet,stop:()=>stopAudio(),ready:()=>!!window.azure60?.ready(),say:(w,r=1,done)=>{stopAudio();azure60.read('en',[w],{rate:(S.speed||1)*r*.92,done:ok=>done?.(ok)})},log:ok=>{log().en=(log().en||0)+1;log().completed=(log().completed||0)+1},mark:n=>mon58?.add('en',n)})
 const mon58=window.month58?.({btn,icon,esc,day,log:d=>log(d),save:()=>save(),render:()=>render(),go:p=>go(p),S:()=>S,reg:()=>reg20(),kor:()=>kor46,subjects:()=>subjects20,plan:()=>hm52.plan(),unit:(g,s,t,j)=>plan22(g,s).find(c=>c.t===t&&c.j===j)?.name,old:id=>{for(const s of [0,1,2,3])for(let g=0;g<12;g++)if(ids20(g,s).includes(id))return [s,units20[id]?.[0]||'연습']}})
 const hm52=window.home52?.({btn,icon,openSheet,closeSheet,esc,day,save:()=>save(),render:()=>render(),go:p=>go(p),toast:x=>toast(x),S:()=>S,reg:()=>reg20(),ages:['유아','초등','중등','고등','대학생','일반'],subjects:()=>subjects20,open:s=>open57(reg20().g,s),page:()=>page,sound:()=>azure60.ready(),long:g=>grade20(g),month:()=>mon58.mini(),did:c=>mon58.did(c),words:()=>listCards().length+due().length,wrongs:g=>wrongs52(g),lang:()=>language(),intro:a=>intro24(a),village:()=>village10(),island:()=>island52(),next:(g,s)=>nextLesson52(g,s),start:v=>startLesson52(v),talk:()=>talk52(),review:()=>review52(),reset:()=>{picture8=-1;part8=0;filterLv=-1;deckFilter=sceneFilter=0;glyphPage=0}})
 const talk47=window.talk47?.({syllabus,courseReadings,btn,icon,openSheet,closeSheet,speak:(...x)=>speak(...x),stopAudio:()=>stopAudio(),jp:()=>jp(),S,save:()=>save(),track:()=>track(),launch:(...x)=>launch(...x),hangul:v=>hangul(v),esc,shuffle,sheet,toast:x=>toast(x),wrong:id=>{grade(id,false)},role:g=>{nextRole60=g},mark58:t=>mon58?.add(S.lang,t)})
@@ -1083,7 +981,7 @@ function overview18(){
 const lessonKeys8=syllabus.map(o=>o.rows.map((_,j)=>o.i*3+j))
 S.age??=5
 S.tracks??={}
-let deckFilter=0,filterLv=-1,sceneFilter=0,run=null,quiz=null
+let deckFilter=0,filterLv=-1,sceneFilter=0,run=null
 function track(){return subjectTrack18(S.lang,S.age)}
 function group(l){return paths18[S.age][l]}
 function recommended(){
@@ -1101,7 +999,7 @@ function grade(id,ok){
 }
 function bar(title,back='home'){return `<div class="line hd">${btn(icon('close'),back,'icon','닫기')}<b>${title}</b>${btn(icon('pause',14,true)+'<span id="clock">'+duration(left())+'</span>','pause','soft clock')}</div>`}
 function ageSheet(){openSheet('<h2>누가 공부하나요?</h2><p>연령에 맞춰 주제와 학습 방식을 바꿔요. 새 과정의 진도와 복습은 연령과 언어별로 보관해요.</p><div class="agegrid">'+ages.map((x,i)=>btn('<b>'+x+'</b><small>'+ageHint[i]+'</small>','age:'+i,i===S.age?'master':'')).join('')+'</div><p>오늘의 시간과 기존 회화 연습 기록은 함께 사용해요. 어린이는 보호자와 함께 이용해 주세요.</p>')}
-function levelSheet(){openSheet('<h2>단계 선택</h2><p>원하는 단계로 이동해도 이전 기록은 유지돼요.</p>'+tiers.map((n,i)=>btn('<b>'+(i+1)+' · '+n+'</b><small>'+aims[i]+'</small>','manualLv:'+i,'tierBtn '+(track().lv===i?'master':'' ) )).join('')+btn('12문항 수준 진단','diagnose','primary wide space'))}
+function levelSheet(){openSheet('<h2>단계 선택</h2><p>원하는 단계로 이동해도 이전 기록은 유지돼요.</p>'+tiers.map((n,i)=>btn('<b>'+(i+1)+' · '+n+'</b><small>'+aims[i]+'</small>','manualLv:'+i,'tierBtn '+(track().lv===i?'master':'' ) )).join('')+btn('실력 테스트로 단계 찾기','diagnose','primary wide space'))}
 function next30(l){
  let t=track(),rows=group(l),r=t.resume
  if(r&&rows.includes(r.i))return {...r,act:'nextPath',resume:true}
@@ -1111,7 +1009,7 @@ function next30(l){
 function home30(a){
  const t=track(),r=t.resume&&paths18[a].flat().includes(t.resume.i)?t.resume:null
  let [i,m]=r?[r.i,r.m]:recommended(),lv=activeLevel18(i),n=listCards().length,ready=t.lv!=null||r
- let all=!r&&totalDone()===180,first=all?'복습하기':r?'이어 하기':ready?'시작하기':'수준 테스트'
+ let all=!r&&totalDone()===180,first=all?'복습하기':r?'이어 하기':ready?'시작하기':'실력 테스트'
  let title=all?'배운 표현 다시 보기':ready?syllabus[i].name:'나에게 맞는 단계 찾기'
  let tag=['오늘의 말놀이','탐험 수첩','다음 미션','다음 학습','회화 코스','학습 이어가기'][a]
  let sub=all?'전 단계 완료':ready?tiers[lv]+' · '+modes[m]+(r?' · '+(r.idx+1)+' / 3':''):'12문항 · 단계 추천'
@@ -1143,7 +1041,7 @@ function stageList(){
  return `<article class="${now?'now30':done===3?'done30':''}"><div class="line">${window.pic61?.has('t'+i)?'<span class="tb61">'+pic61.thumb('t'+i)+`<i>${done===3?'✓':pad(j+1)}</i></span>`:`<i>${done===3?'✓':pad(j+1)}</i>`}<h2>${syllabus[i].name}</h2>${btn('예문 '+icon('chev',14),'lines:'+i,'link')}</div><div class="tasks30">${btn(icon(track().learn47?.[i]?'check':'play',16)+'수업','learn47:'+i,track().learn47?.[i]?'pass30':now&&next.m===0&&!next.resume?'next30':'',syllabus[i].name+' 수업 듣기')}${modes.map((m,k)=>{
  let ok=t.done[i+'-'+k],resume=now&&next.resume&&next.m===k
  return btn(icon(ok?'check':['book','edit','mic'][k],16)+m,resume?'nextPath':'unitGo:'+i+'-'+k,now&&next.m===k&&(k||track().learn47?.[i])?'next30':ok?'pass30':'',m+(resume?' 이어 하기':ok?' 완료':''))}).join('')}</div></article>`
- }).join('')}</div>${strip19()}<div class="extras">${btn(icon('target',18)+'수준 진단','diagnose','soft')}${btn(icon('sound',18)+'목소리','voices','soft')}${S.age<2?btn('글자 놀이','glyphs','soft'):btn('표현 복습','book','soft')}${btn(S.age<2?'소리섬':'상황 회화',S.age<2?'safari':'talk','soft')}</div>${toggles8()}</section>`
+ }).join('')}</div>${strip19()}<div class="extras">${btn(icon('target',18)+'실력 테스트','diagnose','soft')}${btn(icon('sound',18)+'목소리','voices','soft')}${S.age<2?btn('글자 놀이','glyphs','soft'):btn('표현 복습','book','soft')}${btn(S.age<2?'소리섬':'상황 회화',S.age<2?'safari':'talk','soft')}</div>${toggles8()}</section>`
 }
 function studyDeck30(){
  let ids=listCards(deckFilter)
@@ -1167,12 +1065,6 @@ function action30(a,v){
  if(a==='flip30'){stopAudio();sheet.querySelector('.deck30').innerHTML=card30(listCards(deckFilter),+v);sheet.scrollTop=0}
 }
 function completed(i){return modes.filter((_,m)=>track().done[i+'-'+m]).length}
-function diagStart(){quiz={i:0,hits:[],qs:tiers.flatMap((_,l)=>group(l).slice(0,2).map((id,j)=>{let answer=id*3+(j?2:1);return {answer,opts:shuffle([0,1,2].map(k=>id*3+k))}}))};go('placement')}
-function placement(){
- let q=quiz.qs[quiz.i]
- if(!q)return `<div class="stage">${bar('진단 결과')}<section class="panel empty"><small>${ages[S.age]} · ${language()} 이해도</small><h1>${tiers[track().lv]}부터 시작해요</h1><p>12문항 중 ${quiz.hits.filter(Boolean).length}개 정답</p>${tiers.map((x,i)=>`<div class="line"><b>${x}</b><p>${quiz.hits.slice(i*2,i*2+2).filter(Boolean).length} / 2</p></div>`).join('')}<p>두 문제를 모두 맞히지 못한 첫 단계부터 추천해요. 말하기 실력은 별도로 연습해요.</p>${btn('추천 과정 보기','road','primary wide')}${btn('직접 단계 선택','levelSheet','link wide')}</section></div>`
- return `<div class="stage">${bar('수준 진단')}<div class="progress"><span style="width:${quiz.i/12*100}%"></span></div><p>${quiz.i+1} / 12 · 알맞은 뜻을 골라요</p><div class="panel phrase"><h2>${written8(lineOf(q.answer))}</h2>${readHint(lineOf(q.answer))}${btn(icon('sound')+' 듣기','listenId:'+q.answer,'soft')}</div><div class="answers">${q.opts.map(id=>btn(expr(id)[0],'diagPick:'+id)).join('')}</div>${btn('잘 모르겠어요','diagPick:-1','link wide')}</div>`
-}
 function splitPhrase(id){
  let s=lineOf(id)
  if(jp()){let a=typeof Intl.Segmenter==='function'?[...new Intl.Segmenter('ja',{granularity:'word'}).segment(s)].map(x=>x.segment):[...s];return a.flatMap(x=>x.length>5?[...x]:[x])}
@@ -1516,7 +1408,7 @@ function home17(a,me,lesson,meter,task,games,lab){
  }
  if(a===5){
  let modes18='<div class="modes17">'+['일상','여행','이웃','자유 대화'].map((x,i)=>btn(x,'mode17:'+[5,2,4,6][i],m===[5,2,4,6][i]?'on17':'')).join('')+'</div>';hero='<div class="art17"><small>'+({5:'일상',2:'여행',4:'이웃',6:'자유'}[m])+' '+language()+'</small><h1>'+(row?row[0]:'나만의 대화 주제')+'</h1>'+clock+progress+btn('▶　학습 시작',row?'role17:'+m:'lobby','go17 learn18')+'</div>'
- side='<div class="line"><h2>오늘의 회화</h2>'+btn(t.lv===null?'수준 테스트':tiers[t.lv],t.lv===null?'diagnose':'road','time17')+'</div><div class="speech17">'+(row?say(m)+'<details><summary>해석 보기</summary>'+row[3]+'</details><div class="wave17" aria-hidden="true">'+Array.from({length:32},(_,i)=>'<i style="height:'+Math.round(5+Math.abs(Math.sin(i*.75))*Math.sin(i/32*Math.PI)*32)+'px"></i>').join('')+'</div>'+action('눌러서 대답하기','answer17:'+m):'<p>주제와 목소리를 선택하고 자유롭게 이야기하세요.</p>'+action('자유 대화 시작','lobby'))+'</div>'+chat+review+menu('저장한 표현','saved17','book',d.saved.length+'개')
+ side='<div class="line"><h2>오늘의 회화</h2>'+btn(t.lv===null?'실력 테스트':tiers[t.lv],t.lv===null?'diagnose':'road','time17')+'</div><div class="speech17">'+(row?say(m)+'<details><summary>해석 보기</summary>'+row[3]+'</details><div class="wave17" aria-hidden="true">'+Array.from({length:32},(_,i)=>'<i style="height:'+Math.round(5+Math.abs(Math.sin(i*.75))*Math.sin(i/32*Math.PI)*32)+'px"></i>').join('')+'</div>'+action('눌러서 대답하기','answer17:'+m):'<p>주제와 목소리를 선택하고 자유롭게 이야기하세요.</p>'+action('자유 대화 시작','lobby'))+'</div>'+chat+review+menu('저장한 표현','saved17','book',d.saved.length+'개')
  side+=modes18;rest='<h2>생활 회화</h2>'+[2,8,0,11].map(k=>menu(topics[k],'topic:'+k,'talk')).join('')
  }
  return '<div class="kid24 h17 h17a'+a+'">'+intro24(a)+'<div class="layout17"><section>'+hero+'</section><section>'+side+'</section></div>'+home30(a)+home28(a)+'<section class="more17">'+strip19()+overview18()+routes17()+(a!==5?chat+review:'')+menu('목소리 스튜디오','voices','sound')+meter+rest+'</section></div>'
@@ -1554,9 +1446,9 @@ function dash(){
  if(hm52)return hm52.home()
  let t=track(),v=town10(),a=S.age,[i,m]=recommended(),r=paths18[a].flat().includes(t.resume?.i)?t.resume:null,ready=t.lv!==null,l=syllabus[r?.i??i],n=listCards().length+due().length,[d,w]=goals10(),p=Math.min(100,Math.round(log().ms/(S.goal*600)))
  let title=['몽글이와 놀자!','별빛섬 탐험대','오늘의 미션','오늘의 학습 계획','나의 회화 여권','오늘의 대화'][a]
- let start=r?'nextPath':!ready?'diagnose':totalDone()===180?'book':'nextPath',next=r?'이어 하기':!ready?'레벨 테스트':totalDone()===180?'복습하기':'학습 시작'
+ let start=r?'nextPath':!ready?'diagnose':totalDone()===180?'book':'nextPath',next=r?'이어 하기':!ready?'실력 테스트':totalDone()===180?'복습하기':'학습 시작'
  let play=(label,act,tip='',num='')=>btn((num?'<i>'+num+'</i>':'')+'<span><b>'+label+'</b>'+(tip?'<small>'+tip+'</small>':'')+'</span>'+icon('chev',16),act,'item10')
- let info=(r||ready)?l.name:'내 수준 찾기',me=`<div class="profile8">${btn(charm9(S.skyPal||0)+esc(S.learner)+icon('down',14),'people','person8')}<small>${ages[a]} · ${language()} · ${t.lv===null?'진단 전':tiers[t.lv]}</small></div>`
+ let info=(r||ready)?l.name:'내 수준 찾기',me=`<div class="profile8">${btn(charm9(S.skyPal||0)+esc(S.learner)+icon('down',14),'people','person8')}<small>${ages[a]} · ${language()} · ${t.lv===null?'단계 고르기 전':tiers[t.lv]}</small></div>`
  let status=`<div class="title10"><h1>${title}</h1>${btn('<i>★</i> '+v.gold+' 코인','shop10','money10')}</div>`
  let meter=`<section class="daily10">${btn('<span>오늘 '+Math.floor(log().ms/60000)+' / '+S.goal+'분</span><strong>'+p+'%</strong>','settings','line wide')}<div class="progress"><span style="width:${p}%"></span></div><div class="line"><small>${streak()}일 연속</small>${btn('성장 기록 '+icon('chev',14),'chart','link')}</div></section>`
  let task=`<div class="steps10">${play('하루 미션 · '+Math.min(3,d)+' / 3','tasks10','세 번 성공하면 10코인','★')}${play('주간 미션 · '+w+' / 3일','tasks10','미션 3일 달성 시 30코인','✦')}</div>`
@@ -1968,11 +1860,7 @@ function academyAction(a,v){
  case 'levelSheet':levelSheet();break
  case 'manualLv':part8=0;t.lv=k;filterLv=k;t.resume=null;go('road');break
  case 'showLv':part8=0;stopAudio();filterLv=k;render();break
- case 'diagnose':diagStart();break
- case 'diagPick':{
- let q=quiz.qs[quiz.i];if(!q)break;quiz.hits.push(q.answer===k);quiz.i++
- if(quiz.i===12){let first=quiz.hits.indexOf(false);t.lv=first<0?5:Math.floor(first/2);filterLv=t.lv;t.resume=null;course().level=Math.floor(t.lv/2);course().manual=false}
- stopAudio();render();window.scrollTo(0,0);break}
+ case 'diagnose':guide19();break
  case 'coursePick':launch(k,Math.max(0,modes.findIndex((_,m)=>!t.done[k+'-'+m])));break
  case 'unitGo':launch(...v.split('-').map(Number));break
  case 'nextPath':if(t.resume&&paths18[S.age].flat().includes(t.resume.i)){let r=t.resume;launch(r.i,r.m,null,r.idx,r.errors)}else launch(...recommended());break
@@ -2508,7 +2396,7 @@ function handleStory19(a,n){
  turn19=2;render();play(n);return true}
  return false
 }
-const vocab19=[["고양이","cat","ねこ","캣"],["코","nose","はな","노즈"],["수건","towel","タオル","타월"],["기차","train","でんしゃ","트레인"],["씨앗","seed","たね","시드"],["토끼","rabbit","うさぎ","래빗"],["파란색","blue","あお","블루"],["필통","pencil case","ふでばこ","펜슬 케이스"],["운동장","playground","こうてい","플레이그라운드"],["빌리다","borrow","かりる","바로우"],["우산","umbrella","かさ","엄브렐러"],["수영","swimming","すいえい","스위밍"],["연습","practice","れんしゅう","프랙티스"],["자료","data","しりょう","데이터"],["도착하다","arrive","つく","어라이브"],["음식을 남기다","leave food","たべものをのこす","리브 푸드"],["공유하다","share","シェアする","셰어"],["비용","cost","ひよう","코스트"],["강당","main hall","こうどう","메인 홀"],["평균","average","へいきん","애버리지"],["실험","experiment","じっけん","익스페리먼트"],["주장하다","argue","しゅちょうする","아규"],["표본","sample","サンプル","샘플"],["인과관계","causation","いんがかんけい","코제이션"],["세미나","seminar","セミナー","세미나"],["대기 명단","waiting list","キャンセルまちリスト","웨이팅 리스트"],["마감일","deadline","しめきり","데드라인"],["도입부","introduction","どうにゅう","인트러덕션"],["재분배하다","redistribute","さいぶんぱいする","리디스트리뷰트"],["검증하다","verify","けんしょうする","베리파이"],["포장 주문","takeout","もちかえり","테이크아웃"],["다시 걸다","call back","かけなおす","콜 백"],["난방","heating","だんぼう","히팅"],["보증금","deposit","しききん","디파짓"],["택배","package","にもつ","패키지"],["사과하다","apologize","あやまる","어팔러자이즈"]]
+const vocab19=[["고양이","cat","ねこ"],["코","nose","はな"],["수건","towel","タオル"],["기차","train","でんしゃ"],["씨앗","seed","たね"],["토끼","rabbit","うさぎ"],["파란색","blue","あお"],["필통","pencil case","ふでばこ"],["운동장","playground","こうてい"],["빌리다","borrow","かりる"],["우산","umbrella","かさ"],["수영","swimming","すいえい"],["연습","practice","れんしゅう"],["자료","data","しりょう"],["도착하다","arrive","つく"],["음식을 남기다","leave food","たべものをのこす"],["공유하다","share","シェアする"],["비용","cost","ひよう"],["강당","main hall","こうどう"],["평균","average","へいきん"],["실험","experiment","じっけん"],["주장하다","argue","しゅちょうする"],["표본","sample","サンプル"],["인과관계","causation","いんがかんけい"],["세미나","seminar","セミナー"],["대기 명단","waiting list","キャンセルまちリスト"],["마감일","deadline","しめきり"],["도입부","introduction","どうにゅう"],["재분배하다","redistribute","さいぶんぱいする"],["검증하다","verify","けんしょうする"],["포장 주문","takeout","もちかえり"],["다시 걸다","call back","かけなおす"],["난방","heating","だんぼう"],["보증금","deposit","しききん"],["택배","package","にもつ"],["사과하다","apologize","あやまる"]]
 const labels19=['어휘','어순','내용 이해','듣기','따라 말하기']
 const advice19=['낱말을 가리고 뜻을 떠올린 뒤 문장에서 찾아보세요.','뜻을 먼저 읽고 짧은 덩어리로 문장을 조립해 보세요.','질문의 단서를 찾고 근거 문장을 다시 읽어 보세요.','보통 속도로 듣고 놓친 부분만 천천히 다시 들어요.','예문과 인식된 문장을 비교하고 빠진 부분을 다시 말해요.']
 const base19=()=>S.age*6
@@ -2526,9 +2414,9 @@ function weak19(){
 function level19(k){return coach19().skill[k].lvl??track().lv??0}
 function next19(){
  let c=coach19(),need=due19(),i=weak19(),d=c.days[day()]||0
- if(c.live)return ['이어 하기',c.live.type==='test'?'영역별 진단':c.live.type==='review'?'오답 복습':'집중 연습',c.live.i+' / '+c.live.items.length,'resume19']
+ if(c.live)return ['이어 하기',c.live.type==='test'?'실력 테스트':c.live.type==='review'?'오답 복습':'집중 연습',c.live.i+' / '+c.live.items.length,'resume19']
  if(need.length)return ['복습 먼저',labels19[need[0][1].k]+' 다시 풀기',need.length+'문제','review19']
- if(!c.lastTest)return ['나의 출발점','영역별 진단','15문항','guide19']
+ if(!c.lastTest)return ['나의 출발점','실력 테스트','15문항','guide19']
  return [d?'한 번 더':'오늘의 추천',labels19[i]+' 집중 연습',tiers[level19(i)]+' · 5문항','train19:'+i]
 }
 function strip19(){
@@ -2542,7 +2430,7 @@ function chart19(){
 function dashboard19(){
  let c=coach19(),a=weak19(),future=due19(true),today=due19(),next=future.find(([,x])=>x.date>day()),d=day(),tries=c.skill.reduce((v,x)=>v+x.trials,0)
  let held=c.history.slice(-6).reverse()
- return '<div class="lab19"><div class="line">'+btn(icon('close'),'home','icon','닫기')+'<h2>나의 학습 코치</h2>'+btn('진단 안내','guide19','soft')+'</div><section class="hero19"><small>'+ages[S.age]+' · '+language()+' · 오늘 '+(c.days[d]||0)+'문제</small><h1>'+(tries?labels19[a]+'부터 보완해요':'어디서 시작할까요?')+'</h1><p>'+(tries?advice19[a]:'각 영역에서 맞힌 문제에 따라 다음 문제의 난이도가 달라져요.')+'</p>'+strip19()+'</section><div class="cols19"><article><h2>영역별 추천 단계</h2>'+chart19()+'<p>영역을 누르면 5문제씩 연습해요. 단계는 이 앱에서 푼 문제를 기준으로 추천해요.</p>'+btn(c.lastTest?'다시 진단하기':'영역별 진단 시작','guide19','soft wide')+'</article><article><h2>다시 만날 표현</h2><p>오늘 복습 '+today.length+'개'+(next?' · 다음 복습 '+esc(next[1].date):'')+'</p>'+(today.length?btn('오답 다시 풀기','review19','primary wide'):'')+future.slice(0,4).map(([,q])=>'<p>'+labels19[q.k]+' · '+esc(syllabus[q.id].name)+' · '+(q.date<=d?'오늘':q.date.slice(5))+'</p>').join('')+btn('기존 표현 복습 노트','book','link wide')+'<h3>최근 활동</h3>'+held.map(x=>'<div class="line"><small>'+esc(x.date.slice(5))+' · '+['진단','집중 연습','복습'][x.kind]+'</small><b>'+x.ok+' / '+x.n+'</b></div>').join('')+(held.length?'':'<p>첫 연습을 마치면 여기에 기록이 남아요.</p>')+'</article></div>'+storyMenu19()+medals19()+'</div>'
+ return '<div class="lab19"><div class="line">'+btn(icon('close'),'home','icon','닫기')+'<h2>나의 학습 코치</h2>'+btn('실력 테스트','guide19','soft')+'</div><section class="hero19"><small>'+ages[S.age]+' · '+language()+' · 오늘 '+(c.days[d]||0)+'문제</small><h1>'+(tries?labels19[a]+'부터 보완해요':'어디서 시작할까요?')+'</h1><p>'+(tries?advice19[a]:'각 영역에서 맞힌 문제에 따라 다음 문제의 난이도가 달라져요.')+'</p>'+strip19()+'</section><div class="cols19"><article><h2>영역별 추천 단계</h2>'+chart19()+'<p>영역을 누르면 5문제씩 연습해요. 단계는 이 앱에서 푼 문제를 기준으로 추천해요.</p>'+btn(c.lastTest?'실력 테스트 다시 풀기':'실력 테스트 시작','guide19','soft wide')+'</article><article><h2>다시 만날 표현</h2><p>오늘 복습 '+today.length+'개'+(next?' · 다음 복습 '+esc(next[1].date):'')+'</p>'+(today.length?btn('오답 다시 풀기','review19','primary wide'):'')+future.slice(0,4).map(([,q])=>'<p>'+labels19[q.k]+' · '+esc(syllabus[q.id].name)+' · '+(q.date<=d?'오늘':q.date.slice(5))+'</p>').join('')+btn('기존 표현 복습 노트','book','link wide')+'<h3>최근 활동</h3>'+held.map(x=>'<div class="line"><small>'+esc(x.date.slice(5))+' · '+['실력 테스트','집중 연습','복습'][x.kind]+'</small><b>'+x.ok+' / '+x.n+'</b></div>').join('')+(held.length?'':'<p>첫 연습을 마치면 여기에 기록이 남아요.</p>')+'</article></div>'+storyMenu19()+medals19()+'</div>'
 }
 function medals19(){
  if(S.age>1)return ''
@@ -2550,7 +2438,7 @@ function medals19(){
  return '<article class="isles19"><h2>별빛 탐험 수첩 · '+n+' / 6</h2><p>집중 연습에서 3문제 이상 맞히면 하루에 한 친구를 만나요.</p><div>'+['새싹','물방울','햇살','달빛','무지개','별빛'].map((x,i)=>'<span class="'+(i<n?'got19':'')+'">'+toy15([0,2,5,7,10,16][i])+'<small>'+x+'</small></span>').join('')+'</div></article>'
 }
 function guide19(){
- openSheet('<h2>영역별 진단</h2><p>어휘, 어순, 내용 이해, 듣기, 따라 말하기를 세 번씩 확인해요. 약 5~10분 걸려요.</p><p>듣기와 말하기는 건너뛸 수 있어요. 따라 말하기는 인식된 문장이 예문과 맞는지 확인해요. 음소나 억양은 평가하지 않아요.</p><p>추천 단계는 직접 적용할 때만 기존 코스에 반영돼요.</p>'+btn('15문항 시작','start19','primary wide')+btn('뜻 고르기 12문항으로 빠르게 진단','diagnose','link wide space'))
+ openSheet('<h2>실력 테스트</h2><p>어휘, 어순, 내용 이해, 듣기, 따라 말하기를 세 문제씩 모두 15문제 풀어요. 맞히면 다음 문제가 어려워지고, 5~10분이면 끝나요.</p><p>듣기와 말하기는 건너뛸 수 있어요. 끝나면 알맞은 단계를 알려 줘요.</p>'+btn(coach19().live?.type==='test'?'이어서 풀기':'15문제 시작',coach19().live?.type==='test'?'resume19':'start19','primary wide')+(track().lv===null?btn('테스트 없이 1단계부터 시작','manualLv:0','soft wide space'):btn('단계를 직접 고르기','levelSheet','link wide space')))
 }
 function mk19(k,l,j,mode){
  let key=base19()+l,id=key+90,row=(k+j)%3
@@ -2615,7 +2503,7 @@ function lab19(){
  let right=k===0?v[0]:k===1?w:k===2?q.opts[0]:ko
  body+='<section role="status" class="result19 '+(f.ok?'yes19':'')+'"><b>'+(f.skip?'이번 문항은 미측정':f.ok?'정확해요!':'여기를 다시 살펴보세요')+'</b><h3>'+esc(right)+'</h3>'+(k===3?'<p>'+written8(w)+'</p>':'')+(k===2?'<p>근거 · '+esc(ko)+'</p>':'')+(k===4&&draft19?'<p>내 문장 · '+esc(draft19)+'</p>':'')+(k===0?readHint(sound19(q),jp()?undefined:v[3]):readHint(w))+(f.ok?'':'<p>'+advice19[k]+'</p>')+'</section>'+btn(i+1===items.length?'결과 확인':'다음 문제 →','next19','primary wide space')
  }
- return '<div class="lab19">'+bar(test?'영역별 진단':g.type==='review'?'다시 풀기':'집중 연습','coach19')+'<div class="progress"><span style="width:'+100*(i+Number(!!f))/items.length+'%"></span></div><div class="line"><b>'+labels19[k]+' · '+tiers[q.l]+'</b><small>'+(i+1)+' / '+items.length+'</small></div><article><small>'+esc(syllabus[id].name)+'</small><h2>'+prompt+'</h2>'+body+'</article></div>'
+ return '<div class="lab19">'+bar(test?'실력 테스트':g.type==='review'?'다시 풀기':'집중 연습','coach19')+'<div class="progress"><span style="width:'+100*(i+Number(!!f))/items.length+'%"></span></div><div class="line"><b>'+labels19[k]+' · '+tiers[q.l]+'</b><small>'+(i+1)+' / '+items.length+'</small></div><article><small>'+esc(syllabus[id].name)+'</small><h2>'+prompt+'</h2>'+body+'</article></div>'
 }
 function score19(ok,skip=false){
  let g=coach19().live,q=g.items[g.i],k=q.k
@@ -2653,7 +2541,7 @@ function commit19(){
  }
  }
  let vals=results.map(r=>r?.n>=2?r.l:null).filter(x=>x!==null).sort((a,b)=>a-b)
- let level=g.type==='test'&&vals.length>=3?vals[Math.floor((vals.length-1)/2)]:null
+ let level=g.type==='test'&&vals.length>=2?vals[Math.floor((vals.length-1)/2)]:null
  let badge=S.age<2&&g.type==='drill'&&ok>=3&&c.badges.length<6&&!c.badges.includes(dayKey)
  if(badge){c.badges.push(dayKey);earn10()}
  if(n){c.days[dayKey]=(c.days[dayKey]||0)+n;log().rounds++;log()[S.lang]+=n;log().completed=(log().completed||0)+n;if(g.type==='review')log().reviews+=n}
@@ -2664,7 +2552,7 @@ function commit19(){
 function result19(){
  let c=coach19(),r=c.history.at(-1)
  if(!r)return dashboard19()
- return '<div class="lab19">'+bar('학습 결과','coach19')+'<section class="hero19"><small>'+ages[S.age]+' · '+language()+'</small><h1>'+(r.n?r.ok+' / '+r.n+' 정답':'측정한 문항이 없어요')+'</h1><p>'+(r.kind===0?r.level!==null?'코스 추천 · '+tiers[r.level]+'　측정된 영역의 중앙 단계예요.':'추천하려면 세 영역 이상에서 두 문제씩 풀어 주세요.':'한 번 틀린 문제는 오늘 다시 만나고, 맞히면 1·3·7·14일 뒤에 만나요.')+'</p>'+(r.badge?'<b>새로운 탐험 친구가 찾아왔어요!</b>':'')+'</section><article>'+r.results.map((v,i)=>v?'<div class="line"><b>'+labels19[i]+'　'+v.ok+' / '+v.n+'</b><span>'+(v.n<2&&r.kind===0?'표본 부족':v.l===null?'미측정':tiers[v.l])+'</span></div>'+(v.n>v.ok?'<p>'+advice19[i]+'</p>':''):r.kind===0?'<p>'+labels19[i]+' · 미측정</p>':'').join('')+(r.level!==null?btn(tiers[r.level]+' 코스로 설정','apply19','primary wide space'):'')+btn(due19().length?'오답 바로 풀기':'영역별 분석 보기',due19().length?'review19':'coach19','soft wide space')+btn('홈으로','home','link wide')+'</article>'+medals19()+'</div>'
+ return '<div class="lab19">'+bar('학습 결과','coach19')+'<section class="hero19"><small>'+ages[S.age]+' · '+language()+'</small><h1>'+(r.n?r.ok+' / '+r.n+' 정답':'측정한 문항이 없어요')+'</h1><p>'+(r.kind===0?r.level!==null?'알맞은 단계 · '+tiers[r.level]+'　푼 영역의 가운데 단계예요.':'단계를 추천하려면 두 영역 이상에서 두 문제씩 풀어 주세요.':'한 번 틀린 문제는 오늘 다시 만나고, 맞히면 1·3·7·14일 뒤에 만나요.')+'</p>'+(r.badge?'<b>새로운 탐험 친구가 찾아왔어요!</b>':'')+'</section><article>'+r.results.map((v,i)=>v?'<div class="line"><b>'+labels19[i]+'　'+v.ok+' / '+v.n+'</b><span>'+(v.n<2&&r.kind===0?'표본 부족':v.l===null?'미측정':tiers[v.l])+'</span></div>'+(v.n>v.ok?'<p>'+advice19[i]+'</p>':''):r.kind===0?'<p>'+labels19[i]+' · 미측정</p>':'').join('')+(r.level!==null?btn(tiers[r.level]+' 단계로 시작하기','apply19','primary wide space'):'')+btn(due19().length?'오답 바로 풀기':'영역별 분석 보기',due19().length?'review19':'coach19','soft wide space')+btn('홈으로','home','link wide')+'</article>'+medals19()+'</div>'
 }
 function act19(a,v){
  let n=Number(v)
@@ -3935,7 +3823,7 @@ function tile24(name,key,ico,desc='',n=0){
 }
 function intro24(a){
  let t=track(),pc=Math.min(100,Math.round(log().ms/(S.goal*600))),mins=Math.floor(log().ms/60000)
- return `<div class="hello24">${btn(`<i>${icon('book',18)}</i><span>${esc(S.learner||'나')}</span>`+icon('down',14),'people','who24','학습자 변경')}${btn(t.lv===null?'수준 테스트':tiers[t.lv],t.lv===null?'diagnose':'level24','tag24')}<div class="pace24">${btn(`오늘 ${mins} / ${S.goal}분`,'settings')}<i><b style="width:${pc}%"></b></i></div></div>`
+ return `<div class="hello24">${btn(`<i>${icon('book',18)}</i><span>${esc(S.learner||'나')}</span>`+icon('down',14),'people','who24','학습자 변경')}${btn(t.lv===null?'실력 테스트':tiers[t.lv],t.lv===null?'diagnose':'level24','tag24')}<div class="pace24">${btn(`오늘 ${mins} / ${S.goal}분`,'settings')}<i><b style="width:${pc}%"></b></i></div></div>`
 }
 function front24(a,lesson,meter,rest){
  let t=track(),m=select17(),d=path17(),idx=recommended()[0],row=dialogs17[m]?.[0],jpIndex=1+Number(jp()),n=listCards().length+due().length,z=[0,1,2].find(x=>d.done['blank'+x]!==day())??0
@@ -4123,7 +4011,7 @@ function chart25(){
  <section class="box25" aria-live="polite"><div class="line">${btn('‹','date25:'+days[Math.max(0,days.indexOf(focus)-1)],'icon','이전 날짜')}<h2>${focus===day()?'오늘':focus.slice(5).replace('-','월 ')+'일'}의 활동</h2>${btn('›','date25:'+days[Math.min(p-1,days.indexOf(focus)+1)],'icon','다음 날짜')}</div>
  ${[['학습 시간',duration(record.ms||0)],['영어 연습',(record.en||0)+'회'],['일본어 연습',(record.ja||0)+'회'],['완료한 회화',(record.rounds||0)+'개'],['복습한 표현',(record.reviews||0)+'개']].map(([t,v])=>`<div class="line fact25"><span>${t}</span><b>${v}</b></div>`).join('')}</section></div>
  <div class="split25"><section class="box25"><div class="line"><h2>${language()} 과정</h2>${btn('단계 선택','levelSheet','link')}</div><p>완료한 연습 ${totalDone()} / 180${S.age<2?' · 글자 짝 '+Object.keys(track().glyph).length+' / '+chars().length*2:''}</p>${tiers.map((n,l)=>{let num=group(l).reduce((v,i)=>v+completed(i),0);return '<div class="levelbar"><b>'+n+'</b><div class="progress"><span style="width:'+num/30*100+'%"></span></div><small>'+num+' / 30</small></div>'}).join('')}</section>
- <section class="box25"><h2>자주 틀린 표현</h2>${weak.map(([k,n])=>`<p>${esc(k)} · ${n}회</p>`).join('')||'<p>말하기와 대화 교정 기록이 쌓이면 여기에 보여요.</p>'}${btn('틀린 문장 복습','weak8','soft wide')}<h3>4턴 회화 난이도</h3>${course().level===null?'진단 전':levels[course().level]} ${btn(course().level===null?'레벨 테스트':'다시 테스트하기','retest','link')}</section></div>${strip19()}<details class="box25"><summary>오늘 목표와 최근 14일 상세 기록</summary>${goal()}${chart().split('<h2 class="sp">최근 14일 기록</h2>').pop()}</details></div>`
+ <section class="box25"><h2>자주 틀린 표현</h2>${weak.map(([k,n])=>`<p>${esc(k)} · ${n}회</p>`).join('')||'<p>말하기와 대화 교정 기록이 쌓이면 여기에 보여요.</p>'}${btn('틀린 문장 복습','weak8','soft wide')}<h3>4턴 회화 난이도</h3>${course().level===null?'단계 고르기 전':levels[course().level]} ${btn(course().level===null?'실력 테스트':'다시 테스트하기','retest','link')}</section></div>${strip19()}<details class="box25"><summary>오늘 목표와 최근 14일 상세 기록</summary>${goal()}${chart().split('<h2 class="sp">최근 14일 기록</h2>').pop()}</details></div>`
 }
 
 let settingsTab25=0
@@ -4136,12 +4024,12 @@ function settings25(init=true){
  <section ${tab===0?'':'hidden'}>${window.light41?.()||''}<h3>하루 목표</h3>${choice([10,15,20].map(n=>[n,n+'분']),draft.goal,'setgoal')}<small>영어와 일본어를 합친 하루 학습 시간이에요.</small>
  ${tile24('학습 알림','alarm','bell',S.alarm?S.time:'알림 시간 설정',1)}
  <h3>${language()} 4턴 회화 난이도</h3>${c.level===null?'<p>레벨 테스트 후 자동으로 설정돼요.</p>':choice([['auto','자동'],...levels.map((n,i)=>[i,n])],draft.level,'setlevel')+'<small>자동 모드에서는 대화 결과에 따라 단계가 바뀌어요.</small>'}
- ${btn(c.level===null?'레벨 테스트 시작':'레벨 테스트 다시 보기','retest','link')}${tile24('학습 모드','ages','home',ages[S.age])}${tile24('코스 단계 선택','levelSheet','book',track().lv==null?'진단 전':tiers[track().lv],2)}</section>
+ ${btn('실력 테스트','retest','link')}${tile24('학습 모드','ages','home',ages[S.age])}${tile24('코스 단계 선택','levelSheet','book',track().lv==null?'단계 고르기 전':tiers[track().lv],2)}</section>
  <section ${tab===1?'':'hidden'}><h3>목소리</h3><p>${azure60.ready()?'Azure 목소리로 읽어요. 한국어 '+azure60.voice('ko')[1]+' · 영어 '+azure60.voice('en')[1]+' · 일본어 '+azure60.voice('ja')[1]:'Azure 목소리를 연결하면 수업과 회화를 읽어 줘요.'}</p>
  ${btn(icon('sound',18)+(azure60.ready()?' 목소리와 속도 바꾸기':' Azure 목소리 연결하기'),'voices','prime24 wide')}
  <label class="line space"><b>상대방 대사 자동 재생</b><input type="checkbox" id="say" ${draft.say?'checked':''}></label>
  <p>마이크를 쓰면 브라우저의 음성 인식 서비스로 음성이 전송될 수 있어요.</p></section>
- <section ${tab===2?'':'hidden'}>${tile24('학습자 변경 및 추가','people','home',esc(S.learner||'나'))}${tile24('영역별 진단과 분석','coach19','chart','학습 현황',2)}${tile24('백업과 기기 동기화','storage8','save','학습 기록 관리',1)}
+ <section ${tab===2?'':'hidden'}>${tile24('학습자 변경 및 추가','people','home',esc(S.learner||'나'))}${tile24('실력 테스트와 분석','coach19','chart','학습 현황',2)}${tile24('백업과 기기 동기화','storage8','save','학습 기록 관리',1)}
  <p>학습 기록은 이 브라우저에 저장돼요.</p><details><summary>초기화 옵션</summary><p>현재 학습자의 진도와 기록을 지우기 전에 백업해 주세요.</p>${btn('학습자 초기화','reset8','danger8 wide')}</details></section>
  ${tab===2?'':btn('변경사항 저장','primarySave','prime24 wide')}</div>`)
 }
@@ -4530,7 +4418,7 @@ function read25(value,speed=S.koSpeed25||1,_name,_net,repeat=false,complete32=nu
  readParts25(repeat?String(value).split(/[,，]\s*/):[value],{rate:speed*(repeat?.85:S.age<2?.95:1),onstart:complete32?signal33:null,done:ok=>{if(ok)complete32?.();else end32()}})
 }
 
-const views={room22,quiz22,parent21,exam21,review21,class20,school20,story19,lab19,coach19:dashboard19,result19,mini17,townPage10,valleyGame,playroom9,phonics8,dictate,isle,abc,zero,chat,lobby:lobby25,home:dash,lang59:()=>hm52.lang(),exam59:()=>hm52.exams(),wrong59:()=>hm52.wrongs(),month58:()=>mon58.view(),road:stageList,talk:talk25,book:review25,chart:chart25,test,learn,result,summary,glyphs:glyphBook,trace,safari,quest,practice,placement,finishPath,puzzleView}
+const views={room22,quiz22,parent21,exam21,review21,class20,school20,story19,lab19,coach19:dashboard19,result19,mini17,townPage10,valleyGame,playroom9,phonics8,dictate,isle,abc,zero,chat,lobby:lobby25,home:dash,lang59:()=>hm52.lang(),exam59:()=>hm52.exams(),wrong59:()=>hm52.wrongs(),month58:()=>mon58.view(),voca62:()=>voc62.view(),road:stageList,talk:talk25,book:review25,chart:chart25,learn,summary,glyphs:glyphBook,trace,safari,quest,practice,finishPath,puzzleView}
 function render(){if(auto32)stopAudio();clearTimeout(move12);if(capture)stopCapture();if(mic)stopAudio();
  let style24=document.documentElement.style; const k52=look52();style24.setProperty('--a24',hue24[k52]);style24.setProperty('--bg24',paper24[k52]);style24.setProperty('--t24',tint24[k52]);
  window.month58&&mon58?.keep();let tabs=navitems.some(([p])=>p===page),head52=tabs?headerNew():'',body52,own52=S.age
@@ -4549,13 +4437,13 @@ function pause(end=false){if(page==='chat'){hang();drawChat()}
 function tick(){
  if(mic||calling||speaking||capture||recorder?.state==='recording'||window.azure60?.playing())nowActive()
  let now=Date.now(),d=new Date()
- if(day()!==currentDay){currentDay=day();if(!['learn','test','zero','chat','practice','trace','glyphs','quest','placement','puzzleView','isle','dictate','phonics8','playroom9','class20','room22','quiz22','story19','lab19','mini17','valleyGame','mini17'].includes(page)&&!sheet.open)render();save()}
+ if(day()!==currentDay){currentDay=day();if(!['learn','zero','chat','practice','trace','glyphs','quest','puzzleView','isle','dictate','phonics8','playroom9','class20','room22','quiz22','story19','lab19','mini17','valleyGame','mini17'].includes(page)&&!sheet.open)render();save()}
  if(S.alarm&&S.time===pad(d.getHours())+':'+pad(d.getMinutes())&&S.alertDay!==day()&&!document.hidden){
  S.alertDay=day();save()
- if(!sheet.open&&!['test','learn','zero','chat','practice','trace','glyphs','quest','placement','puzzleView','isle','dictate','phonics8','playroom9','class20','room22','quiz22','story19','lab19','mini17','valleyGame'].includes(page))openSheet('<h2>몽글엠스쿨 학습 시간이에요</h2><p>오늘의 '+S.goal+'분을 시작해 볼까요?</p>'+btn('학습 시작','daily','primary wide')+btn('나중에','dismiss','soft wide space'))
+ if(!sheet.open&&!['learn','zero','chat','practice','trace','glyphs','quest','puzzleView','isle','dictate','phonics8','playroom9','class20','room22','quiz22','story19','lab19','mini17','valleyGame'].includes(page))openSheet('<h2>몽글엠스쿨 학습 시간이에요</h2><p>오늘의 '+S.goal+'분을 시작해 볼까요?</p>'+btn('학습 시작','daily','primary wide')+btn('나중에','dismiss','soft wide space'))
  else toast('몽글엠스쿨 학습 시간이에요!')
  }
- if(['test','learn','zero','chat','practice','trace','glyphs','quest','placement','puzzleView','isle','dictate','phonics8','playroom9','class20','room22','quiz22','story19','lab19','mini17','valleyGame'].includes(page)&&!document.hidden&&!sheet.open&&!paused&&!(page==='chat'&&busy)){
+ if(['learn','zero','chat','practice','trace','glyphs','quest','puzzleView','isle','dictate','phonics8','playroom9','class20','room22','quiz22','story19','lab19','mini17','valleyGame'].includes(page)&&!document.hidden&&!sheet.open&&!paused&&!(page==='chat'&&busy)){
  let delta=now-last,prev=left()
  if(delta>=0&&delta<2500&&now-awake<60000){
  log().ms+=delta;let clock=$('#clock');if(clock)clock.textContent=duration(left())
@@ -4581,6 +4469,7 @@ document.addEventListener('click',e=>{
  if(a.endsWith('47')&&talk47)return talk47.act(a,v)
  if(a.endsWith('46')&&kor46)return kor46.act(a,v)
  if(a.endsWith('54')&&bank54)return bank54.act(a,v)
+ if(a.endsWith('62')&&voc62)return voc62.act(a,v)
  if(a.endsWith('58')&&mon58){stopAudio();return mon58.act(a,v)}
  if(a==='level59')return hm52.level()
  if(a.endsWith('43')&&examPanel)return examPanel.act(a,v)
@@ -4652,7 +4541,7 @@ case 'cloudEnter':{
 case 'basic':aiFail();break
 case 'cancelAI':stopAI();closeSheet();break
 
- case 'language':openSheet('<h2>학습 언어</h2>'+['en','ja'].map(l=>btn(flag(l)+(l==='en'?'영어':'일본어')+' · '+(tiers[S.tracks[l+S.age]?.lv]||'진단 전')+(l===S.lang?icon('check'):''),'lang:'+l,'soft wide space')).join('')+'<p>언어별로 진도와 복습 노트가 따로 저장돼요.</p>');break
+ case 'language':openSheet('<h2>학습 언어</h2>'+['en','ja'].map(l=>btn(flag(l)+(l==='en'?'영어':'일본어')+' · '+(tiers[S.tracks[l+S.age]?.lv]||'단계 고르기 전')+(l===S.lang?icon('check'):''),'lang:'+l,'soft wide space')).join('')+'<p>언어별로 진도와 복습 노트가 따로 저장돼요.</p>');break
  case 'lang':part8=0;picture8=-1;glyphPage=0;filterLv=-1;sceneFilter=deckFilter=0;S.lang=v;reviewAll=true;go(page);break
  case 'dismiss':case 'continue':paused=false;closeSheet();break
  case 'settings':settings();break
@@ -4663,11 +4552,9 @@ case 'cancelAI':stopAI();closeSheet();break
  case 'google':case 'ics':calendar(a==='google');break
  case 'exit':exit();break
  case 'pause':pause();break
- case 'test':testStart();break
- case 'retest':testStart(true);break
+ case 'retest':guide19();break
  case 'answer':if(c.test.answer)return;c.test.answer=Number(v);render();$('.feedback').scrollIntoView({block:'nearest'});break
- case 'testNext':testNext();break
- case 'topic':if(c.level===null){c.requested=Number(v);openSheet('<h2>'+topics[v]+'</h2><p>먼저 6문항으로 '+language()+' 수준을 확인하고, 이 상황에 맞는 대화를 시작해요.</p>'+btn('레벨 테스트 시작','test','primary wide'));break}start(Number(v));break
+ case 'topic':start(Number(v));break
  case 'daily':case 'resume':start();break
  case 'replace':start(...pending,true);break
  case 'nextTopic':start(c.next);break
@@ -4686,7 +4573,7 @@ case 'cancelAI':stopAI();closeSheet();break
  case 'mic':listen();break
  case 'hear':speak(unit(v).ex[1]);break
  case 'example':case 'exampleShort':speak(current().ex[a==='example'?1:r.lv===0?0:1]);break
- case 'sound':speak(page==='test'?tests[S.lang][c.test.i][0]:prompt(r,current()));break
+ case 'sound':speak(prompt(r,current()));break
  case 'ending':speak(endings[c.summary.topic].split('|')[S.lang==='en'?1:2]);break
  }
 })

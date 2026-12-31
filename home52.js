@@ -7,7 +7,7 @@ const ageOf=g=>g<6?1:g<9?2:3
 const grade=()=>d.reg().g,chosen=()=>{const S=d.S(),r=d.reg();return Number.isInteger(S.grade52)||!!(r.last27||Object.keys(r.kor46?.done||{}).length||Object.keys(r.kor46?.pos||{}).length)}
 /* 화면이 어느 탭에 속하는지. 첫 페이지는 '' */
 const SCHOOL=['school20','room22','quiz22','class20','exam21','review21','parent21','exam59','wrong59']
-const side=p=>p==='home'?'':p==='month58'?(d.S().tab59||'school'):SCHOOL.includes(p)?'school':'lang'
+const side=p=>p==='home'?'':p==='month58'||p==='voca62'&&d.S().tab59==='school'?(d.S().tab59||'school'):SCHOOL.includes(p)?'school':'lang'
 const front=()=>side(d.page())==='school'?'school20':'lang59'
 const SUBS={school:[['school20','과목 수업','book'],['exam59','시험','edit'],['wrong59','오답','target'],['month58','수업 체크','cal']],lang:[['lang59','오늘','home'],['road','코스','grid'],['talk','회화','talk'],['lobby','자유 대화','mic'],['book','복습','book'],['month58','수업 체크','cal']]}
 function header(){
@@ -67,8 +67,8 @@ function lang(){
  const now='<section class="today52"><div class="head52"><h2>오늘의 '+d.lang()+' 회화</h2></div>'+(window.pic61?.pic('t'+(String(x.act).match(/:(\d+)/)||[])[1],'limg61')||'')+btn('<i class="k52 k52talk">'+icon(x.done?'check':'mic',20)+'</i><span><small>'+esc(x.sub)+'</small><strong>'+esc(x.title)+'</strong></span><em>'+(x.done?'한 번 더':x.go||'시작')+'</em>',x.act,'job52')+(n?btn('<i class="k52 k52read">'+icon('book',20)+'</i><span><small>복습</small><strong>오늘 볼 표현 '+n+'개</strong></span><em>복습</em>','book','job52'):'')+'</section>'
  const play=(t,l)=>'<section class="pick52"><h2>'+t+'</h2><div>'+l.map(([n,k,i])=>btn('<i class="k52 k52'+i+'">'+icon(i,22)+'</i>'+n,k)).join('')+'</div></section>'
  if(a===0)return '<div class="home52 kid52">'+top+d.village()+now+play('놀이',[['글자 쓰기','glyphs','edit'],['풍선 톡톡','fun10:0','star'],['소리섬','safari','sound'],['놀이 광장','games10','grid'],['스티커북','album9','book'],['내 마을','townPage10','home']])+'</div>'
- if(a===1)return '<div class="home52">'+top+now+play('바로 가기',[['단계별 코스','road','grid'],['상황 회화','talk','talk'],['자유 대화','lobby','sound'],['단어 도감','cards17','book'],['글자 놀이','glyphs','edit'],['내 마을','townPage10','home']])+'<section class="play52"><div class="head52"><h2>쉬는 시간 놀이</h2>'+btn('모두 보기','games10','link52')+'</div>'+d.island()+'</section></div>'
- return '<div class="home52">'+top+now+play('바로 가기',[['단계별 코스','road','grid'],['상황 회화','talk','talk'],['자유 대화','lobby','sound'],['저장한 표현','saved17','book'],['글자 쓰기','glyphs','edit'],['학습 기록','chart','star']])+'</div>'
+ if(a===1)return '<div class="home52">'+top+now+play('바로 가기',[['단계별 코스','road','grid'],['상황 회화','talk','talk'],['영어 낱말장','open62','edit'],['단어 도감','cards17','book'],['글자 놀이','glyphs','edit'],['내 마을','townPage10','home']])+'<section class="play52"><div class="head52"><h2>쉬는 시간 놀이</h2>'+btn('모두 보기','games10','link52')+'</div>'+d.island()+'</section></div>'
+ return '<div class="home52">'+top+now+play('바로 가기',[['상황 회화','talk','talk'],['자유 대화','lobby','sound'],['영어 낱말장','open62','edit'],['저장한 표현','saved17','book'],['글자 쓰기','glyphs','grid'],['학습 기록','chart','star']])+'</div>'
 }
 /* ---------- 학원 시험, 오답 화면 ---------- */
 function exams(){
@@ -152,6 +152,8 @@ document.head.insertAdjacentHTML('beforeend',`<style>
 @media(max-width:759px){.doors59,.under59{grid-template-columns:minmax(0,1fr);gap:13px}.first59{gap:14px}.door59{padding:20px;min-height:0;border-radius:24px}.door59 .pics59{right:14px;top:14px}.door59 .pics59 img{width:46px}.go59{padding-top:16px;width:100%}#app .go59 .in59{flex:1;justify-content:center}
 #app .subs59 button svg{display:none}#app .subs59 button{padding:6px 9px;font-size:15px}#app .subs59>div{min-width:100%;gap:2px}.subs59{margin-top:0}}
 @media(max-width:380px){#app .logo59{font-size:18px}#app .chip59{padding:6px 10px;font-size:14px}.door59 .pics59 img:nth-child(3){display:none}#app .subs59 button{padding:6px 7px;font-size:14.5px}}
+@media(min-width:760px) and (max-width:959px){#app .head59 nav button{padding:6px 12px;gap:7px;font-size:17px;white-space:nowrap}.head59 .tools59{flex:none}#app .head59 .mute60{font-size:0;gap:0;width:44px;padding:0;justify-content:center}}
+@media(max-width:345px){.head59 .tools59{gap:3px}#app .head59 .chip59{padding:6px 7px;font-size:13px}#app .head59 .mute60,#app .head59 .gear59{width:36px;min-width:36px}}
 </style>`)
 return {home,lang,exams,wrongs,header,level,side,front,act,grade,ageOf,planner,plan,chosen}
 }
