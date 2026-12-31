@@ -1,4 +1,4 @@
-/* 놀이 화면 새로 그리기(별빛 편의점, 도깨비 대결, 친구 구출, 숲속 이야기)와 손맛 효과(풍선 터지기, 낚아 올리기)
+/* 놀이 화면 그리기(풍선 톡톡부터 숲속 이야기까지 여덟 가지)와 손맛 효과(풍선 터지기, 낚아 올리기)
    놀이 규칙은 app8.js 의 begin10, prep10, act10 이 맡고 여기는 모양과 효과만 맡는다 */
 window.play75=(()=>{
 const calm=()=>matchMedia('(prefers-reduced-motion: reduce)').matches
@@ -13,7 +13,7 @@ let busy=false
 const later=(ms,f)=>setTimeout(f,ms)
 /* 풍선: 눌리며 부풀었다가 조각나 흩어진다 */
 function pop(el,done){
- if(busy)return;const r=el.getBoundingClientRect(),color=['#ef5f6b','#2ba89c','#f2ab27','#6d8cf0'][[...el.parentNode.children].indexOf(el)%4]
+ if(busy)return;const r=el.getBoundingClientRect(),color=['#ff3b3b','#2ad0c8','#ffd500','#bf63e8'][[...el.parentNode.children].indexOf(el)%4]
  if(calm()){sfx.pop();return done()}
  busy=true;el.animate([{transform:'scale(1)'},{transform:'scale(.9,.84)',offset:.35},{transform:'scale(1.17)',offset:1}],{duration:150,fill:'forwards',easing:'ease-out'})
  later(150,()=>{
@@ -30,7 +30,7 @@ function dodge(el,done,far=0){sfx.no();if(calm()||busy)return done();busy=true;e
 /* 낚시: 찌가 흔들리고, 줄이 팽팽해지고, 물고기가 물 밖으로 끌려 올라온다 */
 function haul(el,scene,done){
  if(busy)return;if(calm()){sfx.splash();return done()}
- busy=true;const s=scene.getBoundingClientRect(),r=el.getBoundingClientRect(),css=getComputedStyle(scene),v=k=>parseFloat(css.getPropertyValue(k)),tx=s.left+s.width*v('--rx75'),ty=s.top+s.height*v('--ry75')
+ busy=true;const {x:ax,y:ay,s}=tip(scene),r=el.getBoundingClientRect(),tx=s.left+ax,ty=s.top+ay;scene.querySelector('.rig76')?.remove()
  const box=document.createElement('div');box.className='fx75';document.body.append(box)
  const fish=el.cloneNode(true);fish.removeAttribute('data-a');fish.className='fish75';fish.style.cssText='left:'+r.left+'px;top:'+r.top+'px;width:'+r.width+'px;height:'+r.height+'px;font-size:'+getComputedStyle(el).fontSize;{const a=fish.querySelector('b'),c=el.querySelector('b');if(a&&c)a.style.fontSize=getComputedStyle(c).fontSize}el.style.visibility='hidden'
  box.innerHTML='<svg width="100%" height="100%"><path fill="none" stroke="#fffef2" stroke-width="3" stroke-linecap="round"/></svg>';box.append(fish);const line=box.querySelector('path')
@@ -45,28 +45,40 @@ function haul(el,scene,done){
   sfx.yes();later(260,()=>{busy=false;done();box.remove()})}
  requestAnimationFrame(frame)
 }
-/* ---------- 놀이 화면 ---------- */
-const I=n=>'<img src="./pic74/'+n+'.webp" alt="" draggable="false">',lock='<svg viewBox="0 0 40 46"><path d="M10 20v-7a10 10 0 0 1 20 0v7" fill="none" stroke="#4b2b16" stroke-width="9"/><path d="M10 20v-7a10 10 0 0 1 20 0v7" fill="none" stroke="#d9dee6" stroke-width="4.5"/><rect x="4" y="19" width="32" height="24" rx="6" fill="#ffc93d" stroke="#4b2b16" stroke-width="3"/><circle cx="20" cy="29" r="3.6" fill="#4b2b16"/><path d="M20 30v6" stroke="#4b2b16" stroke-width="3.4" stroke-linecap="round"/></svg>'
-const heart='<svg viewBox="0 0 32 29"><path d="M16 27S2 18.500 2 9.700A7.300 7.300 0 0 1 16 6.600 7.300 7.300 0 0 1 30 9.700C30 18.500 16 27 16 27z" fill="#ff5a6a" stroke="#4b2b16" stroke-width="2.600"/></svg>'
-/* 도깨비: 뿔 하나, 방망이를 든 장난꾸러기(직접 그린 그림) */
-const goblin=(hurt)=>'<svg class="gob75 '+(hurt?'hurt75':'')+'" viewBox="0 0 220 230" aria-hidden="true"><g stroke="#3b1f12" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"><path d="M168 150c26-6 38-34 34-62-2-14-22-18-28-4-6 16-6 38-18 48z" fill="#c98a4b"/><g fill="#8a5a2c"><circle cx="186" cy="92" r="4"/><circle cx="192" cy="112" r="4"/><circle cx="180" cy="124" r="4"/></g><path d="M62 190c-4 18-14 24-24 26h40l8-20zM140 196l8 20h38c-10-4-18-12-22-28z" fill="#5a4a9c"/><path d="M110 40c-52 0-78 38-78 84 0 48 32 80 78 80s78-32 78-80c0-46-26-84-78-84z" fill="#7a66c8"/><path d="M96 44c0-22 6-34 16-40 10 8 14 22 12 40z" fill="#ffd76a"/><path d="M34 104c-16-6-26-2-28 8 2 12 16 18 28 14zM186 104c12-6 20-4 22 6" fill="#7a66c8"/><path d="M58 150c10 40 94 40 104 0-14 8-90 8-104 0z" fill="#ffb74a"/></g><g fill="#fff" stroke="#3b1f12" stroke-width="4"><ellipse cx="82" cy="100" rx="17" ry="'+(hurt?5:20)+'"/><ellipse cx="138" cy="100" rx="17" ry="'+(hurt?5:20)+'"/></g>'+(hurt?'':'<circle cx="86" cy="104" r="8" fill="#2a1710"/><circle cx="134" cy="104" r="8" fill="#2a1710"/>')+'<g fill="none" stroke="#3b1f12" stroke-width="5" stroke-linecap="round"><path d="M62 74l28 8M158 74l-28 8"/><path d="'+(hurt?'M92 142q18-14 36 0':'M86 132q24 22 48 0')+'"/></g>'+(hurt?'':'<path d="M94 137l5 10 6-7M126 137l-5 10-6-7" fill="#fff" stroke="#3b1f12" stroke-width="2.500"/>')+'<g fill="#ff9db0" opacity=".85"><ellipse cx="62" cy="124" rx="9" ry="6"/><ellipse cx="158" cy="124" rx="9" ry="6"/></g></svg>'
-const shopPic=['shopping-bags','credit-card','receipt','chopsticks','money-bag'],way=[['water-wave','evergreen-tree'],['@boat','@bridge'],['magnifying-glass-tilted-left','musical-note']]
+/* ---------- 놀이 화면(그림은 사용자가 만든 4차 그림 pic75/) ---------- */
+const I=n=>'<img src="./pic74/'+n+'.webp" alt="" draggable="false">',P=(n,c='')=>'<img class="'+c+'" src="./pic75/'+n+'.webp" alt="" draggable="false">'
+const BG=['sky','lake','cafe','store','cave','bingo','ice','path'],cafePic=['glass-of-milk','shortcake','teacup-without-handle','beverage-box','bread'],cafeName=['딸기 우유','케이크','따뜻한 차','사과 주스','크루아상']
+const shopPic=['shopping-bags','credit-card','receipt','chopsticks','money-bag'],shopName=['봉투','카드','영수증','젓가락','현금'],way=[['water-wave','evergreen-tree'],['@boat','@bridge'],['magnifying-glass-tilted-left','musical-note']]
 const extra={'@boat':'<svg viewBox="0 0 100 100"><g stroke="#4b2b16" stroke-width="4" stroke-linejoin="round"><path d="M50 12v48" fill="none"/><path d="M54 16c20 10 26 26 26 40H54z" fill="#fff7e2"/><path d="M46 24c-14 8-20 20-22 32h22z" fill="#ff8a7a"/><path d="M10 62h80l-12 22H24z" fill="#c98a4b"/></g><path d="M6 90q11-8 22 0t22 0 22 0 22 0" fill="none" stroke="#2f8fd0" stroke-width="6" stroke-linecap="round"/></svg>','@bridge':'<svg viewBox="0 0 100 100"><path d="M0 82q12-8 25 0t25 0 25 0 25 0v18H0z" fill="#7cc7f2"/><g stroke="#4b2b16" stroke-width="4" stroke-linejoin="round"><path d="M4 70q46-46 92 0v12q-46-40-92 0z" fill="#c98a4b"/><path d="M8 62V42M30 48V28M50 42V22M70 48V28M92 62V42M8 44q42-38 84 0" fill="none"/></g></svg>'}
 const art=n=>extra[n]||I(n)
+const DONE=['풍선을 모두 터뜨렸어요!','물고기를 가득 낚았어요!','손님이 모두 맛있게 먹었어요!','손님이 모두 기뻐해요!','도깨비를 물리쳤어요!','보물을 모두 찾았어요!','친구를 구했어요!']
 function view(g,d){
- const {btn,icon,plush,hero,story,names,gold,jp,young}=d,k=g.k,n=k===7?2:3,r=g.row,id=g.seq[g.i],now=g.i+Number(g.ok),sheet=[['rooms13',0,100],['more13',0,0],['fields13',0,100],['fields13',100,100]]
- const room={3:[2],4:[6],6:[8],7:[9+g.branch]}[k][0],atlas=['rooms13','fields13','more13'][room>>2],bg='background-image:var(--'+atlas+');background-position:'+(room%2*100)+'% '+(room%4>1?100:0)+'%'
- const top='<div class="top72">'+btn(icon('close'),'return16','icon','놀이 닫기')+'<b>'+names[k]+'</b><span>★ '+gold+'</span></div><div class="prog72"><i style="width:'+(g.end?100:now/n*100)+'%"></i></div>',open='<div class="game72 g75 k75'+k+(g.ok?' ok75':'')+(g.error?' no75':'')+'" style="'+bg+'">'+top
- if(g.end)return open+'<div class="end72"><div class="stars72"><i class="on72">★</i><i class="on72">★</i><i class="on72">★</i></div>'+hero()+'<h1>'+(k===7?['배를 타고 집을 찾았어요!','다리 건너 가족을 만났어요!','숲에서 친구를 찾았어요!','노랫소리를 듣고 친구가 왔어요!'][g.route]:['','','','손님이 모두 기뻐해요!','도깨비를 물리쳤어요!','','친구를 구했어요!'][k])+'</h1><p>코인 '+n*2+'개를 받았어요'+(g.prize?' · 축제 보너스 6개':'')+'</p><div class="two72">'+btn('한 번 더','fun10:'+k,'go72')+btn('놀이 광장','games10','stop72')+'</div></div></div>'
- const hear=(t,cls='')=>btn('<i>'+icon('sound',24)+'</i><b lang="'+(jp?'ja':'en')+'">'+t+'</b>','say10','say75 '+cls)
+ const {btn,icon,story,names,gold,jp}=d,k=g.k,n=k===7?2:3,r=g.row,id=g.seq[g.i],now=g.i+Number(g.ok),L=jp?'ja':'en'
+ const top='<div class="top72">'+btn(icon('close'),'return16','icon','놀이 닫기')+'<b>'+names[k]+'</b><span>★ '+gold+'</span></div><div class="prog72"><i style="width:'+(g.end?100:now/n*100)+'%"></i></div>',open='<div class="game72 g75 k75'+k+(g.ok?' ok75':'')+(g.error?' no75':'')+(g.end?' fin75':'')+'" style="background-image:url(./pic75/gm-'+BG[k]+'.webp)">'+top
+ if(g.end)return open+'<div class="end72"><div class="stars72"><i class="on72">★</i><i class="on72">★</i><i class="on72">★</i></div>'+P(k===4?'gb3':'aj'+[0,1,2,3,4,5,4,0][k],'win76')+'<h1>'+(k===7?['배를 타고 집을 찾았어요!','다리 건너 가족을 만났어요!','숲에서 친구를 찾았어요!','노랫소리를 듣고 친구가 왔어요!'][g.route]:DONE[k])+'</h1><p>코인 '+n*2+'개를 받았어요'+(g.prize?' · 축제 보너스 6개':'')+'</p><div class="two72">'+btn('한 번 더','fun10:'+k,'go72')+btn('놀이 광장','games10','stop72')+'</div></div></div>'
+ const hear=(t,cls='')=>btn('<i>'+icon('sound',24)+'</i><b lang="'+L+'">'+t+'</b>','say10','say75 '+cls),state=j=>g.ok&&j===id?'yes75':g.error&&j===g.last?'bad75':g.ok?'dim75':''
+ const guest=i=>'<div class="who75">'+P((g.ok?'aj':'an')+i)+'</div>',serve=(pics,titles)=>'<div class="scene75">'+guest((k===2?[1,3,6]:[5,2,7])[g.i])+hear(r[0])+'</div><div class="counter75"><p class="q75">'+(k===2?'손님이 주문한 것을 내 주세요':'손님이 원하는 것을 건네 주세요')+'</p><div class="pick75">'+g.options.map(j=>btn(I(pics[j])+'<b>'+titles[j]+'</b>','pick10:'+j,state(j))).join('')+'</div></div>'
  let main=''
- if(k===3)main='<div class="scene75"><div class="who75">'+plush(4+g.i)+'</div>'+hear(r[0])+'</div><div class="counter75"><p class="q75">손님이 원하는 것을 건네 주세요</p><div class="pick75">'+g.options.map(j=>btn(I(shopPic[j])+'<b>'+['봉투','카드','영수증','젓가락','현금'][j]+'</b>','pick10:'+j,g.ok&&j===id?'yes75':g.error&&j===g.last?'bad75':g.ok?'dim75':'')).join('')+'</div></div>'
- else if(k===4)main='<div class="scene75"><div class="who75 foe75">'+goblin(g.ok)+'<div class="life75" aria-label="남은 힘 '+(3-now)+'">'+[0,1,2].map(i=>'<i class="'+(i<3-now?'':'out75')+'">'+heart+'</i>').join('')+'</div></div>'+hear(r[0])+'</div><div class="counter75"><p class="q75">알맞은 뜻을 고르면 도깨비가 깜짝 놀라요</p><div class="list75">'+g.options.map(j=>btn('<b>'+g.pool[j][1]+'</b>','pick10:'+j,g.ok&&j===id?'yes75':g.error&&j===g.last?'bad75':g.ok?'dim75':'')).join('')+'</div></div>'
- else if(k===6)main='<div class="scene75"><div class="who75 cage75">'+plush(3)+'<div class="locks75">'+[0,1,2].map(i=>'<i class="'+(i<3-now?'':'out75')+'">'+lock+'</i>').join('')+'</div></div><div class="word75"><h2>'+r[3]+'</h2>'+btn(icon('sound',22)+'들어 보기','say10','hear72')+'</div></div><div class="counter75"><p class="q75">순서대로 눌러 자물쇠를 풀어요</p><div class="slots75" lang="'+(jp?'ja':'en')+'">'+r[1].map((x,i)=>'<span class="'+(i<g.used.length?'in75':'')+'">'+(i<g.used.length?r[1][g.used[i]]:'')+'</span>').join('')+'</div><div class="chips75" lang="'+(jp?'ja':'en')+'">'+g.options.map(j=>btn('<b>'+r[1][j]+'</b>','pick10:'+j,g.used.includes(j)?'gone75':g.error&&j===g.last?'bad75':'')).join('')+'</div></div>'
- else main='<div class="scene75"><div class="who75">'+hero()+'</div><div class="word75"><h2>'+story[0]+'</h2></div></div><div class="counter75"><p class="q75">가고 싶은 쪽을 골라요</p><div class="road75">'+story.slice(1).map((o,j)=>btn(art(way[g.branch][j])+'<b lang="'+(jp?'ja':'en')+'">'+o[jp?3:2]+'</b><small>'+o[1]+'</small>','story10:'+j,g.ok?(g.pick===j?'yes75':'dim75'):'')).join('')+'</div></div>'
- const detail=k===7?story[1+(g.pick||0)][1]:k===6?r[0]+' · '+r[3]:r[3]||r[0]+' · '+r[1]
- const foot=g.ok?'<b>맞았어요! 코인 2개</b><span>'+detail+'</span>'+btn(g.i===n-1?'결과 보기':'계속하기','advance10','go72'):g.error?'<b>다시 해 봐요</b>'+btn(g.hint?detail:'힌트 보기','hint10','stop72'):''
+ if(k===0)main='<div class="ask76"><p class="q75">같은 글자를 터뜨려요</p>'+hear(r[0],'mid76')+'</div><div class="fly76">'+g.options.map((j,x)=>g.ok&&j===id?'<div class="bal76 burst76">'+P('bp'+x)+'<b lang="'+L+'">'+g.pool[j][1]+'</b><em>펑!</em></div>':btn(P('bl'+x)+'<b lang="'+L+'">'+g.pool[j][1]+'</b>','pick10:'+j,'bal76 '+(g.ok?'dim75':''))).join('')+'</div>'
+ else if(k===1)main='<div class="ask76 side76"><p class="q75">알맞은 뜻을 낚아요</p>'+hear(r[0],'mid76')+'</div><div class="pond76">'+g.options.map((j,x)=>g.ok&&j===id?'<span class="gap76"></span>':btn(P('fi'+x)+'<b>'+g.pool[j][1]+'</b>','pick10:'+j,'fsh76 '+(g.ok?'dim75':''))).join('')+'</div>'+(g.ok?'<div class="got76f" hidden>'+P('fu'+g.options.indexOf(id))+'<b>'+g.pool[id][1]+'</b></div>':'')
+ else if(k===2)main=serve(cafePic,cafeName)
+ else if(k===3)main=serve(shopPic,shopName)
+ else if(k===4)main='<div class="scene75"><div class="who75 foe75">'+P(g.ok?'gb1':g.error?'gb2':'gb0',g.ok?'hurt75':'')+'<div class="life75" aria-label="남은 힘 '+(3-now)+'">'+[0,1,2].map(i=>P(i<3-now?'pr-heart':'pr-heart0')).join('')+'</div></div>'+hear(r[0])+'</div><div class="counter75"><p class="q75">알맞은 뜻을 고르면 도깨비가 깜짝 놀라요</p><div class="list75">'+g.options.map(j=>btn('<b>'+g.pool[j][1]+'</b>','pick10:'+j,state(j))).join('')+'</div></div>'
+ else if(k===5)main='<div class="ask76"><p class="q75">뜻이 같은 카드 두 장을 찾아요</p></div><div class="treas76">'+g.match.map((j,x)=>{const kept=g.paired.includes(j),up=g.flips.includes(j)||kept,w=g.pool[j>>1][j%2];return btn(up?'<b'+(j%2?'':' lang="'+L+'"')+'>'+w+'</b>'+(kept?P('pr-chest1','gem76'):''):P('pr-back'),'flip10:'+j,kept?'kept76':up?'up76':'down76',up?w:'카드 '+(x+1)+' 뒤집기')}).join('')+'</div>'
+ else if(k===6)main='<div class="scene75"><div class="who75 cage75">'+P(g.ok?'aj4':'an4')+'<div class="locks75">'+[0,1,2].map(i=>P(i<3-now?'pr-lock':'pr-open')).join('')+'</div></div><div class="word75"><h2>'+r[3]+'</h2>'+btn(icon('sound',22)+'들어 보기','say10','hear72')+'</div></div><div class="counter75"><p class="q75">순서대로 눌러 자물쇠를 풀어요</p><div class="slots75" lang="'+L+'">'+r[1].map((x,i)=>'<span class="'+(i<g.used.length?'in75':'')+'">'+(i<g.used.length?r[1][g.used[i]]:'')+'</span>').join('')+'</div><div class="chips75" lang="'+L+'">'+g.options.map(j=>btn('<b>'+r[1][j]+'</b>','pick10:'+j,g.used.includes(j)?'gone75':g.error&&j===g.last?'bad75':'')).join('')+'</div></div>'
+ else main='<div class="scene75"><div class="who75">'+P(g.ok?'aj0':'an0')+'</div><div class="word75"><h2>'+story[0]+'</h2></div></div><div class="counter75"><p class="q75">가고 싶은 쪽을 골라요</p><div class="road75">'+story.slice(1).map((o,j)=>btn(art(way[g.branch][j])+'<b lang="'+L+'">'+o[jp?3:2]+'</b><small>'+o[1]+'</small>','story10:'+j,g.ok?(g.pick===j?'yes75':'dim75'):'')).join('')+'</div></div>'
+ const detail=k===7?story[1+(g.pick||0)][1]:k===6?r[0]+' · '+r[3]:k===5?g.lastPair||'':r[3]||r[0]+(r[1]!==r[0]?' · '+r[1]:'')
+ const foot=g.ok?'<b>맞았어요! 코인 2개</b><span>'+detail+'</span>'+btn(g.i===n-1?'결과 보기':'계속하기','advance10','go72'):g.error?'<b>다시 해 봐요</b>'+(k===5?btn('다시 뒤집기','unflip10','stop72'):btn(g.hint?r[3]||r[1]:'힌트 보기','hint10','stop72')):''
+ if(k===1)requestAnimationFrame(rig)
  return open+main+(foot?'<div class="foot75" aria-live="polite">'+foot+'</div>':'')+'</div>'
 }
+/* 낚싯줄: 배경 그림이 화면을 꽉 채우도록 늘어난 만큼 셈해서 낚싯대 끝에 줄을 건다. 끝 자리는 그림에서 가로 35.2%, 세로 24.2% */
+function tip(scene){const s=scene.getBoundingClientRect(),z=Math.max(s.width/1536,s.height/1024),x=parseFloat(getComputedStyle(scene).backgroundPositionX)/100;return {x:(s.width-1536*z)*x+1536*z*.352,y:(s.height-1024*z)+1024*z*.242,z,s}}
+function rig(){
+ const scene=document.querySelector('.k751:not(.fin75)');if(!scene)return;scene.querySelector('.rig76')?.remove();const t=tip(scene),got=scene.querySelector('.got76f')
+ if(got){const w=Math.min(230*t.z*1.25,t.s.width*.42);got.hidden=false;got.style.cssText='left:'+(t.x-w*.13)+'px;top:'+(t.y-2)+'px;width:'+w+'px';return}
+ const e=document.createElement('div'),len=t.s.height*.2;e.className='rig76';e.style.cssText='left:'+t.x+'px;top:'+t.y+'px';e.innerHTML='<i style="height:'+len+'px"></i>'+P('pr-bob');scene.append(e)
+}
+addEventListener('resize',rig)
 return {view,pop,dodge,haul,sfx,busy:()=>busy}
 })()

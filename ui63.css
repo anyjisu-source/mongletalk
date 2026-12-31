@@ -33,8 +33,7 @@
 }
 /* 태블릿 세로: 놀이판과 연습 화면을 화면 높이에 맞춰 키운다 */
 @media(min-width:621px) and (orientation:portrait){
-#app .scene16{height:min(97svh,152vw);aspect-ratio:auto;background-size:auto 100%;background-position:46% center}
-#app .scene16 .choose16 b{font-size:28px}#app .sky16 .choose16 b{font-size:58px}#app .cafe16 .choose16 b{font-size:24px}#app .scene16 h2{font-size:27px}#app .scene16 .request16{font-size:32px}#app .scene16 footer>*{font-size:22px}
+#app .scene16{height:min(97svh,152vw);aspect-ratio:auto;background-size:auto 100%;background-position:46% center}#app .scene16 h2{font-size:27px}#app .scene16 footer>*{font-size:22px}
 }
 @media(min-width:760px){
 #app .stage>.phrase{padding:28px 30px;min-height:230px;display:flex;flex-direction:column;justify-content:space-between}
