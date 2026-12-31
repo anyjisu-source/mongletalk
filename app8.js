@@ -1038,7 +1038,7 @@ var sync50=window.sync53&&window.save51?window.sync53({btn,openSheet:x=>openShee
  const me=list.find(x=>x.learner===S.learner)||list[0];for(const k of Object.keys(S))delete S[k];Object.assign(S,me,{family:list.filter(x=>x!==me)})
  save();const open=sheet.open;if(!open)render();return true
 }}):null
-const seek63=window.find63?.({btn,icon,esc,openSheet:x=>openSheet(x),closeSheet:()=>closeSheet(),sheet,shuffle:a=>shuffle(a),reg:()=>reg20(),kor:()=>kor46,bank:()=>bank54,grade:g=>grade20(g),subjects:()=>subjects20,plan:(g,s)=>plan22(g,s),go:p=>go(p),syllabus,S,act:(a,v)=>a==='learn47'?talk47.open(+v):a==='theme62'?(voc62.pick('en'),go('voca62'),voc62.act(a,v)):a==='themeJ'?(voc62.pick('ja'),go('voca62'),voc62.act('theme62',v)):kor46.act(a,v)})
+const seek63=window.find63?.({btn,icon,esc,openSheet:x=>openSheet(x),closeSheet:()=>closeSheet(),sheet,shuffle:a=>shuffle(a),reg:()=>reg20(),kor:()=>kor46,bank:()=>bank54,pen:()=>({lesson:k=>pen40?.paper(k),topic:k=>pen69w?.paper(k),titles:g=>pen69w?.titles(g)||[]}),has:(g,s)=>open57(g,s),grade:g=>grade20(g),subjects:()=>subjects20,plan:(g,s)=>plan22(g,s),go:p=>go(p),syllabus,S,act:(a,v)=>a==='learn47'?talk47.open(+v):a==='theme62'?(voc62.pick('en'),go('voca62'),voc62.act(a,v)):a==='themeJ'?(voc62.pick('ja'),go('voca62'),voc62.act('theme62',v)):kor46.act(a,v)})
 const sound64=window.say64?.({btn,icon,esc,lang:()=>S.lang,stop:()=>stopAudio(),log:()=>{log()[S.lang]=(log()[S.lang]||0)+1;save()}})
 const pen69w=window.pen69?.({btn,icon,esc,sheet,openSheet:x=>openSheet(x),closeSheet:()=>closeSheet(),toast:x=>toast(x),save:()=>save(),render:()=>render(),day:()=>day(),reg:()=>reg20(),grade:g=>grade20(g),did:()=>{log().completed=(log().completed||0)+1;window.earn62?.(2)}})
 const wpad67=window.pad67?.({btn,icon,esc,openSheet:x=>openSheet(x),who:()=>S.learner||'나',day:()=>day()})
@@ -2985,7 +2985,7 @@ function source21(g,s){
 }
 function deck21(){
  let r=reg20(),test=r.test21
- return '<div class="deck21">'+btn('시험 대비',bank54?'exam54':'prep21','','시험 대비')+btn(S.age>=4?'학습 리포트':'학부모 리포트','parent21')+btn('기기 동기화','connect21')+'</div>'+(test?btn('진행 중인 '+name68(test)+' 이어 풀기 · '+test.ans.filter(x=>x>=0).length+'/'+test.ids.length,'resume21','pale20'):'')
+ return '<div class="deck21">'+btn('시험 대비',bank54?'exam54':'prep21','','시험 대비')+btn(S.age>=4?'학습 리포트':'학부모 리포트','parent21')+btn('기기 동기화','connect21')+btn('학습지 인쇄','all63')+'</div>'+(test?btn('진행 중인 '+name68(test)+' 이어 풀기 · '+test.ans.filter(x=>x>=0).length+'/'+test.ids.length,'resume21','pale20'):'')
 }
 const examNames21=['중간 대비','기말 대비','수능 미니 모의고사','시험 오답 연습']
 let config21=null, report21=null
@@ -4047,7 +4047,7 @@ function catalog22(g,s){
  return `<section class="unit27 ${on?'now27':''}"><i>${c.score!=null?'✓':String(c.j+1).padStart(2,'0')}</i><div>
  ${deep23[c.k]?menu23(c):`<div class="unitHead27"><small>${on?'추천　·　':''}${status27(c)}</small><h3>${name}</h3></div>
  <div class="lessons27">${c.L.map((l,i)=>i&&!c.done[0]?'<span>'+icon('book',15)+' '+esc(l[0])+'</span>':btn(icon('book',15)+esc(l[0])+(c.done[i]?' ✓':''),'study22:'+c.k+'-'+i,'',''+text+' '+esc(l[0]))).join('')}
- ${c.ready?btn(c.s===4?'글쓰기':'단원 평가','exam27:'+c.k,'test27'):''}</div>`}${c.s===2&&bank54?bank54.button({k54:[c.g,c.t,c.j].join('-')}):''}${unit37(c)}${labPanel?.link(c)||pen40?.link(c)||reader38?.link(c)||''}</div></section>`
+ ${c.ready?btn(c.s===4?'글쓰기':'단원 평가','exam27:'+c.k,'test27'):''}</div>`}${c.s===2&&bank54?bank54.button({k54:[c.g,c.t,c.j].join('-')})+(bank54.has([c.g,c.t,c.j].join('-'))?btn('학습지 인쇄','paper63:m|'+[c.g,c.t,c.j].join('-'),'print63b'):''):''}${unit37(c)}${labPanel?.link(c)||pen40?.link(c)||reader38?.link(c)||''}${c.s===4?btn('학습지 인쇄','paper63:w|'+c.id,'print63b'):''}</div></section>`
  }).join('')}</div>${(s||g>5)&&kor46?.has(g,s)&&list.length?'</details>':''}
  <details class="guide27" ${s===5?'hidden':''}><summary>수업 범위와 참고 자료</summary><p>${scope21(g,s)} · ${g===0&&(s===0||s===2)?'첫 단원은 차시별 수업, 나머지는 요약 수업이에요.':'선별한 주제로 구성한 학기별 요약 수업이에요.'}</p>${source21(g,s)}</details>`
 }

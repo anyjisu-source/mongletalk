@@ -87,7 +87,9 @@ window.workshop40=({units20,reg20,btn,openSheet,closeSheet,read25,stopAudio,save
  }else return
  save();show()
  }
- return {link,act}
+ /* 종이로 뽑을 때 쓰는 내용 */
+ const paper=k=>{const l=lessons[k-192],u=units20[k];if(!l||!u)return null;const g=Math.floor((k-192)/4);return {g,title:u[0],sub:grade20(g)+' 논술 · 글쓰기 수업',ask:u[1],first:u[2],crit:u[3],hint:hints[k-192],parts:l[0].split('/'),weak:l[1],better:l[2],why:l[3]}}
+ return {link,act,paper}
 }
 document.head.insertAdjacentHTML('beforeend',`<style>
 button.entry38.pen40{background:#f9e9d8;color:#613e2d;justify-content:space-between}

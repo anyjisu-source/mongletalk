@@ -158,7 +158,10 @@ document.head.insertAdjacentHTML('beforeend',`<style>
 @media(max-width:859px){#sheet .pad54 button{min-height:50px}.two54>section:first-child .fig54{max-height:min(220px,27dvh)}}
 </style>`)
 const history=g=>{const l=db().exam.filter(x=>x.g===g).slice(-6).reverse(),all=Object.entries(db().best).filter(([k])=>+k.split('-')[0]===g);return (all.length?'<h2>수학 문제 은행</h2><p>'+all.filter(([,v])=>v>=.8).length+'단계 통과 · 정답률 80% 이상을 통과로 세요.</p>':'')+(l.length?'<h3>최근 단원 시험</h3>'+l.map(x=>'<p class="his54"><span>'+x.d.slice(5).replace('-','월 ')+'일 · '+d.subjects()[x.s]+'</span><b>'+x.hit+' / '+x.n+'</b></p>').join(''):'')}
-const paper=k=>{if(!has(k))return null;const [g,t,j]=k.split('-').map(Number),name=d.units(g,2).find(u=>u.t===t&&u.j===j)?.name||'',seen=new Set();return {title:esc(name),sub:d.grade(g)+' 수학 '+(t+1)+'학기',items:[0,0,1,1,0,1,2,2,3,3,2,3,2,3,4,4].map(i=>make(k,i,seen)).map(({x})=>({q:view(x[0]),art:x[3]?.f||'',u:x[3]?.w?'':x[3]?.u||'',a:view(x[1]),w:x[3]?.w?.map(view),why:view(x[2])}))}}
+/* 겹치는 문제를 빼고, 모자라면 다른 유형으로 채운다 */
+function fill54(k,l,seen){const out=[],id=new Set(),put=q=>{const t=q.x[0]+q.x[1]+(q.x[3]?.f||'');if(!id.has(t)){id.add(t);out.push(q)}};l.forEach(i=>put(make(k,i,seen)));for(let n=0;out.length<l.length&&n<60;n++)put(make(k,n%M()[k].length,seen));return out}
+/* lv: 0 골고루, 1 기본, 2 응용과 심화 */
+const paper=(k,lv=0)=>{if(!has(k))return null;const [g,t,j]=k.split('-').map(Number),name=d.units(g,2).find(u=>u.t===t&&u.j===j)?.name||'',seen=new Set();return {title:esc(name),sub:d.grade(g)+' 수학 '+(t+1)+'학기',g,items:fill54(k,[[0,0,1,1,0,1,2,2,3,3,2,3,2,3,4,4],[0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1],[2,3,2,3,4,2,3,4,2,3,4,3]][lv],seen).map(({x})=>({q:view(x[0]),art:x[3]?.f||'',u:x[3]?.w?'':x[3]?.u||'',a:view(x[1]),w:x[3]?.w?.map(view),why:view(x[2])}))}}
 const weak=g=>Object.entries(db().best).filter(([k,v])=>k.startsWith(g+'-')&&v<.7&&has(k.split('-').slice(0,3).join('-'))).map(([k,v])=>{const [,t,j,l]=k.split('-').map(Number);return {s:2,t,rate:v,name:(d.units(g,2).find(u=>u.t===t&&u.j===j)?.name||'')+' · '+LV[l]?.[0],act:['unit54',k.split('-').slice(0,3).join('-')]}})
 return {weak,paper,act,button,menu,unit,missed,has,view,history}
 }
