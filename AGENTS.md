@@ -9,7 +9,7 @@ AI(챗GPT, Claude)와 사람 모두 고치기 전에 이 파일을 먼저 읽습
 2. 필요한 부분만 고칩니다. 파일 전체를 새로 쓰지 않습니다.
 3. `node tools/release.mjs` 를 실행합니다. `index.html` 의 파일 버전과 `sw8.js` 의 저장 목록을 다시 씁니다. **이것을 빼먹으면 휴대폰에 옛 화면이 계속 나옵니다.**
 4. `node tools/check.mjs` 를 실행합니다. `main` 에 올리면 GitHub 에서도 같은 검사가 자동으로 돕니다.
-5. 새 파일을 만들면 `index.html` 에 `<script>` 를 넣습니다. `app8.js` 보다 앞에 와야 합니다.
+5. 새 파일을 만들면 `index.html` 에 `<script>` 를 넣습니다. 수업 자료는 `<script type="late" src=…>` 로 넣습니다(첫 화면 뒤에 받는다). `app8.js` 가 시작할 때 바로 읽는 파일만 보통 `<script src=…>` 로 `app8.js` 앞에 둡니다.
 
 ## 꼭 지킬 것
 
