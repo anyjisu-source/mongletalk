@@ -39,7 +39,7 @@ const word=(e,w)=>'<span class="word46"><i>'+e+'</i><b>'+w+'</b></span>'
 /* 줄 끝에 한두 글자만 떨어지지 않도록 짧은 말을 앞말과 묶는다 */
 const NB='\u00a0'
 const glue=x=>{
- x=String(x).replace(/([’”』」)~])(?=[가-힣])/g,'$1\u2060');if(x.includes('<'))return x
+ x=String(x).replace(/([’”』」)~])(?=[가-힣])/g,'$1\u2060').replace(/(\d) (?=(?:[kcm]?m|[km]?g|[mk]?L|k?J|k?Wh?|[mk]?V|m?A|[kM]?Hz|hPa|Pa|mol|N|K|Ω|℃|°C|%)(?![A-Za-z]))/g,'$1'+NB);if(x.includes('<'))return x
  x=x.replace(/(?<!, )(?<!\S)(?:\S{1,3}, ){1,3}\S{1,4}[.!?]/g,m=>m.replace(/ /g,NB))
  x=x.replace(/(?<!\S)([가-힣]) (?=\S)/g,'$1'+NB)
  const w=x.split(' ');let tail=w.pop();const [m1,m2]=innerWidth<600?[5,9]:[8,12];while(w.length&&tail.length<m1&&tail.length+w.at(-1).length<m2)tail=w.pop()+NB+tail

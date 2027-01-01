@@ -25,11 +25,12 @@ const spots=['8%','92%','50%','28%','72%']
 const dia=new Set((D.dia||'').split(' ')),diagram=k=>dia.has(k)||plan.has(k)&&have.has(k)&&photo[k]?'<figure class="scn61 plan61" data-z61="'+k+'"><img src="./scene61/t'+k.slice(1)+'.webp" width="960" height="480" alt="" decoding="async">'+(D.tag[k]||[]).map(([t,x,y])=>'<b style="left:'+x+'%;top:'+Math.min(90,y)+'%">'+esc(t)+'</b>').join('')+'</figure>':''
 /* 과학 설명 카드: 단원 사진 대신 카드 내용에 맞는 사진을 쓴다(pic61-data.js 의 card). low 는 볼거리가 아래에 있는 사진 */
 const low={'f3.5':'100%','f3.2':'50%','f2.2':'0%','f1.7':'60%'}
+/* 만화 장면은 말풍선이 그림 맨 위에 있어 위쪽을 남기고, 과학 사진만 조금 내려서 보여 준다 */
 const crop=(k,i=0,cls='',c=-1)=>{
  const o=D.card?.[k]?.split(' ')[c]
  /* '배경:스티커,스티커' 로 적힌 카드는 배경 앞 흰 판에 스티커를 놓는다. 배경 이름이 한 글자면 동화 배경(bk), 아니면 만화 배경(bg) */
  if(o?.includes(':')){const [b,x]=o.split(':');return '<div class="crp61 stk61 '+cls+'" aria-hidden="true" style="background-image:url(./scene61/'+(b.length<2?'bk-':'bg-')+b.toLowerCase()+'.webp)"><span>'+x.split(',').map(n=>'<img src="./pic74/'+n+'.webp" alt="" decoding="async">').join('')+'</span></div>'}
- const n=o&&o!=='-'?o:name(k);return n?'<div class="crp61 '+cls+'" aria-hidden="true" style="background-image:url(./scene61/'+n.replace(/^s/,'t')+'.webp);background-position:'+(o&&o!=='-'?'50%':spots[i%5])+' '+(low[n]||'22%')+'"></div>':''}
+ const n=o&&o!=='-'?o:name(k);return n?'<div class="crp61 '+cls+'" aria-hidden="true" style="background-image:url(./scene61/'+n.replace(/^s/,'t')+'.webp);background-position:'+(o&&o!=='-'?'50%':spots[i%5])+' '+(low[n]||(/^n\d/.test(n)?'55%':/^d/.test(n)?'3%':/^y/.test(n)?'13%':/^s/.test(k)?'22%':'3%'))+'"></div>':''}
 const thumb=k=>name(k)?'<img class="th61" src="'+src(k)+'" alt="" loading="lazy" decoding="async" width="192" height="96">':''
 /* ---------- 실제 사진 ---------- */
 const P={
