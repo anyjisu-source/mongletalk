@@ -11,10 +11,11 @@ function show(){
  if(bar)return
  bar=document.createElement('div');bar.setAttribute('role','status')
  bar.style.cssText='position:fixed;z-index:99;left:50%;bottom:calc(96px + env(safe-area-inset-bottom));transform:translateX(-50%);width:min(320px,86vw);padding:14px 18px 20px;border-radius:18px;background:#1f3a5f;color:#fff;font:700 17px/1.4 Pretendard,sans-serif;text-align:center;box-shadow:0 8px 24px #0005;overflow:hidden'
- const line=document.createElement('i');line.style.cssText='position:absolute;left:0;bottom:0;height:7px;width:40%;background:#ffd24d'
- line.animate?.([{left:'-40%'},{left:'100%'}],{duration:1300,iterations:Infinity})
- bar.append(line,'수업 자료를 받고 있어요');document.body.append(bar)
+ const line=document.createElement('i');line.style.cssText='position:absolute;left:0;bottom:0;height:7px;background:#ffd24d;transition:width .3s'
+ bar.append(line,'');document.body.append(bar);how();const t=setInterval(()=>bar.isConnected&&!window.ready81&&bar.children.length===1&&bar.firstChild.tagName==='I'?how():clearInterval(t),400)
 }
+/* 처음 한 번만 오래 걸린다. 얼마나 받았는지 보여 준다 */
+function how(){if(!bar)return;const got=new Set(performance.getEntriesByType('resource').map(x=>x.name)),n=Math.min(99,Math.max(4,Math.round(Math.max(done,files.filter(f=>got.has(f.src||new URL(f.getAttribute('src'),location).href)).length)/files.length*100)));bar.firstChild.style.width=n+'%';bar.lastChild.data='수업 자료를 받고 있어요 · '+n+'%'}
 function hold(e){
  const b=e.target.closest?.('[data-a]');if(!b)return
  e.stopImmediatePropagation();e.preventDefault();wait=b.dataset.a;show()
@@ -36,7 +37,7 @@ function again(){
  const x=lost.shift();if(!x)return end()
  load(x,again,()=>{lost.length=0;lost.push(x);end()})
 }
-const step=()=>{done++;if(done===files.length)lost.length?setTimeout(again,1200):end()}
+const step=()=>{done++;how();if(done===files.length)lost.length?setTimeout(again,1200):end()}
 if(!files.length)return end()
 for(const f of files)load(f.src||f.getAttribute('src'),step,()=>{lost.push(f.getAttribute('src'));step()})
 })()
