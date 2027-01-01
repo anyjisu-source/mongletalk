@@ -54,7 +54,7 @@ AI(챗GPT, Claude)와 사람 모두 고치기 전에 이 파일을 먼저 읽습
 | `mock68-data.js` | 수능 미니 모의고사 2~4회, 통합사회 | 21 |
 | `pen69.js`, `pen69-data.js` | 글감 창고(학년별 6편), 고친 글 견주기 | 69 |
 | `kanji70.js`, `kanji70-data.js` | 일본어 한자 120자(획순 자료 KanjiVG, CC BY-SA 3.0 표시 유지) | 70 |
-| `more65.js`, `gram65-data.js` | 문법 지도, 짧은 글 읽기 | 65 |
+| `more65.js`, `gram65-data.js`, `gram65-en2.js`, `gram65-ja2.js`, `read65-2.js` | 문법 지도(영어 51, 일본어 41)와 짧은 글 읽기(영어 26, 일본어 22). 새 항목은 뒤의 세 파일에 줄글로 적는다(형식은 파일 첫머리). 맞힌 기록이 번호로 저장되므로 **맨 뒤에만** 더한다. 더한 뒤 `node tools/work/check-gram.cjs`, 화면은 `tools/work/test/gram.py` | 65 |
 | `find63.js` | 찾기, 학습지 인쇄 | 63 |
 | `month58.js` | 월간 수업 체크 | 58 |
 | `pic61.js`, `pic61-data.js`, `scene61/` | 장면 그림과 실제 사진 | |
@@ -73,3 +73,5 @@ AI(챗GPT, Claude)와 사람 모두 고치기 전에 이 파일을 먼저 읽습
 
 - 단원 평가, 시험, 실력 테스트에서는 학습자에게 정답과 풀이를 보여 주지 않는다. 답은 `gd77.veil(()=>html)`로 감싸 보호자 번호를 넣어야 보이게 한다.
 - 리포트(`parent21`, `chart`)와 학습지 답지도 보호자만 본다. 새 평가 화면을 만들면 같은 규칙을 지킨다. 확인은 `tools/work/check-guard.py 390x844`.
+
+새 창(`openSheet`)을 넓게 쓰려면 `skin76.css` 의 `width:min(500px,94vw)` 규칙 안 `:not(:has(…))` 목록에 그 창의 클래스를 넣습니다. 넣지 않으면 PC와 태블릿에서 500px로 좁아집니다.
