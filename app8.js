@@ -4178,7 +4178,7 @@ function render(){if(auto32)stopAudio();clearTimeout(move12);if(capture)stopCapt
  look76();app.innerHTML=head52+'<main class="'+(tabs?'':'session')+mv75+'">'+body52+'</main>'
  /* 화면을 읽어 주는 기능이 제목을 찾을 수 있게, 큰 제목이 없는 화면에는 보이지 않는 제목을 넣는다 */
  {const m=$('#app main');if(m&&!m.querySelector('h1'))m.insertAdjacentHTML('afterbegin','<h1 class="sr63">'+esc((m.querySelector('h2,.bar b,b')?.textContent||'몽글엠스쿨').slice(0,40))+'</h1>')}
- app.className='skin'+k52+(tabs?' tabbed52':'')+(k52===1?((hm52?.side(page)==='school'?reg20().g>2:S.up71)?' up71':' low71'):'');const on59=$('.subs59 [aria-selected=true]');if(on59)on59.parentNode.parentNode.scrollLeft=Math.max(0,on59.offsetLeft-90); if(page==='trace'||page==='glyphs')initTrace()
+ app.className='skin'+k52+(tabs?' tabbed52':'')+(k52===1?((hm52?.side(page)==='school'?reg20().g>2:S.up71)?' up71':' low71'):'');const cur71=$('.sub71 [aria-current]'),nav71=cur71?.closest('nav');if(nav71)nav71.scrollTop+=Math.max(0,cur71.getBoundingClientRect().bottom+10-nav71.getBoundingClientRect().bottom);const on59=$('.subs59 [aria-selected=true]');if(on59)on59.parentNode.parentNode.scrollLeft=Math.max(0,on59.offsetLeft-90); if(page==='trace'||page==='glyphs')initTrace()
  save()
 }
 function exit(){if(page==='chat')stopAI();if(page==='learn'&&$('#words'))course().round.draft=$('#words').value;go(hm52.front())}
