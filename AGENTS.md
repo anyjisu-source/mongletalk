@@ -53,7 +53,7 @@ AI(챗GPT, Claude)와 사람 모두 고치기 전에 이 파일을 먼저 읽습
 | `light41.js` | 화면 밝기, 어두운 화면(색을 뒤집고 그림은 `.keep41`로 원래 색 유지) | 41 |
 | `mock68-data.js` | 수능 미니 모의고사 2~4회, 통합사회 | 21 |
 | `pen69.js`, `pen69-data.js` | 글감 창고(학년별 6편), 고친 글 견주기 | 69 |
-| `kanji70.js`, `kanji70-data.js` | 일본어 한자 120자(획순 자료 KanjiVG, CC BY-SA 3.0 표시 유지) | 70 |
+| `kanji70.js`, `kanji70-data.js`(첫걸음 120자), `kanji70-data2.js`(다음 단계 120자) | 일본어 한자 120자(획순 자료 KanjiVG, CC BY-SA 3.0 표시 유지) | 70 |
 | `more65.js`, `gram65-data.js`, `gram65-en2.js`, `gram65-ja2.js`, `read65-2.js` | 문법 지도(영어 51, 일본어 41)와 짧은 글 읽기(영어 26, 일본어 22). 새 항목은 뒤의 세 파일에 줄글로 적는다(형식은 파일 첫머리). 맞힌 기록이 번호로 저장되므로 **맨 뒤에만** 더한다. 더한 뒤 `node tools/work/check-gram.cjs`, 화면은 `tools/work/test/gram.py` | 65 |
 | `find63.js` | 찾기, 학습지 인쇄 | 63 |
 | `month58.js` | 월간 수업 체크 | 58 |

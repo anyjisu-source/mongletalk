@@ -1,20 +1,21 @@
-/* 일본어 한자 120자: 획순 보기, 따라 쓰기, 읽기와 낱말, 확인 문제. 버튼 동작은 이름이 70으로 끝난다
+/* 일본어 한자 240자(첫걸음 120, 다음 단계 120): 획순 보기, 따라 쓰기, 읽기와 낱말, 확인 문제. 버튼 동작은 이름이 70으로 끝난다
    기록: S.kanji70 = {w:{한자:끝까지 쓴 횟수}, q:{묶음 번호:맞힌 수}} */
 window.kanji70=({btn,icon,esc,shuffle,S,save,render,go,sheet,openSheet,closeSheet,speak,stop,log,mark})=>{
 const D=window.KANJI70||{groups:[],list:'',ink:{}},L=D.list.split('\n').filter(Boolean).map(x=>{const [c,m,on,kun,w]=x.split('|');return {c,m,on,kun,w:w.split(';').map(y=>y.split(':'))}}),N=10,NS='http://www.w3.org/2000/svg'
 const db=()=>{const k=S().kanji70??={};k.w??={};k.q??={};return k},did=c=>db().w[c]>0,learned=()=>L.filter(x=>did(x.c)).length
-let I=-1,at=0,miss=0,blind=false,timer=0,Q=null,pen=null
+let part=-1,I=-1,at=0,miss=0,blind=false,timer=0,Q=null,pen=null
 const ear=(t,label)=>btn(icon('sound',19),'say70:'+encodeURIComponent(t),'ear70',label+' 듣기')
 function view(){
- const n=learned()
+ const n=learned(),P=Math.ceil(D.groups.length/12);if(part<0||part>=P)part=P>1&&L.slice(0,120).every(x=>did(x.c))?1:0
  return '<div class="v70"><header><h1>일본어 한자</h1><p>자주 쓰는 한자 '+L.length+'자예요. 쓰는 순서를 보고 따라 쓴 다음, 읽는 법과 낱말을 익혀요.</p></header><div class="sum70"><b>'+n+' / '+L.length+'자</b><progress max="'+L.length+'" value="'+n+'"></progress>'+btn(n===L.length?'처음부터 다시 보기':'이어서 배우기','next70:go','go70')+'</div>'
- +D.groups.map(([t,s],g)=>{const l=L.slice(g*N,g*N+N),b=db().q[g];return '<section><div class="line"><h2>'+(g+1)+'. '+t+' <small>'+s+'</small></h2>'+btn('확인 문제'+(b!=null?' · 최고 '+b+' / 10':''),'quiz70:'+g,'ask70')+'</div><div class="grid70">'+l.map((x,i)=>btn('<b lang="ja">'+x.c+'</b><small>'+x.m+'</small>','open70:'+(g*N+i),did(x.c)?'did70':'')).join('')+'</div></section>'}).join('')
+ +(P>1?'<div class="part70" role="tablist" aria-label="한자 단계">'+['첫걸음','다음 단계'].slice(0,P).map((t,i)=>{const l=L.slice(i*120,i*120+120);return '<button type="button" role="tab" aria-selected="'+(i===part)+'" data-a="part70:'+i+'"><b>'+t+'</b><small>'+l.filter(x=>did(x.c)).length+' / '+l.length+'</small></button>'}).join('')+'</div>':'')
+ +D.groups.map(([t,s],g)=>{if(Math.floor(g/12)!==part)return '';const l=L.slice(g*N,g*N+N),b=db().q[g];return '<section><div class="line"><h2>'+(g+1)+'. '+t+' <small>'+s+'</small></h2>'+btn('확인 문제'+(b!=null?' · 최고 '+b+' / 10':''),'quiz70:'+g,'ask70')+'</div><div class="grid70">'+l.map((x,i)=>btn('<b lang="ja">'+x.c+'</b><small>'+x.m+'</small>','open70:'+(g*N+i),did(x.c)?'did70':'')).join('')+'</div></section>'}).join('')
  +'<p class="src70">획 모양과 순서: <a href="https://kanjivg.tagaini.net" target="_blank" rel="noopener noreferrer">KanjiVG</a>, Ulrich Apel, CC BY-SA 3.0</p></div>'
 }
 /* ---------- 한 글자 배우기 ---------- */
 const ink=()=>(D.ink[L[I].c]||'').split('|')
 function lesson(i){
- clearTimeout(timer);I=i;at=0;miss=0;blind=false;Q=null
+ clearTimeout(timer);part=Math.floor(i/120);I=i;at=0;miss=0;blind=false;Q=null
  const x=L[i],kun=x.kun.replaceAll('、',', '),on=x.on.replaceAll('、',', ')
  openSheet('<div class="s70"><small>'+(Math.floor(i/N)+1)+'. '+D.groups[Math.floor(i/N)][0]+' · '+(i%N+1)+' / '+N+'</small><div class="two70"><section><div class="pad70"><svg viewBox="0 0 109 109" aria-label="'+x.c+' 따라 쓰기"><path class="cross70" d="M54.5 3V106M3 54.5H106"/><g class="ghost70"></g><g class="done70"></g><g class="live70"></g></svg></div><p class="tell70" role="status"></p><div class="act70">'+btn(icon('play',15)+' 획순 보기','play70')+btn('다시 쓰기','redo70')+btn('안 보고 쓰기','blind70')+'</div></section>'
  +'<section><h2>'+x.m+'</h2><dl>'+(x.kun?'<dt>뜻으로 읽기</dt><dd lang="ja">'+kun+'</dd>':'')+(x.on?'<dt>음으로 읽기</dt><dd lang="ja">'+on+'</dd>':'')+'</dl><h3>이 한자가 들어간 말</h3><ul>'+x.w.map(([a,k,m])=>'<li>'+ear(a,a)+'<div><strong lang="ja">'+a+'</strong><span><b lang="ja">'+k+'</b> '+m+'</span></div></li>').join('')+'</ul></section></div><footer>'+(i%N?btn('이전','open70:'+(i-1)):'')+(i%N<N-1&&i+1<L.length?btn('다음 한자','open70:'+(i+1),'go70'):btn('확인 문제 풀기','quiz70:'+Math.floor(i/N),'go70'))+'</footer></div>')
@@ -88,6 +89,7 @@ function ask(){
 sheet.addEventListener('close',()=>{if(sheet.open||I<0&&!Q)return;I=-1;Q=null;clearTimeout(timer);render()})
 function act(a,v){
  if(a==='kanji70')return go('kanji70')
+ if(a==='part70'){part=+v||0;return render()}
  if(a==='open70'){stop();return lesson(Math.max(0,Math.min(L.length-1,+v||0)))}
  if(a==='next70'){stop();const i=L.findIndex(x=>!did(x.c));return lesson(i<0?0:i)}
  if(a==='say70')return speak(decodeURIComponent(v))
@@ -104,6 +106,7 @@ function act(a,v){
 document.head.insertAdjacentHTML('beforeend',`<style>
 .v70{display:grid;gap:20px;color:#16223a}.v70>header{background:none;border:0;padding:0;height:auto;position:static;box-shadow:none}.v70 h1{margin:0 0 4px!important;font-size:clamp(26px,3vw,36px)!important}.v70 header p{margin:0;font-size:17px;line-height:1.6;color:#43506a;word-break:keep-all}
 #app .v70 h2{font-size:20px;margin:0}.v70 h2 small{font-size:15px;font-weight:500;color:#4b586b;margin-left:4px}.v70 .line{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px}
+.part70{display:flex;gap:10px}#app .part70 button{flex:1;max-width:280px;display:flex;align-items:baseline;justify-content:center;gap:10px;min-height:58px;border:2px solid #c6d3db;border-radius:16px;background:#fff;color:#16223a;box-shadow:none;padding:8px 12px}#app .part70 b{font-size:20px;color:inherit}#app .part70 small{font-size:15px;color:#43506a}#app .part70 [aria-selected=true]{background:var(--a24,#176b63);border-color:var(--a24,#176b63);color:#fff}#app .part70 [aria-selected=true] small{color:#fff}
 .sum70{display:flex;align-items:center;gap:16px;background:#fff;border-radius:18px;padding:14px 18px}.sum70 b{font-size:19px;white-space:nowrap}.sum70 progress{flex:1;min-width:40px;height:10px;accent-color:var(--a24,#176b63)}#app .go70{background:var(--a24,#176b63);color:#fff;border:0;border-radius:14px;min-height:48px;padding:0 20px;font-size:17px;font-weight:700;white-space:nowrap}
 #app .ask70{border:1px solid #cfd9e0;background:#fff;color:#1d3a4a;border-radius:12px;min-height:44px;padding:0 14px;font-size:15px;font-weight:600;white-space:nowrap}
 .grid70{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}@media(min-width:1000px){.grid70{grid-template-columns:repeat(10,1fr)}}:is(#app,#sheet) .grid70 button{display:grid;justify-items:center;align-content:center;gap:1px;min-height:98px;height:auto;padding:8px 4px;border:1px solid #dfe6ea;border-radius:16px;background:#fff;color:#16223a;box-shadow:none;margin:0}.grid70 b{font:500 40px/1.15 "Hiragino Mincho ProN","Yu Mincho","Noto Serif JP","Noto Sans JP",serif}.grid70 small{font-size:14px;color:#43506a;white-space:nowrap}#app .grid70 .did70{background:#eaf6ef;border-color:#a9d6bb}
