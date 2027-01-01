@@ -169,4 +169,5 @@ body #sheet .t47 .foot47{background:#fffaf0f5!important;border-radius:20px 20px 
 .page77 button:has(#clock),.gate77 #clock{visibility:hidden}
 
 /* 영어 낱말 카드 네 장은 두 줄로 */
-.s46 .spread46 .word57:not(:has(>:nth-child(5))){grid-template-columns:repeat(2,1fr)}
+.s46 .spread46 .word57:not(:has(>:nth-child(5))){grid-template-columns:repeat(2,1fr);grid-auto-rows:1fr}
+.s46 .miss57.essay75 small{display:block;margin-bottom:.35em}
