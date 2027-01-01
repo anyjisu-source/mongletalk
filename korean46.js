@@ -339,7 +339,9 @@ function build(ix){
  return out
 }
 const has57=(g,s)=>s===0&&g<6?true:!!(window.SUBJ57?.[s*100+g*2]&&(s===2?window.math73:s===4?window.essay75:window.make57))
-const on=(g,s,t)=>{if(!has57(g,s))return false;const ix=s*100+g*2+t,u=shelf[ix]??=build(ix);if(!u.length)return false;cur=ix;units=u;return true}
+/* 자료가 다 오기 전에 만든 단원은 버린다 */
+addEventListener('late81',()=>{for(const k in shelf)delete shelf[k]})
+const on=(g,s,t)=>{if(!window.ready81||!has57(g,s))return false;const ix=s*100+g*2+t,u=shelf[ix]??=build(ix);if(!u.length)return false;cur=ix;units=u;return true}
 /* ---------- 진도 저장 ---------- */
 const db=()=>{const r=reg20(),d=r.kor46??={};d.done??={};d.pos??={};d.best??={};d.miss??=[];d.text??={};return d}
 const missed=()=>{const d=db();return cur?(d.more??={})[cur]??=[]:d.miss}
