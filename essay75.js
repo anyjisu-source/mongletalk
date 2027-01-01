@@ -342,6 +342,7 @@ e:[['가장 약한 근거는?','친구 한 명이 좋다고 했다.','열흘 동
 window.essay75=(()=>{
 function make(d,ix,H){
  const {say,act,list,card,quote,glue,paginate}=H,g=(ix%100)>>1,soft=g<4,pol=(a,b)=>soft?a:b
+ const ro=w=>{const c=w.charCodeAt(w.length-1)-44032,f=c>=0&&c<11172?c%28:0;return f&&f!==8?'으로':'로'}
  const names=d.k.map(x=>x[0]),flow='<ol class="flow46g">'+d.k.map(([n,t])=>'<li><span><b>'+n+'</b><br>'+glue(t.split('. ')[0].replace(/\.$/,'')+'.')+'</span></li>').join('')+'</ol>'
  const P61=window.pic61,tile=P61?.scene(H.key61,d.n)||'<div class="tile73">'+(window.tile71?.(4,g,d.n)||'')+'</div>'
  /* 좋은 글을 짜임에 맞추어 문장 단위로 나눈다. 따옴표 안의 마침표에서는 끊지 않는다 */
@@ -349,7 +350,7 @@ function make(d,ix,H){
  const vs='<div class="miss57 essay75"><p><small>아쉬운 글</small><s>'+glue(d.bad)+'</s></p><p><small>고친 글</small><b>'+glue(d.good)+'</b></p></div>'
  const Q=(q,z,b)=>({z,board:b||'',words:q[0],options:q.slice(1,4),yes:'맞아요. '+q[4],no:[0,1].map(()=>'다시 생각해 봐요. '+q[4])}),S=q=>()=>[q[0],'',q.slice(1,4),q[4]]
  const rot=a=>[a[1],a[2],a[0]],rev=a=>[a[2],a[0],a[1]],j=a=>a.join(' → ')
- const order=['이 글에 알맞은 짜임은?',j(names),j(rev(names)),j(rot(names)),'‘'+names[0]+'’부터 쓰고 ‘'+names[2]+'’'+pol('로 이어 가요.','(으)로 이어 갑니다.')]
+ const order=['이 글에 알맞은 짜임은?',j(names),j(rev(names)),j(rot(names)),'‘'+names[0]+'’부터 쓰고 ‘'+names[2]+'’'+ro(names[2])+pol(' 이어 가요.',' 이어 갑니다.')]
  const part=d.k.map(([n,t],i)=>['다음 설명에 맞는 짜임은?',n,names[(i+1)%3],names[(i+2)%3],t]),PQ=i=>()=>[part[i][0],quote(d.k[i][1]),part[i].slice(1,4),d.k[i][1]]
  const better=['두 글 가운데 읽는 사람이 더 잘 알 수 있는 글은?','고친 글','아쉬운 글','둘 다 똑같다',d.why],check=['글을 다 쓴 뒤 스스로 물어볼 말은?',d.c,'글씨를 몇 줄이나 빽빽하게 채웠나요?','남들이 모르는 어려운 낱말을 많이 썼나요?','‘'+d.c+'’ '+pol('하고 물으면 고칠 곳이 보여요.','라고 물으면 고칠 곳이 보입니다.')]
  const how=[pol('질문을 끝까지 읽어요.','질문에서 묻는 것을 찾습니다.'),pol('배운 짜임을 떠올려요.','배운 짜임과 견줍니다.'),pol('읽는 사람 마음으로 골라요.','읽는 사람에게 분명한 쪽을 고릅니다.')]

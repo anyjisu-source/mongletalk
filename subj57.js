@@ -27,7 +27,7 @@ if(sub===1){
  const ex=d.p.flatMap(p=>p[2]),gaps=ex.filter(x=>alts(x[0])),W=d.w.map(x=>x[0]),K=d.w.map(x=>x[1]),RK=d.r.map(x=>x[1]),RE=d.r.map(x=>x[0])
  const blank=([x,k])=>{const a=alts(x);return ['빈칸에 알맞은 말은?','<div class="pair57"><p><span class="en57">'+hole(esc(x)).replace(/&#39;/g,'’')+'</span><small>'+glue(k)+'</small></p></div>',[a[0],...a.slice(1,3)],right(x)+' · '+k]}
  const full=([x,k])=>{const a=alts(x);return ['우리말에 맞는 영어 문장은?',quote(k),a.slice(0,3).map(y=>x.replace(/\[[^\]]+\]/,y)),'‘'+a[0]+'’'+(/[aeiouAEIOU]$/.test(a[0])?'를':'을')+' 써서 ‘'+right(x)+'’라고 해요.']}
- const toKo=i=>['다음 낱말의 뜻은?','<b class="tit46 en57">'+esc(W[i])+'</b>',[K[i],...other(K,i)],W[i]+' · '+K[i]],toEn=i=>['‘'+K[i]+'’'+(/[가-힣]$/.test(K[i])?last(K[i])?'을':'를':'을(를)')+' 뜻하는 영어 낱말은?','<b class="tit46">'+K[i]+'</b>',[W[i],...other(W,i)],W[i]+' · '+K[i]]
+ const toKo=i=>['다음 낱말의 뜻은?','<b class="tit46 en57">'+esc(W[i])+'</b>',[K[i],...other(K,i)],W[i]+' · '+K[i]],toEn=i=>['‘'+K[i]+'’'+(last((K[i].match(/[가-힣](?=[^가-힣]*$)/)||['가'])[0])?'을':'를')+' 뜻하는 영어 낱말은?','<b class="tit46">'+K[i]+'</b>',[W[i],...other(W,i)],W[i]+' · '+K[i]]
  const hear=i=>['소리를 듣고 알맞은 낱말을 골라요.','<b class="tit46">🎧</b>',[W[i],...other(W,i)],'들려준 낱말은 ‘'+W[i]+'’, 뜻은 ‘'+K[i]+'’예요.',W[i],'en']
  const mean=i=>['다음 문장의 뜻으로 알맞은 것은?','<div class="pair57"><p>'+en(RE[i])+'</p></div>',[RK[i],...other(RK,i)],RE[i]+' · '+RK[i]],line=i=>['다음 뜻에 맞는 문장은?',quote(RK[i]),[RE[i],...other(RE,i)],RE[i]+' · '+RK[i]]
  const toAsk=(q,why)=>({z:3,board:q[1],words:q[0],options:q[2],yes:'맞아요. '+why,no:q[2].slice(1).map(()=>'다시 생각해 봐요. '+why)})
