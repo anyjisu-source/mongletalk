@@ -37,6 +37,13 @@ if(play&&!bad.length){
    if(a.startsWith('subject20')){const go=await page.evaluate(()=>document.querySelector('[data-a^="open46:"]')?.dataset.a);if(go){await press(go);await press('begin46');for(let i=0;i<24&&await page.evaluate(()=>!!document.querySelector('.s46'));i++){await page.evaluate(()=>{document.querySelector('[data-a="pick46:0"]')?.click();document.querySelector('[data-a="next46"]')?.click()});await wide()}await shut()}}
    if(a==='road'){const go=await page.evaluate(()=>[...document.querySelectorAll('[data-a^="learn47:"],[data-a^="unitGo:"]')].slice(0,4).map(x=>x.dataset.a));for(const x of go){await press(x);await wide();await shut()}}
   }
+  /* 첫 화면은 app8.js 만으로 그려져야 한다. 뒤에 오는 파일(app8-late.js 등)을 막고 같은 기록으로 다시 열어 본다 */
+  if(w===360)for(const tab of [who[0]==='a'?'lang59':'school20','home']){
+   await press(tab);const rec=await page.evaluate(()=>({...localStorage})),c=await browser.newContext({viewport:{width:w,height:h},serviceWorkers:'block'}),one=await c.newPage()
+   one.on('pageerror',e=>bad.push(who+' 첫 화면: '+e.message.slice(0,120)+' → 이 이름을 app8-late.js 에서 app8.js 로 옮기세요'))
+   await one.addInitScript(r=>{for(const k in r)localStorage.setItem(k,r[k])},rec);await one.route('**/late81.js*',r=>r.fulfill({contentType:'text/javascript',body:''}))
+   await one.goto(url);await one.waitForTimeout(1300);if(!await one.evaluate(()=>!!document.querySelector('#app header [data-a]')))bad.push(who+' 첫 화면이 안 그려짐');await c.close()
+  }
   await page.context().close()
  }
  await browser.close();server.close()

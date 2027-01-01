@@ -1,7 +1,7 @@
 from playwright.sync_api import sync_playwright
 import sys
 V={'phone':(390,844),'small':(360,640),'tabP':(820,1180),'pc':(1440,900)}
-src=open('/home/claude/mongletalk/app8.js').read().replace('function backupData(){','setTimeout(()=>{window.__x={strict:r=>strict51(r),back:()=>backupData(),S:()=>S}});function backupData(){',1)
+src=open('/home/claude/mongletalk/app8.js').read().replace('function backupData(','setTimeout(()=>{window.__x={strict:r=>strict51(r),back:()=>backupData(),S:()=>S}});function backupData(',1)
 with sync_playwright() as p:
     b=p.chromium.launch(executable_path='/usr/bin/google-chrome',args=['--no-sandbox'])
     for v in sys.argv[1].split(','):

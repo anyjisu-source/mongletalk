@@ -21,6 +21,8 @@ function hold(e){
 }
 addEventListener('click',hold,true)
 function end(){
+ /* app8.js 의 나머지 반쪽이나 기본 자료가 없으면 아무 화면도 열 수 없다. 버튼을 막아 둔 채 새로고침을 권한다 */
+ if(lost.some(x=>/app8-(late|data)/.test(x))){show();bar.firstChild.remove();bar.lastChild.data='인터넷이 끊겨 수업을 다 못 받았어요. ';const b=document.createElement('button');b.textContent='다시 받기';b.style.cssText='display:block;margin:10px auto 0;padding:10px 22px;border:0;border-radius:12px;background:#ffd24d;color:#1f3a5f;font:inherit';b.onclick=()=>location.reload();bar.append(b);return}
  window.ready81=true;removeEventListener('click',hold,true)
  dispatchEvent(new Event('late81'))
  if(lost.length){show();bar.firstChild.remove();bar.lastChild.data='수업 자료 일부를 못 받았어요. 인터넷을 확인하고 새로고침해 주세요.';setTimeout(()=>bar.remove(),7000)}

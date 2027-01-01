@@ -52,7 +52,10 @@ body #sheet:not(:has(.s46,.t47,.play54,.q62,.end54,.closet8,.map17,.shop10)) .sh
 .st76{display:block;width:auto;height:clamp(110px,20vmin,170px);margin:0 auto 8px}.p76x{object-fit:contain}
 .face76{width:38px;height:38px;border-radius:50%;background:#fff}.head59 .chip59 .face76{width:28px;height:28px;margin-right:4px}.hello24 .who24 i:has(.face76){background:none!important;width:44px;height:44px;padding:0}.hello24 .face76{width:44px;height:44px;border:2px solid var(--ink75);box-sizing:border-box}
 #sheet .tierBtn:has(.face76){display:grid;grid-template-columns:52px 1fr;column-gap:12px;align-items:center;text-align:left}#sheet .tierBtn .face76{grid-row:1/3;width:52px;height:52px;border:2px solid var(--ink75);box-sizing:border-box}#sheet .face76b{display:flex;align-items:center;justify-content:center;gap:8px;margin:12px 0}
-.walk76{width:120px;height:150px;margin:8vh auto 10px;background:url(./pic75/x-w1.webp) center/contain no-repeat}@media(prefers-reduced-motion:no-preference){.walk76{animation:walk76 .8s steps(1) infinite}@keyframes walk76{0%{background-image:url(./pic75/x-w1.webp)}25%{background-image:url(./pic75/x-w2.webp)}50%{background-image:url(./pic75/x-w3.webp)}75%{background-image:url(./pic75/x-w4.webp)}}}
+/* 첫 로딩 화면: 글꼴과 걷는 그림 여러 장을 미리 받으면 첫 화면이 그만큼 늦어져서, 기기 글꼴과 그림 한 장만 쓴다 */
+body #app>.wait81,body #app>.wait81 *{font-family:system-ui,"Malgun Gothic",sans-serif!important}
+body #app>.wait81{text-align:center;padding:9vh 20px 20px;word-break:keep-all}body #app>.wait81 p{max-width:19em;margin:14px auto 22px;line-height:1.7}body #app>.wait81 button{min-height:48px;padding:10px 26px;border:2px solid #3a2a20;border-radius:14px;background:#ffd95c;color:#3a2a20;font-size:17px}
+.walk76{width:120px;height:150px;margin:5vh auto 10px;background:url(./pic75/x-w1.webp) center/contain no-repeat}@media(prefers-reduced-motion:no-preference){.walk76{animation:walk76 .7s ease-in-out infinite alternate}@keyframes walk76{from{transform:translateY(0) rotate(-3deg)}to{transform:translateY(-10px) rotate(3deg)}}}
 
 /* ---------- 모으고 꾸미기 ---------- */
 body #sheet:has(.keep76){width:min(900px,96vw)}.keep76{color:#2b1608;text-align:left}.keep76 h2{margin:0 0 4px;padding-right:56px}.keep76 p{margin:0 0 12px;font-size:17px;color:#4a3526}.keep76 h3{margin:16px 0 8px;font-size:18px}
