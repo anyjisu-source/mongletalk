@@ -1,6 +1,6 @@
 /* 영어·일본어 코스 수업 화면 · 원고는 talk47-data.js · 버튼 동작은 이름이 47로 끝난다 */
 window.talk47=({syllabus,courseReadings,btn,icon,openSheet,closeSheet,speak,stopAudio,jp,S,save,track,launch,hangul,esc,shuffle,sheet,toast,wrong,role=()=>{},mark58,score})=>{
-const T=window.TALK47||{},RUN=/(?:[一-龯々〆ヶ〇]+\{[^}]+\})+/g
+let T={};const RUN=/(?:[一-龯々〆ヶ〇]+\{[^}]+\})+/g
 const plain=s=>String(s).replace(/\{[^}]*\}/g,'')
 const kanaText=s=>String(s).replace(/[一-龯々〆ヶ〇]+\{([^}]+)\}/g,'$1')
 /* 발음 힌트용: 조사 は·へ를 소리대로 적는다 */
@@ -9,9 +9,13 @@ const sound=s=>String(s).replace(/(?<=[ぁ-ん])(?<!お)(?<![^ん]ご|^ご)(?=[�
  .replace(/(うさぎ|りゅう|みみ|くつ|くつした|かばん|はっぱ|ふくろう|はる|なつ|ふゆ|はんたいがわ|つぎ|あした|とり|これ|いえ|ねこ|くま|えさ|きょう|こんど|たまご|わたし|ひと|とき|いつ|まえ|ほう|おにんぎょう|こんにち)は(?![いなやっれじし])/g,'$1わ').replace(/(?<=[ぁ-ん])は(?=[ ？、])/g,'わ').replace(/(?<=[ァ-ヶーA-Za-z0-9])は/g,'わ').replace(/([ァ-ヶー])へは/g,'$1えわ').replace(/(?<=[にでと])は(?![をないくっちじ])/g,'わ').replace(/(?<=[ぁ-ん])は(?=どう|どこ|いつ|いくつ|いくら|だれ|すき|ありま|なかっ)/g,'わ').replace(/(これ|それ|あれ|ここ|そこ|こちら|そちら|こと|ちきゅう|では|ふたり)は(?=[^ん])/g,'$1わ')
  .replace(/(おうち|どこ|こちら|どちら|いえ|うち)へ/g,'$1え')
 const learnRuby=s=>{const p=plain(s);if(!spoken.has(p))spoken.set(p,sound(s));return p}
-/* 표기 고침과 새 과를 코스 전체에 반영한다 */
 const P61=window.pic61
 const pic=(i,c='',n=0)=>c?P61?.crop('t'+i,n,'tiny47')||'':P61?.scene('t'+i,T[i][0],'pic61t')||'<div class="pic47 '+c+'" aria-hidden="true">'+(T[i][6]||[]).map(x=>'<img src="./img46/'+x+'.webp" alt="">').join('')+'</div>'
+/* 첫 화면에서는 talk-index.js 의 과 이름과 핵심 문장만 쓴다 */
+for(const [k,[name,row,ja]] of Object.entries(window.TALKIX||{})){const o=syllabus[k];if(!o)continue;if(name)o.name=name;if(row)o.rows=row.map(x=>[...x]);if(ja)ja.forEach((x,j)=>{o.rows[j][2]=x})}
+/* 설명과 대화(talk*-data.js)는 뒤이어 온다. 다 오면 표기 고침과 읽는 법을 코스 전체에 반영한다 */
+const take=()=>{
+T=window.TALK47||{}
 for(const [k,[,e,d,r,name,row]] of Object.entries(T)){
  const i=+k,o=syllabus[i];if(!o)continue
  if(row){o.name=name;o.rows=row.map(x=>[...x])}
@@ -22,6 +26,8 @@ for(const [k,[,e,d,r,name,row]] of Object.entries(T)){
 }
 /* 표기를 바꾸지 않은 과도 읽는 법을 등록해 발음 힌트를 띄어 쓴다 */
 for(const o of syllabus)for(const x of o.rows){const s=x[2],map=courseReadings[s]||{};if(!spoken.has(s))learnRuby(s.replace(/[一-龯々]+/g,w=>map[w]?w+'{'+map[w]+'}':w))}
+}
+window.ready81||!document.querySelector('script[type="late"]')?take():addEventListener('late81',take,{once:true})
 const kana=v=>spoken.get(v)||v
 /* 문장 끝 글자가 혼자 떨어지지 않게 묶는다 */
 const end=h=>h.replace(/([ぁ-んァ-ヶー]{1,4}[。？！?!…]*)$/,'<i class="tail47">$1</i>')
@@ -29,23 +35,27 @@ const ruby=s=>end(esc(String(s)).replace(/([一-龯々〆ヶ〇]+)\{([^}]+)\}/g,
 /* 등록된 문장은 읽는 법을 붙여 보여 준다 */
 const rowRuby=(i,j)=>{const s=syllabus[i].rows[j][2],r=T[i]?.[3]?.[j];if(r)return ruby(r);const map=courseReadings[s]||{};return end(esc(s).replace(/[一-龯々]+/g,w=>map[w]?'<ruby>'+w+'<rt>'+map[w]+'</rt></ruby>':w))}
 const NB='\u00a0'
-const glue=x=>{const w=String(x).replace(/(?<!\S)([가-힣]) (?=\S)/g,'$1'+NB).split(' ');let t=w.pop();while(w.length&&t.length<7&&t.length+w.at(-1).length<12)t=w.pop()+NB+t;return esc([...w,t].join(' '))}
-const notes=x=>String(x).split(/(?<=[.!?])\s+/).reduce((a,s)=>{if(a.length&&s.length<9)a[a.length-1]+=' '+s;else a.push(s);return a},[]).map(s=>'<span>'+(s.includes('{')?ruby(s):glue(s))+'</span>').join('')
+/* 한두 글자만 딴 줄에 남지 않게 묶는다: 닫는 따옴표 뒤, 한 글자 낱말, 짧은 첫 낱말과 끝 낱말 */
+const len=t=>plain(t).replace(/\u2060/g,'').length
+const tie=x=>{const [m1,m2]=innerWidth<600?[5,10]:[7,12],w=String(x).replace(/([’”」)~])(?=[가-힣])/g,'$1\u2060').replace(/(?<!\S)([가-힣]) (?=\S)/g,'$1'+NB).split(' ');let t=w.pop();while(w.length&&len(t)<m1&&len(t)+len(w.at(-1))<(/[ぁ-んァ-ヶ一-龯]/.test(w.at(-1))?18:m2))t=w.pop()+NB+t;if(w.length>1&&len(w[0])<3&&len(w[0])+len(w[1])<m2)w.splice(0,2,w[0]+NB+w[1]);else if(w.length===1&&len(w[0])<3&&len(t)<m2)return w[0]+NB+t;return [...w,t].join(' ')}
+const glue=x=>esc(tie(x))
+const eng=x=>esc(String(x).replace(/ (\S{1,4})$/,NB+'$1'))
+const notes=x=>String(x).split(/(?<=[.!?])\s+/).reduce((a,s)=>{if(a.length&&s.length<9)a[a.length-1]+=' '+s;else a.push(s);return a},[]).map(s=>'<span>'+(s.includes('{')?ruby(tie(s)):glue(s))+'</span>').join('')
 let L=null
 const steps=['장면','표현 1','표현 2','표현 3','대화','확인 문제','정리']
 const lang=()=>jp()?2:1
 const line=(i,j)=>syllabus[i].rows[j][lang()]
-const show=w=>jp()?ruby(w[2]):esc(w[1])
+const show=w=>jp()?ruby(w[2]):eng(w[1])
 /* 한글로 적은 발음은 일본어에만 붙인다 */
 const hint=v=>{if(!jp())return '';const h=hangul(v);return /[가-힣]/.test(h)&&!/[ぁ-ヶ一-龯]/.test(h)?'<small class="hint47">'+esc(h)+'</small>':''}
-const talkRows=()=>T[L.i][2].map(x=>{const who=x[0],b=x.slice(1);if(/^[123]$/.test(b)){const j=+b-1;return {who,ref:j,ko:syllabus[L.i].rows[j][0],text:line(L.i,j),html:jp()?rowRuby(L.i,j):esc(line(L.i,j))}}
+const talkRows=()=>T[L.i][2].map(x=>{const who=x[0],b=x.slice(1);if(/^[123]$/.test(b)){const j=+b-1;return {who,ref:j,ko:syllabus[L.i].rows[j][0],text:line(L.i,j),html:jp()?rowRuby(L.i,j):eng(line(L.i,j))}}
  const w=b.split('~');return {who,ko:w[0],text:plain(w[lang()]),html:show(w)}})
 /* 이 표현이 대화에서 어떻게 오가는지 앞뒤 한 줄씩 보여 준다 */
 const used=j=>{const r=talkRows(),x=r.findIndex(q=>q.ref===j);if(x<0)return '';const a=Math.max(0,Math.min(x-1,r.length-3));return '<div class="use47"><small>대화에서는 이렇게 써요</small>'+r.slice(a,a+3).map((q,n)=>'<p class="'+(q.ref===j?'me47':'')+'"><b>'+q.who+'</b><span><strong lang="'+S.lang+'">'+q.html+'</strong><em>'+glue(q.ko)+'</em></span></p>').join('')+'</div>'}
 const swaps=()=>T[L.i][1].flatMap(e=>[e[2],e[3]])
 const ear=(act,label='듣기')=>btn(icon('sound',18),act,'ear47',label)
 function questions(){
- const all=[...syllabus[L.i].rows.map((r,j)=>({ko:r[0],text:line(L.i,j),html:jp()?rowRuby(L.i,j):esc(line(L.i,j)),row:j})),...swaps().map((w,n)=>({ko:w[0],text:plain(w[lang()]),html:show(w),row:n>>1}))]
+ const all=[...syllabus[L.i].rows.map((r,j)=>({ko:r[0],text:line(L.i,j),html:jp()?rowRuby(L.i,j):eng(line(L.i,j)),row:j})),...swaps().map((w,n)=>({ko:w[0],text:plain(w[lang()]),html:show(w),row:n>>1}))]
  const key=x=>x.ko.replace(/[^가-힣0-9]/g,''),mix=shuffle(all.slice(3)),out=[]
  const others=(q,n)=>{const seen=new Set([key(q),q.text]),o=[];for(const x of shuffle(all.slice()))if(!seen.has(key(x))&&!seen.has(x.text)){seen.add(key(x));seen.add(x.text);o.push(x);if(o.length===n)break}return o}
  const n=S.age===0?1:2
@@ -134,7 +144,7 @@ document.head.insertAdjacentHTML('beforeend',`<style>
 #sheet .t47.kid47{--a:#b4502b;--soft:#fde8d6;--ink:#43230f;--sub:#75523c}#sheet:has(.kid47){background:#fff6ea}
 #sheet .t47 :lang(ja){word-break:normal;word-break:auto-phrase;line-break:strict;overflow-wrap:anywhere;text-wrap:balance}#sheet .t47 .hint47{overflow-wrap:anywhere}#sheet .t47 .row47>div,#sheet .t47 .say47>div{min-width:0}
 /* 일본어: 한자 획이 뭉치지 않는 굵기와 읽을 수 있는 크기의 읽는 법 */
-#sheet .t47.ja47 :is(.use47,.say47,.row47,.mini47) strong{font-size:clamp(20px,1.7vw,23px);font-weight:600;line-height:1.95}#sheet .t47.ja47 rt{font-size:max(11px,.5em);line-height:1.1;letter-spacing:0}
+#sheet .t47.ja47 :is(.use47,.say47,.row47,.mini47) strong{font-size:clamp(20px,1.7vw,23px);font-weight:600;line-height:1.95}@media(max-width:600px){#sheet .t47.ja47 .say47{gap:6px}#sheet .t47.ja47 .say47>div{padding:8px 10px}#sheet .t47.ja47 .say47 strong{font-size:19px;text-wrap:pretty}}#sheet .t47.ja47 rt{font-size:max(11px,.5em);line-height:1.1;letter-spacing:0}
 #sheet .t47 :lang(ja),#sheet .t47.ja47 ruby{font-family:"Hiragino Sans","Yu Gothic UI","Noto Sans JP",sans-serif}
 .t47 .top47{padding:14px 58px 10px 0}.t47 .top47>small{color:var(--sub);font-size:14px;margin-right:10px}.t47 .top47>b{font-size:20px}
 .t47 .nav47{display:flex;gap:6px;margin-top:10px;margin-right:-58px;overflow-x:auto;scrollbar-width:none}.t47 .nav47 button{flex:1 1 0;min-width:max-content;display:flex;gap:6px;align-items:center;justify-content:center;background:#fff;border:0;border-radius:10px;padding:7px 10px;min-height:38px;font-size:14px;color:var(--sub);box-shadow:none}.t47 .nav47 i{font-style:normal;font-weight:700;color:var(--a)}.t47 .nav47 .on47{background:var(--a);color:#fff;font-weight:700}.t47 .nav47 .on47 i{color:#fff}

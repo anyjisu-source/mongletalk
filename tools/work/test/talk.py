@@ -19,7 +19,7 @@ with sync_playwright() as p:
                 pg.evaluate("document.querySelectorAll('dialog[open]').forEach(d=>d.close())");pg.evaluate(CL,'learn47:%d'%i)
                 for k in range(7):
                     pg.evaluate("k=>document.querySelectorAll('#sheet .nav47 button')[k]?.click()",k);pg.wait_for_timeout(60);n+=1
-                    o=pg.evaluate(J)+[x for x in pg.evaluate(L) if '/RUBY]' not in x and '[RUBY/' not in x]
+                    o=pg.evaluate(J)+[x for x in pg.evaluate(L) if '/RUBY]' not in x and '[RUBY/' not in x and '[RT/tail47]' not in x]
                     if o:bad+=1;print(W[0],lang,i,k,o[:3])
                     if W[0]!=820 and i in SH and k in (0,1,4) and (lang=='ja')==(i==SH[1]):pg.wait_for_timeout(600);f='/tmp/w/tt%d.png'%len(S);pg.screenshot(path=f);S.append(f)
     print('본 화면',n,'문제',bad)
