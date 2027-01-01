@@ -1,5 +1,5 @@
 /* 칠판 글씨: 초등은 Poor Story, 중학교부터 나눔손글씨 펜 (SIL Open Font License 1.1, font71/LICENSE.txt)
    화면을 넘길 때 글씨체가 바뀌어 보이지 않도록 조각내지 않고 한 파일로 두며, 다 받을 때까지 다른 글씨체로 보여 주지 않는다.
    만드는 법: tools/work/chalkfont.py. 그림처럼 계속 저장되므로 고치면 파일 이름의 번호를 올린다 */
-@font-face{font-family:Chalk73;font-weight:100 900;font-display:block;size-adjust:122%;src:url(./font71/chalk-a1.woff2) format('woff2')}
+@font-face{font-family:Chalk73;font-weight:100 900;font-display:block;size-adjust:122%;src:url(./font71/chalk-a2.woff2) format('woff2')}
 @font-face{font-family:Chalk73b;font-weight:100 900;font-display:block;size-adjust:156%;src:url(./font71/chalk-b1.woff2) format('woff2')}
