@@ -101,7 +101,7 @@ function draw(play=true){/* 첫 페이지나 찾기에서 바로 열어도 나�
 }
 const mark=()=>{L.seen=Math.max(L.seen,L.p+1)}
 function go(p){stopAudio();window.mv75=p===L.p?'':p<L.p?'prev':'next';L.run=0;L.now=null;mark();L.p=p;L.open={};L.role='';if(p===5&&(!L.qs||!L.qs[L.q])){L.qs=questions();L.q=0;L.hit=0;L.miss=[];L.pick=null}draw()}
-function open(i){L={i,p:0,seen:0,open:{},role:'',hide:false,q:0,hit:0,miss:[],pick:null,run:0,now:null};draw(false)}
+function open(i){if(!T[i])return toast?.('이 수업 자료를 받지 못했어요. 인터넷을 확인하고 새로고침해 주세요.');L={i,p:0,seen:0,open:{},role:'',hide:false,q:0,hit:0,miss:[],pick:null,run:0,now:null};draw(false)}
 function playAll(){
  const rows=talkRows(),id=L.run=Date.now(),turn=n=>{
   if(!L||L.run!==id||!sheet.open||!sheet.querySelector('.t47'))return
