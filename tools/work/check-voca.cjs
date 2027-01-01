@@ -1,0 +1,6 @@
+// 낱말장 자료 검사(20개씩인지, 겹치는 낱말, 형식): node tools/work/check-voca.cjs
+global.window={};const fs=require('fs');for(const f of ['voca62-data.js','voca62-m.js','voca62-h.js','voca62-ja.js','voca62-ja2.js'])if(fs.existsSync(f))new Function('window',fs.readFileSync(f,'utf8'))(window);
+const seen={};window.VOCA62.slice(0,40).forEach(t=>t.w.forEach(([w])=>seen[w]=t.n));let n=0;const pics=new Set;
+for(const k of ['VOCA62M','VOCA62H']){if(!window[k])continue;for(const l of window[k].split('\n')){const [name,p,w]=l.split('|'),L=w.split(',').map(x=>x.split(':'));if(L.length!==20)console.log('개수',name,L.length);if(pics.has(p))console.log('그림 겹침',p,name);pics.add(p);
+for(const x of L){const [a,m,c]=x;if(x.length!==3||!c?.includes('='))console.log('형식',name,x.join(':'));else{const [e,ko]=c.split('=');if(!new RegExp('(^|[^a-zA-Z])'+a+'([^a-zA-Z]|$)','i').test(e))console.log('표현에 낱말 없음',a,e);if(!ko)console.log('번역 없음',a)}if(seen[a])console.log('겹침',a,name,'↔',seen[a]);seen[a]=name;n++}}}
+console.log('새 영어',n);if(window.VOCA62J){const s={};window.VOCA62J.forEach((t,i)=>{if(t.w.length!==20)console.log('개수',t.n,t.w.length);t.w.forEach(x=>{if(s[x[0]])console.log('겹침',x[0],t.n,s[x[0]]);s[x[0]]=t.n;if(/[一-龯々]/.test(x[0])&&!x[2])console.log('읽기 없음',x[0])})});console.log('일본어',Object.keys(s).length)}

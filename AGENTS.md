@@ -44,7 +44,7 @@ AI(챗GPT, Claude)와 사람 모두 고치기 전에 이 파일을 먼저 읽습
 | `bank54.js`, `math54-*.js`, `fig61.js` | 수학 문제 은행, 시험, 도형 그림 | 54 |
 | `talk47.js`, `talk47-data.js`, `talk60-data.js`, `talk80-data.js`~`talk87-data.js` | 회화 수업 328과. 자료는 첫 화면 뒤에 받는다. 새 과는 `talk87-data.js` 처럼 `T80(...)` 로 적고 `app8.js` 의 `paths18`(연령별 차례)에 번호를 넣는다. 형식 검사: `node tools/work/check-talk.cjs` | 47 |
 | `talk-index.js` | 첫 화면용 과 이름과 핵심 문장. `tools/release.mjs` 가 만드니 손으로 고치지 않는다 | |
-| `voca62.js`, `voca62-data.js`, `voca62-ja.js` | 영어, 일본어 낱말장 | 62 |
+| `voca62.js`, `voca62-data.js`(초등 800), `voca62-m.js`(중학 600), `voca62-h.js`(고등 600), `voca62-ja.js`(기초 400), `voca62-ja2.js`(다음 단계 400) | 낱말장. 중·고등 낱말은 `낱말:뜻:함께 쓰는 말=우리말` 로 적고, 함께 쓰는 말에는 그 낱말이 그대로 들어가야 한다(빈칸 문제). 번호 = 주제×20+차례라서 **순서를 바꾸거나 가운데에 끼우지 말고 맨 뒤에만** 더한다. 더한 뒤 `node tools/work/check-voca.cjs`, 화면은 `tools/work/test/voca.py` | 62 |
 | `say64.js`, `lib/speech-sdk-1.53.js` | 발음 점수(마이크로소프트 도구 그대로) | 64 |
 | `talk66-data.js` | 나이별 상황 회화 18주제(`app8.js`의 `more66`가 읽는다) | 66 |
 | `math73.js`, `math73-*.js` | 수학 수업 틀, 칠판 그림(분필 도형, 표, 그래프), 단원 내용 | 46 |

@@ -2136,7 +2136,7 @@ function school20(){
  return fr71.school({g,s,t,list,now,tone:tones20[s],wash:washes20[s],has:i=>open57(g,i),rows:live?s===2?mathRows73(kor46.rows(),list,g,t):s===4?essayRows75(kor46.rows(),list):kor46.rows():null,hero:heroIn71(g,s,live),terms:[0,1].map(i=>{if(live)return kor46.term(g,s,i);const u=p.filter(c=>c.t===i);return [u.filter(c=>c.ready).length,u.length]}),
   deep:c=>deep23[c.k]?menu23(c):'',status:c=>status27(c),focus:c=>{if(!window.math37)return null;const id=point37(c),x=record36(id);return lesson36(id,0)?{act:'tutor36:'+id,solved:x.solved,half:x.k>0}:null},
   studio:c=>{if(!pen40?.link(c))return null;const x=r.studio40?.[c.id];return {act:'studio40:'+c.id,state:x?.finished&&r.done[c.id]?'done':x?'half':''}},bank:{has:k=>!!bank54?.has(k),stars:k=>bank54.stars(k)},
-  voca:live&&s===1&&g<9?btn(icon('book',22)+'<span><b>영어 낱말장</b><small>하루 10개, 듣고 쓰고 고르기</small></span>','open62:en','t71 voca71'):'',miss:live?kor46.missed().length:0,store:s===4?pen69w?.card(g)||'':'',more,
+  voca:live&&s===1?btn(icon('book',22)+'<span><b>'+(g<6?'초등':g<9?'중학':'고등')+' 영어 낱말장</b><small>하루 10개, 듣고 쓰고 고르기</small></span>','open62:en'+(g<6?0:g<9?1:2),'t71 voca71'):'',miss:live?kor46.missed().length:0,store:s===4?pen69w?.card(g)||'':'',more,
   week:week27(total,r,g,miss),aside:notebook27(g,miss)+deck21()+bookmarks28(g)})
 }
 let work20=null
