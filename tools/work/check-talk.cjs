@@ -8,6 +8,7 @@ for(const [k,a] of Object.entries(raw)){n++;const [,name,at,p,rows,t]=a;if(rows.
  for(const r of rows){if(r.length!==5)say(k,'칸',r.length);for(const i of [0,3,4])if(r[i].split('~').length!==3)say(k,r[i]);for(const i of[0,3,4]){const e=r[i].split('~')[1];if(en.has(e))say('같은 영어',en.get(e),k,e);en.set(e,k)}}
  if(t.filter(x=>/^[AB][123]$/.test(x)).map(x=>x[1]).sort().join('')!=='123')say(k,'대화 번호')
  for(const x of t)if(!/^[AB]/.test(x)||x.length>2&&x.split('~').length!==3)say(k,x)
+ for(const r of rows)for(const x of [r[1],r[2]])if(/[}\u3040-\u30ff][はがをに] (?=[‘가-힣])/.test(x)&&!/[ぁ-ん][はがをに] (?=[‘가-힣])/.test(x))say(k,'조사를 가나로 적음',x)
  const all=JSON.stringify(a);for(const m of all.matchAll(/[一-龯々]+(?![一-龯々{])/g))say(k,'읽는 법',all.slice(m.index-8,m.index+8))
  for(const x of [...rows.flatMap(r=>[r[0],r[3],r[4]]),...t.filter(x=>x.length>2)]){const [q,e,j]=x.split('~');if(/[가-힣]/.test(e+j)||/[ぁ-ん一-龯]/.test(q+e)||/[A-Za-z]{3}/.test(j))say(k,'글자 섞임',x);if(!/[.?!…。！？]$/.test(e)||!/[。！？…]$/.test(j))say(k,'문장 끝',x)}}
 say(n,'과');for(const f of fs.readdirSync('.').filter(x=>/^talk\d+-data/.test(x)))say(f,fs.statSync(f).size)

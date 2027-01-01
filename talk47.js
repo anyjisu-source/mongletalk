@@ -37,7 +37,7 @@ const rowRuby=(i,j)=>{const s=syllabus[i].rows[j][2],r=T[i]?.[3]?.[j];if(r)retur
 const NB='\u00a0'
 /* 한두 글자만 딴 줄에 남지 않게 묶는다: 닫는 따옴표 뒤, 한 글자 낱말, 짧은 첫 낱말과 끝 낱말 */
 const len=t=>plain(t).replace(/\u2060/g,'').length
-const tie=x=>{const [m1,m2]=innerWidth<600?[5,10]:[7,12],w=String(x).replace(/([’”」)~])(?=[가-힣])/g,'$1\u2060').replace(/(?<!\S)([가-힣]) (?=\S)/g,'$1'+NB).split(' ');let t=w.pop();while(w.length&&len(t)<m1&&len(t)+len(w.at(-1))<(/[ぁ-んァ-ヶ一-龯]/.test(w.at(-1))?18:m2))t=w.pop()+NB+t;if(w.length>1&&len(w[0])<3&&len(w[0])+len(w[1])<m2)w.splice(0,2,w[0]+NB+w[1]);else if(w.length===1&&len(w[0])<3&&len(t)<m2)return w[0]+NB+t;return [...w,t].join(' ')}
+const tie=x=>{const [m1,m2]=innerWidth<600?[5,10]:[7,12],w=String(x).replace(/([’”」)~？}ぁ-んァ-ヶー一-龯])(?=[가-힣])/g,'$1\u2060').replace(/(?<!\S)([가-힣]) (?=\S)/g,'$1'+NB).split(' ');let t=w.pop();while(w.length&&len(t)<m1&&len(t)+len(w.at(-1))<(/[ぁ-んァ-ヶ一-龯]/.test(w.at(-1))?18:m2))t=w.pop()+NB+t;if(w.length>1&&len(w[0])<3&&len(w[0])+len(w[1])<m2)w.splice(0,2,w[0]+NB+w[1]);else if(w.length===1&&len(w[0])<3&&len(t)<m2)return w[0]+NB+t;return [...w,t].join(' ')}
 const glue=x=>esc(tie(x))
 const eng=x=>esc(String(x).replace(/ (\S{1,4})$/,NB+'$1'))
 const notes=x=>String(x).split(/(?<=[.!?])\s+/).reduce((a,s)=>{if(a.length&&s.length<9)a[a.length-1]+=' '+s;else a.push(s);return a},[]).map(s=>'<span>'+(s.includes('{')?ruby(tie(s)):glue(s))+'</span>').join('')

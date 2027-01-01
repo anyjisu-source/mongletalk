@@ -40,7 +40,7 @@ AI(챗GPT, Claude)와 사람 모두 고치기 전에 이 파일을 먼저 읽습
 | `tools/work/check-label.py` | 수업 그림 위 이름표가 겹치는지 모든 단원에서 확인 |
 | `eng57-*.js`, `sci57-*.js`, `soc57-*.js` | 영어, 과학, 사회 수업 내용 | |
 | `bank54.js`, `math54-*.js`, `fig61.js` | 수학 문제 은행, 시험, 도형 그림 | 54 |
-| `talk47.js`, `talk47-data.js`, `talk60-data.js`, `talk80-data.js`~`talk84-data.js` | 회화 수업 280과. 자료는 첫 화면 뒤에 받는다. 새 과는 `talk84-data.js` 처럼 `T80(...)` 로 적고 `app8.js` 의 `paths18`(연령별 차례)에 번호를 넣는다. 형식 검사: `node tools/work/check-talk.cjs` | 47 |
+| `talk47.js`, `talk47-data.js`, `talk60-data.js`, `talk80-data.js`~`talk86-data.js` | 회화 수업 316과. 자료는 첫 화면 뒤에 받는다. 새 과는 `talk86-data.js` 처럼 `T80(...)` 로 적고 `app8.js` 의 `paths18`(연령별 차례)에 번호를 넣는다. 형식 검사: `node tools/work/check-talk.cjs` | 47 |
 | `talk-index.js` | 첫 화면용 과 이름과 핵심 문장. `tools/release.mjs` 가 만드니 손으로 고치지 않는다 | |
 | `voca62.js`, `voca62-data.js`, `voca62-ja.js` | 영어, 일본어 낱말장 | 62 |
 | `say64.js`, `lib/speech-sdk-1.53.js` | 발음 점수(마이크로소프트 도구 그대로) | 64 |
