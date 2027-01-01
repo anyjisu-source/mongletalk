@@ -2,7 +2,7 @@
 import sys
 from playwright.sync_api import sync_playwright
 from PIL import Image
-L=open("/tmp/w/lap.js").read()
+L=open("/home/claude/mongletalk/tools/work/test/lap.js").read()
 CL="a=>{const x=document.createElement('button');x.dataset.a=a;document.body.append(x);x.click();x.remove()}"
 J="""()=>{const o=[],s=document.querySelector('#sheet');if(!s?.open)return ['닫힘'];const r=s.getBoundingClientRect();if(s.scrollWidth-s.clientWidth>2)o.push('가로 '+(s.scrollWidth-s.clientWidth));
 for(const e of s.querySelectorAll('p,li,h1,h2,h3,td,th,b,button')){const c=getComputedStyle(e);if(c.overflow==='hidden'&&e.scrollWidth-e.clientWidth>3&&e.textContent.trim())o.push('잘림 '+e.textContent.trim().slice(0,20))}

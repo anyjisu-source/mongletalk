@@ -133,6 +133,8 @@ document.head.insertAdjacentHTML('beforeend',`<style>
 #sheet .t47{--a:#0d5f59;--soft:#dcebe7;--ink:#17322e;--sub:#4b625e;display:flex;flex-direction:column;min-height:100dvh;color:var(--ink);font-family:Pretendard,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;text-align:left;line-height:1.5;word-break:keep-all;overflow-wrap:break-word}
 #sheet .t47.kid47{--a:#b4502b;--soft:#fde8d6;--ink:#43230f;--sub:#75523c}#sheet:has(.kid47){background:#fff6ea}
 #sheet .t47 :lang(ja){word-break:normal;word-break:auto-phrase;line-break:strict;overflow-wrap:anywhere;text-wrap:balance}#sheet .t47 .hint47{overflow-wrap:anywhere}#sheet .t47 .row47>div,#sheet .t47 .say47>div{min-width:0}
+/* 일본어: 한자 획이 뭉치지 않는 굵기와 읽을 수 있는 크기의 읽는 법 */
+#sheet .t47.ja47 :is(.use47,.say47,.row47,.mini47) strong{font-size:clamp(20px,1.7vw,23px);font-weight:600;line-height:1.95}#sheet .t47.ja47 rt{font-size:max(11px,.5em);line-height:1.1;letter-spacing:0}
 #sheet .t47 :lang(ja),#sheet .t47.ja47 ruby{font-family:"Hiragino Sans","Yu Gothic UI","Noto Sans JP",sans-serif}
 .t47 .top47{padding:14px 58px 10px 0}.t47 .top47>small{color:var(--sub);font-size:14px;margin-right:10px}.t47 .top47>b{font-size:20px}
 .t47 .nav47{display:flex;gap:6px;margin-top:10px;margin-right:-58px;overflow-x:auto;scrollbar-width:none}.t47 .nav47 button{flex:1 1 0;min-width:max-content;display:flex;gap:6px;align-items:center;justify-content:center;background:#fff;border:0;border-radius:10px;padding:7px 10px;min-height:38px;font-size:14px;color:var(--sub);box-shadow:none}.t47 .nav47 i{font-style:normal;font-weight:700;color:var(--a)}.t47 .nav47 .on47{background:var(--a);color:#fff;font-weight:700}.t47 .nav47 .on47 i{color:#fff}
