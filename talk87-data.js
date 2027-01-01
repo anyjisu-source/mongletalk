@@ -9,7 +9,7 @@ T(317,'혼자 신발 신기','밖에 나가려고 신발을 신어요. 왼쪽과
 ['내가 할래!~I can do it!~じぶんでやる！','I can do it!은 ‘나 할 수 있어!’예요. 혼자 해 보고 싶을 때 말해요.','じぶんで는 ‘스스로’예요. やる는 ‘할래’예요.','내가 먹을래!~I can eat by myself!~じぶんでたべる！','내가 입을래!~I can get dressed by myself!~じぶんできる！'],
 ['반대로 신었어.~Wrong feet!~はんたいだよ。','신발 짝이 바뀌면 Wrong feet!이라고 해요. feet은 두 발이에요.','はんたい는 ‘반대’예요. 바꿔 신자는 뜻이에요.','옷을 반대로 입었어.~Your shirt is backward.~ふく、はんたいだよ。','이쪽이 위야.~This side is up.~こっちがうえだよ。'],
 ['다 신었다!~All done!~できた！','All done!은 무엇이든 끝냈을 때 써요.','できた는 ‘됐다!’예요. 해냈을 때 신나게 외쳐요.','다 먹었다!~All gone!~ごちそうさま！','해냈다!~I did it!~やったー！']],
-['B신발 신겨 줄까?~Do you want help with your shoes?~くつ、はかせてあげようか。','A아니야.~No, thank you.~ううん。','A1','B그래, 천천히 해 봐.~Okay. Take your time.~いいよ。ゆっくりね。','A끙… 발이 아파.~Ugh… it feels funny.~うーん…なんかへん。','B앗, 잠깐만.~Oh, wait.~あれ、まって。','B2','A이쪽 발에 이 신발!~This shoe, this foot!~こっちのあしに、こっちのくつ！','A3','B우아, 혼자 신었네! 나가자!~Wow, all by yourself! Let’s go!~わあ、ひとりではけたね！いこう！'])
+['B신발 신겨 줄까?~Do you want help with your shoes?~くつ、はかせてあげようか。','A아니야.~No, thank you.~ううん。','A1','B그래, 천천히 해 봐.~Okay. Take your time.~いいよ。ゆっくりね。','A끙… 뭔가 이상해.~Ugh… it feels funny.~うーん…なんかへん。','B앗, 잠깐만.~Oh, wait.~あれ、まって。','B2','A이쪽 발에 이 신발!~This shoe, this foot!~こっちのあしに、こっちのくつ！','A3','B우아, 혼자 신었네! 나가자!~Wow, all by yourself! Let’s go!~わあ、ひとりではけたね！いこう！'])
 T(318,'어린이집 가는 아침','엄마와 헤어지는 시간이에요. 안아 주고 다시 만날 때를 약속해요.','backpack waving-hand',[
 ['이따 봐요!~See you later!~またあとでね！','See you later!는 나중에 다시 만날 때 쓰는 인사예요.','またあとでね는 ‘이따 또 봐’예요.','내일 봐요!~See you tomorrow!~またあしたね！','다녀올게요!~I’m off!~いってきます！'],
 ['낮잠 자고 나면 올게.~I’ll be back after your nap.~おひるねがおわったらくるね。','I’ll be back은 ‘돌아올게’예요. after는 ‘~한 다음에’예요.','おわったら는 ‘끝나면’이에요. くるね는 ‘올게’예요.','간식 먹고 나면 올게.~I’ll be back after snack time.~おやつがおわったらくるね。','이 노래가 끝나면 올게.~I’ll be back after this song.~このうたがおわったらくるね。'],

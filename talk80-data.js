@@ -1,7 +1,7 @@
 /* 연령이 겹치지 않게 새로 쓴 생활 회화 1: 초등 160~175, 중등 176~191. 만들어지는 모양은 talk47-data.js 와 같다
    T80(번호,제목,상황,그림,[[우리말~영어~일본어,영어 설명,일본어 설명,바꿔 말하기 2개]×3],대화) · 한자{읽기} */
-window.T80=(k,name,at,pic,rows,talk)=>{const s=x=>x.replace(/’/g,"'").split('~'),bare=x=>x.replace(/\{[^}]*\}/g,''),m=rows.map(r=>s(r[0]))
- window.TALK47[k]=[at,rows.map(r=>[r[1],r[2],s(r[3]),s(r[4])]),talk.map(x=>x.replace(/’/g,"'")),m.map(x=>x[2]),name,m.map(x=>[x[0],x[1],bare(x[2])]),pic.split(' ')]}
+window.T80=(k,name,at,pic,rows,talk)=>{/* 영어 낱말 속의 ’ 만 ' 로 바꾼다. 우리말의 닫는 따옴표 ’ 는 그대로 둔다 */const q=x=>x.replace(/([A-Za-z])’(?=[A-Za-z]|\s|[.,!?]|~|$)/g,"$1'"),s=x=>q(x).split('~'),bare=x=>x.replace(/\{[^}]*\}/g,''),m=rows.map(r=>s(r[0]))
+ window.TALK47[k]=[at,rows.map(r=>[r[1],r[2],s(r[3]),s(r[4])]),talk.map(q),m.map(x=>x[2]),name,m.map(x=>[x[0],x[1],bare(x[2])]),pic.split(' ')]}
 ;(()=>{const T=window.T80
 T(160,'강아지 돌보기','강아지가 배가 고픈가 봐요. 밥을 주고 산책도 같이 가요.','dog-face bone',[
 ['강아지 밥 줬어?~Did you feed the dog?~犬{いぬ}にご飯{はん}あげた？','feed는 ‘먹이를 주다’예요. 사람이 아기나 동물에게 줄 때 써요.','あげた？는 ‘줬어?’예요. 끝을 올려 읽으면 묻는 말이 돼요.','물 줬어?~Did you give him water?~お水{みず}あげた？','고양이 밥 줬어?~Did you feed the cat?~猫{ねこ}にご飯{はん}あげた？'],
